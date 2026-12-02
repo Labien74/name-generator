@@ -39,6 +39,28 @@ function untagged(names: string[]): CulturedName[] {
   return names.map((name) => ({ name }));
 }
 
+/**
+ * Drops pinyin tone marks: Mùchén becomes Muchen.
+ *
+ * Applied to the Chinese pool only. The surnames it pairs with come from
+ * Wikidata labels, which are plain Latin, and a name carrying tones on one
+ * half only ("Mùchén Wang") reads worse than one carrying none. The Taiwanese
+ * half of this pool is Wade-Giles and never had tone marks to begin with.
+ *
+ * Deliberately not applied anywhere else: the same combining marks carry the
+ * Japanese macrons (Satō, Yūki), where the length they mark is part of the
+ * name rather than a tone.
+ */
+function withoutToneMarks(entries: CulturedName[]): CulturedName[] {
+  return entries.map((entry) => ({
+    ...entry,
+    name: entry.name
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .normalize("NFC"),
+  }));
+}
+
 const EARLY = "early_medieval" as const;
 const HIGH = "high_medieval" as const;
 const EARLY_MODERN = "early_modern" as const;
@@ -665,8 +687,8 @@ export const realisticDataset: RealisticDataset = {
     neutral: untagged(["Hikari", "Kaoru", "Makoto", "Sora"]),
   },
   china_21st_century: {
-    male: importedNames("china", "M"),
-    female: importedNames("china", "F"),
+    male: withoutToneMarks(importedNames("china", "M")),
+    female: withoutToneMarks(importedNames("china", "F")),
     neutral: untagged(["Yang", "Wei", "Jun", "Min"]),
   },
 };
