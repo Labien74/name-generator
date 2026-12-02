@@ -5,14 +5,29 @@ import { realisticSurnames, realisticSurnamesByCulture } from "../datasets/reali
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
 import { realisticBynames } from "../datasets/realisticBynames";
 import { japaneseSurnames } from "../datasets/japaneseSurnames";
+import {
+  surnameGender,
+  buildSurnameGenderIndex,
+  feminineForm,
+} from "../datasets/surnameGender";
 import { wikidataSurnames } from "../datasets/wikidataSurnames";
 import {
   realisticTitlesByEra,
   realisticEpithets,
 } from "../datasets/realisticTitlesAndEpithets";
 
-const allRealisticTitles = Object.values(realisticTitlesByEra).flat();
-import type { CulturedName, RealisticCentury, RealisticPeriod } from "../types";
+const allRealisticTitles = Object.values(realisticTitlesByEra)
+  .flat()
+  .map((title) => title.text);
+
+const titleTexts = (era: NameEra) =>
+  realisticTitlesByEra[era].map((title) => title.text);
+import type {
+  CulturedName,
+  NameEra,
+  RealisticCentury,
+  RealisticPeriod,
+} from "../types";
 
 // Surnames can themselves contain spaces (e.g. "De Los Santos"), so split
 // only on the first space to separate the first name from the surname.
@@ -602,7 +617,7 @@ describe("titles by era", () => {
       });
 
       for (const name of names) {
-        for (const modernTitle of realisticTitlesByEra.modern) {
+        for (const modernTitle of titleTexts("modern")) {
           expect(name.startsWith(`${modernTitle} `)).toBe(false);
         }
       }
@@ -611,9 +626,9 @@ describe("titles by era", () => {
 
   it("uses the era-appropriate title list for each century", () => {
     const expected = {
-      "600_1100": realisticTitlesByEra.early_medieval,
-      "1300_1550": realisticTitlesByEra.late_medieval,
-      "20th_century": realisticTitlesByEra.modern,
+      "600_1100": titleTexts("early_medieval"),
+      "1300_1550": titleTexts("late_medieval"),
+      "20th_century": titleTexts("modern"),
     } as const;
 
     for (const [century, titles] of Object.entries(expected)) {
@@ -847,7 +862,7 @@ describe("1550-1800 (early modern)", () => {
 
     for (const name of names) {
       expect(
-        realisticTitlesByEra.early_modern.some((title) =>
+        titleTexts("early_modern").some((title) =>
           name.startsWith(`${title} `)
         )
       ).toBe(true);
@@ -1078,5 +1093,146 @@ describe("surname coverage after the Wikidata pass", () => {
     // The Japanese macrons use the same combining marks and must survive.
     const japanese = realisticDataset.japan_21st_century.male.map((e) => e.name);
     expect(japanese).toContain("Sō");
+  });
+});
+
+describe("gender agreement", () => {
+  function titlesOf(names: string[]): string[] {
+    return names.map((name) => name.split(" ")[0]);
+  }
+
+  it("never gives a woman a masculine title or the reverse", () => {
+    const eras = [
+      ["600_1100", "early_medieval"],
+      ["1300_1550", "late_medieval"],
+      ["1550_1800", "early_modern"],
+    ] as const;
+
+    for (const [century, era] of eras) {
+      for (const gender of ["male", "female"] as const) {
+        const wrong = realisticTitlesByEra[era]
+          .filter((title) => title.gender && title.gender !== gender)
+          .map((title) => title.text);
+
+        const names = generateNames({
+          setting: "realistic",
+          gender,
+          count: 10,
+          region: "western_europe",
+          century,
+          includeTitle: true,
+        });
+
+        for (const title of titlesOf(names)) {
+          expect(wrong, `${era}/${gender}`).not.toContain(title);
+        }
+      }
+    }
+  });
+
+  it("gives every pre-modern era titles for both genders", () => {
+    // Before this, the only feminine titles in the file were Mistress and
+    // Goodwife, so a medieval woman could only ever be Sir or Jarl.
+    for (const era of ["early_medieval", "high_medieval", "late_medieval", "early_modern"] as const) {
+      for (const gender of ["male", "female"] as const) {
+        const fitting = realisticTitlesByEra[era].filter(
+          (title) => title.gender === gender
+        );
+        expect(fitting.length, `${era}/${gender}`).toBeGreaterThanOrEqual(6);
+      }
+    }
+  });
+
+  it("knows which surnames carry grammatical gender", () => {
+    expect(surnameGender("IS", "Pétursdóttir")).toBe("female");
+    expect(surnameGender("IS", "Jónsson")).toBe("male");
+    expect(surnameGender("BG", "Hristova")).toBe("female");
+    expect(surnameGender("BG", "Hristov")).toBe("male");
+    expect(surnameGender("PL", "Kowalska")).toBe("female");
+    expect(surnameGender("PL", "Kowalski")).toBe("male");
+    expect(surnameGender("CZ", "Nováková")).toBe("female");
+    expect(surnameGender("RU", "Ivanova")).toBe("female");
+
+    // Invariant surnames stay available to everyone.
+    expect(surnameGender("PL", "Nowak")).toBeUndefined();
+    expect(surnameGender("UA", "Shevchenko")).toBeUndefined();
+
+    // Rules are scoped per culture: a Spanish or Greek name ending in -a is
+    // not a Slavic feminine.
+    expect(surnameGender("ES", "Ojeda")).toBeUndefined();
+    expect(surnameGender("GR", "Samaras")).toBeUndefined();
+    expect(surnameGender(undefined, "Hristova")).toBeUndefined();
+  });
+
+  it("never puts a feminine surname on a man", () => {
+    // Checked against the same index the engine uses: a surname is judged by
+    // the rules of the culture it came from, not by every rule at once. The
+    // rules themselves are covered by the unit test above.
+    const index = buildSurnameGenderIndex(realisticSurnamesByCulture);
+    expect(index.size).toBeGreaterThan(200);
+
+    for (const region of ["eastern_europe", "western_europe"] as const) {
+      for (const gender of ["male", "female"] as const) {
+        for (let batch = 0; batch < 10; batch++) {
+          const names = generateNames({
+            setting: "realistic",
+            gender,
+            count: 10,
+            region,
+            century: "21st_century",
+          });
+
+          for (const name of names) {
+            const required = index.get(surnameOf(name));
+            if (required !== undefined) {
+              expect(required, `${name} (${gender})`).toBe(gender);
+            }
+          }
+        }
+      }
+    }
+  });
+});
+
+describe("derived feminine surnames", () => {
+  it("builds the feminine form from the masculine one", () => {
+    expect(feminineForm("RU", "Ivanov")).toBe("Ivanova");
+    expect(feminineForm("RU", "Sorokin")).toBe("Sorokina");
+    expect(feminineForm("UA", "Petrov")).toBe("Petrova");
+    expect(feminineForm("BG", "Hristov")).toBe("Hristova");
+    expect(feminineForm("PL", "Kowalski")).toBe("Kowalska");
+    expect(feminineForm("IS", "Jónsson")).toBe("Jónsdóttir");
+
+    // Czech and Slovak gender almost every surname, including the ones with
+    // no distinctive masculine ending.
+    expect(feminineForm("CZ", "Novák")).toBe("Nováková");
+    expect(feminineForm("CZ", "Novotný")).toBe("Novotná");
+    expect(feminineForm("CZ", "Kučera")).toBe("Kučerová");
+    expect(feminineForm("SK", "Gallo")).toBe("Gallová");
+
+    // Already feminine, and invariant ones, produce nothing.
+    expect(feminineForm("RU", "Ivanova")).toBeUndefined();
+    expect(feminineForm("UA", "Shevchenko")).toBeUndefined();
+  });
+
+  it("never doubles the suffix", () => {
+    // "Gallo" plus "ová" would give "Galloová" if the final vowel were kept.
+    const index = buildSurnameGenderIndex(realisticSurnamesByCulture);
+    for (const surname of index.keys()) {
+      expect(surname).not.toMatch(/[aoe]ová$/);
+    }
+  });
+
+  it("gives women a real pool rather than the invariant leftovers", () => {
+    // The published lists are almost all masculine: Russian had 3 feminine
+    // forms against 76 masculine before deriving them.
+    for (const culture of ["RU", "PL", "CZ", "IS"] as const) {
+      const region = culture === "IS" ? "western_europe" : "eastern_europe";
+      const pool = realisticSurnamesByCulture[region][culture];
+      const feminine = pool.filter(
+        (surname) => surnameGender(culture, surname) === "female"
+      );
+      expect(feminine.length, culture).toBeGreaterThanOrEqual(30);
+    }
   });
 });
