@@ -928,3 +928,37 @@ describe("irregular patronymics", () => {
     }
   });
 });
+
+describe("sourced name pools", () => {
+  // These cells were the thinnest in the set: twenty names per gender from
+  // the CC0 dataset, which made a batch of ten repeat itself. Locks in the
+  // sourced expansion so a later edit cannot quietly shrink them again.
+  const EXPECTED_MINIMUM = {
+    usa_21st_century: 70,
+    usa_20th_century: 70,
+    japan_21st_century: 150,
+    latin_america_20th_century: 55,
+  } as const;
+
+  it.each(Object.entries(EXPECTED_MINIMUM))(
+    "%s keeps a pool of at least %i per gender",
+    (period, minimum) => {
+      const pool = realisticDataset[period as RealisticPeriod];
+      expect(pool.male.length).toBeGreaterThanOrEqual(minimum);
+      expect(pool.female.length).toBeGreaterThanOrEqual(minimum);
+    }
+  );
+
+  it("tags the sourced US and Japanese names with their country", () => {
+    for (const period of ["usa_21st_century", "usa_20th_century"] as const) {
+      for (const entry of realisticDataset[period].male) {
+        expect(entry.culture).toBe("US");
+      }
+    }
+
+    const japanCultures = new Set(
+      realisticDataset.japan_21st_century.male.map((entry) => entry.culture)
+    );
+    expect([...japanCultures]).toEqual(["JP"]);
+  });
+});
