@@ -83,14 +83,22 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     // parish.
     f("Mistress"), f("Goodwife"), f("Goody"), f("Dame"), f("Madam"),
     f("Widow"), f("Gammer"), f("Mother"),
-    // Masculine, not "anybody". A commission, a pulpit and a medical degree
-    // were all closed to women in Europe in these centuries, so leaving
-    // these open produced "Captain Francisca García". The exceptions are
-    // real but vanishing — Dorothea Erxleben took a medical doctorate in
-    // 1754 and was the only one for a long time — and a generator that
-    // offers them at the same rate as the men is not depicting the period,
-    // it is flattening it.
-    m("Reverend"), m("Doctor"), m("Captain"),
+    // Open to anybody, deliberately. These were briefly made masculine on
+    // the grounds that a commission, a pulpit and a medical degree were
+    // closed to women — which is true of the ordinary case and beside the
+    // point for this tool. A generator for a game master is there to hand
+    // over characters worth playing, and the women who held these offices
+    // are exactly the ones worth playing: Ching Shih commanded a pirate
+    // fleet of hundreds of junks, Grace O'Malley a fleet off Connacht, Anne
+    // Bonny and Mary Read sailed as they pleased, and Dorothea Erxleben took
+    // a medical doctorate in 1754.
+    //
+    // The rule this file follows is about the words, not about who history
+    // let through the door: a title is gendered here when the word itself
+    // is — Mistress, Goodwife, Dame have no masculine reading, and that is
+    // what stopped "Mistress John". An office whose name is the same for
+    // anybody stays open to anybody.
+    any("Reverend"), any("Doctor"), any("Captain"),
   ],
   // The modern list needs almost no gendering: these are professional titles
   // that have applied to anybody for a century.
