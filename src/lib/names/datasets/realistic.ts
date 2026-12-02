@@ -12,6 +12,12 @@ import {
   ssaFemale20thCentury,
 } from "./ssaNames";
 import { japaneseMale, japaneseFemale } from "./japaneseNames";
+import {
+  chineseMale,
+  chineseFemale,
+  indianMale,
+  indianFemale,
+} from "./cc0AsianNames";
 
 type ImportedEntry = { country: string; name: string };
 type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
@@ -674,9 +680,12 @@ export const realisticDataset: RealisticDataset = {
     female: importedNames("central_asia", "F"),
     neutral: untagged(["Ayan", "Nurlan", "Dinara", "Aidos"]),
   },
+  // The CC0 import gave India 70 names and China 40 across both genders, the
+  // two thinnest regions in the set — see cc0AsianNames.ts for the sources
+  // and for what each one does and does not cover.
   india_21st_century: {
-    male: importedNames("india", "M"),
-    female: importedNames("india", "F"),
+    male: [...importedNames("india", "M"), ...tag("IN", indianMale)],
+    female: [...importedNames("india", "F"), ...tag("IN", indianFemale)],
     neutral: untagged(["Kiran", "Amrit", "Simran", "Jyot"]),
   },
   // Same thinness as the USA cell, filled the same way — see
@@ -687,8 +696,14 @@ export const realisticDataset: RealisticDataset = {
     neutral: untagged(["Hikari", "Kaoru", "Makoto", "Sora"]),
   },
   china_21st_century: {
-    male: withoutToneMarks(importedNames("china", "M")),
-    female: withoutToneMarks(importedNames("china", "F")),
+    male: [
+      ...withoutToneMarks(importedNames("china", "M")),
+      ...tag("CN", chineseMale),
+    ],
+    female: [
+      ...withoutToneMarks(importedNames("china", "F")),
+      ...tag("CN", chineseFemale),
+    ],
     neutral: untagged(["Yang", "Wei", "Jun", "Min"]),
   },
 };
