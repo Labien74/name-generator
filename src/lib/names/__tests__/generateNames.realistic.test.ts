@@ -4,6 +4,7 @@ import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "../datasets/realisticSurnames";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
 import { realisticBynames } from "../datasets/realisticBynames";
+import { japaneseSurnames } from "../datasets/japaneseSurnames";
 import {
   realisticTitlesByEra,
   realisticEpithets,
@@ -960,5 +961,39 @@ describe("sourced name pools", () => {
       realisticDataset.japan_21st_century.male.map((entry) => entry.culture)
     );
     expect([...japanCultures]).toEqual(["JP"]);
+  });
+});
+
+describe("sourced surname pools", () => {
+  it("gives Japan a surname pool worth drawing from", () => {
+    // 112 from the CC0 import, plus the 250 most common from the MIT dataset.
+    expect(realisticSurnames.japan.length).toBeGreaterThanOrEqual(300);
+    expect(realisticSurnamesByCulture.japan.JP.length).toBe(
+      realisticSurnames.japan.length
+    );
+  });
+
+  it("draws Japanese names with surnames from the extended pool", () => {
+    const surnames = new Set(realisticSurnames.japan);
+    const added = new Set(japaneseSurnames);
+
+    let fromAdded = 0;
+    for (let batch = 0; batch < 20; batch++) {
+      const names = generateNames({
+        setting: "realistic",
+        gender: "male",
+        count: 10,
+        region: "japan",
+        century: "21st_century",
+      });
+
+      for (const name of names) {
+        expect(surnames).toContain(surnameOf(name));
+        if (added.has(surnameOf(name))) fromAdded += 1;
+      }
+    }
+
+    // The added pool is the larger half, so it has to show up.
+    expect(fromAdded).toBeGreaterThan(0);
   });
 });

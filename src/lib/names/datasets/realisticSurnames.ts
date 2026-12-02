@@ -1,22 +1,40 @@
 import type { RealisticRegion } from "../types";
 import importedSurnames from "../data-import/imported-surnames.json";
+import { japaneseSurnames } from "./japaneseSurnames";
 
 type ImportedEntry = { country: string; name: string };
 
 const imported = importedSurnames as Record<string, ImportedEntry[]>;
 
+/**
+ * Surnames added on top of the CC0 import, keyed by region and then by the
+ * same country codes the import uses. Japan had 112 surnames, the thinnest
+ * pool of any region with a sizeable name list; see japaneseSurnames.ts for
+ * the source and licence.
+ */
+const extraSurnamesByCulture: Partial<
+  Record<RealisticRegion, Record<string, string[]>>
+> = {
+  japan: { JP: japaneseSurnames },
+};
+
+function surnamesFor(region: RealisticRegion): string[] {
+  const extra = Object.values(extraSurnamesByCulture[region] ?? {}).flat();
+  return [...imported[region].map((entry) => entry.name), ...extra];
+}
+
 // Surnames aren't tied to a century in the source dataset (it's not
 // period-specific), so unlike first names they're pooled per region only —
 // the same surname pool is reused across every century within a region.
 export const realisticSurnames: Record<RealisticRegion, string[]> = {
-  western_europe: imported.western_europe.map((entry) => entry.name),
-  eastern_europe: imported.eastern_europe.map((entry) => entry.name),
-  usa: imported.usa.map((entry) => entry.name),
-  latin_america: imported.latin_america.map((entry) => entry.name),
-  central_asia: imported.central_asia.map((entry) => entry.name),
-  india: imported.india.map((entry) => entry.name),
-  japan: imported.japan.map((entry) => entry.name),
-  china: imported.china.map((entry) => entry.name),
+  western_europe: surnamesFor("western_europe"),
+  eastern_europe: surnamesFor("eastern_europe"),
+  usa: surnamesFor("usa"),
+  latin_america: surnamesFor("latin_america"),
+  central_asia: surnamesFor("central_asia"),
+  india: surnamesFor("india"),
+  japan: surnamesFor("japan"),
+  china: surnamesFor("china"),
 };
 
 // The same imported data, grouped by country instead of flattened, so a given
@@ -34,6 +52,11 @@ export const realisticSurnamesByCulture: Record<
     const byCountry: Record<string, string[]> = {};
     for (const entry of imported[region]) {
       (byCountry[entry.country] ??= []).push(entry.name);
+    }
+    for (const [country, extra] of Object.entries(
+      extraSurnamesByCulture[region] ?? {}
+    )) {
+      (byCountry[country] ??= []).push(...extra);
     }
     return [region, byCountry];
   })
