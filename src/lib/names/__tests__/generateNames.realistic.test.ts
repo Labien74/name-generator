@@ -1278,6 +1278,21 @@ describe("gender agreement", () => {
     }
   });
 
+  it("gives a title a gender only when the word has one", () => {
+    // The gendering exists to stop "Mistress John", not to decide who
+    // history let hold an office. A woman captain is a character worth
+    // playing — Ching Shih, Grace O'Malley, Anne Bonny — and this tool is
+    // for handing a game master characters, not for enforcing the ordinary
+    // case.
+    const openToAnybody = ["Captain", "Doctor", "Reverend", "Steward", "Clerk"];
+
+    for (const title of Object.values(realisticTitlesByEra).flat()) {
+      if (openToAnybody.includes(title.text)) {
+        expect(title.gender, `${title.text} should fit anybody`).toBeUndefined();
+      }
+    }
+  });
+
   it("keeps trades out of the titles", () => {
     // A title is what you call somebody to their face, not what they did for
     // a living. Mixing the two produced "Physician Miguel Álvarez" in a
