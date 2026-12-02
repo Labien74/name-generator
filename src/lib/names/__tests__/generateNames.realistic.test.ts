@@ -455,6 +455,110 @@ describe("western_europe_1300_1550 (late medieval spike cell)", () => {
   });
 });
 
+describe("eastern_europe_1300_1550 (the mixed cell)", () => {
+  const PERIOD = "eastern_europe_1300_1550";
+  const SURNAME_CULTURES = ["poland", "bohemia", "hungary"] as const;
+  const BYNAME_CULTURES = ["rus", "serbia"] as const;
+
+  function batch(gender: "male" | "female", count = 10) {
+    return generateNames({
+      setting: "realistic",
+      gender,
+      count,
+      region: "eastern_europe",
+      century: "1300_1550",
+    });
+  }
+
+  it("splits the period between hereditary surnames and bynames", () => {
+    // The west had surnames everywhere by 1300-1550; the east did not. A
+    // hereditary surname was a privilege of rank in Rus and Serbia well past
+    // 1550 — Russian peasants largely had none until the 19th century — while
+    // Polish gentry, Bohemian burghers and Hungarian townsmen carried one by
+    // now. The engine needs no special case for this: a culture listed in the
+    // bynames gets a byname, and one that is not drops through to the surname
+    // pool.
+    for (const culture of SURNAME_CULTURES) {
+      expect(realisticPeriodSurnames[PERIOD]?.[culture]?.length).toBeGreaterThan(
+        0
+      );
+      expect(realisticBynames[PERIOD]?.[culture]).toBeUndefined();
+    }
+
+    for (const culture of BYNAME_CULTURES) {
+      expect(realisticBynames[PERIOD]?.[culture]?.length).toBeGreaterThan(0);
+      expect(realisticPeriodSurnames[PERIOD]?.[culture]).toBeUndefined();
+    }
+  });
+
+  it("keeps the period surnames out of the modern regional pool", () => {
+    // The point of the cell: a 15th-century Pole must not be handed a surname
+    // off a 2010s frequency list.
+    const periodSurnames = new Set(
+      Object.values(realisticPeriodSurnames[PERIOD]!).flat()
+    );
+    const cultureOf = new Map(
+      realisticDataset[PERIOD].male.map((entry) => [entry.name, entry.culture])
+    );
+
+    const names = batch("male", 20);
+    for (const name of names) {
+      const culture = cultureOf.get(firstNameOf(name));
+      if (!culture || !SURNAME_CULTURES.includes(culture as never)) continue;
+      expect(periodSurnames, name).toContain(surnameOf(name));
+    }
+  });
+
+  it("agrees the Polish and Czech surnames with the gender of the bearer", () => {
+    // Without this a woman came out as "Jadwiga Tarnowski" or "Anežka Novák":
+    // both languages inflect the surname, and the lists are written in the
+    // masculine.
+    //
+    // The check asks the rules rather than matching endings by hand, because
+    // endings lie across languages: Hungarian Deák ends like Czech Novák and
+    // is invariant, Polish Cieśla ends in -a and is not feminine.
+    const pools = { PL: "poland", CZ: "bohemia" } as const;
+
+    for (const gender of ["male", "female"] as const) {
+      for (const name of batch(gender, 30)) {
+        const surname = surnameOf(name);
+        for (const [code, slug] of Object.entries(pools)) {
+          if (!realisticPeriodSurnames[PERIOD]![slug].includes(surname)) continue;
+          const required = surnameGender(code, surname);
+          if (required) expect(required, name).toBe(gender);
+        }
+      }
+    }
+  });
+
+  it("leaves women a Polish or Czech surname to wear at all", () => {
+    // Filtering alone would have left them with the invariant trade names:
+    // the derivation is what keeps the gentry names available.
+    const feminine = Object.values(realisticPeriodSurnames[PERIOD]!)
+      .flat()
+      .filter((surname) => /(ska|cka|ová)$/.test(surname));
+    expect(feminine.length).toBeGreaterThan(20);
+  });
+
+  it("builds Russian patronymics that agree with the bearer", () => {
+    // -ov/-ovich for a son, -ova/-ovna for a daughter, and the stem is
+    // irregular besides: Andrei gives Andreyev, not Andreiov.
+    const rus = new Set(
+      realisticDataset[PERIOD].female
+        .filter((entry) => entry.culture === "rus")
+        .map((entry) => entry.name)
+    );
+
+    let seen = 0;
+    for (const name of batch("female", 40)) {
+      if (!rus.has(firstNameOf(name))) continue;
+      seen += 1;
+      expect(surnameOf(name), name).toMatch(/(ova|eva|ovna|yevna)$/);
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+});
+
 describe("culture tagging", () => {
   it("tags every imported 21st-century name with an ISO country code", () => {
     const periods = (Object.keys(realisticDataset) as RealisticPeriod[]).filter(
@@ -665,16 +769,27 @@ describe("pool sizes", () => {
     }
   });
 
-  it("tags every name in the pre-surname periods with a culture", () => {
-    // Without a culture there is no byname rule to apply, so such a name
-    // would silently fall back to a modern surname.
-    // Every period that builds bynames, not a hardcoded pair: the list grew
-    // from two to four and the guard has to grow with it.
+  it("gives every culture of a byname period a byname rule or a period surname", () => {
+    // Without a culture there is nothing to match on, so such a name would
+    // silently fall back to a modern regional surname.
+    //
+    // Having a culture is not enough either: it needs somewhere period-correct
+    // to draw its second element from. A byname rule is one answer; a surname
+    // pool for the period is the other. Eastern Europe 1300-1550 is mixed and
+    // uses both — Polish gentry and Hungarian townsmen carried hereditary
+    // surnames by then while Rus and Serbia still built patronymics.
     for (const period of Object.keys(realisticBynames) as RealisticPeriod[]) {
       for (const gender of ["male", "female"] as const) {
         for (const entry of realisticDataset[period][gender]) {
           expect(entry.culture, `${entry.name} in ${period}`).toBeDefined();
-          expect(realisticBynames[period]![entry.culture!]).toBeDefined();
+          const hasRule = Boolean(realisticBynames[period]![entry.culture!]);
+          const hasSurnames = Boolean(
+            realisticPeriodSurnames[period]?.[entry.culture!]?.length
+          );
+          expect(
+            hasRule || hasSurnames,
+            `${entry.culture} in ${period} has neither bynames nor period surnames`
+          ).toBe(true);
         }
       }
     }
@@ -759,6 +874,12 @@ describe("every pre-surname period", () => {
         for (const place of rule.places) out.add(`${rule.particle} ${place}`);
       } else if (rule.kind === "descriptive") {
         for (const epithet of rule.epithets) out.add(`${rule.particle} ${epithet}`);
+      } else if (rule.formsByGender) {
+        const forms =
+          gender === "female"
+            ? rule.formsByGender.female
+            : rule.formsByGender.male;
+        for (const form of Object.values(forms)) out.add(form);
       } else if (rule.forms) {
         for (const form of Object.values(rule.forms)) out.add(form);
       } else {
@@ -771,8 +892,8 @@ describe("every pre-surname period", () => {
     return out;
   }
 
-  it("covers both early medieval and high medieval periods", () => {
-    expect(bynamePeriods).toHaveLength(4);
+  it("covers every period that builds bynames", () => {
+    expect(bynamePeriods).toHaveLength(5);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {
@@ -796,9 +917,23 @@ describe("every pre-surname period", () => {
       for (const name of names) {
         const culture = cultures.get(firstNameOf(name));
         expect(culture, `${name} in ${period}`).toBeDefined();
-        expect(possibleBynamesFor(period, culture!, gender)).toContain(
-          surnameOf(name)
-        );
+
+        // A culture with no byname rule in a mixed period already carried a
+        // hereditary surname, so its second element comes from the period
+        // pool — and from any culture of it, since the engine pairs across the
+        // region some of the time.
+        if (!realisticBynames[period]![culture!]) {
+          expect(
+            Object.values(realisticPeriodSurnames[period] ?? {}).flat(),
+            `${name} in ${period}`
+          ).toContain(surnameOf(name));
+          continue;
+        }
+
+        expect(
+          possibleBynamesFor(period, culture!, gender),
+          `${name} in ${period}`
+        ).toContain(surnameOf(name));
       }
     }
   });

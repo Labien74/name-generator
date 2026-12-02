@@ -4,7 +4,10 @@ import { fantasySurnames } from "./datasets/fantasySurnames";
 import { fantasyTitles, fantasyEpithets } from "./datasets/fantasyTitlesAndEpithets";
 import { realisticDataset, realisticPeriodMeta } from "./datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "./datasets/realisticSurnames";
-import { realisticPeriodSurnames } from "./datasets/realisticPeriodSurnames";
+import {
+  realisticPeriodSurnames,
+  periodSurnamesByGenderCulture,
+} from "./datasets/realisticPeriodSurnames";
 import { realisticBynames } from "./datasets/realisticBynames";
 import { buildSurnameGenderIndex } from "./datasets/surnameGender";
 import {
@@ -175,6 +178,12 @@ function applyByname(
 
   // Irregular languages list their forms explicitly rather than having them
   // concatenated.
+  if (rule.formsByGender) {
+    const forms = Object.values(
+      gender === "female" ? rule.formsByGender.female : rule.formsByGender.male
+    );
+    return forms.length > 0 ? pickRandom(forms) : undefined;
+  }
   if (rule.forms) {
     const forms = Object.values(rule.forms);
     return forms.length > 0 ? pickRandom(forms) : undefined;
@@ -223,7 +232,12 @@ function buildByname(
  * Falls back to the unfiltered pool if filtering would leave nothing, which
  * can happen for a small single-gender pool.
  */
-const surnameGenderIndex = buildSurnameGenderIndex(realisticSurnamesByCulture);
+// Both views go in: the modern pools, and the historical period pools, whose
+// Polish and Czech surnames are gendered just as much as the modern ones.
+const surnameGenderIndex = buildSurnameGenderIndex({
+  ...realisticSurnamesByCulture,
+  ...periodSurnamesByGenderCulture,
+});
 
 function surnamesFittingGender(pool: string[], gender: Gender): string[] {
   const fitting = pool.filter((surname) => {
