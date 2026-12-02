@@ -2,6 +2,7 @@ import type { RealisticRegion } from "../types";
 import importedSurnames from "../data-import/imported-surnames.json";
 import { japaneseSurnames } from "./japaneseSurnames";
 import { wikidataSurnames } from "./wikidataSurnames";
+import { derivedFeminineSurnames } from "./surnameGender";
 
 type ImportedEntry = { country: string; name: string };
 
@@ -35,27 +36,16 @@ function plainChinese(region: RealisticRegion, names: string[]): string[] {
   );
 }
 
-function surnamesFor(region: RealisticRegion): string[] {
-  const extra = Object.values(extraSurnamesByCulture[region] ?? {}).flat();
-  return plainChinese(region, [
-    ...imported[region].map((entry) => entry.name),
-    ...extra,
-  ]);
-}
-
-// Surnames aren't tied to a century in the source dataset (it's not
-// period-specific), so unlike first names they're pooled per region only —
-// the same surname pool is reused across every century within a region.
-export const realisticSurnames: Record<RealisticRegion, string[]> = {
-  western_europe: surnamesFor("western_europe"),
-  eastern_europe: surnamesFor("eastern_europe"),
-  usa: surnamesFor("usa"),
-  latin_america: surnamesFor("latin_america"),
-  central_asia: surnamesFor("central_asia"),
-  india: surnamesFor("india"),
-  japan: surnamesFor("japan"),
-  china: surnamesFor("china"),
-};
+const ALL_REGIONS: RealisticRegion[] = [
+  "western_europe",
+  "eastern_europe",
+  "usa",
+  "latin_america",
+  "central_asia",
+  "india",
+  "japan",
+  "china",
+];
 
 // The same imported data, grouped by country instead of flattened, so a given
 // name can be paired with a surname from its own country.
@@ -64,11 +54,11 @@ export const realisticSurnames: Record<RealisticRegion, string[]> = {
 // KG and TJ (central Asia), PK (India) and several Latin American codes have
 // forenames but no surnames, so they simply have no entry here and callers
 // fall back to the flat regional pool above.
-export const realisticSurnamesByCulture: Record<
+const surnamesByCultureRaw: Record<
   RealisticRegion,
   Record<string, string[]>
 > = Object.fromEntries(
-  (Object.keys(realisticSurnames) as RealisticRegion[]).map((region) => {
+  ALL_REGIONS.map((region) => {
     const byCountry: Record<string, string[]> = {};
     for (const entry of imported[region]) {
       (byCountry[entry.country] ??= []).push(entry.name);
@@ -84,3 +74,33 @@ export const realisticSurnamesByCulture: Record<
     return [region, byCountry];
   })
 ) as Record<RealisticRegion, Record<string, string[]>>;
+
+// The published frequency lists these come from are almost entirely
+// masculine, so the feminine forms are derived rather than waited for. See
+// surnameGender.ts for why that is the only way a Russian woman gets a
+// Russian surname here.
+const derived = derivedFeminineSurnames(surnamesByCultureRaw);
+
+export const realisticSurnamesByCulture: Record<
+  RealisticRegion,
+  Record<string, string[]>
+> = Object.fromEntries(
+  (Object.keys(surnamesByCultureRaw) as RealisticRegion[]).map((region) => {
+    const byCountry = { ...surnamesByCultureRaw[region] };
+    for (const [country, extra] of Object.entries(derived[region] ?? {})) {
+      byCountry[country] = [...(byCountry[country] ?? []), ...extra];
+    }
+    return [region, byCountry];
+  })
+) as Record<RealisticRegion, Record<string, string[]>>;
+
+// Surnames aren't tied to a century in the source dataset (it's not
+// period-specific), so unlike first names they're pooled per region only —
+// the same surname pool is reused across every century within a region.
+export const realisticSurnames: Record<RealisticRegion, string[]> =
+  Object.fromEntries(
+    ALL_REGIONS.map((region) => [
+      region,
+      Object.values(realisticSurnamesByCulture[region]).flat(),
+    ])
+  ) as Record<RealisticRegion, string[]>;
