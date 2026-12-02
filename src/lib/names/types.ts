@@ -107,8 +107,20 @@ export interface PatronymicByname {
    * clear case: Rodrigo gives Rodríguez and Gonzalo gives González, never
    * Rodrigoez or Gonzaloez. When this is present the byname is drawn from it
    * and `prefix`/`suffix` are ignored.
+   *
+   * Use this where the form is the same for sons and daughters, as in Spanish
+   * and Serbian.
    */
   forms?: Record<string, string>;
+  /**
+   * The same, for languages where the patronymic differs by gender. Russian
+   * needs it: Fyodor gives Fyodorov for a son and Fyodorova for a daughter,
+   * and the stem is irregular besides — Andrei gives Andreyev, not Andreiov.
+   */
+  formsByGender?: {
+    male: Record<string, string>;
+    female: Record<string, string>;
+  };
 }
 
 export interface ToponymicByname {
