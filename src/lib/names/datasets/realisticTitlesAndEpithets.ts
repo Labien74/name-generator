@@ -15,21 +15,29 @@ import type { NameEra, Title } from "../types";
 //
 // Titles with no gender fit anybody, which is most of the modern list.
 //
-// Everything here is a form of ADDRESS — what you would call the person to
-// their face — not a description of what they did for a living. The two were
-// mixed up at first, which produced "Physician Miguel Álvarez" for 1550-1800.
-// The word physician is not the anachronism: it is 13th century. Nobody was
-// ever addressed by it. A doctor of that time was Doctor or Master, and the
-// apothecary down the road was Master Giles, never "Apothecary Giles".
+// Two kinds of entry live here on purpose.
 //
-// The same mistake had got into every pre-modern era — Healer, Wanderer,
-// Scribe, Pilgrim, Apothecary, Chronicler, Merchant, Notary, Surveyor,
-// Printer, Schoolmaster — so all four lists were gone through, not just the
-// one that was noticed.
+// Ranks and offices — Ealdorman, Sir, Alderman, Captain — are what someone
+// was called to their face.
 //
-// An occupation still reaches a name, but through the machinery where it is
-// historically right: as a byname (John the Pilgrim) or as a surname that
-// froze out of a trade (Smith, Szabó, Kovář).
+// Trades and callings — Merchant, Schoolmaster, Apothecary, Governess — are
+// what they did. Strictly, a 15th-century Londoner said Master Giles, not
+// "Apothecary Giles". These were taken out for exactly that reason and put
+// back, because the reason was wrong for this tool: a game master naming
+// somebody on the spot needs a word that says who the person is, and for a
+// commoner the trade IS who they are. There is no rank to reach for.
+//
+// Physician is the one that stays out. Not for being a trade, but because
+// it reads as a modern scientific word at a table and lands wrong — which
+// is the test that matters here, not what a dictionary says about its
+// first attestation.
+//
+// The same list carries the fantasy settings later, where the question of
+// what a Londoner actually said does not arise at all.
+//
+// Gender follows the WORD, never what history made uncommon: Mistress has
+// no masculine reading, Captain is the same for anybody. See the note on
+// Reverend, Doctor and Captain below.
 
 const m = (text: string): Title => ({ text, gender: "male" });
 const f = (text: string): Title => ({ text, gender: "female" });
@@ -41,13 +49,12 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     m("Reeve"), m("Chieftain"), m("Huscarl"), m("Skald"), m("King"),
     m("Priest"), m("Atheling"), m("Earl"),
     // Mother is how an abbess was addressed, the counterpart of Father.
+    // Peaceweaver is a poet's word for a woman married off to settle a feud
+    // between kindreds — nobody was called it, and it tells you more about a
+    // character in one word than any rank in this list.
     f("Lady"), f("Abbess"), f("Queen"), f("Prioress"), f("Seeress"),
-    f("Mother"), f("Widow"),
-    // Steward is an office, held and addressed by; Elder is a standing.
-    // Healer and Wanderer were neither, and Peaceweaver was a poet's word
-    // for a woman married off to settle a feud, never something she was
-    // called.
-    any("Steward"), any("Elder"),
+    f("Mother"), f("Widow"), f("Peaceweaver"),
+    any("Steward"), any("Elder"), any("Healer"), any("Wanderer"),
   ],
   high_medieval: [
     m("Lord"), m("Sir"), m("Knight"), m("Prior"), m("Canon"), m("Deacon"),
@@ -55,9 +62,8 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     m("Castellan"), m("Count"), m("Baron"),
     f("Lady"), f("Dame"), f("Prioress"), f("Abbess"), f("Countess"),
     f("Baroness"), f("Anchoress"), f("Damsel"),
-    // Clerk and Almoner are posts. Scribe was work, and Pilgrim was a
-    // journey somebody was on.
-    any("Steward"), any("Almoner"), any("Clerk"),
+    any("Steward"), any("Almoner"), any("Clerk"), any("Scribe"),
+    any("Pilgrim"),
   ],
   late_medieval: [
     m("Master"), m("Sir"), m("Friar"), m("Abbot"), m("Bishop"),
@@ -65,9 +71,8 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     m("Chancellor"), m("Constable"), m("Burgher"), m("Mayor"), m("Warden"),
     f("Mistress"), f("Dame"), f("Abbess"), f("Prioress"), f("Goodwife"),
     f("Lady"), f("Widow"),
-    // Apothecary, Chronicler and Merchant were trades. The man who kept the
-    // shop was Master Giles.
-    any("Steward"), any("Clerk"),
+    any("Steward"), any("Clerk"), any("Apothecary"), any("Chronicler"),
+    any("Merchant"), any("Mason"), any("Vintner"),
   ],
   early_modern: [
     // Mister spreads through exactly this period, from a contraction of
@@ -76,13 +81,18 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     m("Master"), m("Mister"), m("Goodman"), m("Parson"), m("Vicar"),
     m("Squire"), m("Burgomaster"), m("Alderman"), m("Justice"), m("Sir"),
     m("Sheriff"), m("Constable"), m("Colonel"), m("Deacon"),
+    m("Magistrate"), m("Schoolmaster"),
     // Goody is the everyday contraction of Goodwife, the form the Salem
     // records are full of.
     // Gammer is the counterpart of Gaffer, what an older countrywoman was
     // called; Mother did the same for a midwife or a woman of standing in a
     // parish.
+    // Schoolmistress and Governess are feminine words, so they are marked —
+    // the same reason Mistress is, and nothing to do with who was allowed to
+    // teach. Tutor is the one that fits anybody.
     f("Mistress"), f("Goodwife"), f("Goody"), f("Dame"), f("Madam"),
-    f("Widow"), f("Gammer"), f("Mother"),
+    f("Widow"), f("Gammer"), f("Mother"), f("Schoolmistress"),
+    f("Governess"),
     // Open to anybody, deliberately. These were briefly made masculine on
     // the grounds that a commission, a pulpit and a medical degree were
     // closed to women — which is true of the ordinary case and beside the
@@ -98,7 +108,9 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     // is — Mistress, Goodwife, Dame have no masculine reading, and that is
     // what stopped "Mistress John". An office whose name is the same for
     // anybody stays open to anybody.
-    any("Reverend"), any("Doctor"), any("Captain"),
+    any("Reverend"), any("Doctor"), any("Captain"), any("Tutor"),
+    any("Printer"), any("Notary"), any("Surveyor"), any("Merchant"),
+    any("Apothecary"),
   ],
   // The modern list needs almost no gendering: these are professional titles
   // that have applied to anybody for a century.
