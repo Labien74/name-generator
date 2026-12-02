@@ -20,9 +20,27 @@ const extraSurnamesByCulture: Partial<
   ...wikidataSurnames,
 };
 
+/**
+ * Drops pinyin tone marks from the Chinese pool, matching what realistic.ts
+ * does to the Chinese given names. Without this the two halves disagree and
+ * a name comes out as "Yuze Chén" — no tones on one side, tones on the other.
+ *
+ * Applied to China only: the same combining marks carry Japanese macrons,
+ * where the length they mark is part of the name.
+ */
+function plainChinese(region: RealisticRegion, names: string[]): string[] {
+  if (region !== "china") return names;
+  return names.map((name) =>
+    name.normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC")
+  );
+}
+
 function surnamesFor(region: RealisticRegion): string[] {
   const extra = Object.values(extraSurnamesByCulture[region] ?? {}).flat();
-  return [...imported[region].map((entry) => entry.name), ...extra];
+  return plainChinese(region, [
+    ...imported[region].map((entry) => entry.name),
+    ...extra,
+  ]);
 }
 
 // Surnames aren't tied to a century in the source dataset (it's not
@@ -59,6 +77,9 @@ export const realisticSurnamesByCulture: Record<
       extraSurnamesByCulture[region] ?? {}
     )) {
       (byCountry[country] ??= []).push(...extra);
+    }
+    for (const country of Object.keys(byCountry)) {
+      byCountry[country] = plainChinese(region, byCountry[country]);
     }
     return [region, byCountry];
   })
