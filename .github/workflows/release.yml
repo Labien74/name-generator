@@ -15,6 +15,12 @@ name: Release
 on:
   push:
     branches: [main]
+  # Also by hand, from the Actions tab or `gh workflow run release.yml`.
+  # Needed because a push event can go missing: the merge that added this
+  # workflow triggered no run at all, GitHub having not yet indexed the
+  # file, and the merge before it was skipped too. Cutting a release must
+  # not depend on a trigger that can silently not fire.
+  workflow_dispatch:
 
 # Only the token permission needed to create a tag and a release. Deliberately
 # no pull-requests write: this workflow opens nothing, which is also why it
