@@ -1,0 +1,60 @@
+# Tags main whenever the version in package.json changes, and publishes a
+# GitHub Release for that tag with notes generated from the pull requests.
+#
+# Why a tag and not just the commit history: main already records every
+# change, but a SHA says nothing about what state it is. A tag is a named
+# point to go back to — "the generator I ran that session" — and the release
+# page gives a readable list of what landed between two of them.
+#
+# Nothing here bumps the version: that stays a deliberate one-line edit in
+# the feature branch, so a release happens when the work is worth naming
+# rather than on every merge. Merging a branch whose version is unchanged is
+# a no-op for this workflow.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+# Only the token permission needed to create a tag and a release. Deliberately
+# no pull-requests write: this workflow opens nothing, which is also why it
+# needs no repository setting turned on to work.
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The whole history, so the tag check below sees existing tags and
+          # the generated notes have commits to describe.
+          fetch-depth: 0
+
+      - id: version
+        run: echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if the version has not changed
+        id: check
+        run: |
+          if git rev-parse -q --verify "refs/tags/${{ steps.version.outputs.tag }}" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "${{ steps.version.outputs.tag }} already exists, nothing to release."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create the tag and the release
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" \
+            --title "${{ steps.version.outputs.tag }}" \
+            --generate-notes \
+            --target "$GITHUB_SHA"
