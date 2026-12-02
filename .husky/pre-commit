@@ -2,7 +2,7 @@ branch=$(git rev-parse --abbrev-ref HEAD)
 if [ "$branch" = "main" ]; then
   echo ""
   echo "BLOCKED: direct commits to 'main' are not allowed."
-  echo "Create a feature branch first: git checkout -b feature/<name>"
+  echo "Create a feature branch first: git checkout -b feat/<name> (or fix/, chore/)"
   echo "Merge back to main only once its checks are green."
   echo ""
   exit 1
