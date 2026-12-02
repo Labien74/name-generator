@@ -1,0 +1,62 @@
+# Builds the static export and publishes it to GitHub Pages, so the generator
+# is reachable from a phone at
+# https://labien74.github.io/name-generator — see the deployment section of
+# docs/LOOP-GUARDRAILS.md.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  # By hand too, for the same reason release.yml has it: a push event can go
+  # missing, and a site that will not redeploy is worse than one that needs a
+  # button.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Both are what deploy-pages needs: it uploads as the Pages app and proves
+  # who it is with an OIDC token rather than a stored secret.
+  pages: write
+  id-token: write
+
+# A half-finished deploy is worse than a late one, but an outdated one in
+# flight is pointless: cancel it and let the newest win.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          # A project site lives under the repository name. The value is baked
+          # into the bundle here and nowhere else: locally the variable is
+          # unset and the app serves from the root.
+          NEXT_PUBLIC_BASE_PATH: /name-generator
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
