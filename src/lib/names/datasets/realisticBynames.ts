@@ -415,6 +415,102 @@ export const realisticBynames: RealisticBynames = {
     ],
   },
 
+  // 1300-1550 in the east, and only for two of its five cultures.
+  //
+  // A hereditary surname was a privilege of rank here for much longer than in
+  // the west. Russian surnames start with the nobility and reach the peasantry
+  // only in the 17th to 19th centuries — at the census of 1897 roughly three
+  // quarters of rural residents still had none. Serbia is the same story. So
+  // Rus and Serbia keep patronymics in this period, while Poland, Bohemia and
+  // Hungary, where burghers and gentry did carry hereditary names by now, draw
+  // from the surname pool instead.
+  //
+  // Nothing in the engine needed changing for that: a culture with no rule
+  // here falls through to the surnames on its own.
+  eastern_europe_1300_1550: {
+    rus: [
+      {
+        kind: "patronymic",
+        male: {},
+        female: {},
+        // The stem is irregular, so the forms are listed rather than built:
+        // Andrei gives Andreyev, not Andreiov.
+        formsByGender: {
+          male: {
+            Bogdan: "Bogdanov",
+            Ivan: "Ivanov",
+            Vasily: "Vasilyev",
+            Fyodor: "Fyodorov",
+            Andrei: "Andreyev",
+            Mikhail: "Mikhailov",
+            Semyon: "Semyonov",
+            Timofey: "Timofeyev",
+          },
+          female: {
+            Bogdan: "Bogdanova",
+            Ivan: "Ivanova",
+            Vasily: "Vasilyeva",
+            Fyodor: "Fyodorova",
+            Andrei: "Andreyeva",
+            Mikhail: "Mikhailova",
+            Semyon: "Semyonova",
+            Timofey: "Timofeyeva",
+          },
+        },
+      },
+      {
+        kind: "patronymic",
+        male: {},
+        female: {},
+        formsByGender: {
+          male: {
+            Bogdan: "Bogdanovich",
+            Ivan: "Ivanovich",
+            Vasily: "Vasilyevich",
+            Fyodor: "Fyodorovich",
+            Andrei: "Andreyevich",
+            Mikhail: "Mikhailovich",
+            Semyon: "Semyonovich",
+            Timofey: "Timofeyevich",
+          },
+          female: {
+            Bogdan: "Bogdanovna",
+            Ivan: "Ivanovna",
+            Vasily: "Vasilyevna",
+            Fyodor: "Fyodorovna",
+            Andrei: "Andreyevna",
+            Mikhail: "Mikhailovna",
+            Semyon: "Semyonovna",
+            Timofey: "Timofeyevna",
+          },
+        },
+      },
+    ],
+
+    // Serbian -ić does not change for sons and daughters, so one list serves
+    // both.
+    serbia: [
+      {
+        kind: "patronymic",
+        male: {},
+        female: {},
+        forms: {
+          Stefan: "Stefanović",
+          Lazar: "Lazarević",
+          Vuk: "Vuković",
+          Milos: "Milošević",
+          Djuradj: "Đurđević",
+          Nikola: "Nikolić",
+        },
+      },
+      {
+        kind: "toponymic",
+        particle: "of",
+        places: ["Zeta", "Raška", "Hum", "Branicevo", "Mačva", "Podrinje"],
+      },
+    ],
+  },
+
   eastern_europe_600_1100: {
     // East Slavic. The -ovich / -ovna patronymic is the form that survived
     // into the modern Russian middle name.

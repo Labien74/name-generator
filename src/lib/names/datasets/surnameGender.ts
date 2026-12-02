@@ -18,6 +18,14 @@ interface GenderRule {
   female: RegExp;
   male?: RegExp;
   /**
+   * Names that carry no gender in a language where almost everything does, so
+   * `maleIsDefault` must not claim them. Czech needs it: the occupational
+   * names in -í (Krejčí the tailor, Kočí the coachman, Dolejší) are the same
+   * for a man and a woman, and treating them as masculine both hid them from
+   * women and produced the non-word "Krejčíová".
+   */
+  invariant?: RegExp;
+  /**
    * For languages where essentially every surname is gendered, so anything
    * that is not the feminine form is masculine. Czech and Slovak work this
    * way: Novák and Kučera are as masculine as Novotný, even though they end
@@ -39,8 +47,8 @@ const RULES: Record<string, GenderRule> = {
   BG: { female: /(ova|eva|ska)$/i, male: /(ov|ev|ski)$/i },
 
   // West Slavic: Czech and Slovak add -ová, Polish swaps -ski for -ska.
-  CZ: { female: /(ová|á)$/i, maleIsDefault: true },
-  SK: { female: /(ová|á)$/i, maleIsDefault: true },
+  CZ: { female: /(ová|á)$/i, invariant: /í$/i, maleIsDefault: true },
+  SK: { female: /(ová|á)$/i, invariant: /í$/i, maleIsDefault: true },
   PL: { female: /(ska|cka|dzka)$/i, male: /(ski|cki|dzki)$/i },
 
   // Lithuanian marks it on both sides: -as/-is/-us for men, -ienė or the
@@ -58,6 +66,7 @@ export function surnameGender(
   const rule = culture ? RULES[culture] : undefined;
   if (!rule) return undefined;
   if (rule.female.test(surname)) return "female";
+  if (rule.invariant?.test(surname)) return undefined;
   if (rule.maleIsDefault) return "male";
   if (rule.male?.test(surname)) return "male";
   return undefined;

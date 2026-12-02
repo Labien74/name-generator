@@ -1,4 +1,5 @@
 import type { RealisticPeriod } from "../types";
+import { feminineForm } from "./surnameGender";
 
 // Surnames tied to one specific period, overriding the region-wide pool in
 // realisticSurnames.ts, and grouped by the same culture slugs the given names
@@ -75,4 +76,155 @@ export const realisticPeriodSurnames: Partial<
       "Núñez",
     ],
   },
+
+  // Only three of the five eastern cultures appear here. Rus and Serbia are
+  // in realisticBynames for this period instead: a hereditary surname was a
+  // privilege of rank there well past 1550, while Polish gentry, Bohemian
+  // burghers and Hungarian townsmen carried one by now.
+  eastern_europe_1300_1550: {
+    poland: [
+      // Gentry names, formed from the estate: "z Tarnowa" froze into
+      // Tarnowski over this period.
+      "Tarnowski",
+      "Zamoyski",
+      "Ostrogski",
+      "Potocki",
+      "Lubomirski",
+      "Koniecpolski",
+      "Tęczyński",
+      "Rytwiański",
+      "Oleśnicki",
+      "Sieniawski",
+      "Melsztyński",
+      "Kurozwęcki",
+      "Zebrzydowski",
+      "Myszkowski",
+      // Burghers and villagers, named for the trade.
+      "Kowal",
+      "Krawiec",
+      "Bednarz",
+      "Piekarz",
+      "Garncarz",
+      "Rybak",
+      "Młynarz",
+      "Stolarz",
+      "Tkacz",
+      "Cieśla",
+      "Sołtys",
+      "Szewc",
+    ],
+    bohemia: [
+      "Novák",
+      "Kovář",
+      "Krejčí",
+      "Mlynář",
+      "Bednář",
+      "Sedlák",
+      "Švec",
+      "Tesař",
+      "Rybář",
+      "Hrnčíř",
+      "Kolář",
+      "Zedník",
+      "Soukup",
+      "Beneš",
+      "Mareš",
+      "Hruška",
+      // Nicknames from animals, a common Czech pattern of the period.
+      "Liška",
+      "Vlk",
+      "Zajíc",
+      "Holub",
+      "Sýkora",
+      "Sokol",
+    ],
+    hungary: [
+      // Occupational surnames took hold here in exactly this period, and are
+      // still the commonest Hungarian names.
+      "Szabó",
+      "Kovács",
+      "Varga",
+      "Molnár",
+      "Takács",
+      "Mészáros",
+      "Lakatos",
+      "Asztalos",
+      "Fazekas",
+      "Juhász",
+      "Kocsis",
+      "Pásztor",
+      "Halász",
+      "Bíró",
+      "Deák",
+      "Bognár",
+      "Csizmadia",
+      "Szűcs",
+      "Kalmár",
+      // Names given for where someone came from: Tóth meant a Slovak,
+      // Horváth a Croat, Német a German, Oláh a Vlach.
+      "Tóth",
+      "Horváth",
+      "Német",
+      "Oláh",
+      "Rácz",
+      // And for how they looked.
+      "Fehér",
+      "Fekete",
+      "Veres",
+      "Balog",
+    ],
+  },
 };
+
+/**
+ * The culture slugs of the historical periods mapped to the country codes
+ * surnameGender.ts keys its rules by.
+ *
+ * Only the cultures whose surnames carry grammatical gender are here.
+ * Hungarian has none — Szabó fits anybody — while Polish and Czech do, so
+ * leaving them out produced "Jadwiga Tarnowski" and "Anežka Novák". The
+ * western pools need no entry: English, French, German and Italian surnames
+ * are invariant, and the Iberian -ez patronymics are too.
+ */
+const GENDERED_SLUGS: Record<string, string> = {
+  poland: "PL",
+  bohemia: "CZ",
+};
+
+// The feminine forms are derived rather than listed, the same way the modern
+// pools do it in realisticSurnames.ts: one rule multiplies the data instead of
+// doubling the length of every list by hand.
+for (const pools of Object.values(realisticPeriodSurnames)) {
+  for (const [slug, code] of Object.entries(GENDERED_SLUGS)) {
+    const pool = pools[slug];
+    if (!pool) continue;
+    const known = new Set(pool);
+    for (const surname of [...pool]) {
+      const feminine = feminineForm(code, surname);
+      if (feminine && !known.has(feminine)) {
+        pool.push(feminine);
+        known.add(feminine);
+      }
+    }
+  }
+}
+
+/**
+ * The same pools keyed by country code instead of slug, for the cultures whose
+ * surnames carry gender. generateNames.ts feeds this to
+ * buildSurnameGenderIndex so a period surname is recorded as masculine or
+ * feminine under the rules of the language it actually belongs to.
+ */
+export const periodSurnamesByGenderCulture: Record<
+  string,
+  Record<string, string[]>
+> = Object.fromEntries(
+  Object.entries(realisticPeriodSurnames).map(([period, pools]) => [
+    period,
+    Object.fromEntries(
+      Object.entries(GENDERED_SLUGS)
+        .filter(([slug]) => pools[slug])
+        .map(([slug, code]) => [code, pools[slug]])
+    ),
+  ])
+);
