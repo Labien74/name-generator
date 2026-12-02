@@ -5,6 +5,13 @@ import type {
   RealisticPeriodMeta,
 } from "../types";
 import importedForenames from "../data-import/imported-forenames.json";
+import {
+  ssaMale2010s,
+  ssaFemale2010s,
+  ssaMale20thCentury,
+  ssaFemale20thCentury,
+} from "./ssaNames";
+import { japaneseMale, japaneseFemale } from "./japaneseNames";
 
 type ImportedEntry = { country: string; name: string };
 type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
@@ -565,20 +572,20 @@ export const realisticDataset: RealisticDataset = {
     ],
     neutral: untagged(["Sasha", "Jovan", "Nikola", "Dragan"]),
   },
+  // Top names of the 1920s and 1940s straight from the SSA tabulations,
+  // rather than an impression of what mid-century America sounded like.
   usa_20th_century: {
     male: tag("US", [
-      "Walter", "Harold", "Frank", "Raymond", "Eugene", "Arthur", "Clarence",
-      "Elmer", "Earl", "Howard", "Chester", "Leonard", "Vernon", "Floyd",
-      "Herbert", "Melvin", "Norman", "Glenn", "Lyle", "Marvin", "Wendell",
-      "Delbert", "Orville", "Virgil", "Warren", "Leroy", "Dale", "Clifford",
-      "Roscoe", "Alton",
+      ...ssaMale20thCentury,
+      // Below the SSA top 50 but distinctive, kept from the earlier pass.
+      "Chester", "Vernon", "Floyd", "Lyle", "Wendell", "Delbert", "Orville",
+      "Virgil", "Roscoe", "Alton", "Elmer", "Glenn", "Leroy", "Dale",
+      "Clifford", "Warren",
     ]),
     female: tag("US", [
-      "Dorothy", "Mildred", "Betty", "Shirley", "Doris", "Helen", "Evelyn",
-      "Gladys", "Bernice", "Lorraine", "Marjorie", "Geraldine", "Eileen",
-      "Phyllis", "Thelma", "Wanda", "Darlene", "Joyce", "Lois", "Virginia",
-      "Arlene", "Beverly", "Rosemary", "Harriet", "Maxine", "Edna", "Opal",
-      "Vivian", "Marlene", "Juanita",
+      ...ssaFemale20thCentury,
+      "Geraldine", "Eileen", "Wanda", "Darlene", "Arlene", "Rosemary",
+      "Harriet", "Maxine", "Opal", "Vivian", "Marlene", "Juanita",
     ]),
     neutral: untagged(["Francis", "Marion", "Leslie", "Jordan"]),
   },
@@ -591,14 +598,23 @@ export const realisticDataset: RealisticDataset = {
       "Alejandro", "Jorge", "Luis", "Javier", "Roberto", "Sergio", "Oscar",
       "Héctor", "Ramón", "Alberto", "Gustavo", "Arturo", "Ernesto",
       "Mauricio", "Julio", "Hernán", "Octavio", "Rodolfo", "Salvador",
-      "Emilio", "Ignacio", "Rogelio", "Efraín",
+      "Emilio", "Ignacio", "Rogelio", "Efraín", "Armando", "Raúl",
+      "Guillermo", "Enrique", "Mario", "Antonio", "Francisco", "Pedro",
+      "Juan", "José", "Manuel", "Vicente", "Agustín", "Marcelo", "Aníbal",
+      "Horacio", "Leonardo", "Ramiro", "Rubén", "Tomás", "Andrés", "Felipe",
+      "Lucio", "Nicolás", "Pablo", "Santiago", "Adolfo", "Benito", "César",
+      "Darío",
     ]),
     female: untagged([
       "María", "Carmen", "Isabel", "Lucía", "Gabriela", "Rosa", "Adriana",
       "Valentina", "Teresa", "Beatriz", "Mercedes", "Elena", "Patricia",
       "Alicia", "Silvia", "Marisol", "Dolores", "Esperanza", "Consuelo",
       "Lourdes", "Graciela", "Norma", "Blanca", "Yolanda", "Soledad", "Pilar",
-      "Amparo", "Rocío", "Estela", "Mariela",
+      "Amparo", "Rocío", "Estela", "Mariela", "Ana", "Josefina", "Martha",
+      "Cecilia", "Irene", "Laura", "Lorena", "Marta", "Olga", "Raquel",
+      "Sonia", "Susana", "Verónica", "Clara", "Delia", "Emilia", "Eugenia",
+      "Felisa", "Hilda", "Inés", "Juana", "Leticia", "Magdalena", "Nélida",
+      "Ofelia", "Perla", "Ramona", "Sara", "Victoria", "Zulema",
     ]),
     neutral: untagged(["Guadalupe", "Trinidad", "Cruz", "Ángel"]),
   },
@@ -617,9 +633,13 @@ export const realisticDataset: RealisticDataset = {
     female: importedNames("eastern_europe", "F"),
     neutral: untagged(["Sasha", "Vanya", "Zlata", "Miron"]),
   },
+  // The CC0 dataset gives the USA only twenty names per gender, so the SSA
+  // top names of the 2010s are added on top. The overlap between the two is
+  // deliberate: a name that is popular in both lists simply comes up more
+  // often, which is what popularity means.
   usa_21st_century: {
-    male: importedNames("usa", "M"),
-    female: importedNames("usa", "F"),
+    male: [...importedNames("usa", "M"), ...tag("US", ssaMale2010s)],
+    female: [...importedNames("usa", "F"), ...tag("US", ssaFemale2010s)],
     neutral: untagged(["Jordan", "Riley", "Avery", "Rowan"]),
   },
   latin_america_21st_century: {
@@ -637,9 +657,11 @@ export const realisticDataset: RealisticDataset = {
     female: importedNames("india", "F"),
     neutral: untagged(["Kiran", "Amrit", "Simran", "Jyot"]),
   },
+  // Same thinness as the USA cell, filled the same way — see
+  // datasets/japaneseNames.ts for the source and licence.
   japan_21st_century: {
-    male: importedNames("japan", "M"),
-    female: importedNames("japan", "F"),
+    male: [...importedNames("japan", "M"), ...tag("JP", japaneseMale)],
+    female: [...importedNames("japan", "F"), ...tag("JP", japaneseFemale)],
     neutral: untagged(["Hikari", "Kaoru", "Makoto", "Sora"]),
   },
   china_21st_century: {
