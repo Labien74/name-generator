@@ -540,19 +540,13 @@ describe("western_europe_600_1100 (pre-surname era)", () => {
     }
   });
 
-  it("never pairs an early medieval name with a modern surname", () => {
-    const names = generateNames({
-      setting: "realistic",
-      gender: "male",
-      count: 10,
-      region: "western_europe",
-      century: "600_1100",
-    });
-
-    for (const name of names) {
-      expect(realisticSurnames.western_europe).not.toContain(surnameOf(name));
-    }
-  });
+  // A test used to sit here asserting that a pre-surname period never emits a
+  // string from the modern surname pool. It was false for Spain and it is
+  // false again for Scandinavia: Haraldsson, Sigurdsson and Gunnarsson are
+  // 9th-century patronymics that froze into Icelandic and Norwegian surnames,
+  // and in Iceland the patronymic is still live. The overlap is the history,
+  // not a leak. The test above already covers the real risk, since a surname
+  // that leaked in would not be in the set of possible bynames.
 
   it("builds patronymics from given names of the same culture", () => {
     const norseFathers = realisticDataset[PERIOD].male
@@ -1038,5 +1032,51 @@ describe("Wikidata surname pools", () => {
         expect(known[region][code]?.length, `${region}.${code}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe("surname coverage after the Wikidata pass", () => {
+  // Countries that stayed thin, each for a stated reason. Anything else
+  // dropping below the threshold means a pool was lost.
+  const KNOWN_THIN: Record<string, string> = {
+    DK: "query returns partial results for Denmark",
+    NL: "query returns no rows for the Netherlands",
+    KZ: "only the CC0 import, no Wikidata pass",
+    US: "CC0 import plus SSA given names; census surnames unreachable",
+  };
+
+  it("leaves no country below 50 surnames except the documented ones", () => {
+    const thin: string[] = [];
+    for (const [region, byCulture] of Object.entries(realisticSurnamesByCulture)) {
+      for (const [code, list] of Object.entries(byCulture)) {
+        if (list.length < 50 && !(code in KNOWN_THIN)) {
+          thin.push(`${region}.${code}=${list.length}`);
+        }
+      }
+    }
+    expect(thin).toEqual([]);
+  });
+
+  it("covers every region with a sizeable pool", () => {
+    expect(realisticSurnames.western_europe.length).toBeGreaterThanOrEqual(1300);
+    expect(realisticSurnames.eastern_europe.length).toBeGreaterThanOrEqual(800);
+    expect(realisticSurnames.latin_america.length).toBeGreaterThanOrEqual(1000);
+    expect(realisticSurnames.india.length).toBeGreaterThanOrEqual(250);
+    expect(realisticSurnames.china.length).toBeGreaterThanOrEqual(200);
+  });
+
+  it("drops pinyin tone marks so Chinese names read consistently", () => {
+    const chinese = [
+      ...realisticDataset.china_21st_century.male.map((e) => e.name),
+      ...realisticSurnames.china,
+    ];
+    expect(chinese).toContain("Muchen");
+    for (const name of chinese) {
+      expect(name.normalize("NFD")).not.toMatch(/[̀-ͯ]/);
+    }
+
+    // The Japanese macrons use the same combining marks and must survive.
+    const japanese = realisticDataset.japan_21st_century.male.map((e) => e.name);
+    expect(japanese).toContain("Sō");
   });
 });
