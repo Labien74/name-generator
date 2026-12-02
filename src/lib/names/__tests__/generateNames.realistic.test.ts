@@ -1293,28 +1293,34 @@ describe("gender agreement", () => {
     }
   });
 
-  it("keeps trades out of the titles", () => {
-    // A title is what you call somebody to their face, not what they did for
-    // a living. Mixing the two produced "Physician Miguel Álvarez" in a
-    // 1550-1800 batch: the word is 13th century, but no one was ever
-    // addressed by it — that man was Doctor, or Master.
+  it("keeps the trades and callings available", () => {
+    // These were briefly removed for not being forms of address: strictly a
+    // 15th-century Londoner said Master Giles, not "Apothecary Giles".
     //
-    // The names of the trades that had crept in, so they cannot creep back.
-    // An occupation still reaches a name as a byname (John the Pilgrim) or
-    // as a surname frozen out of a trade (Smith, Szabó, Kovář).
-    const trades = [
-      "Physician", "Apothecary", "Printer", "Notary", "Surveyor",
-      "Schoolmaster", "Governess", "Scribe", "Chronicler", "Merchant",
-      "Healer", "Wanderer", "Pilgrim", "Peaceweaver",
+    // The reasoning was wrong for this tool. A game master naming somebody
+    // on the spot needs one word that says who the person is, and a commoner
+    // has no rank to reach for — the trade is who they are. The same list
+    // carries the fantasy settings later, where what a Londoner said does
+    // not arise at all.
+    //
+    // Named here so the strict reading cannot quietly win a second time.
+    const callings = [
+      "Apothecary", "Printer", "Notary", "Surveyor", "Schoolmaster",
+      "Governess", "Scribe", "Chronicler", "Merchant", "Healer",
+      "Wanderer", "Pilgrim", "Peaceweaver",
     ];
 
     const everyTitle = Object.values(realisticTitlesByEra)
       .flat()
       .map((title) => title.text);
 
-    for (const trade of trades) {
-      expect(everyTitle, `${trade} is a trade, not a form of address`).not.toContain(trade);
+    for (const calling of callings) {
+      expect(everyTitle, `${calling} should be available`).toContain(calling);
     }
+
+    // The one exception, and not for being a trade: at a table it reads as a
+    // modern scientific word and lands wrong.
+    expect(everyTitle).not.toContain("Physician");
   });
 
   it("knows which surnames carry grammatical gender", () => {
