@@ -125,6 +125,21 @@ export interface DescriptiveByname {
 
 export type BynameRule = PatronymicByname | ToponymicByname | DescriptiveByname;
 
+/**
+ * A title that goes before the name. `gender` restricts who can carry it —
+ * Sir and Goodman are masculine, Lady and Goodwife feminine — and is omitted
+ * for the ones that fit anybody, which is most of the modern list.
+ *
+ * `cultures` is reserved for the same treatment: Jarl is Norse and Ealdorman
+ * Anglo-Saxon, so handing them to any culture of the era is the same mistake
+ * as pairing a given name with another culture's surname. Not wired up yet.
+ */
+export interface Title {
+  text: string;
+  gender?: Gender;
+  cultures?: string[];
+}
+
 export type RealisticBynames = Partial<
   Record<RealisticPeriod, Record<string, BynameRule[]>>
 >;

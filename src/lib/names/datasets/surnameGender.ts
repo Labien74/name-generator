@@ -1,0 +1,162 @@
+import type { Gender } from "../types";
+
+/**
+ * Some surnames carry grammatical gender and cannot go on just anybody.
+ * Without this the generator produced "Jakub Hristova" and "Mikael
+ * Pétursdóttir" — a feminine surname on a man.
+ *
+ * The rules are deliberately scoped to the cultures they belong to rather
+ * than applied by suffix across the board. A blanket "ends in -a means
+ * feminine" rule would wreck Spanish (Ojeda), Italian (Costa) and Greek
+ * (Samaras), where the ending means nothing of the sort.
+ *
+ * Anything these rules do not recognise is treated as invariant and stays
+ * available to every gender, which is the right answer for Nowak, Horvat,
+ * Petrović, Shevchenko, Hansen and most of the data.
+ */
+interface GenderRule {
+  female: RegExp;
+  male?: RegExp;
+  /**
+   * For languages where essentially every surname is gendered, so anything
+   * that is not the feminine form is masculine. Czech and Slovak work this
+   * way: Novák and Kučera are as masculine as Novotný, even though they end
+   * in nothing distinctive. Listing masculine endings instead left them
+   * looking invariant, and women ended up as "Natália Novák".
+   */
+  maleIsDefault?: boolean;
+}
+
+const RULES: Record<string, GenderRule> = {
+  // Icelandic patronymics: X-sson for a son, X-sdóttir for a daughter. Still
+  // live, which is why Iceland shows up this way in the Wikidata counts.
+  IS: { female: /dóttir$/i, male: /s?son$/i },
+
+  // East and South Slavic: the feminine adds -a, and the adjectival ones
+  // swap -y/-i for -aya/-a.
+  RU: { female: /(ova|eva|ina|yna|skaya|tskaya|aya)$/i, male: /(ov|ev|in|yn|sky|skiy|tsky|oy)$/i },
+  UA: { female: /(ova|eva|iva|ska|tska)$/i, male: /(ov|ev|iv|sky|skyi|tsky)$/i },
+  BG: { female: /(ova|eva|ska)$/i, male: /(ov|ev|ski)$/i },
+
+  // West Slavic: Czech and Slovak add -ová, Polish swaps -ski for -ska.
+  CZ: { female: /(ová|á)$/i, maleIsDefault: true },
+  SK: { female: /(ová|á)$/i, maleIsDefault: true },
+  PL: { female: /(ska|cka|dzka)$/i, male: /(ski|cki|dzki)$/i },
+
+  // Lithuanian marks it on both sides: -as/-is/-us for men, -ienė or the
+  // unmarried -aitė/-ytė/-utė for women.
+  LT: { female: /(ienė|aitė|ytė|utė)$/i, male: /(as|is|us|ys)$/i },
+};
+
+/**
+ * The gender a surname is locked to, or undefined when it fits anybody.
+ */
+export function surnameGender(
+  culture: string | undefined,
+  surname: string
+): Gender | undefined {
+  const rule = culture ? RULES[culture] : undefined;
+  if (!rule) return undefined;
+  if (rule.female.test(surname)) return "female";
+  if (rule.maleIsDefault) return "male";
+  if (rule.male?.test(surname)) return "male";
+  return undefined;
+}
+
+/** The cultures whose surnames carry gender, for tests and documentation. */
+export const genderedSurnameCultures = Object.keys(RULES);
+
+/**
+ * Turns a masculine surname into its feminine form.
+ *
+ * Filtering alone was not enough: the published frequency lists are almost
+ * entirely masculine — Russian came out 76 masculine against 3 feminine,
+ * Ukrainian 14 against none — so a woman was left with the handful of
+ * invariant names and never got a Russian surname at all. Deriving the form
+ * is the same trick as the patronymics: one rule multiplies the data instead
+ * of adding to it.
+ *
+ * Lithuanian is deliberately absent. Its feminine forms split by marital
+ * status (-ienė for a wife, -aitė for a daughter) and picking one would be
+ * inventing a fact about the character.
+ */
+const FEMININE: Record<string, Array<[RegExp, string]>> = {
+  IS: [[/sson$/i, "sdóttir"], [/son$/i, "sdóttir"]],
+  RU: [
+    [/skiy$/i, "skaya"], [/sky$/i, "skaya"], [/tsky$/i, "tskaya"],
+    [/ov$/i, "ova"], [/ev$/i, "eva"], [/in$/i, "ina"], [/yn$/i, "yna"],
+  ],
+  UA: [
+    [/skyi$/i, "ska"], [/sky$/i, "ska"],
+    [/ov$/i, "ova"], [/ev$/i, "eva"], [/iv$/i, "iva"],
+  ],
+  BG: [[/ski$/i, "ska"], [/ov$/i, "ova"], [/ev$/i, "eva"]],
+  PL: [[/dzki$/i, "dzka"], [/cki$/i, "cka"], [/ski$/i, "ska"]],
+  // Czech and Slovak: -ý becomes -á, a final vowel is replaced (Kučera gives
+  // Kučerová, Gallo gives Gallová), anything else takes -ová (Novák gives
+  // Nováková).
+  CZ: [[/ý$/i, "á"], [/[aoe]$/i, "ová"], [/$/, "ová"]],
+  SK: [[/ý$/i, "á"], [/[aoe]$/i, "ová"], [/$/, "ová"]],
+};
+
+export function feminineForm(
+  culture: string,
+  surname: string
+): string | undefined {
+  if (surnameGender(culture, surname) !== "male") return undefined;
+  for (const [pattern, replacement] of FEMININE[culture] ?? []) {
+    if (pattern.test(surname)) return surname.replace(pattern, replacement);
+  }
+  return undefined;
+}
+
+/**
+ * The feminine forms missing from a set of pools, keyed the same way, so the
+ * caller can merge them in.
+ */
+export function derivedFeminineSurnames(
+  byCulture: Record<string, Record<string, string[]>>
+): Record<string, Record<string, string[]>> {
+  const out: Record<string, Record<string, string[]>> = {};
+  for (const [region, cultures] of Object.entries(byCulture)) {
+    for (const [culture, surnames] of Object.entries(cultures)) {
+      if (!(culture in FEMININE)) continue;
+      const known = new Set(surnames);
+      const added = new Set<string>();
+      for (const surname of surnames) {
+        const feminine = feminineForm(culture, surname);
+        if (feminine && !known.has(feminine)) added.add(feminine);
+      }
+      if (added.size > 0) {
+        (out[region] ??= {})[culture] = [...added];
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Surname to the gender it is locked to, built once from the pools.
+ *
+ * Needed because a surname is often drawn from the whole region rather than
+ * from the culture of the given name — that is the point of the wide pool —
+ * so at the point of use there is nothing to tell us a surname is Russian.
+ * Asking every rule instead would be worse: the Lithuanian masculine -as
+ * would claim Vargas, Rojas and Samaras. The index records the verdict under
+ * the culture the surname actually came from.
+ */
+export function buildSurnameGenderIndex(
+  byCulture: Record<string, Record<string, string[]>>
+): Map<string, Gender> {
+  const index = new Map<string, Gender>();
+  for (const cultures of Object.values(byCulture)) {
+    for (const [culture, surnames] of Object.entries(cultures)) {
+      if (!(culture in RULES)) continue;
+      for (const surname of surnames) {
+        const gender = surnameGender(culture, surname);
+        if (gender) index.set(surname, gender);
+      }
+    }
+  }
+  return index;
+}

@@ -6,11 +6,13 @@ import { realisticDataset, realisticPeriodMeta } from "./datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "./datasets/realisticSurnames";
 import { realisticPeriodSurnames } from "./datasets/realisticPeriodSurnames";
 import { realisticBynames } from "./datasets/realisticBynames";
+import { buildSurnameGenderIndex } from "./datasets/surnameGender";
 import {
   realisticTitlesByEra,
   realisticEpithets,
 } from "./datasets/realisticTitlesAndEpithets";
 import type {
+  NameEra,
   BynameRule,
   Gender,
   RealisticCentury,
@@ -213,6 +215,37 @@ function buildByname(
   return text ? { text, isDescriptive: rule.kind === "descriptive" } : undefined;
 }
 
+/**
+ * Drops surnames whose grammatical gender does not fit the bearer, so a man
+ * cannot end up as "Jakub Hristova" or "Mikael Pétursdóttir". Surnames the
+ * rules do not recognise are invariant and stay in.
+ *
+ * Falls back to the unfiltered pool if filtering would leave nothing, which
+ * can happen for a small single-gender pool.
+ */
+const surnameGenderIndex = buildSurnameGenderIndex(realisticSurnamesByCulture);
+
+function surnamesFittingGender(pool: string[], gender: Gender): string[] {
+  const fitting = pool.filter((surname) => {
+    const required = surnameGenderIndex.get(surname);
+    return required === undefined || required === gender;
+  });
+  return fitting.length > 0 ? fitting : pool;
+}
+
+/**
+ * A title the bearer can actually carry. Untagged titles fit anybody; the
+ * rest have to match. Falls back to the unfiltered list rather than throwing
+ * if an era ever ends up with nothing for a gender.
+ */
+function pickTitle(era: NameEra, gender: Gender): string {
+  const all = realisticTitlesByEra[era];
+  const fitting = all.filter(
+    (title) => title.gender === undefined || title.gender === gender
+  );
+  return pickRandom(fitting.length > 0 ? fitting : all).text;
+}
+
 function buildRealisticName(
   gender: Gender,
   region: RealisticRegion | undefined,
@@ -232,13 +265,16 @@ function buildRealisticName(
     : undefined;
 
   const secondElement =
-    byname?.text ?? pickRandom(surnamePoolFor(period, firstName.culture));
+    byname?.text ??
+    pickRandom(
+      surnamesFittingGender(surnamePoolFor(period, firstName.culture), gender)
+    );
   const baseName = `${firstName.name} ${secondElement}`;
 
   return withTitleAndNickname(
     baseName,
     includeTitle
-      ? pickRandom(realisticTitlesByEra[realisticPeriodMeta[period].era])
+      ? pickTitle(realisticPeriodMeta[period].era, gender)
       : undefined,
     includeNickname && !byname?.isDescriptive
       ? pickRandom(realisticEpithets)
