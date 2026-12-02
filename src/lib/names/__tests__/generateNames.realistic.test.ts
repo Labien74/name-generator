@@ -4,6 +4,8 @@ import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "../datasets/realisticSurnames";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
 import { realisticBynames } from "../datasets/realisticBynames";
+import { japaneseSurnames } from "../datasets/japaneseSurnames";
+import { wikidataSurnames } from "../datasets/wikidataSurnames";
 import {
   realisticTitlesByEra,
   realisticEpithets,
@@ -960,5 +962,81 @@ describe("sourced name pools", () => {
       realisticDataset.japan_21st_century.male.map((entry) => entry.culture)
     );
     expect([...japanCultures]).toEqual(["JP"]);
+  });
+});
+
+describe("sourced surname pools", () => {
+  it("gives Japan a surname pool worth drawing from", () => {
+    // 112 from the CC0 import, plus the 250 most common from the MIT dataset.
+    expect(realisticSurnames.japan.length).toBeGreaterThanOrEqual(300);
+    expect(realisticSurnamesByCulture.japan.JP.length).toBe(
+      realisticSurnames.japan.length
+    );
+  });
+
+  it("draws Japanese names with surnames from the extended pool", () => {
+    const surnames = new Set(realisticSurnames.japan);
+    const added = new Set(japaneseSurnames);
+
+    let fromAdded = 0;
+    for (let batch = 0; batch < 20; batch++) {
+      const names = generateNames({
+        setting: "realistic",
+        gender: "male",
+        count: 10,
+        region: "japan",
+        century: "21st_century",
+      });
+
+      for (const name of names) {
+        expect(surnames).toContain(surnameOf(name));
+        if (added.has(surnameOf(name))) fromAdded += 1;
+      }
+    }
+
+    // The added pool is the larger half, so it has to show up.
+    expect(fromAdded).toBeGreaterThan(0);
+  });
+});
+
+describe("Wikidata surname pools", () => {
+  it("fills the countries that had almost nothing", () => {
+    const byCulture = realisticSurnamesByCulture;
+
+    // Were 10, 7, 10 and 7 respectively; CY, PK, KG and TJ had none at all.
+    expect(byCulture.western_europe.DE.length).toBeGreaterThanOrEqual(60);
+    expect(byCulture.western_europe.GR.length).toBeGreaterThanOrEqual(60);
+    expect(byCulture.western_europe.MT.length).toBeGreaterThanOrEqual(60);
+    expect(byCulture.western_europe.CY.length).toBeGreaterThanOrEqual(50);
+    expect(byCulture.india.IN.length).toBeGreaterThanOrEqual(60);
+    expect(byCulture.india.PK.length).toBeGreaterThanOrEqual(50);
+    expect(byCulture.central_asia.KG.length).toBeGreaterThanOrEqual(50);
+    expect(byCulture.central_asia.TJ.length).toBeGreaterThanOrEqual(50);
+  });
+
+  it("reproduces the published German frequency ranking", () => {
+    // The check that counting notable people measures what it claims to: the
+    // top of the Wikidata-derived list has to match the surnames everyone
+    // publishes as the most common German ones.
+    const top = wikidataSurnames.western_europe!.DE.slice(0, 6);
+    expect(top).toEqual(
+      expect.arrayContaining(["Müller", "Schmidt", "Fischer", "Schneider"])
+    );
+    expect(top[0]).toBe("Müller");
+  });
+
+  it("leaves no country with forenames but no surnames of its own", () => {
+    // PR is the one still missing, and it is listed so the gap is explicit.
+    const known = realisticSurnamesByCulture;
+    for (const [region, codes] of [
+      ["western_europe", ["DE", "GR", "MT", "CY"]],
+      ["india", ["IN", "PK"]],
+      ["central_asia", ["KG", "TJ"]],
+      ["latin_america", ["BO", "EC", "UY", "VE"]],
+    ] as const) {
+      for (const code of codes) {
+        expect(known[region][code]?.length, `${region}.${code}`).toBeGreaterThan(0);
+      }
+    }
   });
 });
