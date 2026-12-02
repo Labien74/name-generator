@@ -1278,6 +1278,30 @@ describe("gender agreement", () => {
     }
   });
 
+  it("keeps trades out of the titles", () => {
+    // A title is what you call somebody to their face, not what they did for
+    // a living. Mixing the two produced "Physician Miguel Álvarez" in a
+    // 1550-1800 batch: the word is 13th century, but no one was ever
+    // addressed by it — that man was Doctor, or Master.
+    //
+    // The names of the trades that had crept in, so they cannot creep back.
+    // An occupation still reaches a name as a byname (John the Pilgrim) or
+    // as a surname frozen out of a trade (Smith, Szabó, Kovář).
+    const trades = [
+      "Physician", "Apothecary", "Printer", "Notary", "Surveyor",
+      "Schoolmaster", "Governess", "Scribe", "Chronicler", "Merchant",
+      "Healer", "Wanderer", "Pilgrim", "Peaceweaver",
+    ];
+
+    const everyTitle = Object.values(realisticTitlesByEra)
+      .flat()
+      .map((title) => title.text);
+
+    for (const trade of trades) {
+      expect(everyTitle, `${trade} is a trade, not a form of address`).not.toContain(trade);
+    }
+  });
+
   it("knows which surnames carry grammatical gender", () => {
     expect(surnameGender("IS", "Pétursdóttir")).toBe("female");
     expect(surnameGender("IS", "Jónsson")).toBe("male");
