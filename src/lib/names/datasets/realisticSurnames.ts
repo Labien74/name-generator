@@ -1,6 +1,7 @@
 import type { RealisticRegion } from "../types";
 import importedSurnames from "../data-import/imported-surnames.json";
 import { japaneseSurnames } from "./japaneseSurnames";
+import { wikidataSurnames } from "./wikidataSurnames";
 
 type ImportedEntry = { country: string; name: string };
 
@@ -16,6 +17,7 @@ const extraSurnamesByCulture: Partial<
   Record<RealisticRegion, Record<string, string[]>>
 > = {
   japan: { JP: japaneseSurnames },
+  ...wikidataSurnames,
 };
 
 function surnamesFor(region: RealisticRegion): string[] {

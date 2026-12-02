@@ -5,6 +5,7 @@ import { realisticSurnames, realisticSurnamesByCulture } from "../datasets/reali
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
 import { realisticBynames } from "../datasets/realisticBynames";
 import { japaneseSurnames } from "../datasets/japaneseSurnames";
+import { wikidataSurnames } from "../datasets/wikidataSurnames";
 import {
   realisticTitlesByEra,
   realisticEpithets,
@@ -995,5 +996,47 @@ describe("sourced surname pools", () => {
 
     // The added pool is the larger half, so it has to show up.
     expect(fromAdded).toBeGreaterThan(0);
+  });
+});
+
+describe("Wikidata surname pools", () => {
+  it("fills the countries that had almost nothing", () => {
+    const byCulture = realisticSurnamesByCulture;
+
+    // Were 10, 7, 10 and 7 respectively; CY, PK, KG and TJ had none at all.
+    expect(byCulture.western_europe.DE.length).toBeGreaterThanOrEqual(60);
+    expect(byCulture.western_europe.GR.length).toBeGreaterThanOrEqual(60);
+    expect(byCulture.western_europe.MT.length).toBeGreaterThanOrEqual(60);
+    expect(byCulture.western_europe.CY.length).toBeGreaterThanOrEqual(50);
+    expect(byCulture.india.IN.length).toBeGreaterThanOrEqual(60);
+    expect(byCulture.india.PK.length).toBeGreaterThanOrEqual(50);
+    expect(byCulture.central_asia.KG.length).toBeGreaterThanOrEqual(50);
+    expect(byCulture.central_asia.TJ.length).toBeGreaterThanOrEqual(50);
+  });
+
+  it("reproduces the published German frequency ranking", () => {
+    // The check that counting notable people measures what it claims to: the
+    // top of the Wikidata-derived list has to match the surnames everyone
+    // publishes as the most common German ones.
+    const top = wikidataSurnames.western_europe!.DE.slice(0, 6);
+    expect(top).toEqual(
+      expect.arrayContaining(["Müller", "Schmidt", "Fischer", "Schneider"])
+    );
+    expect(top[0]).toBe("Müller");
+  });
+
+  it("leaves no country with forenames but no surnames of its own", () => {
+    // PR is the one still missing, and it is listed so the gap is explicit.
+    const known = realisticSurnamesByCulture;
+    for (const [region, codes] of [
+      ["western_europe", ["DE", "GR", "MT", "CY"]],
+      ["india", ["IN", "PK"]],
+      ["central_asia", ["KG", "TJ"]],
+      ["latin_america", ["BO", "EC", "UY", "VE"]],
+    ] as const) {
+      for (const code of codes) {
+        expect(known[region][code]?.length, `${region}.${code}`).toBeGreaterThan(0);
+      }
+    }
   });
 });
