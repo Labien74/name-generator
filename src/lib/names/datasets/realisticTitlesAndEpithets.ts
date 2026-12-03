@@ -43,11 +43,24 @@ const m = (text: string): Title => ({ text, gender: "male" });
 const f = (text: string): Title => ({ text, gender: "female" });
 const any = (text: string): Title => ({ text });
 
+// Binds a title to the cultures whose word it is. Jarl is a Norse rank and
+// Ealdorman an Anglo-Saxon one; Goodman, Parson and Sheriff are the English
+// parish and shire. Handed to anybody of the era they produce "Jarl Æthelred"
+// and "Parson Diego" — the same mistake as pairing a given name with another
+// culture's surname. The test is the word, not the office: every culture had
+// a priest, but only England called him Parson.
+const only = (title: Title, ...cultures: string[]): Title => ({ ...title, cultures });
+
+const ANGLO_SAXON = "anglo_saxon";
+const NORSE = "norse";
+
 export const realisticTitlesByEra: Record<NameEra, Title[]> = {
   early_medieval: [
-    m("Ealdorman"), m("Thegn"), m("Jarl"), m("Abbot"), m("Bishop"),
-    m("Reeve"), m("Chieftain"), m("Huscarl"), m("Skald"), m("King"),
-    m("Priest"), m("Atheling"), m("Earl"),
+    only(m("Ealdorman"), ANGLO_SAXON), only(m("Thegn"), ANGLO_SAXON),
+    only(m("Atheling"), ANGLO_SAXON), only(m("Earl"), ANGLO_SAXON, NORSE),
+    only(m("Jarl"), NORSE), only(m("Huscarl"), NORSE), only(m("Skald"), NORSE),
+    m("Abbot"), m("Bishop"), m("Reeve"), m("Chieftain"), m("King"),
+    m("Priest"),
     // Mother is how an abbess was addressed, the counterpart of Father.
     // Peaceweaver is a poet's word for a woman married off to settle a feud
     // between kindreds — nobody was called it, and it tells you more about a
@@ -67,10 +80,11 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
   ],
   late_medieval: [
     m("Master"), m("Sir"), m("Friar"), m("Abbot"), m("Bishop"),
-    m("Alderman"), m("Sheriff"), m("Bailiff"), m("Squire"), m("Herald"),
+    only(m("Alderman"), "england"), only(m("Sheriff"), "england"),
+    only(m("Squire"), "england"), m("Bailiff"), m("Herald"),
     m("Chancellor"), m("Constable"), m("Burgher"), m("Mayor"), m("Warden"),
-    f("Mistress"), f("Dame"), f("Abbess"), f("Prioress"), f("Goodwife"),
-    f("Lady"), f("Widow"),
+    f("Mistress"), f("Dame"), f("Abbess"), f("Prioress"),
+    only(f("Goodwife"), "england"), f("Lady"), f("Widow"),
     any("Steward"), any("Clerk"), any("Apothecary"), any("Chronicler"),
     any("Merchant"), any("Mason"), any("Vintner"),
   ],
@@ -78,9 +92,11 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     // Mister spreads through exactly this period, from a contraction of
     // Master. Justice is the one attested at a bench — Shakespeare has
     // Justice Shallow — where Magistrate is a job description.
-    m("Master"), m("Mister"), m("Goodman"), m("Parson"), m("Vicar"),
-    m("Squire"), m("Burgomaster"), m("Alderman"), m("Justice"), m("Sir"),
-    m("Sheriff"), m("Constable"), m("Colonel"), m("Deacon"),
+    m("Master"), only(m("Mister"), "GB"), only(m("Goodman"), "GB"),
+    only(m("Parson"), "GB"), only(m("Vicar"), "GB"), only(m("Squire"), "GB"),
+    only(m("Burgomaster"), "DE", "NL"), only(m("Alderman"), "GB"),
+    only(m("Justice"), "GB"), m("Sir"), only(m("Sheriff"), "GB"),
+    m("Constable"), m("Colonel"), m("Deacon"),
     m("Magistrate"), m("Schoolmaster"),
     // Goody is the everyday contraction of Goodwife, the form the Salem
     // records are full of.
@@ -90,8 +106,9 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     // Schoolmistress and Governess are feminine words, so they are marked —
     // the same reason Mistress is, and nothing to do with who was allowed to
     // teach. Tutor is the one that fits anybody.
-    f("Mistress"), f("Goodwife"), f("Goody"), f("Dame"), f("Madam"),
-    f("Widow"), f("Gammer"), f("Mother"), f("Schoolmistress"),
+    f("Mistress"), only(f("Goodwife"), "GB"), only(f("Goody"), "GB"),
+    f("Dame"), f("Madam"), f("Widow"), only(f("Gammer"), "GB"), f("Mother"),
+    f("Schoolmistress"),
     f("Governess"),
     // Open to anybody, deliberately. These were briefly made masculine on
     // the grounds that a commission, a pulpit and a medical degree were

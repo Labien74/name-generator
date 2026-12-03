@@ -23,6 +23,7 @@ import type {
   RealisticRegion,
   Setting,
   SyllableDataset,
+  Title,
 } from "./types";
 
 const allRealisticPeriods = Object.keys(realisticDataset) as RealisticPeriod[];
@@ -248,16 +249,30 @@ function surnamesFittingGender(pool: string[], gender: Gender): string[] {
 }
 
 /**
- * A title the bearer can actually carry. Untagged titles fit anybody; the
- * rest have to match. Falls back to the unfiltered list rather than throwing
- * if an era ever ends up with nothing for a gender.
+ * The titles a bearer can actually carry: the gender has to fit, and so does
+ * the culture. Untagged titles fit anybody; a title bound to cultures goes
+ * only to names of those cultures, which is what keeps Jarl off an
+ * Anglo-Saxon and Parson off a Spaniard. A name with no culture gets only the
+ * open titles.
  */
-function pickTitle(era: NameEra, gender: Gender): string {
-  const all = realisticTitlesByEra[era];
-  const fitting = all.filter(
-    (title) => title.gender === undefined || title.gender === gender
+export function titlesFor(
+  era: NameEra,
+  gender: Gender,
+  culture?: string
+): Title[] {
+  return realisticTitlesByEra[era].filter(
+    (title) =>
+      (title.gender === undefined || title.gender === gender) &&
+      (title.cultures === undefined ||
+        (culture !== undefined && title.cultures.includes(culture)))
   );
-  return pickRandom(fitting.length > 0 ? fitting : all).text;
+}
+
+// Falls back to the unfiltered list rather than throwing if an era ever ends
+// up with nothing for a bearer; a test keeps that from happening silently.
+function pickTitle(era: NameEra, gender: Gender, culture?: string): string {
+  const fitting = titlesFor(era, gender, culture);
+  return pickRandom(fitting.length > 0 ? fitting : realisticTitlesByEra[era]).text;
 }
 
 function buildRealisticName(
@@ -288,7 +303,7 @@ function buildRealisticName(
   return withTitleAndNickname(
     baseName,
     includeTitle
-      ? pickTitle(realisticPeriodMeta[period].era, gender)
+      ? pickTitle(realisticPeriodMeta[period].era, gender, firstName.culture)
       : undefined,
     includeNickname && !byname?.isDescriptive
       ? pickRandom(realisticEpithets)

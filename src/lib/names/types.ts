@@ -142,9 +142,10 @@ export type BynameRule = PatronymicByname | ToponymicByname | DescriptiveByname;
  * Sir and Goodman are masculine, Lady and Goodwife feminine — and is omitted
  * for the ones that fit anybody, which is most of the modern list.
  *
- * `cultures` is reserved for the same treatment: Jarl is Norse and Ealdorman
+ * `cultures` does the same for culture: Jarl is Norse and Ealdorman
  * Anglo-Saxon, so handing them to any culture of the era is the same mistake
- * as pairing a given name with another culture's surname. Not wired up yet.
+ * as pairing a given name with another culture's surname. Omitted for the
+ * titles that fit anybody.
  */
 export interface Title {
   text: string;
