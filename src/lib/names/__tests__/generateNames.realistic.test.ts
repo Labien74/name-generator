@@ -13,12 +13,17 @@ import {
 import { wikidataSurnames } from "../datasets/wikidataSurnames";
 import {
   realisticTitlesByEra,
+  realisticTitlesByPeriod,
   realisticEpithets,
 } from "../datasets/realisticTitlesAndEpithets";
 
-const allRealisticTitles = Object.values(realisticTitlesByEra)
-  .flat()
-  .map((title) => title.text);
+// Era lists plus the per-period overrides: a title that exists anywhere in
+// the realistic settings belongs in here, or the "no title by default" check
+// below stops noticing half of them.
+const allRealisticTitles = [
+  ...Object.values(realisticTitlesByEra).flat(),
+  ...Object.values(realisticTitlesByPeriod).flat(),
+].map((title) => title.text);
 
 const titleTexts = (era: NameEra) =>
   realisticTitlesByEra[era].map((title) => title.text);
@@ -1488,6 +1493,84 @@ describe("family name marking", () => {
         (full) => surnameOf(full) === surnameOf(full).toUpperCase()
       );
       expect(shouting, region).toEqual([]);
+    }
+  });
+});
+
+describe("per-period title lists", () => {
+  // Titles were picked by era alone, which is a European clock: the era list
+  // for 1300-1550 holds Sir, Friar and Goodwife, and handing those to a cell
+  // of Ming China produces "Sir Anshi WANG". A period can now bring its own
+  // list and use it instead of the era default.
+  const overridden = Object.keys(realisticTitlesByPeriod) as RealisticPeriod[];
+
+  it("covers every Chinese period", () => {
+    const chinese = (Object.keys(realisticPeriodMeta) as RealisticPeriod[])
+      .filter((period) => realisticPeriodMeta[period].region === "china")
+      .sort();
+    expect(overridden.filter((p) => chinese.includes(p)).sort()).toEqual(chinese);
+  });
+
+  it("draws titles only from a period's own list where it has one", () => {
+    for (const period of overridden) {
+      const { region, century } = realisticPeriodMeta[period];
+      const own = realisticTitlesByPeriod[period]!.map((title) => title.text);
+
+      for (const gender of ["male", "female"] as const) {
+        const names = generateNames({
+          setting: "realistic",
+          gender,
+          count: 20,
+          region,
+          century,
+          includeTitle: true,
+        });
+
+        for (const name of names) {
+          expect(
+            own.some((title) => name.startsWith(`${title} `)),
+            `${period}: ${name}`
+          ).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("keeps a woman out of masculine titles and the reverse", () => {
+    for (const period of overridden) {
+      const { region, century } = realisticPeriodMeta[period];
+
+      for (const gender of ["male", "female"] as const) {
+        const wrong = realisticTitlesByPeriod[period]!
+          .filter((title) => title.gender && title.gender !== gender)
+          .map((title) => title.text);
+
+        const names = generateNames({
+          setting: "realistic",
+          gender,
+          count: 20,
+          region,
+          century,
+          includeTitle: true,
+        });
+
+        for (const name of names) {
+          for (const title of wrong) {
+            expect(name.startsWith(`${title} `), `${period}/${gender}`).toBe(false);
+          }
+        }
+      }
+    }
+  });
+
+  it("gives both genders something to draw from in every period list", () => {
+    for (const [period, titles] of Object.entries(realisticTitlesByPeriod)) {
+      for (const gender of ["male", "female"] as const) {
+        const fitting = titles!.filter(
+          (title) => title.gender === undefined || title.gender === gender
+        );
+        expect(fitting.length, `${period}/${gender}`).toBeGreaterThanOrEqual(6);
+      }
     }
   });
 });

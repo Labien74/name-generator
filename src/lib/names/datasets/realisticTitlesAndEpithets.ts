@@ -1,4 +1,4 @@
-import type { NameEra, Title } from "../types";
+import type { NameEra, RealisticPeriod, Title } from "../types";
 
 // Hand-picked, not from an external dataset — real-world titles of each era
 // and the historical "byname" convention (Peter the Great, Richard the
@@ -146,6 +146,38 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     any("Detective"), any("Officer"), any("Reverend"), any("Chief"),
     any("Coach"), any("Ambassador"), any("Inspector"), any("Sergeant"),
     any("Director"), any("Senator"), any("Councillor"), any("Curator"),
+  ],
+};
+
+/**
+ * Titles belonging to one period, used instead of its era list.
+ *
+ * The era lists above are a European clock. "late_medieval" means Sir, Friar
+ * and Goodwife, which is right for 1400 in England and wrong for 1400 in
+ * China, where it produced "Sir Anshi WANG". A region whose offices have
+ * their own words brings its own list here; a period with no entry keeps the
+ * era default, which is still every European and American cell.
+ *
+ * Keyed by period rather than by region and era, because the two modern
+ * Chinese cells do not want the same list: "Comrade" is the one word that
+ * says 20th-century China and says nothing true about the 21st.
+ *
+ * Gender follows the same rule as the era lists: the WORD, not what history
+ * made rare. Eunuch is masculine because the word cannot mean anybody else;
+ * Magistrate, Scholar and General are open, exactly as Captain and Doctor
+ * are above — Ming and Qing China kept women out of the examinations, and a
+ * generator for a game master is there to hand over Hua Mulan and the
+ * magistrate's widow who ran his district, not to re-impose the bar.
+ */
+export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> = {
+  china_21st_century: [
+    // Teacher is the everyday respectful address in China, not a job
+    // description, and it is the one entry here that a European list has no
+    // equivalent for.
+    any("Teacher"), any("Professor"), any("Dr."), any("Director"),
+    any("Manager"), any("Engineer"), any("Judge"), any("Inspector"),
+    any("Officer"), any("Captain"), any("Coach"), any("Secretary"),
+    m("Chairman"), f("Chairwoman"),
   ],
 };
 
