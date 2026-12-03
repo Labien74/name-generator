@@ -84,6 +84,11 @@ const EXPECTED_PERIODS = [
   "india_21st_century",
   "japan_21st_century",
   "china_21st_century",
+  "china_600_1100",
+  "china_1100_1300",
+  "china_1300_1550",
+  "china_1550_1800",
+  "china_20th_century",
 ].sort();
 
 describe("realisticDataset", () => {
@@ -1045,16 +1050,21 @@ describe("the European period grid", () => {
   });
 
   it("gives each historical century its own era", () => {
-    const eraOf = (century: RealisticCentury) =>
-      (Object.keys(realisticDataset) as RealisticPeriod[])
-        .filter((period) => realisticPeriodMeta[period].century === century)
-        .map((period) => realisticPeriodMeta[period].era);
+    // One era per century, however many regions sit in it — China added a
+    // third period to each of these rows, and the era has to stay a property
+    // of the century rather than of a particular region.
+    const erasOf = (century: RealisticCentury) => [
+      ...new Set(
+        (Object.keys(realisticDataset) as RealisticPeriod[])
+          .filter((period) => realisticPeriodMeta[period].century === century)
+          .map((period) => realisticPeriodMeta[period].era)
+      ),
+    ];
 
-    // Every region of a century shares its era, however many regions there are.
-    expect(new Set(eraOf("600_1100"))).toEqual(new Set(["early_medieval"]));
-    expect(new Set(eraOf("1100_1300"))).toEqual(new Set(["high_medieval"]));
-    expect(new Set(eraOf("1300_1550"))).toEqual(new Set(["late_medieval"]));
-    expect(new Set(eraOf("1550_1800"))).toEqual(new Set(["early_modern"]));
+    expect(erasOf("600_1100")).toEqual(["early_medieval"]);
+    expect(erasOf("1100_1300")).toEqual(["high_medieval"]);
+    expect(erasOf("1300_1550")).toEqual(["late_medieval"]);
+    expect(erasOf("1550_1800")).toEqual(["early_modern"]);
   });
 });
 

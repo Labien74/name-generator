@@ -170,6 +170,56 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
  * magistrate's widow who ran his district, not to re-impose the bar.
  */
 export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> = {
+  // Tang and Song. Scholar, Magistrate and Censor are the offices the
+  // examinations fed; Alchemist and Hermit are Daoist and worth more at a
+  // table than another rank. Eunuch is masculine because the word cannot
+  // mean anybody else — the one entry here where the language decides.
+  china_600_1100: [
+    any("Scholar"), any("Magistrate"), any("Prefect"), any("Governor"),
+    any("General"), any("Censor"), any("Envoy"), any("Chancellor"),
+    any("Alchemist"), any("Hermit"), any("Poet"), any("Scribe"),
+    m("Eunuch"), m("Monk"), m("Abbot"),
+    f("Nun"), f("Abbess"), f("Lady"), f("Madam"), f("Consort"), f("Dowager"),
+  ],
+  // Song and Yuan. Academician belongs to the Hanlin, and Commissioner to
+  // the circuit offices that ran Song provinces.
+  china_1100_1300: [
+    any("Scholar"), any("Magistrate"), any("Academician"), any("Commissioner"),
+    any("Prefect"), any("General"), any("Censor"), any("Envoy"),
+    any("Merchant"), any("Herbalist"), any("Astrologer"), any("Scribe"),
+    m("Eunuch"), m("Monk"), m("Abbot"),
+    f("Nun"), f("Abbess"), f("Lady"), f("Madam"), f("Consort"), f("Dowager"),
+  ],
+  // Ming. Mandarin is the word an English-speaking table reaches for, and
+  // Licentiate is the holder of the first examination degree — the village
+  // schoolmaster who never got further.
+  china_1300_1550: [
+    any("Mandarin"), any("Magistrate"), any("Scholar"), any("Censor"),
+    any("Prefect"), any("Commissioner"), any("General"), any("Licentiate"),
+    any("Governor"), any("Merchant"), any("Steward"), any("Scribe"),
+    m("Eunuch"), m("Monk"), m("Abbot"),
+    f("Nun"), f("Abbess"), f("Lady"), f("Madam"), f("Dowager"), f("Matron"),
+  ],
+  // Late Ming and Qing. Viceroy and Bannerman are Qing; Interpreter is the
+  // treaty-port and tribute-mission trade, and a useful thing for a party to
+  // need.
+  china_1550_1800: [
+    any("Mandarin"), any("Magistrate"), any("Viceroy"), any("Censor"),
+    any("Prefect"), any("Commissioner"), any("Scholar"), any("General"),
+    any("Merchant"), any("Interpreter"), any("Steward"), any("Scribe"),
+    m("Eunuch"), m("Monk"), m("Abbot"), m("Bannerman"),
+    f("Nun"), f("Abbess"), f("Lady"), f("Madam"), f("Dowager"), f("Matron"),
+  ],
+  // The 20th century, which is why this table is keyed by period and not by
+  // region and era: Comrade and Cadre say 20th-century China and say nothing
+  // true about the 21st. Warlord is the 1916-1928 republic, where a general
+  // with his own province was the ordinary case.
+  china_20th_century: [
+    any("Comrade"), any("Teacher"), any("Director"), any("Secretary"),
+    any("Engineer"), any("Professor"), any("Captain"), any("Commissar"),
+    any("Cadre"), any("Foreman"), any("Warlord"), any("Dr."),
+    m("Chairman"), f("Chairwoman"), f("Madam"),
+  ],
   china_21st_century: [
     // Teacher is the everyday respectful address in China, not a job
     // description, and it is the one entry here that a European list has no

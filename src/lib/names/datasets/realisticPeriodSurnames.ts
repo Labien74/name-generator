@@ -1,6 +1,7 @@
 import type { RealisticPeriod } from "../types";
 import { feminineForm } from "./surnameGender";
 import { nordicHistoricalSurnames } from "./nordicHistorical";
+import { chineseHistoricalSurnames } from "./chineseHistoricalNames";
 
 // Surnames tied to one specific period, overriding the region-wide pool in
 // realisticSurnames.ts, and grouped by the same culture slugs the given names
@@ -178,6 +179,19 @@ export const realisticPeriodSurnames: Partial<
       "Balog",
     ],
   },
+  // The four dynastic Chinese cells share one pool, and the sharing is a
+  // measurement: neighbouring periods have 92-99% of their surnames in
+  // common. See chineseHistoricalNames.ts.
+  //
+  // They need the override for the same reason western Europe's 1300-1550
+  // does — the region-wide pool is modern statistics, and pairing a Ming
+  // given name with a 2010s surname is the same error as "Guillaume Jensen".
+  // The 20th-century cell is left out on purpose: there the modern pool is
+  // the right one.
+  china_600_1100: { china: chineseHistoricalSurnames },
+  china_1100_1300: { china: chineseHistoricalSurnames },
+  china_1300_1550: { china: chineseHistoricalSurnames },
+  china_1550_1800: { china: chineseHistoricalSurnames },
 };
 
 /**
