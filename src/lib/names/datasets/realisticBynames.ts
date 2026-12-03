@@ -1,4 +1,5 @@
 import type { RealisticBynames } from "../types";
+import { nordicHistoricalBynames } from "./nordicHistorical";
 
 /**
  * Bynames for periods that predate hereditary surnames.
@@ -20,6 +21,38 @@ import type { RealisticBynames } from "../types";
  * data-import/README.md.
  */
 export const realisticBynames: RealisticBynames = {
+  // Northern Europe 1100-1800: patronymic, with family names mixed in. See
+  // nordicHistorical.ts.
+  ...nordicHistoricalBynames,
+
+  // The Viking age. The patronymic is the dominant form and is still live in
+  // Iceland today.
+  northern_europe_600_1100: {
+    norse: [
+      {
+        kind: "patronymic",
+        male: { suffix: "sson" },
+        female: { suffix: "sdottir" },
+      },
+      {
+        kind: "descriptive",
+        particle: "the",
+        epithets: [
+          "Red",
+          "Black",
+          "Bold",
+          "Lucky",
+          "Strong",
+          "Silent",
+          "Wise",
+          "Old",
+          "Far-Travelled",
+          "Shipwright",
+        ],
+      },
+    ],
+  },
+
   western_europe_600_1100: {
     // Anglo-Saxon England. No patronymic particle in common written use, so
     // place and byname-epithet only.
@@ -60,31 +93,6 @@ export const realisticBynames: RealisticBynames = {
       },
     ],
 
-    // Norse. The patronymic is the dominant form and is still live in
-    // Iceland today.
-    norse: [
-      {
-        kind: "patronymic",
-        male: { suffix: "sson" },
-        female: { suffix: "sdottir" },
-      },
-      {
-        kind: "descriptive",
-        particle: "the",
-        epithets: [
-          "Red",
-          "Black",
-          "Bold",
-          "Lucky",
-          "Strong",
-          "Silent",
-          "Wise",
-          "Old",
-          "Far-Travelled",
-          "Shipwright",
-        ],
-      },
-    ],
 
     // Frankish and early French. Descriptive epithets here are the ones the
     // Carolingians actually carried — Charles the Bald, Louis the Pious.
