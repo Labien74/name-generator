@@ -3,6 +3,7 @@ import importedSurnames from "../data-import/imported-surnames.json";
 import { japaneseSurnames } from "./japaneseSurnames";
 import { wikidataSurnames } from "./wikidataSurnames";
 import { derivedFeminineSurnames } from "./surnameGender";
+import { isNordic, swedishSurnames } from "./nordic";
 
 type ImportedEntry = { country: string; name: string };
 
@@ -19,7 +20,19 @@ const extraSurnamesByCulture: Partial<
 > = {
   japan: { JP: japaneseSurnames },
   ...wikidataSurnames,
+  northern_europe: { SE: swedishSurnames },
 };
+
+/**
+ * The region a surname source entry belongs to here. The import and the
+ * Wikidata pass both file Denmark, Finland, Iceland and Norway under western
+ * Europe; they are moved to northern Europe at load time. See nordic.ts.
+ */
+function regionHere(sourceRegion: RealisticRegion, country: string): RealisticRegion {
+  return sourceRegion === "western_europe" && isNordic(country)
+    ? "northern_europe"
+    : sourceRegion;
+}
 
 /**
  * Drops pinyin tone marks from the Chinese pool, matching what realistic.ts
@@ -39,6 +52,7 @@ function plainChinese(region: RealisticRegion, names: string[]): string[] {
 const ALL_REGIONS: RealisticRegion[] = [
   "western_europe",
   "eastern_europe",
+  "northern_europe",
   "usa",
   "latin_america",
   "central_asia",
@@ -54,26 +68,30 @@ const ALL_REGIONS: RealisticRegion[] = [
 // KG and TJ (central Asia), PK (India) and several Latin American codes have
 // forenames but no surnames, so they simply have no entry here and callers
 // fall back to the flat regional pool above.
-const surnamesByCultureRaw: Record<
-  RealisticRegion,
-  Record<string, string[]>
-> = Object.fromEntries(
-  ALL_REGIONS.map((region) => {
-    const byCountry: Record<string, string[]> = {};
-    for (const entry of imported[region]) {
-      (byCountry[entry.country] ??= []).push(entry.name);
-    }
-    for (const [country, extra] of Object.entries(
-      extraSurnamesByCulture[region] ?? {}
-    )) {
-      (byCountry[country] ??= []).push(...extra);
-    }
-    for (const country of Object.keys(byCountry)) {
-      byCountry[country] = plainChinese(region, byCountry[country]);
-    }
-    return [region, byCountry];
-  })
+const surnamesByCultureRaw = Object.fromEntries(
+  ALL_REGIONS.map((region) => [region, {} as Record<string, string[]>])
 ) as Record<RealisticRegion, Record<string, string[]>>;
+
+for (const sourceRegion of ALL_REGIONS) {
+  for (const entry of imported[sourceRegion] ?? []) {
+    const region = regionHere(sourceRegion, entry.country);
+    (surnamesByCultureRaw[region][entry.country] ??= []).push(entry.name);
+  }
+  for (const [country, extra] of Object.entries(
+    extraSurnamesByCulture[sourceRegion] ?? {}
+  )) {
+    const region = regionHere(sourceRegion, country);
+    (surnamesByCultureRaw[region][country] ??= []).push(...extra);
+  }
+}
+for (const region of ALL_REGIONS) {
+  for (const country of Object.keys(surnamesByCultureRaw[region])) {
+    surnamesByCultureRaw[region][country] = plainChinese(
+      region,
+      surnamesByCultureRaw[region][country]
+    );
+  }
+}
 
 // The published frequency lists these come from are almost entirely
 // masculine, so the feminine forms are derived rather than waited for. See
