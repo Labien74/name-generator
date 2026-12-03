@@ -12,6 +12,7 @@ export type SyllableDataset = Record<Gender, SyllablePool>;
 export type RealisticPeriod =
   | "western_europe_600_1100"
   | "eastern_europe_600_1100"
+  | "northern_europe_600_1100"
   | "western_europe_1100_1300"
   | "eastern_europe_1100_1300"
   | "western_europe_1300_1550"
@@ -20,10 +21,12 @@ export type RealisticPeriod =
   | "eastern_europe_1550_1800"
   | "western_europe_20th_century"
   | "eastern_europe_20th_century"
+  | "northern_europe_20th_century"
   | "usa_20th_century"
   | "latin_america_20th_century"
   | "western_europe_21st_century"
   | "eastern_europe_21st_century"
+  | "northern_europe_21st_century"
   | "usa_21st_century"
   | "latin_america_21st_century"
   | "central_asia_21st_century"
@@ -51,6 +54,7 @@ export type RealisticDataset = Record<RealisticPeriod, Record<Gender, CulturedNa
 export type RealisticRegion =
   | "western_europe"
   | "eastern_europe"
+  | "northern_europe"
   | "usa"
   | "latin_america"
   | "central_asia"

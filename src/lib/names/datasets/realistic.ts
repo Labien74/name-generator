@@ -18,6 +18,7 @@ import {
   indianMale,
   indianFemale,
 } from "./cc0AsianNames";
+import { isNordic, swedishMale2010s, swedishFemale2010s } from "./nordic";
 
 type ImportedEntry = { country: string; name: string };
 type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
@@ -27,11 +28,17 @@ const imported = importedForenames as Record<string, ImportedRegion>;
 // Imported names carry the country from the source dataset as their culture,
 // so the surname can usually be drawn from the same country rather than from
 // the whole region.
+//
+// The import files the Nordic countries under western Europe; they are moved
+// to northern Europe here rather than in the file. See nordic.ts.
 function importedNames(region: string, genderKey: "F" | "M"): CulturedName[] {
-  return imported[region][genderKey].map((entry) => ({
-    name: entry.name,
-    culture: entry.country,
-  }));
+  const source =
+    region === "northern_europe"
+      ? imported.western_europe[genderKey].filter((e) => isNordic(e.country))
+      : imported[region][genderKey].filter(
+          (e) => region !== "western_europe" || !isNordic(e.country)
+        );
+  return source.map((entry) => ({ name: entry.name, culture: entry.country }));
 }
 
 // Tags a block of hand-written names with one culture.
@@ -76,6 +83,7 @@ const MODERN = "modern" as const;
 export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> = {
   western_europe_600_1100: { region: "western_europe", century: "600_1100", era: EARLY },
   eastern_europe_600_1100: { region: "eastern_europe", century: "600_1100", era: EARLY },
+  northern_europe_600_1100: { region: "northern_europe", century: "600_1100", era: EARLY },
   western_europe_1100_1300: { region: "western_europe", century: "1100_1300", era: HIGH },
   eastern_europe_1100_1300: { region: "eastern_europe", century: "1100_1300", era: HIGH },
   western_europe_1300_1550: { region: "western_europe", century: "1300_1550", era: LATE },
@@ -84,10 +92,12 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   eastern_europe_1550_1800: { region: "eastern_europe", century: "1550_1800", era: EARLY_MODERN },
   western_europe_20th_century: { region: "western_europe", century: "20th_century", era: MODERN },
   eastern_europe_20th_century: { region: "eastern_europe", century: "20th_century", era: MODERN },
+  northern_europe_20th_century: { region: "northern_europe", century: "20th_century", era: MODERN },
   usa_20th_century: { region: "usa", century: "20th_century", era: MODERN },
   latin_america_20th_century: { region: "latin_america", century: "20th_century", era: MODERN },
   western_europe_21st_century: { region: "western_europe", century: "21st_century", era: MODERN },
   eastern_europe_21st_century: { region: "eastern_europe", century: "21st_century", era: MODERN },
+  northern_europe_21st_century: { region: "northern_europe", century: "21st_century", era: MODERN },
   usa_21st_century: { region: "usa", century: "21st_century", era: MODERN },
   latin_america_21st_century: { region: "latin_america", century: "21st_century", era: MODERN },
   central_asia_21st_century: { region: "central_asia", century: "21st_century", era: MODERN },
@@ -97,13 +107,14 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
 };
 
 export const realisticDataset: RealisticDataset = {
-  // Early medieval western Europe: the Germanic, Norse and Gaelic name stock
+  // Early medieval western Europe: the Germanic and Gaelic name stock
   // that the Christian saint names of 1300-1550 later displaced. Nobody here
   // has a surname — see realisticBynames.ts for what goes in its place.
   //
   // The cultures are deliberately kept apart because they share almost
-  // nothing: Æthelred, Harald, Chlodovech and Diarmait belong to four
-  // different naming worlds that happened to sit next to each other.
+  // nothing: Æthelred, Chlodovech and Diarmait belong to three different
+  // naming worlds that happened to sit next to each other. The Norse were a
+  // fourth and have a region of their own — see northern_europe_600_1100.
   western_europe_600_1100: {
     male: [
       ...tag("anglo_saxon", [
@@ -111,11 +122,6 @@ export const realisticDataset: RealisticDataset = {
         "Beorhtric", "Cuthbert", "Dunstan", "Eadmund", "Oswald", "Osric",
         "Sigeric", "Wulfric", "Beornwulf", "Ceolwulf", "Eadwig", "Ælfheah",
         "Æthelstan", "Byrhtnoth", "Hereward", "Wiglaf", "Swithun", "Eadgar",
-      ]),
-      ...tag("norse", [
-        "Eirik", "Harald", "Bjorn", "Sigurd", "Olaf", "Ragnar", "Thorvald",
-        "Gunnar", "Ivar", "Halfdan", "Leif", "Ketil", "Sten", "Ulf", "Rolf",
-        "Arnbjorn", "Thorstein", "Egil", "Grim", "Hakon", "Sigvaldi", "Ottar",
       ]),
       ...tag("frankish", [
         "Chlodovech", "Charles", "Pepin", "Bernard", "Gerard", "Hildebrand",
@@ -136,11 +142,6 @@ export const realisticDataset: RealisticDataset = {
         "Wulfgifu", "Æthelthryth", "Beorhtgifu", "Eanflæd", "Hereswith",
         "Seaxburh",
       ]),
-      ...tag("norse", [
-        "Astrid", "Gudrun", "Sigrid", "Thora", "Helga", "Ingrid", "Ragnhild",
-        "Asa", "Freydis", "Hallgerd", "Jorunn", "Solveig", "Thyra", "Unn",
-        "Yrsa", "Bergljot",
-      ]),
       ...tag("frankish", [
         "Bertrada", "Hildegard", "Gisela", "Rotrude", "Ermengard", "Judith",
         "Adelheid", "Clotilde", "Fredegund", "Brunhild", "Richildis",
@@ -155,6 +156,33 @@ export const realisticDataset: RealisticDataset = {
     // Pre-modern European name stocks were strongly gendered and had no
     // epicene pool, so this is empty rather than invented. The UI hides the
     // Neutral option wherever no period offers it.
+    neutral: [],
+  },
+
+  // The Viking age: Norway, Denmark, Sweden and the Atlantic settlements
+  // from Iceland to Dublin. One culture rather than three countries, because
+  // the name stock was shared across all of them and the kingdoms were still
+  // being made. Bynames, no surnames — see realisticBynames.ts.
+  northern_europe_600_1100: {
+    male: [
+      ...tag("norse", [
+        "Eirik", "Harald", "Bjorn", "Sigurd", "Olaf", "Ragnar", "Thorvald",
+        "Gunnar", "Ivar", "Halfdan", "Leif", "Ketil", "Sten", "Ulf", "Rolf",
+        "Arnbjorn", "Thorstein", "Egil", "Grim", "Hakon", "Sigvaldi", "Ottar",
+        "Agnar", "Arne", "Asbjorn", "Bard", "Einar", "Erling", "Finn",
+        "Frode", "Gorm", "Hallvard", "Ingolf", "Kare", "Orm", "Snorri",
+        "Svein", "Thorkel", "Toki", "Vagn", "Hrafn", "Styrbjorn",
+      ]),
+    ],
+    female: [
+      ...tag("norse", [
+        "Astrid", "Gudrun", "Sigrid", "Thora", "Helga", "Ingrid", "Ragnhild",
+        "Asa", "Freydis", "Hallgerd", "Jorunn", "Solveig", "Thyra", "Unn",
+        "Yrsa", "Bergljot",
+        "Alfhild", "Aslaug", "Bodil", "Dagny", "Estrid", "Gunnhild", "Gyda",
+        "Hild", "Ragna", "Sigrun", "Tove", "Gunnvor", "Thordis", "Vigdis",
+      ]),
+    ],
     neutral: [],
   },
 
@@ -560,12 +588,64 @@ export const realisticDataset: RealisticDataset = {
         "Francesca", "Giuseppina", "Rosa", "Angela", "Carmela", "Teresa",
       ]),
       ...tag("ES", ["Carmen", "Pilar", "Dolores", "Josefa", "Concepción"]),
-      ...tag("NO", ["Ingrid", "Solveig", "Astrid", "Liv"]),
       ...tag("GB", [
         "Doris", "Vera", "Joyce", "Edith", "Marjorie", "Gwendolyn",
       ]),
     ],
     neutral: untagged(["Jean", "Andrea", "Kim", "Noel"]),
+  },
+  // Born roughly 1920-1960: the grandparents. The Nordic stocks of the time
+  // barely overlap with the 21st-century ones — Gösta, Bengt and Kerstin
+  // against Liam and Saga — which is the whole reason the two centuries are
+  // kept apart.
+  northern_europe_20th_century: {
+    male: [
+      ...tag("NO", [
+        "Olav", "Per", "Arne", "Knut", "Odd", "Bjørn", "Svein", "Kjell",
+        "Rolf", "Terje",
+      ]),
+      ...tag("SE", [
+        "Karl", "Lars", "Sven", "Gustav", "Nils", "Bengt", "Gösta", "Åke",
+        "Stig", "Lennart", "Bertil",
+      ]),
+      ...tag("DK", [
+        "Jens", "Poul", "Niels", "Jørgen", "Erik", "Svend", "Henning", "Bent",
+        "Flemming",
+      ]),
+      ...tag("FI", [
+        "Juhani", "Matti", "Pentti", "Veikko", "Eino", "Toivo", "Kalevi",
+        "Tapio", "Lauri",
+      ]),
+      ...tag("IS", [
+        "Jón", "Guðmundur", "Sigurður", "Gunnar", "Ólafur", "Magnús",
+        "Kristján", "Einar",
+      ]),
+    ],
+    female: [
+      ...tag("NO", [
+        "Ingrid", "Solveig", "Astrid", "Liv", "Kari", "Randi", "Bjørg",
+        "Gerd", "Turid",
+      ]),
+      ...tag("SE", [
+        "Margareta", "Birgitta", "Kerstin", "Ingegerd", "Elsa", "Gunnel",
+        "Märta", "Britt", "Ulla",
+      ]),
+      ...tag("DK", [
+        "Kirsten", "Inger", "Bodil", "Hanne", "Grethe", "Karen", "Lis",
+        "Jytte",
+      ]),
+      ...tag("FI", [
+        "Aino", "Helmi", "Tyyne", "Aili", "Marjatta", "Sirkka", "Pirkko",
+        "Raili",
+      ]),
+      ...tag("IS", [
+        "Guðrún", "Sigríður", "Kristín", "Margrét", "Helga", "Ragnheiður",
+      ]),
+    ],
+    // Kim went to boys and girls alike in Denmark and Finland through the
+    // second half of the century, Robin the same in Sweden. Two names, not an
+    // invented list to make up the numbers.
+    neutral: untagged(["Kim", "Robin"]),
   },
   eastern_europe_20th_century: {
     male: [
@@ -655,6 +735,14 @@ export const realisticDataset: RealisticDataset = {
     male: importedNames("western_europe", "M"),
     female: importedNames("western_europe", "F"),
     neutral: untagged(["Charlie", "Alex", "Sam", "Noor"]),
+  },
+  // The Nordic countries come from the same import as western Europe and are
+  // moved here; Sweden, which the import does not have, from SCB — see
+  // nordic.ts.
+  northern_europe_21st_century: {
+    male: [...importedNames("northern_europe", "M"), ...tag("SE", swedishMale2010s)],
+    female: [...importedNames("northern_europe", "F"), ...tag("SE", swedishFemale2010s)],
+    neutral: untagged(["Kim", "Robin", "Alex", "Charlie"]),
   },
   eastern_europe_21st_century: {
     male: importedNames("eastern_europe", "M"),

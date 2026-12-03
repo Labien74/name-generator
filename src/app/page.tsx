@@ -19,6 +19,7 @@ const REGIONS: { value: RealisticRegion | ""; label: string }[] = [
   { value: "", label: "Any" },
   { value: "western_europe", label: "Western Europe" },
   { value: "eastern_europe", label: "Eastern Europe" },
+  { value: "northern_europe", label: "Northern Europe" },
   { value: "usa", label: "USA" },
   { value: "latin_america", label: "Latin America" },
   { value: "central_asia", label: "Central Asia" },
