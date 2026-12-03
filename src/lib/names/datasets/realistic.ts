@@ -19,6 +19,7 @@ import {
   indianFemale,
 } from "./cc0AsianNames";
 import { isNordic, swedishMale2010s, swedishFemale2010s } from "./nordic";
+import { nordicHistoricalNames } from "./nordicHistorical";
 
 type ImportedEntry = { country: string; name: string };
 type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
@@ -86,10 +87,13 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   northern_europe_600_1100: { region: "northern_europe", century: "600_1100", era: EARLY },
   western_europe_1100_1300: { region: "western_europe", century: "1100_1300", era: HIGH },
   eastern_europe_1100_1300: { region: "eastern_europe", century: "1100_1300", era: HIGH },
+  northern_europe_1100_1300: { region: "northern_europe", century: "1100_1300", era: HIGH },
   western_europe_1300_1550: { region: "western_europe", century: "1300_1550", era: LATE },
   eastern_europe_1300_1550: { region: "eastern_europe", century: "1300_1550", era: LATE },
+  northern_europe_1300_1550: { region: "northern_europe", century: "1300_1550", era: LATE },
   western_europe_1550_1800: { region: "western_europe", century: "1550_1800", era: EARLY_MODERN },
   eastern_europe_1550_1800: { region: "eastern_europe", century: "1550_1800", era: EARLY_MODERN },
+  northern_europe_1550_1800: { region: "northern_europe", century: "1550_1800", era: EARLY_MODERN },
   western_europe_20th_century: { region: "western_europe", century: "20th_century", era: MODERN },
   eastern_europe_20th_century: { region: "eastern_europe", century: "20th_century", era: MODERN },
   northern_europe_20th_century: { region: "northern_europe", century: "20th_century", era: MODERN },
@@ -107,6 +111,9 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
 };
 
 export const realisticDataset: RealisticDataset = {
+  // Northern Europe 1100-1800 lives in its own file: see nordicHistorical.ts.
+  ...nordicHistoricalNames,
+
   // Early medieval western Europe: the Germanic and Gaelic name stock
   // that the Christian saint names of 1300-1550 later displaced. Nobody here
   // has a surname — see realisticBynames.ts for what goes in its place.

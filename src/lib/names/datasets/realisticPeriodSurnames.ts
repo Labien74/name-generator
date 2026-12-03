@@ -1,5 +1,6 @@
 import type { RealisticPeriod } from "../types";
 import { feminineForm } from "./surnameGender";
+import { nordicHistoricalSurnames } from "./nordicHistorical";
 
 // Surnames tied to one specific period, overriding the region-wide pool in
 // realisticSurnames.ts, and grouped by the same culture slugs the given names
@@ -16,6 +17,9 @@ import { feminineForm } from "./surnameGender";
 export const realisticPeriodSurnames: Partial<
   Record<RealisticPeriod, Record<string, string[]>>
 > = {
+  // Northern Europe: nobility, Finnish and farm names. See nordicHistorical.ts.
+  ...nordicHistoricalSurnames,
+
   western_europe_1300_1550: {
     // Occupational and toponymic bynames that had become hereditary surnames
     // by this period.
