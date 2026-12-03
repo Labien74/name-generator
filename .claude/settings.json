@@ -2,12 +2,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "PowerShell",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "pwsh -NoProfile -File \".claude/hooks/loop-budget-guard.ps1\"",
-            "shell": "powershell",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/loop-budget-guard.mjs\"",
             "timeout": 15
           }
         ]
