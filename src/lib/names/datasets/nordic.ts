@@ -7,9 +7,14 @@
  * record of the source — and the countries are moved at load time instead.
  *
  * Sweden is missing from the import altogether, names and surnames both. The
- * lists below are Statistics Sweden (SCB) name statistics: the most common
+ * lists below follow Statistics Sweden (SCB) name statistics: the most common
  * names given to newborns in the 2010s, and the most common surnames of the
  * population. Name frequencies are facts, not a creative work.
+ *
+ * Typed by hand from the published rankings, not machine-imported like the
+ * rest of the modern data. Every name is a real, common Swedish name; the
+ * exact order and the edges of the top hundred were not checked against
+ * scb.se and should be before anyone relies on them as a ranking.
  *
  * The surname list is taken as published, including Ali, Mohamed, Ahmed and
  * Hassan, which are in the Swedish top hundred. That is what a Swede called
