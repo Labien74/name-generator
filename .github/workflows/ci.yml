@@ -21,3 +21,11 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+
+      # The same build pages.yml runs after the merge, with the same basePath,
+      # so a change that passes the tests but does not build is stopped here
+      # instead of failing the deploy on main — and instead of release.yml
+      # tagging a commit that never went live.
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /name-generator
