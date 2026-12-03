@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { generateNames, hasRealisticPeriod } from "../generateNames";
+import { generateNames, hasRealisticPeriod, patronymicOf } from "../generateNames";
 import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "../datasets/realisticSurnames";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
@@ -51,6 +51,12 @@ const EXPECTED_PERIODS = [
   "western_europe_1100_1300",
   "eastern_europe_1100_1300",
   "eastern_europe_600_1100",
+  "northern_europe_600_1100",
+  "northern_europe_1100_1300",
+  "northern_europe_1300_1550",
+  "northern_europe_1550_1800",
+  "northern_europe_20th_century",
+  "northern_europe_21st_century",
   "western_europe_600_1100",
   "western_europe_1300_1550",
   "eastern_europe_1300_1550",
@@ -69,7 +75,7 @@ const EXPECTED_PERIODS = [
 ].sort();
 
 describe("realisticDataset", () => {
-  it("covers all 20 sub-periods/regions with gendered names", () => {
+  it("covers every sub-period/region with gendered names", () => {
     const periods = Object.keys(realisticDataset).sort();
     expect(periods).toEqual(EXPECTED_PERIODS);
 
@@ -565,7 +571,7 @@ describe("culture tagging", () => {
       (period) => realisticPeriodMeta[period].century === "21st_century"
     );
 
-    expect(periods).toHaveLength(8);
+    expect(periods).toHaveLength(9);
 
     for (const period of periods) {
       for (const gender of ["male", "female"] as const) {
@@ -613,25 +619,29 @@ describe("western_europe_600_1100 (pre-surname era)", () => {
   }
 
   // Every byname the rules of a culture can possibly produce, expanded.
-  function possibleBynames(culture: string, gender: "male" | "female"): Set<string> {
-    const rules = realisticBynames[PERIOD]![culture];
-    const fathers = realisticDataset[PERIOD].male
+  function possibleBynames(
+    culture: string,
+    gender: "male" | "female",
+    period: RealisticPeriod = PERIOD
+  ): Set<string> {
+    const rules = realisticBynames[period]![culture];
+    const fathers = realisticDataset[period].male
       .filter((entry) => entry.culture === culture)
       .map((entry) => entry.name);
 
     const out = new Set<string>();
     for (const rule of rules) {
-      if (rule.kind === "toponymic") {
+      if (rule.kind === "surname") {
+        for (const surname of realisticPeriodSurnames[period]?.[culture] ?? []) out.add(surname);
+      } else if (rule.kind === "toponymic") {
         for (const place of rule.places) out.add(`${rule.particle} ${place}`);
       } else if (rule.kind === "descriptive") {
         for (const epithet of rule.epithets) out.add(`${rule.particle} ${epithet}`);
       } else if (rule.forms) {
         for (const form of Object.values(rule.forms)) out.add(form);
       } else {
-        const { prefix, suffix } = gender === "female" ? rule.female : rule.male;
-        for (const father of fathers) {
-          out.add(`${prefix ? `${prefix} ` : ""}${father}${suffix ?? ""}`);
-        }
+        const parts = gender === "female" ? rule.female : rule.male;
+        for (const father of fathers) out.add(patronymicOf(father, parts));
       }
     }
     return out;
@@ -668,11 +678,14 @@ describe("western_europe_600_1100 (pre-surname era)", () => {
   // that leaked in would not be in the set of possible bynames.
 
   it("builds patronymics from given names of the same culture", () => {
-    const norseFathers = realisticDataset[PERIOD].male
+    // The Norse moved to a region of their own, and they are still the
+    // clearest case of a patronymic built from the father's name.
+    const NORTH = "northern_europe_600_1100";
+    const norseFathers = realisticDataset[NORTH].male
       .filter((entry) => entry.culture === "norse")
       .map((entry) => entry.name);
 
-    const patronymics = [...possibleBynames("norse", "male")].filter((byname) =>
+    const patronymics = [...possibleBynames("norse", "male", NORTH)].filter((byname) =>
       byname.endsWith("sson")
     );
 
@@ -870,7 +883,9 @@ describe("every pre-surname period", () => {
 
     const out = new Set<string>();
     for (const rule of realisticBynames[period]![culture]) {
-      if (rule.kind === "toponymic") {
+      if (rule.kind === "surname") {
+        for (const surname of realisticPeriodSurnames[period]?.[culture] ?? []) out.add(surname);
+      } else if (rule.kind === "toponymic") {
         for (const place of rule.places) out.add(`${rule.particle} ${place}`);
       } else if (rule.kind === "descriptive") {
         for (const epithet of rule.epithets) out.add(`${rule.particle} ${epithet}`);
@@ -883,17 +898,15 @@ describe("every pre-surname period", () => {
       } else if (rule.forms) {
         for (const form of Object.values(rule.forms)) out.add(form);
       } else {
-        const { prefix, suffix } = gender === "female" ? rule.female : rule.male;
-        for (const father of fathers) {
-          out.add(`${prefix ? `${prefix} ` : ""}${father}${suffix ?? ""}`);
-        }
+        const parts = gender === "female" ? rule.female : rule.male;
+        for (const father of fathers) out.add(patronymicOf(father, parts));
       }
     }
     return out;
   }
 
   it("covers every period that builds bynames", () => {
-    expect(bynamePeriods).toHaveLength(5);
+    expect(bynamePeriods).toHaveLength(9);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {
@@ -1010,7 +1023,7 @@ describe("the European period grid", () => {
     const historical = ["600_1100", "1100_1300", "1300_1550", "1550_1800"] as const;
 
     for (const century of historical) {
-      for (const region of ["western_europe", "eastern_europe"] as const) {
+      for (const region of ["western_europe", "eastern_europe", "northern_europe"] as const) {
         expect(
           hasRealisticPeriod(region, century, "male"),
           `${region} ${century}`
@@ -1025,10 +1038,11 @@ describe("the European period grid", () => {
         .filter((period) => realisticPeriodMeta[period].century === century)
         .map((period) => realisticPeriodMeta[period].era);
 
-    expect(eraOf("600_1100")).toEqual(["early_medieval", "early_medieval"]);
-    expect(eraOf("1100_1300")).toEqual(["high_medieval", "high_medieval"]);
-    expect(eraOf("1300_1550")).toEqual(["late_medieval", "late_medieval"]);
-    expect(eraOf("1550_1800")).toEqual(["early_modern", "early_modern"]);
+    // Every region of a century shares its era, however many regions there are.
+    expect(new Set(eraOf("600_1100"))).toEqual(new Set(["early_medieval"]));
+    expect(new Set(eraOf("1100_1300"))).toEqual(new Set(["high_medieval"]));
+    expect(new Set(eraOf("1300_1550"))).toEqual(new Set(["late_medieval"]));
+    expect(new Set(eraOf("1550_1800"))).toEqual(new Set(["early_modern"]));
   });
 });
 
@@ -1208,7 +1222,9 @@ describe("surname coverage after the Wikidata pass", () => {
   });
 
   it("covers every region with a sizeable pool", () => {
-    expect(realisticSurnames.western_europe.length).toBeGreaterThanOrEqual(1300);
+    // Was 1300 before Denmark, Finland, Iceland and Norway moved north.
+    expect(realisticSurnames.western_europe.length).toBeGreaterThanOrEqual(1100);
+    expect(realisticSurnames.northern_europe.length).toBeGreaterThanOrEqual(380);
     expect(realisticSurnames.eastern_europe.length).toBeGreaterThanOrEqual(800);
     expect(realisticSurnames.latin_america.length).toBeGreaterThanOrEqual(1000);
     expect(realisticSurnames.india.length).toBeGreaterThanOrEqual(250);
@@ -1407,7 +1423,7 @@ describe("derived feminine surnames", () => {
     // The published lists are almost all masculine: Russian had 3 feminine
     // forms against 76 masculine before deriving them.
     for (const culture of ["RU", "PL", "CZ", "IS"] as const) {
-      const region = culture === "IS" ? "western_europe" : "eastern_europe";
+      const region = culture === "IS" ? "northern_europe" : "eastern_europe";
       const pool = realisticSurnamesByCulture[region][culture];
       const feminine = pool.filter(
         (surname) => surnameGender(culture, surname) === "female"

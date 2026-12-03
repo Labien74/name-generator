@@ -12,18 +12,24 @@ export type SyllableDataset = Record<Gender, SyllablePool>;
 export type RealisticPeriod =
   | "western_europe_600_1100"
   | "eastern_europe_600_1100"
+  | "northern_europe_600_1100"
   | "western_europe_1100_1300"
   | "eastern_europe_1100_1300"
+  | "northern_europe_1100_1300"
   | "western_europe_1300_1550"
   | "eastern_europe_1300_1550"
+  | "northern_europe_1300_1550"
   | "western_europe_1550_1800"
   | "eastern_europe_1550_1800"
+  | "northern_europe_1550_1800"
   | "western_europe_20th_century"
   | "eastern_europe_20th_century"
+  | "northern_europe_20th_century"
   | "usa_20th_century"
   | "latin_america_20th_century"
   | "western_europe_21st_century"
   | "eastern_europe_21st_century"
+  | "northern_europe_21st_century"
   | "usa_21st_century"
   | "latin_america_21st_century"
   | "central_asia_21st_century"
@@ -51,6 +57,7 @@ export type RealisticDataset = Record<RealisticPeriod, Record<Gender, CulturedNa
 export type RealisticRegion =
   | "western_europe"
   | "eastern_europe"
+  | "northern_europe"
   | "usa"
   | "latin_america"
   | "central_asia"
@@ -135,16 +142,32 @@ export interface DescriptiveByname {
   epithets: string[];
 }
 
-export type BynameRule = PatronymicByname | ToponymicByname | DescriptiveByname;
+/**
+ * A hereditary family name, drawn from the period surname pool of the same
+ * culture. For cells that were patronymic for most people and had family
+ * names for a few: Danish and Swedish nobility from the 15th century, the
+ * eastern Finnish -inen names, Norwegian farm names. Repeating the other rules
+ * in the list sets how rare it is.
+ */
+export interface SurnameByname {
+  kind: "surname";
+}
+
+export type BynameRule =
+  | PatronymicByname
+  | ToponymicByname
+  | DescriptiveByname
+  | SurnameByname;
 
 /**
  * A title that goes before the name. `gender` restricts who can carry it —
  * Sir and Goodman are masculine, Lady and Goodwife feminine — and is omitted
  * for the ones that fit anybody, which is most of the modern list.
  *
- * `cultures` is reserved for the same treatment: Jarl is Norse and Ealdorman
+ * `cultures` does the same for culture: Jarl is Norse and Ealdorman
  * Anglo-Saxon, so handing them to any culture of the era is the same mistake
- * as pairing a given name with another culture's surname. Not wired up yet.
+ * as pairing a given name with another culture's surname. Omitted for the
+ * titles that fit anybody.
  */
 export interface Title {
   text: string;

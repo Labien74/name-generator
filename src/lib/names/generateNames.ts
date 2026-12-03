@@ -23,6 +23,7 @@ import type {
   RealisticRegion,
   Setting,
   SyllableDataset,
+  Title,
 } from "./types";
 
 const allRealisticPeriods = Object.keys(realisticDataset) as RealisticPeriod[];
@@ -163,6 +164,29 @@ function surnamePoolFor(
   return ownPool?.length ? ownPool : widePool;
 }
 
+/**
+ * Joins the name of the father and the patronymic particle. The one piece of
+ * morphology applied: a genitive s is not doubled, so Magnus gives Magnusson
+ * and Niels gives Nielsen — the forms actually written — instead of
+ * Magnussson and Nielssen.
+ *
+ * Danish keeps both after -us, so Rasmus gives Rasmussen. Languages that
+ * inflect the father's name more than that (Icelandic, Finnish, Russian) list
+ * their forms instead of coming through here.
+ */
+export function patronymicOf(
+  father: string,
+  { prefix, suffix }: { prefix?: string; suffix?: string }
+): string {
+  const merges =
+    suffix !== undefined &&
+    father.endsWith("s") &&
+    suffix.startsWith("s") &&
+    !(suffix === "sen" && father.endsWith("us"));
+  const ending = merges ? suffix.slice(1) : suffix ?? "";
+  return `${prefix ? `${prefix} ` : ""}${father}${ending}`;
+}
+
 function applyByname(
   rule: BynameRule,
   period: RealisticPeriod,
@@ -174,6 +198,10 @@ function applyByname(
   }
   if (rule.kind === "descriptive") {
     return `${rule.particle} ${pickRandom(rule.epithets)}`;
+  }
+  if (rule.kind === "surname") {
+    const own = realisticPeriodSurnames[period]?.[culture] ?? [];
+    return own.length > 0 ? pickRandom(surnamesFittingGender(own, gender)) : undefined;
   }
 
   // Irregular languages list their forms explicitly rather than having them
@@ -199,8 +227,7 @@ function applyByname(
   }
 
   const father = pickRandom(fathers).name;
-  const { prefix, suffix } = gender === "female" ? rule.female : rule.male;
-  return `${prefix ? `${prefix} ` : ""}${father}${suffix ?? ""}`;
+  return patronymicOf(father, gender === "female" ? rule.female : rule.male);
 }
 
 /**
@@ -248,16 +275,30 @@ function surnamesFittingGender(pool: string[], gender: Gender): string[] {
 }
 
 /**
- * A title the bearer can actually carry. Untagged titles fit anybody; the
- * rest have to match. Falls back to the unfiltered list rather than throwing
- * if an era ever ends up with nothing for a gender.
+ * The titles a bearer can actually carry: the gender has to fit, and so does
+ * the culture. Untagged titles fit anybody; a title bound to cultures goes
+ * only to names of those cultures, which is what keeps Jarl off an
+ * Anglo-Saxon and Parson off a Spaniard. A name with no culture gets only the
+ * open titles.
  */
-function pickTitle(era: NameEra, gender: Gender): string {
-  const all = realisticTitlesByEra[era];
-  const fitting = all.filter(
-    (title) => title.gender === undefined || title.gender === gender
+export function titlesFor(
+  era: NameEra,
+  gender: Gender,
+  culture?: string
+): Title[] {
+  return realisticTitlesByEra[era].filter(
+    (title) =>
+      (title.gender === undefined || title.gender === gender) &&
+      (title.cultures === undefined ||
+        (culture !== undefined && title.cultures.includes(culture)))
   );
-  return pickRandom(fitting.length > 0 ? fitting : all).text;
+}
+
+// Falls back to the unfiltered list rather than throwing if an era ever ends
+// up with nothing for a bearer; a test keeps that from happening silently.
+function pickTitle(era: NameEra, gender: Gender, culture?: string): string {
+  const fitting = titlesFor(era, gender, culture);
+  return pickRandom(fitting.length > 0 ? fitting : realisticTitlesByEra[era]).text;
 }
 
 function buildRealisticName(
@@ -288,7 +329,7 @@ function buildRealisticName(
   return withTitleAndNickname(
     baseName,
     includeTitle
-      ? pickTitle(realisticPeriodMeta[period].era, gender)
+      ? pickTitle(realisticPeriodMeta[period].era, gender, firstName.culture)
       : undefined,
     includeNickname && !byname?.isDescriptive
       ? pickRandom(realisticEpithets)
