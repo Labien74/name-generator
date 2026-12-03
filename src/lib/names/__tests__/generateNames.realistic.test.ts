@@ -40,6 +40,13 @@ function namesIn(pool: CulturedName[]): string[] {
   return pool.map((entry) => entry.name);
 }
 
+// Chinese and Japanese periods upper-case the family name to show which half
+// of a given-name-first pair it is (markFamilyName in types.ts), so a surname
+// taken out of a generated name is compared against the pool case-blind.
+function upperSet(pool: Iterable<string>): Set<string> {
+  return new Set([...pool].map((entry) => entry.toUpperCase()));
+}
+
 function surnameOf(fullName: string): string {
   const spaceIndex = fullName.indexOf(" ");
   return spaceIndex === -1 ? "" : fullName.slice(spaceIndex + 1);
@@ -296,7 +303,7 @@ describe("generateNames (realistic)", () => {
   it("pairs a first name and surname from the same region", () => {
     const gender = "male";
     const validFirstNames = new Set(namesIn(realisticDataset.japan_21st_century[gender]));
-    const validSurnames = new Set(realisticSurnames.japan);
+    const validSurnames = upperSet(realisticSurnames.japan);
 
     const names = generateNames({
       setting: "realistic",
@@ -307,7 +314,7 @@ describe("generateNames (realistic)", () => {
 
     for (const name of names) {
       expect(validFirstNames.has(firstNameOf(name))).toBe(true);
-      expect(validSurnames.has(surnameOf(name))).toBe(true);
+      expect(validSurnames.has(surnameOf(name).toUpperCase())).toBe(true);
     }
   });
 
@@ -1133,8 +1140,8 @@ describe("sourced surname pools", () => {
   });
 
   it("draws Japanese names with surnames from the extended pool", () => {
-    const surnames = new Set(realisticSurnames.japan);
-    const added = new Set(japaneseSurnames);
+    const surnames = upperSet(realisticSurnames.japan);
+    const added = upperSet(japaneseSurnames);
 
     let fromAdded = 0;
     for (let batch = 0; batch < 20; batch++) {
@@ -1147,8 +1154,8 @@ describe("sourced surname pools", () => {
       });
 
       for (const name of names) {
-        expect(surnames).toContain(surnameOf(name));
-        if (added.has(surnameOf(name))) fromAdded += 1;
+        expect(surnames).toContain(surnameOf(name).toUpperCase());
+        if (added.has(surnameOf(name).toUpperCase())) fromAdded += 1;
       }
     }
 
@@ -1429,6 +1436,58 @@ describe("derived feminine surnames", () => {
         (surname) => surnameGender(culture, surname) === "female"
       );
       expect(feminine.length, culture).toBeGreaterThanOrEqual(30);
+    }
+  });
+});
+
+describe("family name marking", () => {
+  // Chinese and Japanese names put the family name first in their own
+  // languages — Li Bai, Mao Zedong, Yamada Taro — so a European reader has no
+  // way to tell which half of "Bai Li" is which. The order stays given-name
+  // first, because that is what most people using this read fastest; the
+  // family name is upper-cased instead, the passport and bibliography
+  // convention.
+  const marked = (
+    Object.keys(realisticPeriodMeta) as RealisticPeriod[]
+  ).filter((period) => realisticPeriodMeta[period].markFamilyName);
+
+  it("marks the family name in Chinese and Japanese periods", () => {
+    expect(marked.length).toBeGreaterThan(0);
+
+    for (const period of marked) {
+      const { region, century } = realisticPeriodMeta[period];
+      const names = generateNames({
+        setting: "realistic",
+        gender: "male",
+        count: 25,
+        region,
+        century,
+      });
+
+      for (const full of names) {
+        const surname = surnameOf(full);
+        expect(surname, full).not.toBe("");
+        expect(surname, full).toBe(surname.toUpperCase());
+        // The given name keeps its ordinary casing, so the two halves stay
+        // visually distinct.
+        expect(firstNameOf(full), full).not.toBe(firstNameOf(full).toUpperCase());
+      }
+    }
+  });
+
+  it("leaves every other region alone", () => {
+    for (const region of ["western_europe", "eastern_europe", "usa"] as const) {
+      const names = generateNames({
+        setting: "realistic",
+        gender: "male",
+        count: 20,
+        region,
+        century: "21st_century",
+      });
+      const shouting = names.filter(
+        (full) => surnameOf(full) === surnameOf(full).toUpperCase()
+      );
+      expect(shouting, region).toEqual([]);
     }
   });
 });

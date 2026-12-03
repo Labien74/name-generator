@@ -81,6 +81,11 @@ const EARLY_MODERN = "early_modern" as const;
 const LATE = "late_medieval" as const;
 const MODERN = "modern" as const;
 
+// Regions whose own languages put the family name first, so a European
+// reader needs to be told which half is which. See markFamilyName in
+// types.ts for why the order is not simply swapped.
+const MARK_FAMILY_NAME = true;
+
 export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> = {
   western_europe_600_1100: { region: "western_europe", century: "600_1100", era: EARLY },
   eastern_europe_600_1100: { region: "eastern_europe", century: "600_1100", era: EARLY },
@@ -106,8 +111,18 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   latin_america_21st_century: { region: "latin_america", century: "21st_century", era: MODERN },
   central_asia_21st_century: { region: "central_asia", century: "21st_century", era: MODERN },
   india_21st_century: { region: "india", century: "21st_century", era: MODERN },
-  japan_21st_century: { region: "japan", century: "21st_century", era: MODERN },
-  china_21st_century: { region: "china", century: "21st_century", era: MODERN },
+  japan_21st_century: {
+    region: "japan",
+    century: "21st_century",
+    era: MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  china_21st_century: {
+    region: "china",
+    century: "21st_century",
+    era: MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
 };
 
 export const realisticDataset: RealisticDataset = {

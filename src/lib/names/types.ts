@@ -92,6 +92,21 @@ export interface RealisticPeriodMeta {
   region: RealisticRegion;
   century: RealisticCentury;
   era: NameEra;
+  /**
+   * Upper-cases the family name: "Bai LI", "Zedong MAO", "Taro YAMADA".
+   *
+   * Set for the regions whose own languages put the family name first, where
+   * a reader used to "given surname" cannot tell which half of "Bai Li" is
+   * which. The order itself stays given-name first — most people reading
+   * this generator are used to that and read it fastest — so the marking is
+   * what carries the information instead, as it does in a passport or a
+   * bibliography.
+   *
+   * Only ever applied to a real surname. A period whose second element is a
+   * byname ("of Hamtun", "the Red") must not set this: shouting a byname
+   * would state something false about it.
+   */
+  markFamilyName?: boolean;
 }
 
 /**

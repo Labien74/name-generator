@@ -324,7 +324,14 @@ function buildRealisticName(
     pickRandom(
       surnamesFittingGender(surnamePoolFor(period, firstName.culture), gender)
     );
-  const baseName = `${firstName.name} ${secondElement}`;
+  // Chinese and Japanese periods mark which half is the family name by
+  // upper-casing it; see markFamilyName in types.ts. Guarded on byname so a
+  // byname can never be shouted as though it were a surname.
+  const marked =
+    realisticPeriodMeta[period].markFamilyName === true && byname === undefined;
+  const baseName = `${firstName.name} ${
+    marked ? secondElement.toUpperCase() : secondElement
+  }`;
 
   return withTitleAndNickname(
     baseName,
