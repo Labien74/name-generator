@@ -2,6 +2,7 @@ import type { RealisticPeriod } from "../types";
 import { feminineForm } from "./surnameGender";
 import { nordicHistoricalSurnames } from "./nordicHistorical";
 import { chineseHistoricalSurnames } from "./chineseHistoricalNames";
+import { japaneseHistoricalSurnames } from "./japaneseHistoricalNames";
 
 // Surnames tied to one specific period, overriding the region-wide pool in
 // realisticSurnames.ts, and grouped by the same culture slugs the given names
@@ -192,6 +193,21 @@ export const realisticPeriodSurnames: Partial<
   china_1100_1300: { china: chineseHistoricalSurnames },
   china_1300_1550: { china: chineseHistoricalSurnames },
   china_1550_1800: { china: chineseHistoricalSurnames },
+
+  // Japan gets a pool per period where China shares one, and the difference
+  // is a measurement: neighbouring Japanese periods have 19%, 53% and 71% of
+  // their surnames in common against China's 92-99%. The Heian uji gave way
+  // to the warrior houses of the Kamakura, and those to the Sengoku houses,
+  // so one shared pool would put Akechi at the Heian court and Ōnakatomi at
+  // Sekigahara. See japaneseHistoricalNames.ts.
+  //
+  // The 20th-century cell is left out on purpose, as the Chinese one is: once
+  // commoners had to register a family name in 1870, the modern statistics
+  // are the right pool.
+  japan_600_1100: { japan: japaneseHistoricalSurnames["600_1100"] },
+  japan_1100_1300: { japan: japaneseHistoricalSurnames["1100_1300"] },
+  japan_1300_1550: { japan: japaneseHistoricalSurnames["1300_1550"] },
+  japan_1550_1800: { japan: japaneseHistoricalSurnames["1550_1800"] },
 };
 
 /**

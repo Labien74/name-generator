@@ -83,6 +83,11 @@ const EXPECTED_PERIODS = [
   "central_asia_21st_century",
   "india_21st_century",
   "japan_21st_century",
+  "japan_600_1100",
+  "japan_1100_1300",
+  "japan_1300_1550",
+  "japan_1550_1800",
+  "japan_20th_century",
   "china_21st_century",
   "china_600_1100",
   "china_1100_1300",
@@ -263,7 +268,9 @@ describe("generateNames (realistic)", () => {
     }
   });
 
-  it("restricts to Japan's 21st-century period (new region)", () => {
+  it("restricts to Japan's 21st-century period", () => {
+    // The century has to be named now that Japan has six cells rather than
+    // the one it was added with.
     const gender = "male";
     const validNames = new Set(namesIn(realisticDataset.japan_21st_century[gender]));
 
@@ -272,6 +279,7 @@ describe("generateNames (realistic)", () => {
       gender,
       count: 5,
       region: "japan",
+      century: "21st_century",
     });
 
     expect(names).toHaveLength(5);
@@ -320,6 +328,7 @@ describe("generateNames (realistic)", () => {
       gender,
       count: 10,
       region: "japan",
+      century: "21st_century",
     });
 
     for (const name of names) {
@@ -383,7 +392,7 @@ describe("generateNames (realistic)", () => {
     expect(hasRealisticPeriod(undefined, "1300_1550")).toBe(true);
     expect(hasRealisticPeriod("western_europe", "1300_1550")).toBe(true);
     expect(hasRealisticPeriod("japan", "21st_century")).toBe(true);
-    expect(hasRealisticPeriod("japan", "1300_1550")).toBe(false);
+    expect(hasRealisticPeriod("india", "1300_1550")).toBe(false);
     expect(hasRealisticPeriod("usa", "1300_1550")).toBe(false);
     expect(hasRealisticPeriod("india", "20th_century")).toBe(false);
   });
@@ -839,7 +848,11 @@ describe("neutral gender on pre-modern periods", () => {
 
   it("stays backwards compatible when no gender is passed", () => {
     expect(hasRealisticPeriod(undefined, "600_1100")).toBe(true);
-    expect(hasRealisticPeriod("japan", "600_1100")).toBe(false);
+    expect(hasRealisticPeriod("india", "600_1100")).toBe(false);
+    // Japan has a 600-1100 cell now, and no neutral pool on it, as no
+    // pre-modern period has one.
+    expect(hasRealisticPeriod("japan", "600_1100")).toBe(true);
+    expect(hasRealisticPeriod("japan", "600_1100", "neutral")).toBe(false);
   });
 
   it("never draws a neutral name from a period that has none", () => {
@@ -1521,6 +1534,15 @@ describe("per-period title lists", () => {
     expect(overridden.filter((p) => chinese.includes(p)).sort()).toEqual(chinese);
   });
 
+  it("covers every Japanese period", () => {
+    // Same reason as China: the era lists are a European clock, and a Heian
+    // cell drawing from early_medieval hands out Ealdorman and Peaceweaver.
+    const japanese = (Object.keys(realisticPeriodMeta) as RealisticPeriod[])
+      .filter((period) => realisticPeriodMeta[period].region === "japan")
+      .sort();
+    expect(overridden.filter((p) => japanese.includes(p)).sort()).toEqual(japanese);
+  });
+
   it("draws titles only from a period's own list where it has one", () => {
     for (const period of overridden) {
       const { region, century } = realisticPeriodMeta[period];
@@ -1582,5 +1604,84 @@ describe("per-period title lists", () => {
         expect(fitting.length, `${period}/${gender}`).toBeGreaterThanOrEqual(6);
       }
     }
+  });
+});
+
+describe("Japan through history", () => {
+  const PREMODERN = [
+    "japan_600_1100",
+    "japan_1100_1300",
+    "japan_1300_1550",
+    "japan_1550_1800",
+  ] as const;
+
+  it("gives each pre-modern cell its own surname pool", () => {
+    // Not one shared pool as China has, and the difference is a measurement
+    // rather than a choice: neighbouring Japanese periods share 19%, 53% and
+    // 71% of their surnames, where neighbouring Chinese ones share 92-99%.
+    // The Heian uji (Fujiwara, Minamoto, Ōtomo) are not the warrior houses of
+    // 1200 (Hōjō, Ashikaga), and neither are the Sengoku ones of 1500.
+    for (const period of PREMODERN) {
+      const pool = realisticPeriodSurnames[period]?.japan;
+      expect(pool, period).toBeDefined();
+      expect(pool!.length, period).toBeGreaterThanOrEqual(30);
+    }
+
+    const early = new Set(realisticPeriodSurnames.japan_600_1100!.japan);
+    const high = realisticPeriodSurnames.japan_1100_1300!.japan;
+    const shared = high.filter((surname) => early.has(surname)).length;
+    expect(shared / Math.min(early.size, high.length)).toBeLessThan(0.5);
+  });
+
+  it("draws a pre-modern surname only from that period's pool", () => {
+    for (const period of PREMODERN) {
+      const { century } = realisticPeriodMeta[period];
+      const pool = upperSet(realisticPeriodSurnames[period]!.japan);
+      const names = generateNames({
+        setting: "realistic",
+        gender: "male",
+        count: 25,
+        region: "japan",
+        century,
+      });
+
+      for (const full of names) {
+        expect(pool.has(surnameOf(full)), `${period}: ${full}`).toBe(true);
+      }
+    }
+  });
+
+  it("keeps the macrons that carry vowel length", () => {
+    // Pinyin tone marks are stripped for the Chinese pools; Japanese length
+    // is part of the name, so Satō and Tōru must survive the import.
+    const pools = [
+      ...PREMODERN.flatMap((period) => namesIn(realisticDataset[period].male)),
+      ...namesIn(realisticDataset.japan_20th_century.male),
+      ...PREMODERN.flatMap((period) => realisticPeriodSurnames[period]!.japan),
+    ];
+    expect(pools.some((name) => /[āēīōū]/.test(name))).toBe(true);
+  });
+
+  it("fills the 20th-century cell with names of that century", () => {
+    const male = namesIn(realisticDataset.japan_20th_century.male);
+    const female = namesIn(realisticDataset.japan_20th_century.female);
+    expect(male).toContain("Hiroshi");
+    expect(female).toContain("Keiko");
+
+    // And the pre-war stock is not the 2010s stock: the pools have to differ,
+    // the same way the European 20th and 21st centuries do.
+    const modern = new Set(namesIn(realisticDataset.japan_21st_century.male));
+    const shared = male.filter((name) => modern.has(name)).length;
+    expect(shared / male.length).toBeLessThan(0.5);
+  });
+
+  it("counts the 20th-century neutral pool instead of picking it by eye", () => {
+    // Names the source records for both men and women — Akira, Makoto, Kaoru.
+    // The four pre-modern cells keep an empty neutral pool, as every
+    // pre-modern period does; the generic check above holds that.
+    const neutral = namesIn(realisticDataset.japan_20th_century.neutral);
+    expect(neutral.length).toBeGreaterThanOrEqual(20);
+    expect(neutral).toContain("Akira");
+    expect(neutral).toContain("Makoto");
   });
 });
