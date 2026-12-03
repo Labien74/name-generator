@@ -229,6 +229,80 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     any("Officer"), any("Captain"), any("Coach"), any("Secretary"),
     m("Chairman"), f("Chairwoman"),
   ],
+
+  // Japan, for the same reason as China: the era lists would hand a Heian
+  // courtier Ealdorman, Thegn and Peaceweaver. Six cells, six lists, because
+  // what someone was called changed with who was in charge — the court, then
+  // the shogunate, then the provincial houses, then the Tokugawa peace.
+  //
+  // The words are the English ones a table already knows (Regent, Magistrate,
+  // Steward) plus the handful of Japanese ones that carry more than their
+  // translation would: Shōgun, Daimyō, Samurai, Rōnin, Sensei.
+  //
+  // Gender follows the word, as everywhere in this file. Nun and Abbess have
+  // no masculine reading; Samurai, Magistrate and Scholar are open, and Tomoe
+  // Gozen at Awazu and Nakano Takeko at Aizu are the reason a generator for a
+  // game master should not close them.
+  japan_600_1100: [
+    // Nara and Heian. Regent is the sesshō and kampaku who ran the court for
+    // a child or an adult emperor; Diviner is the onmyōji of the Bureau of
+    // Divination, who read the calendar and the sky for a living.
+    any("Regent"), any("Chamberlain"), any("Councillor"), any("Governor"),
+    any("Envoy"), any("Diviner"), any("Poet"), any("Scribe"),
+    any("Archivist"), any("Steward"),
+    m("Monk"), m("Abbot"), m("Priest"),
+    f("Nun"), f("Abbess"), f("Priestess"), f("Lady"), f("Consort"),
+    f("Dowager"),
+  ],
+  japan_1100_1300: [
+    // Kamakura. The shogunate governs through a Constable in each province
+    // and a Steward on each estate, and its men are its Vassals — the
+    // gokenin, sworn to the house rather than to the court.
+    any("Shōgun"), any("Regent"), any("Constable"), any("Steward"),
+    any("Vassal"), any("Magistrate"), any("Envoy"), any("Archer"),
+    any("Warrior"), any("Scribe"),
+    m("Monk"), m("Abbot"), m("Priest"),
+    f("Nun"), f("Abbess"), f("Lady"), f("Consort"), f("Dowager"),
+    f("Priestess"),
+  ],
+  japan_1300_1550: [
+    // Muromachi and Sengoku. Daimyō is the provincial lord the century is
+    // named for, and Rōnin the retainer whose lord is dead or dispossessed —
+    // one word that hands over a whole character.
+    any("Daimyō"), any("Samurai"), any("Rōnin"), any("Retainer"),
+    any("Steward"), any("Constable"), any("Envoy"), any("Merchant"),
+    any("Swordsmith"), any("Scribe"),
+    m("Monk"), m("Abbot"), m("Priest"),
+    f("Nun"), f("Abbess"), f("Lady"), f("Dowager"), f("Matron"),
+    f("Priestess"),
+  ],
+  japan_1550_1800: [
+    // Azuchi-Momoyama and Edo. Interpreter is the Nagasaki trade, the one
+    // office through which the whole outside world reached the country, and a
+    // useful thing for a party to need.
+    any("Shōgun"), any("Daimyō"), any("Samurai"), any("Rōnin"),
+    any("Magistrate"), any("Steward"), any("Scholar"), any("Merchant"),
+    any("Interpreter"), any("Swordmaster"), any("Scribe"),
+    m("Monk"), m("Abbot"), m("Priest"),
+    f("Nun"), f("Abbess"), f("Lady"), f("Dowager"), f("Matron"),
+    f("Widow"),
+  ],
+  japan_20th_century: [
+    // Sensei is the everyday respectful address, not a job description —
+    // the entry a European list has no equivalent for, as Teacher is on the
+    // Chinese lists. Chairman and Chairwoman are the only gendered words
+    // here, and only because the English is.
+    any("Sensei"), any("Professor"), any("Dr."), any("Director"),
+    any("Engineer"), any("Captain"), any("Inspector"), any("Officer"),
+    any("Chief"), any("Minister"), any("Secretary"), any("Coach"),
+    m("Chairman"), f("Chairwoman"), f("Madam"),
+  ],
+  japan_21st_century: [
+    any("Sensei"), any("Professor"), any("Dr."), any("Director"),
+    any("Manager"), any("Engineer"), any("Judge"), any("Inspector"),
+    any("Officer"), any("Captain"), any("Coach"), any("Secretary"),
+    m("Chairman"), f("Chairwoman"),
+  ],
 };
 
 export const realisticEpithets: string[] = [

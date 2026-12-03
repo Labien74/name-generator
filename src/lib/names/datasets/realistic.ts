@@ -26,6 +26,12 @@ import {
   chineseFemale20thCentury,
   chineseNeutral20thCentury,
 } from "./chineseHistoricalNames";
+import {
+  japaneseMaleByPeriod,
+  japaneseFemaleHistorical,
+  japaneseFemale20thCentury,
+  japaneseNeutral20thCentury,
+} from "./japaneseHistoricalNames";
 
 type ImportedEntry = { country: string; name: string };
 type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
@@ -126,6 +132,42 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   china_21st_century: {
     region: "china",
     century: "21st_century",
+    era: MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  // Japan through its own periods: Nara and Heian, Kamakura, Muromachi and
+  // Sengoku, Azuchi-Momoyama and Edo, then the century before the present
+  // one. Like the Chinese cells, each carries its own title list — the era
+  // lists would hand a Heian courtier Ealdorman and Peaceweaver — and none
+  // appears in realisticBynames: the people these pools are counted from are
+  // the court and warrior classes, who had family names throughout.
+  japan_600_1100: {
+    region: "japan",
+    century: "600_1100",
+    era: EARLY,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  japan_1100_1300: {
+    region: "japan",
+    century: "1100_1300",
+    era: HIGH,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  japan_1300_1550: {
+    region: "japan",
+    century: "1300_1550",
+    era: LATE,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  japan_1550_1800: {
+    region: "japan",
+    century: "1550_1800",
+    era: EARLY_MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  japan_20th_century: {
+    region: "japan",
+    century: "20th_century",
     era: MODERN,
     markFamilyName: MARK_FAMILY_NAME,
   },
@@ -846,6 +888,44 @@ export const realisticDataset: RealisticDataset = {
     male: [...importedNames("japan", "M"), ...tag("JP", japaneseMale)],
     female: [...importedNames("japan", "F"), ...tag("JP", japaneseFemale)],
     neutral: untagged(["Hikari", "Kaoru", "Makoto", "Sora"]),
+  },
+  // Japan before the present day, counted off Wikidata — see
+  // japaneseHistoricalNames.ts for the method, for why the men get a pool per
+  // period while the women share one, and for the label order that flips
+  // between the pre-modern bands and the 20th century. Surnames come from
+  // realisticPeriodSurnames, a pool per period rather than the one pool the
+  // Chinese dynasties share.
+  //
+  // Neutral stays empty on the four pre-modern cells, as on every other
+  // pre-modern period — the PRD rule.
+  japan_600_1100: {
+    male: tag("japan", japaneseMaleByPeriod["600_1100"]),
+    female: tag("japan", japaneseFemaleHistorical),
+    neutral: [],
+  },
+  japan_1100_1300: {
+    male: tag("japan", japaneseMaleByPeriod["1100_1300"]),
+    female: tag("japan", japaneseFemaleHistorical),
+    neutral: [],
+  },
+  japan_1300_1550: {
+    male: tag("japan", japaneseMaleByPeriod["1300_1550"]),
+    female: tag("japan", japaneseFemaleHistorical),
+    neutral: [],
+  },
+  japan_1550_1800: {
+    male: tag("japan", japaneseMaleByPeriod["1550_1800"]),
+    female: tag("japan", japaneseFemaleHistorical),
+    neutral: [],
+  },
+  // The one Japanese historical cell that pairs with the region-wide surname
+  // pool instead of a period one, and for a sharper reason than China's:
+  // commoners were required to register a family name in 1870, so the modern
+  // statistics are the right pool for people born after that.
+  japan_20th_century: {
+    male: tag("JP", japaneseMaleByPeriod["20th_century"]),
+    female: tag("JP", japaneseFemale20thCentury),
+    neutral: untagged(japaneseNeutral20thCentury),
   },
   china_21st_century: {
     male: [
