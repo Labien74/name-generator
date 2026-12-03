@@ -164,6 +164,29 @@ function surnamePoolFor(
   return ownPool?.length ? ownPool : widePool;
 }
 
+/**
+ * Joins the name of the father and the patronymic particle. The one piece of
+ * morphology applied: a genitive s is not doubled, so Magnus gives Magnusson
+ * and Niels gives Nielsen — the forms actually written — instead of
+ * Magnussson and Nielssen.
+ *
+ * Danish keeps both after -us, so Rasmus gives Rasmussen. Languages that
+ * inflect the father's name more than that (Icelandic, Finnish, Russian) list
+ * their forms instead of coming through here.
+ */
+export function patronymicOf(
+  father: string,
+  { prefix, suffix }: { prefix?: string; suffix?: string }
+): string {
+  const merges =
+    suffix !== undefined &&
+    father.endsWith("s") &&
+    suffix.startsWith("s") &&
+    !(suffix === "sen" && father.endsWith("us"));
+  const ending = merges ? suffix.slice(1) : suffix ?? "";
+  return `${prefix ? `${prefix} ` : ""}${father}${ending}`;
+}
+
 function applyByname(
   rule: BynameRule,
   period: RealisticPeriod,
@@ -175,6 +198,10 @@ function applyByname(
   }
   if (rule.kind === "descriptive") {
     return `${rule.particle} ${pickRandom(rule.epithets)}`;
+  }
+  if (rule.kind === "surname") {
+    const own = realisticPeriodSurnames[period]?.[culture] ?? [];
+    return own.length > 0 ? pickRandom(surnamesFittingGender(own, gender)) : undefined;
   }
 
   // Irregular languages list their forms explicitly rather than having them
@@ -200,8 +227,7 @@ function applyByname(
   }
 
   const father = pickRandom(fathers).name;
-  const { prefix, suffix } = gender === "female" ? rule.female : rule.male;
-  return `${prefix ? `${prefix} ` : ""}${father}${suffix ?? ""}`;
+  return patronymicOf(father, gender === "female" ? rule.female : rule.male);
 }
 
 /**

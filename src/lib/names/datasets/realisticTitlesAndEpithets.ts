@@ -54,11 +54,17 @@ const only = (title: Title, ...cultures: string[]): Title => ({ ...title, cultur
 const ANGLO_SAXON = "anglo_saxon";
 const NORSE = "norse";
 
+// The Scandinavian things — assemblies with a lawspeaker who recited the law
+// from memory — run from the Viking age to the 13th-century law codes, and
+// the office lives on as the Swedish and Norwegian lawman. Jarl survives in
+// Norway and Sweden until the 1260s: Skule and Birger were the last.
+
 export const realisticTitlesByEra: Record<NameEra, Title[]> = {
   early_medieval: [
     only(m("Ealdorman"), ANGLO_SAXON), only(m("Thegn"), ANGLO_SAXON),
     only(m("Atheling"), ANGLO_SAXON), only(m("Earl"), ANGLO_SAXON, NORSE),
     only(m("Jarl"), NORSE), only(m("Huscarl"), NORSE), only(m("Skald"), NORSE),
+    only(m("Hersir"), NORSE), only(any("Lawspeaker"), NORSE),
     m("Abbot"), m("Bishop"), m("Reeve"), m("Chieftain"), m("King"),
     m("Priest"),
     // Mother is how an abbess was addressed, the counterpart of Father.
@@ -77,6 +83,9 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     f("Baroness"), f("Anchoress"), f("Damsel"),
     any("Steward"), any("Almoner"), any("Clerk"), any("Scribe"),
     any("Pilgrim"),
+    only(m("Jarl"), "norway", "sweden"), only(m("Chieftain"), "iceland"),
+    only(any("Lawspeaker"), "norway", "sweden", "iceland"),
+    only(any("Skald"), "norway", "iceland"),
   ],
   late_medieval: [
     m("Master"), m("Sir"), m("Friar"), m("Abbot"), m("Bishop"),
@@ -87,6 +96,7 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     only(f("Goodwife"), "england"), f("Lady"), f("Widow"),
     any("Steward"), any("Clerk"), any("Apothecary"), any("Chronicler"),
     any("Merchant"), any("Mason"), any("Vintner"),
+    only(any("Lawman"), "norway", "sweden", "iceland"),
   ],
   early_modern: [
     // Mister spreads through exactly this period, from a contraction of
@@ -94,7 +104,7 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     // Justice Shallow — where Magistrate is a job description.
     m("Master"), only(m("Mister"), "GB"), only(m("Goodman"), "GB"),
     only(m("Parson"), "GB"), only(m("Vicar"), "GB"), only(m("Squire"), "GB"),
-    only(m("Burgomaster"), "DE", "NL"), only(m("Alderman"), "GB"),
+    only(m("Burgomaster"), "DE", "NL", "DK", "SE", "NO"), only(m("Alderman"), "GB"),
     only(m("Justice"), "GB"), m("Sir"), only(m("Sheriff"), "GB"),
     m("Constable"), m("Colonel"), m("Deacon"),
     m("Magistrate"), m("Schoolmaster"),

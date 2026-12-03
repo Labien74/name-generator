@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { generateNames, hasRealisticPeriod } from "../generateNames";
+import { generateNames, hasRealisticPeriod, patronymicOf } from "../generateNames";
 import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "../datasets/realisticSurnames";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
@@ -52,6 +52,9 @@ const EXPECTED_PERIODS = [
   "eastern_europe_1100_1300",
   "eastern_europe_600_1100",
   "northern_europe_600_1100",
+  "northern_europe_1100_1300",
+  "northern_europe_1300_1550",
+  "northern_europe_1550_1800",
   "northern_europe_20th_century",
   "northern_europe_21st_century",
   "western_europe_600_1100",
@@ -628,17 +631,17 @@ describe("western_europe_600_1100 (pre-surname era)", () => {
 
     const out = new Set<string>();
     for (const rule of rules) {
-      if (rule.kind === "toponymic") {
+      if (rule.kind === "surname") {
+        for (const surname of realisticPeriodSurnames[period]?.[culture] ?? []) out.add(surname);
+      } else if (rule.kind === "toponymic") {
         for (const place of rule.places) out.add(`${rule.particle} ${place}`);
       } else if (rule.kind === "descriptive") {
         for (const epithet of rule.epithets) out.add(`${rule.particle} ${epithet}`);
       } else if (rule.forms) {
         for (const form of Object.values(rule.forms)) out.add(form);
       } else {
-        const { prefix, suffix } = gender === "female" ? rule.female : rule.male;
-        for (const father of fathers) {
-          out.add(`${prefix ? `${prefix} ` : ""}${father}${suffix ?? ""}`);
-        }
+        const parts = gender === "female" ? rule.female : rule.male;
+        for (const father of fathers) out.add(patronymicOf(father, parts));
       }
     }
     return out;
@@ -880,7 +883,9 @@ describe("every pre-surname period", () => {
 
     const out = new Set<string>();
     for (const rule of realisticBynames[period]![culture]) {
-      if (rule.kind === "toponymic") {
+      if (rule.kind === "surname") {
+        for (const surname of realisticPeriodSurnames[period]?.[culture] ?? []) out.add(surname);
+      } else if (rule.kind === "toponymic") {
         for (const place of rule.places) out.add(`${rule.particle} ${place}`);
       } else if (rule.kind === "descriptive") {
         for (const epithet of rule.epithets) out.add(`${rule.particle} ${epithet}`);
@@ -893,17 +898,15 @@ describe("every pre-surname period", () => {
       } else if (rule.forms) {
         for (const form of Object.values(rule.forms)) out.add(form);
       } else {
-        const { prefix, suffix } = gender === "female" ? rule.female : rule.male;
-        for (const father of fathers) {
-          out.add(`${prefix ? `${prefix} ` : ""}${father}${suffix ?? ""}`);
-        }
+        const parts = gender === "female" ? rule.female : rule.male;
+        for (const father of fathers) out.add(patronymicOf(father, parts));
       }
     }
     return out;
   }
 
   it("covers every period that builds bynames", () => {
-    expect(bynamePeriods).toHaveLength(6);
+    expect(bynamePeriods).toHaveLength(9);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {
@@ -1020,7 +1023,7 @@ describe("the European period grid", () => {
     const historical = ["600_1100", "1100_1300", "1300_1550", "1550_1800"] as const;
 
     for (const century of historical) {
-      for (const region of ["western_europe", "eastern_europe"] as const) {
+      for (const region of ["western_europe", "eastern_europe", "northern_europe"] as const) {
         expect(
           hasRealisticPeriod(region, century, "male"),
           `${region} ${century}`

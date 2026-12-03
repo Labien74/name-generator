@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { generateNames, hasRealisticPeriod } from "../generateNames";
-import { realisticDataset } from "../datasets/realistic";
+import { generateNames, hasRealisticPeriod, patronymicOf } from "../generateNames";
+import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
+import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticSurnamesByCulture } from "../datasets/realisticSurnames";
 import type { RealisticPeriod } from "../types";
 
@@ -74,11 +75,96 @@ describe("Northern Europe as a region", () => {
   it("offers every century of the grid", () => {
     for (const century of [
       "600_1100",
+      "1100_1300",
+      "1300_1550",
+      "1550_1800",
       "20th_century",
       "21st_century",
     ] as const) {
       expect(hasRealisticPeriod("northern_europe", century, "male"), century).toBe(true);
       expect(hasRealisticPeriod("northern_europe", century, "female"), century).toBe(true);
+    }
+  });
+
+  it("merges the genitive s instead of doubling it", () => {
+    expect(patronymicOf("Magnus", { suffix: "sson" })).toBe("Magnusson");
+    expect(patronymicOf("Niels", { suffix: "sen" })).toBe("Nielsen");
+    expect(patronymicOf("Rasmus", { suffix: "sen" })).toBe("Rasmussen");
+    expect(patronymicOf("Lars", { suffix: "sdotter" })).toBe("Larsdotter");
+    expect(patronymicOf("Harald", { suffix: "sson" })).toBe("Haraldsson");
+    expect(patronymicOf("Niall", { prefix: "mac" })).toBe("mac Niall");
+  });
+
+  it("keeps Scandinavia patronymic until 1800, with the gentry's names mixed in", () => {
+    // Danes and Swedes below the nobility carried a patronymic, not a family
+    // name, until the 19th century. The nobility had family names from the
+    // 15th — Sture, Trolle, Rosenkrantz — and they belong in the same cell.
+    const gentry = new Set(realisticPeriodSurnames.northern_europe_1550_1800!.SE);
+    const seMale = new Set(
+      realisticDataset.northern_europe_1550_1800.male
+        .filter((entry) => entry.culture === "SE")
+        .map((entry) => entry.name)
+    );
+    let patronymic = 0;
+    let family = 0;
+    const names = generateNames({
+      setting: "realistic",
+      gender: "male",
+      count: 300,
+      region: "northern_europe",
+      century: "1550_1800",
+    });
+    for (const name of names) {
+      if (!seMale.has(firstNameOf(name))) continue;
+      const second = name.slice(name.indexOf(" ") + 1);
+      if (second.endsWith("son")) patronymic++;
+      else if (gentry.has(second)) family++;
+    }
+    expect(patronymic).toBeGreaterThan(family);
+    expect(family).toBeGreaterThan(0);
+  });
+
+  it("never gives an Icelander a family name before the modern centuries", () => {
+    for (const period of [
+      "northern_europe_1100_1300",
+      "northern_europe_1300_1550",
+      "northern_europe_1550_1800",
+    ] as const) {
+      const icelanders = new Set(
+        realisticDataset[period].female
+          .filter((entry) => entry.culture === "iceland" || entry.culture === "IS")
+          .map((entry) => entry.name)
+      );
+      expect(icelanders.size, period).toBeGreaterThan(0);
+      const names = generateNames({
+        setting: "realistic",
+        gender: "female",
+        count: 200,
+        region: "northern_europe",
+        century: realisticPeriodMeta[period].century,
+      });
+      for (const name of names.filter((n) => icelanders.has(firstNameOf(n)))) {
+        // A patronymic, or "of" a place in the saga age — never a family name.
+        expect(name, period).toMatch(/dóttir$| of /);
+      }
+    }
+  });
+
+  it("gives a Finnish daughter a daughter's patronymic", () => {
+    const finns = new Set(
+      realisticDataset.northern_europe_1550_1800.female
+        .filter((entry) => entry.culture === "FI")
+        .map((entry) => entry.name)
+    );
+    const names = generateNames({
+      setting: "realistic",
+      gender: "female",
+      count: 300,
+      region: "northern_europe",
+      century: "1550_1800",
+    });
+    for (const name of names.filter((n) => finns.has(firstNameOf(n)))) {
+      expect(name).not.toMatch(/poika$/);
     }
   });
 });
