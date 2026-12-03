@@ -35,7 +35,12 @@ export type RealisticPeriod =
   | "central_asia_21st_century"
   | "india_21st_century"
   | "japan_21st_century"
-  | "china_21st_century";
+  | "china_21st_century"
+  | "china_600_1100"
+  | "china_1100_1300"
+  | "china_1300_1550"
+  | "china_1550_1800"
+  | "china_20th_century";
 
 /**
  * A given name together with the culture it was drawn from, so a surname can
@@ -76,6 +81,14 @@ export type RealisticCentury =
 /**
  * Which name formula and which titles a period uses.
  *
+ * The names are a European clock, because the periods it was written for are
+ * European. What an era actually decides is two things: which default title
+ * list a period draws from, and nothing else. Whether a period has hereditary
+ * surnames is decided by realisticBynames, not here — no Chinese period
+ * appears there, because China had hereditary surnames two millennia before
+ * Europe did, so "early_medieval" on a Chinese cell means its titles belong
+ * to the earliest bucket and says nothing about surnames.
+ *
  * - `early_medieval` — no hereditary surnames yet. The second element of a
  *   name is a byname: a patronymic, a place, or a descriptive epithet.
  * - `late_medieval` — hereditary surnames exist, titles are period ones.
@@ -92,6 +105,21 @@ export interface RealisticPeriodMeta {
   region: RealisticRegion;
   century: RealisticCentury;
   era: NameEra;
+  /**
+   * Upper-cases the family name: "Bai LI", "Zedong MAO", "Taro YAMADA".
+   *
+   * Set for the regions whose own languages put the family name first, where
+   * a reader used to "given surname" cannot tell which half of "Bai Li" is
+   * which. The order itself stays given-name first — most people reading
+   * this generator are used to that and read it fastest — so the marking is
+   * what carries the information instead, as it does in a passport or a
+   * bibliography.
+   *
+   * Only ever applied to a real surname. A period whose second element is a
+   * byname ("of Hamtun", "the Red") must not set this: shouting a byname
+   * would state something false about it.
+   */
+  markFamilyName?: boolean;
 }
 
 /**

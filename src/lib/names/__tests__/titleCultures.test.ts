@@ -1,71 +1,85 @@
 import { describe, it, expect } from "vitest";
-import { titlesFor } from "../generateNames";
-import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
-import { realisticTitlesByEra } from "../datasets/realisticTitlesAndEpithets";
-import type { NameEra, RealisticPeriod } from "../types";
+import { titlesFor, titleListFor } from "../generateNames";
+import { realisticDataset } from "../datasets/realistic";
+import type { RealisticPeriod } from "../types";
 
-const texts = (era: NameEra, gender: "male" | "female", culture?: string) =>
-  titlesFor(era, gender, culture).map((title) => title.text);
+// Titles are drawn per period now, not per era: a period brings its own list
+// where it has one and falls back to its era's otherwise. The cultures these
+// tests care about all live in European periods, so each case names the
+// period it means rather than the era.
+const EARLY_WEST: RealisticPeriod = "western_europe_600_1100";
+const EARLY_MODERN_WEST: RealisticPeriod = "western_europe_1550_1800";
+
+const texts = (
+  period: RealisticPeriod,
+  gender: "male" | "female",
+  culture?: string
+) => titlesFor(period, gender, culture).map((title) => title.text);
 
 const periods = Object.keys(realisticDataset) as RealisticPeriod[];
 
-function culturesOfEra(era: NameEra): Set<string | undefined> {
+function culturesOf(period: RealisticPeriod): Set<string | undefined> {
   const found = new Set<string | undefined>();
-  for (const period of periods) {
-    if (realisticPeriodMeta[period].era !== era) continue;
-    for (const gender of ["male", "female"] as const) {
-      for (const entry of realisticDataset[period][gender]) found.add(entry.culture);
-    }
+  for (const gender of ["male", "female"] as const) {
+    for (const entry of realisticDataset[period][gender]) found.add(entry.culture);
   }
   return found;
 }
 
 describe("titles bound to a culture", () => {
   it("keeps Jarl with the Norse and Ealdorman with the Anglo-Saxons", () => {
-    expect(texts("early_medieval", "male", "norse")).toContain("Jarl");
-    expect(texts("early_medieval", "male", "norse")).not.toContain("Ealdorman");
-    expect(texts("early_medieval", "male", "anglo_saxon")).toContain("Ealdorman");
-    expect(texts("early_medieval", "male", "anglo_saxon")).not.toContain("Jarl");
-    expect(texts("early_medieval", "male", "rus")).not.toContain("Jarl");
+    expect(texts(EARLY_WEST, "male", "norse")).toContain("Jarl");
+    expect(texts(EARLY_WEST, "male", "norse")).not.toContain("Ealdorman");
+    expect(texts(EARLY_WEST, "male", "anglo_saxon")).toContain("Ealdorman");
+    expect(texts(EARLY_WEST, "male", "anglo_saxon")).not.toContain("Jarl");
+    expect(texts("eastern_europe_600_1100", "male", "rus")).not.toContain("Jarl");
   });
 
   it("keeps the English parish words in England", () => {
     for (const word of ["Parson", "Goodman", "Squire", "Sheriff"]) {
-      expect(texts("early_modern", "male", "GB")).toContain(word);
-      expect(texts("early_modern", "male", "ES")).not.toContain(word);
+      expect(texts(EARLY_MODERN_WEST, "male", "GB")).toContain(word);
+      expect(texts(EARLY_MODERN_WEST, "male", "ES")).not.toContain(word);
     }
-    expect(texts("early_modern", "female", "FR")).not.toContain("Goody");
+    expect(texts(EARLY_MODERN_WEST, "female", "FR")).not.toContain("Goody");
   });
 
   it("gives a name with no culture only the open titles", () => {
-    const bound = realisticTitlesByEra.early_medieval
+    const bound = titleListFor(EARLY_WEST)
       .filter((title) => title.cultures)
       .map((title) => title.text);
+    expect(bound.length).toBeGreaterThan(0);
     for (const word of bound) {
-      expect(texts("early_medieval", "male")).not.toContain(word);
+      expect(texts(EARLY_WEST, "male")).not.toContain(word);
     }
   });
 
-  it("still leaves every culture of every era a real choice", () => {
-    for (const era of Object.keys(realisticTitlesByEra) as NameEra[]) {
-      for (const culture of culturesOfEra(era)) {
+  it("still leaves every culture of every period a real choice", () => {
+    for (const period of periods) {
+      for (const culture of culturesOf(period)) {
         for (const gender of ["male", "female"] as const) {
           expect(
-            titlesFor(era, gender, culture).length,
-            `${era}/${culture}/${gender}`
+            titlesFor(period, gender, culture).length,
+            `${period}/${culture}/${gender}`
           ).toBeGreaterThanOrEqual(6);
         }
       }
     }
   });
 
-  it("names only cultures that exist in that era", () => {
+  it("names only cultures that exist in that period", () => {
     // A typo in a culture list would silently hide the title from everybody.
-    for (const era of Object.keys(realisticTitlesByEra) as NameEra[]) {
-      const existing = culturesOfEra(era);
-      for (const title of realisticTitlesByEra[era]) {
+    // A title list shared by several periods only has to match somewhere, so
+    // the check is against every period that actually draws from it.
+    for (const period of periods) {
+      const sharedWith = periods.filter(
+        (other) => titleListFor(other) === titleListFor(period)
+      );
+      for (const title of titleListFor(period)) {
         for (const culture of title.cultures ?? []) {
-          expect(existing.has(culture), `${era}: ${title.text} → ${culture}`).toBe(true);
+          const anywhere = sharedWith.some((other) =>
+            culturesOf(other).has(culture)
+          );
+          expect(anywhere, `${period}: ${title.text} → ${culture}`).toBe(true);
         }
       }
     }

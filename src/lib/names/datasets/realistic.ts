@@ -20,6 +20,12 @@ import {
 } from "./cc0AsianNames";
 import { isNordic, swedishMale2010s, swedishFemale2010s } from "./nordic";
 import { nordicHistoricalNames } from "./nordicHistorical";
+import {
+  chineseMaleByPeriod,
+  chineseFemaleHistorical,
+  chineseFemale20thCentury,
+  chineseNeutral20thCentury,
+} from "./chineseHistoricalNames";
 
 type ImportedEntry = { country: string; name: string };
 type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
@@ -81,6 +87,11 @@ const EARLY_MODERN = "early_modern" as const;
 const LATE = "late_medieval" as const;
 const MODERN = "modern" as const;
 
+// Regions whose own languages put the family name first, so a European
+// reader needs to be told which half is which. See markFamilyName in
+// types.ts for why the order is not simply swapped.
+const MARK_FAMILY_NAME = true;
+
 export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> = {
   western_europe_600_1100: { region: "western_europe", century: "600_1100", era: EARLY },
   eastern_europe_600_1100: { region: "eastern_europe", century: "600_1100", era: EARLY },
@@ -106,8 +117,54 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   latin_america_21st_century: { region: "latin_america", century: "21st_century", era: MODERN },
   central_asia_21st_century: { region: "central_asia", century: "21st_century", era: MODERN },
   india_21st_century: { region: "india", century: "21st_century", era: MODERN },
-  japan_21st_century: { region: "japan", century: "21st_century", era: MODERN },
-  china_21st_century: { region: "china", century: "21st_century", era: MODERN },
+  japan_21st_century: {
+    region: "japan",
+    century: "21st_century",
+    era: MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  china_21st_century: {
+    region: "china",
+    century: "21st_century",
+    era: MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  // China through the dynasties. The era only picks which default title list
+  // a period would fall back to, and these five never do — each carries its
+  // own list in realisticTitlesByPeriod, because the era lists hold Sir,
+  // Friar and Goodwife. None of them appears in realisticBynames either:
+  // Chinese surnames were hereditary for two millennia before European ones,
+  // so there is no period here where a byname stands in for a surname.
+  china_600_1100: {
+    region: "china",
+    century: "600_1100",
+    era: EARLY,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  china_1100_1300: {
+    region: "china",
+    century: "1100_1300",
+    era: HIGH,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  china_1300_1550: {
+    region: "china",
+    century: "1300_1550",
+    era: LATE,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  china_1550_1800: {
+    region: "china",
+    century: "1550_1800",
+    era: EARLY_MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  china_20th_century: {
+    region: "china",
+    century: "20th_century",
+    era: MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
 };
 
 export const realisticDataset: RealisticDataset = {
@@ -800,5 +857,45 @@ export const realisticDataset: RealisticDataset = {
       ...tag("CN", chineseFemale),
     ],
     neutral: untagged(["Yang", "Wei", "Jun", "Min"]),
+  },
+  // The dynastic cells, counted off Wikidata rather than hand-picked — see
+  // chineseHistoricalNames.ts for the method and for why the women share one
+  // pool across all four while the men get one each. Surnames come from
+  // realisticPeriodSurnames, which holds the dynastic pool rather than the
+  // modern statistics the region-wide pool is built from.
+  //
+  // Neutral stays empty on the four pre-modern cells, as it does on every
+  // other pre-modern period — the PRD rule. Worth knowing before that rule
+  // is ever revisited: for China it is the one place the data could support a
+  // real neutral pool, since 35 of these names are recorded for both men and
+  // women. Chinese given names are not grammatically gendered the way
+  // European ones are. Left out rather than argued here.
+  china_600_1100: {
+    male: tag("china", chineseMaleByPeriod["600_1100"]),
+    female: tag("china", chineseFemaleHistorical),
+    neutral: [],
+  },
+  china_1100_1300: {
+    male: tag("china", chineseMaleByPeriod["1100_1300"]),
+    female: tag("china", chineseFemaleHistorical),
+    neutral: [],
+  },
+  china_1300_1550: {
+    male: tag("china", chineseMaleByPeriod["1300_1550"]),
+    female: tag("china", chineseFemaleHistorical),
+    neutral: [],
+  },
+  china_1550_1800: {
+    male: tag("china", chineseMaleByPeriod["1550_1800"]),
+    female: tag("china", chineseFemaleHistorical),
+    neutral: [],
+  },
+  // The 20th century is the one Chinese cell that pairs with the region-wide
+  // surname pool instead of the dynastic one, so its names carry CN — the
+  // same country code the modern import uses.
+  china_20th_century: {
+    male: tag("CN", chineseMaleByPeriod["20th_century"]),
+    female: tag("CN", chineseFemale20thCentury),
+    neutral: untagged(chineseNeutral20thCentury),
   },
 };

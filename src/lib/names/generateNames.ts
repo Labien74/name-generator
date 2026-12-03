@@ -12,10 +12,10 @@ import { realisticBynames } from "./datasets/realisticBynames";
 import { buildSurnameGenderIndex } from "./datasets/surnameGender";
 import {
   realisticTitlesByEra,
+  realisticTitlesByPeriod,
   realisticEpithets,
 } from "./datasets/realisticTitlesAndEpithets";
 import type {
-  NameEra,
   BynameRule,
   Gender,
   RealisticCentury,
@@ -275,6 +275,18 @@ function surnamesFittingGender(pool: string[], gender: Gender): string[] {
 }
 
 /**
+ * The list a period draws titles from: its own where it has one, its era's
+ * otherwise. See realisticTitlesByPeriod for why the override is keyed by
+ * period rather than by region and era.
+ */
+export function titleListFor(period: RealisticPeriod): Title[] {
+  return (
+    realisticTitlesByPeriod[period] ??
+    realisticTitlesByEra[realisticPeriodMeta[period].era]
+  );
+}
+
+/**
  * The titles a bearer can actually carry: the gender has to fit, and so does
  * the culture. Untagged titles fit anybody; a title bound to cultures goes
  * only to names of those cultures, which is what keeps Jarl off an
@@ -282,11 +294,11 @@ function surnamesFittingGender(pool: string[], gender: Gender): string[] {
  * open titles.
  */
 export function titlesFor(
-  era: NameEra,
+  period: RealisticPeriod,
   gender: Gender,
   culture?: string
 ): Title[] {
-  return realisticTitlesByEra[era].filter(
+  return titleListFor(period).filter(
     (title) =>
       (title.gender === undefined || title.gender === gender) &&
       (title.cultures === undefined ||
@@ -294,11 +306,16 @@ export function titlesFor(
   );
 }
 
-// Falls back to the unfiltered list rather than throwing if an era ever ends
-// up with nothing for a bearer; a test keeps that from happening silently.
-function pickTitle(era: NameEra, gender: Gender, culture?: string): string {
-  const fitting = titlesFor(era, gender, culture);
-  return pickRandom(fitting.length > 0 ? fitting : realisticTitlesByEra[era]).text;
+// Falls back to the unfiltered list rather than throwing if a period ever
+// ends up with nothing for a bearer; a test keeps that from happening
+// silently.
+function pickTitle(
+  period: RealisticPeriod,
+  gender: Gender,
+  culture?: string
+): string {
+  const fitting = titlesFor(period, gender, culture);
+  return pickRandom(fitting.length > 0 ? fitting : titleListFor(period)).text;
 }
 
 function buildRealisticName(
@@ -324,12 +341,19 @@ function buildRealisticName(
     pickRandom(
       surnamesFittingGender(surnamePoolFor(period, firstName.culture), gender)
     );
-  const baseName = `${firstName.name} ${secondElement}`;
+  // Chinese and Japanese periods mark which half is the family name by
+  // upper-casing it; see markFamilyName in types.ts. Guarded on byname so a
+  // byname can never be shouted as though it were a surname.
+  const marked =
+    realisticPeriodMeta[period].markFamilyName === true && byname === undefined;
+  const baseName = `${firstName.name} ${
+    marked ? secondElement.toUpperCase() : secondElement
+  }`;
 
   return withTitleAndNickname(
     baseName,
     includeTitle
-      ? pickTitle(realisticPeriodMeta[period].era, gender, firstName.culture)
+      ? pickTitle(period, gender, firstName.culture)
       : undefined,
     includeNickname && !byname?.isDescriptive
       ? pickRandom(realisticEpithets)
