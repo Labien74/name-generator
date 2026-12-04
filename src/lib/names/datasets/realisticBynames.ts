@@ -1,4 +1,4 @@
-import type { RealisticBynames } from "../types";
+import type { BynameRule, RealisticBynames } from "../types";
 import { nordicHistoricalBynames } from "./nordicHistorical";
 
 /**
@@ -20,7 +20,36 @@ import { nordicHistoricalBynames } from "./nordicHistorical";
  * "Niall" -> "mac Neill"); here the name is used as it stands. See
  * data-import/README.md.
  */
+/**
+ * Central Asia before Russian rule: a nasab ("ibn Ahmad", "bint Ahmad") or a
+ * nisba ("al-Bukhari", "Samarqandi"), drawn in the ratio the labels show. In
+ * 600-1100 they write 68 nasabs against 119 nisbas; after that the nasab
+ * drops out of the short form a man is known by — 10 against 74, 11 against
+ * 50, 3 against 20. Repeating the nisba rule is how the ratio is set.
+ *
+ * The nasab gets no morphology and needs none: the father's name follows the
+ * particle as it stands.
+ */
+function nasabAndNisba(nisbasPerNasab: number): BynameRule[] {
+  return [
+    { kind: "patronymic", male: { prefix: "ibn" }, female: { prefix: "bint" } },
+    ...Array.from({ length: nisbasPerNasab }, (): BynameRule => ({ kind: "surname" })),
+  ];
+}
+
 export const realisticBynames: RealisticBynames = {
+  // Central Asia. The nisba pools are in realisticPeriodSurnames.ts.
+  central_asia_600_1100: { central_asia: nasabAndNisba(2) },
+  central_asia_1100_1300: { central_asia: nasabAndNisba(7) },
+  central_asia_1300_1550: { central_asia: nasabAndNisba(5) },
+  central_asia_1550_1800: {
+    central_asia: nasabAndNisba(7),
+    // The Kazakh and Kyrgyz patronymic, one word with the father's name:
+    // Bogenbai Mayanbaiuly, Aiganym Sargaldakkyzy. It is the only rule here
+    // because it is the only second element the steppe labels carry.
+    steppe: [{ kind: "patronymic", male: { suffix: "uly" }, female: { suffix: "kyzy" } }],
+  },
+
   // Northern Europe 1100-1800: patronymic, with family names mixed in. See
   // nordicHistorical.ts.
   ...nordicHistoricalBynames,

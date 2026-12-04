@@ -45,6 +45,12 @@ const RULES: Record<string, GenderRule> = {
   RU: { female: /(ova|eva|ina|yna|skaya|tskaya|aya)$/i, male: /(ov|ev|in|yn|sky|skiy|tsky|oy)$/i },
   UA: { female: /(ova|eva|iva|ska|tska)$/i, male: /(ov|ev|iv|sky|skyi|tsky)$/i },
   BG: { female: /(ova|eva|ska)$/i, male: /(ov|ev|ski)$/i },
+  // Soviet Central Asia, under the reserved ISO code of the Soviet Union. The
+  // -ov, -ev and -in surnames came with Russian registration in the 1920s and
+  // decline as the Russian ones do — Karimov and Karimova, Musin and Musina —
+  // while Mirzo and Ali keep one form for everyone. Turkmen Latin writes the
+  // same endings with a w: Atayew and Atayewa.
+  SU: { female: /(ova|eva|owa|ewa|ina)$/i, male: /(ov|ev|ow|ew|in)$/i },
 
   // West Slavic: Czech and Slovak add -ová, Polish swaps -ski for -ska.
   CZ: { female: /(ová|á)$/i, invariant: /í$/i, maleIsDefault: true },
@@ -100,6 +106,7 @@ const FEMININE: Record<string, Array<[RegExp, string]>> = {
     [/ov$/i, "ova"], [/ev$/i, "eva"], [/iv$/i, "iva"],
   ],
   BG: [[/ski$/i, "ska"], [/ov$/i, "ova"], [/ev$/i, "eva"]],
+  SU: [[/ov$/i, "ova"], [/ev$/i, "eva"], [/ow$/i, "owa"], [/ew$/i, "ewa"], [/in$/i, "ina"]],
   PL: [[/dzki$/i, "dzka"], [/cki$/i, "cka"], [/ski$/i, "ska"]],
   // Czech and Slovak: -ý becomes -á, a final vowel is replaced (Kučera gives
   // Kučerová, Gallo gives Gallová), anything else takes -ová (Novák gives

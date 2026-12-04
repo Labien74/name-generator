@@ -39,6 +39,17 @@ import {
   indianFemale20thCentury,
   indianNeutral20thCentury,
 } from "./indianHistoricalNames";
+import {
+  centralAsianMaleByPeriod,
+  centralAsianSteppeMale,
+  centralAsianFemaleClassical,
+  centralAsianFemaleTurcoMongol,
+  centralAsianFemaleLate,
+  centralAsianFemaleSteppe,
+  centralAsianMale20thCentury,
+  centralAsianFemale20thCentury,
+  centralAsianNeutral20thCentury,
+} from "./centralAsianHistoricalNames";
 
 type ImportedEntry = { country: string; name: string };
 type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
@@ -129,6 +140,21 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   usa_21st_century: { region: "usa", century: "21st_century", era: MODERN },
   latin_america_21st_century: { region: "latin_america", century: "21st_century", era: MODERN },
   central_asia_21st_century: { region: "central_asia", century: "21st_century", era: MODERN },
+  // Central Asia through its own bands: the Arab conquest, the Samanids and
+  // the Ghaznavids; the Karakhanids, the Khwarazmshahs and the Mongol
+  // conquest; the Chagatai khans and the Timurids; the khanates of Bukhara,
+  // Khiva and Kokand beside the Kazakh hordes; and the Soviet century. Each
+  // carries its own title list, because the European era lists would make a
+  // Samanid amir an Ealdorman.
+  //
+  // None sets markFamilyName: the given name comes first in every label, and
+  // the second element of a pre-modern name is a nasab or a nisba, which the
+  // capitals would misreport as a family name.
+  central_asia_600_1100: { region: "central_asia", century: "600_1100", era: EARLY },
+  central_asia_1100_1300: { region: "central_asia", century: "1100_1300", era: HIGH },
+  central_asia_1300_1550: { region: "central_asia", century: "1300_1550", era: LATE },
+  central_asia_1550_1800: { region: "central_asia", century: "1550_1800", era: EARLY_MODERN },
+  central_asia_20th_century: { region: "central_asia", century: "20th_century", era: MODERN },
   india_21st_century: { region: "india", century: "21st_century", era: MODERN },
   // India through its own bands: the Pallava, Chola and Rashtrakuta centuries,
   // the Delhi sultanate, the sultanates and Vijayanagara, then the Mughal and
@@ -897,6 +923,59 @@ export const realisticDataset: RealisticDataset = {
     male: importedNames("central_asia", "M"),
     female: importedNames("central_asia", "F"),
     neutral: untagged(["Ayan", "Nurlan", "Dinara", "Aidos"]),
+  },
+  // Central Asia before the present day, counted off Wikidata — see
+  // centralAsianHistoricalNames.ts for the method and for why the women share
+  // one pool in strands. The second element is a byname: a nasab or a nisba,
+  // see realisticBynames.ts.
+  //
+  // Neutral stays empty on the four pre-modern cells, as on every other
+  // pre-modern period — the PRD rule.
+  central_asia_600_1100: {
+    male: tag("central_asia", centralAsianMaleByPeriod["600_1100"]),
+    female: tag("central_asia", centralAsianFemaleClassical),
+    neutral: [],
+  },
+  // The Turco-Mongol strand starts at 1300, not with the Mongol conquest of
+  // 1220: most of it is Timurid (Gawhar Shad, Gulbadan, Khanzada), and in a
+  // cell that ends in 1300 it would be a century or three early.
+  central_asia_1100_1300: {
+    male: tag("central_asia", centralAsianMaleByPeriod["1100_1300"]),
+    female: tag("central_asia", centralAsianFemaleClassical),
+    neutral: [],
+  },
+  central_asia_1300_1550: {
+    male: tag("central_asia", centralAsianMaleByPeriod["1300_1550"]),
+    female: tag("central_asia", [...centralAsianFemaleClassical, ...centralAsianFemaleTurcoMongol]),
+    neutral: [],
+  },
+  // Two naming systems in one cell. The khanates of the south keep the nasab
+  // and the nisba; the Kazakh and Kyrgyz steppe names its sons -uly and its
+  // daughters -kyzy, so its names are tagged apart and get a rule of their
+  // own. Steppe women draw on the classical strand too: five steppe names are
+  // not a pool, and Kazakh women carried Fatima and Aisha as well.
+  central_asia_1550_1800: {
+    male: [
+      ...tag("central_asia", centralAsianMaleByPeriod["1550_1800"]),
+      ...tag("steppe", centralAsianSteppeMale),
+    ],
+    female: [
+      ...tag("central_asia", [
+        ...centralAsianFemaleClassical,
+        ...centralAsianFemaleTurcoMongol,
+        ...centralAsianFemaleLate,
+      ]),
+      ...tag("steppe", [...centralAsianFemaleSteppe, ...centralAsianFemaleClassical]),
+    ],
+    neutral: [],
+  },
+  // Soviet Central Asia, people born 1900-1970. Tagged "SU" — the reserved
+  // ISO code of the Soviet Union — because that is the key the surname pool
+  // and its gender rule live under; see surnameGender.ts.
+  central_asia_20th_century: {
+    male: tag("SU", centralAsianMale20thCentury),
+    female: tag("SU", centralAsianFemale20thCentury),
+    neutral: untagged(centralAsianNeutral20thCentury),
   },
   // The CC0 import gave India 70 names and China 40 across both genders, the
   // two thinnest regions in the set — see cc0AsianNames.ts for the sources
