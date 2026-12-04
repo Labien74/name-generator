@@ -7,6 +7,10 @@ import {
   indianClansByPeriod,
   indianSurnames20thCentury,
 } from "./indianHistoricalNames";
+import {
+  centralAsianNisbasByPeriod,
+  centralAsianSurnames20thCentury,
+} from "./centralAsianHistoricalNames";
 
 // Surnames tied to one specific period, overriding the region-wide pool in
 // realisticSurnames.ts, and grouped by the same culture slugs the given names
@@ -230,6 +234,20 @@ export const realisticPeriodSurnames: Partial<
   india_1300_1550: { india: indianClansByPeriod["1300_1550"] },
   india_1550_1800: { india: indianClansByPeriod["1550_1800"] },
   india_20th_century: { IN: indianSurnames20thCentury },
+
+  // Central Asia: nisbas, a pool per band — neighbours share 46%, 40% and
+  // 48%. They are not surnames; realisticBynames.ts draws them through the
+  // "surname" rule beside the nasab, in the ratio the labels show. The steppe
+  // names of 1550-1800 have no nisba pool: they take a patronymic only.
+  central_asia_600_1100: { central_asia: centralAsianNisbasByPeriod["600_1100"] },
+  central_asia_1100_1300: { central_asia: centralAsianNisbasByPeriod["1100_1300"] },
+  central_asia_1300_1550: { central_asia: centralAsianNisbasByPeriod["1300_1550"] },
+  central_asia_1550_1800: { central_asia: centralAsianNisbasByPeriod["1550_1800"] },
+  // Soviet surnames, counted off people born 1900-1970. Like India's, this
+  // modern cell keeps a pool of its own: the region-wide one holds the
+  // present day (and 3 countries of 5). The copy matters — the feminine forms
+  // are pushed into it below, and the dataset module keeps the masculine list.
+  central_asia_20th_century: { SU: [...centralAsianSurnames20thCentury] },
 };
 
 /**
@@ -245,6 +263,9 @@ export const realisticPeriodSurnames: Partial<
 const GENDERED_SLUGS: Record<string, string> = {
   poland: "PL",
   bohemia: "CZ",
+  // Not a slug but a code: the 20th-century Central Asian cell keys its pool
+  // by the culture its names carry, and that is "SU".
+  SU: "SU",
 };
 
 // The feminine forms are derived rather than listed, the same way the modern

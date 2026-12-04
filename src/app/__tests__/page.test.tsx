@@ -185,24 +185,25 @@ describe("Home (name generator screen)", () => {
 
     // Nothing selected yet — every option is available.
     expect(option("Century", "1300–1550").disabled).toBe(false);
-    expect(option("Region", "Central Asia").disabled).toBe(false);
+    expect(option("Region", "USA").disabled).toBe(false);
 
-    // Central Asia is the one region that exists in the 21st century only;
-    // India used to be the example here and now has all six cells.
-    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "central_asia" } });
+    // The USA has a 20th and a 21st century and nothing before them. Central
+    // Asia used to be the example here, the last region with one cell of six,
+    // and now has all six.
+    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "usa" } });
     expect(option("Century", "1300–1550").disabled).toBe(true);
-    expect(option("Century", "20th century").disabled).toBe(true);
+    expect(option("Century", "20th century").disabled).toBe(false);
     expect(option("Century", "21st century").disabled).toBe(false);
     expect(option("Century", "Any").disabled).toBe(false);
 
-    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "india" } });
+    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "central_asia" } });
     expect(option("Century", "1300–1550").disabled).toBe(false);
     expect(option("Century", "20th century").disabled).toBe(false);
 
     fireEvent.change(screen.getByLabelText("Region"), { target: { value: "" } });
     fireEvent.change(screen.getByLabelText("Century"), { target: { value: "1300_1550" } });
     expect(option("Region", "India").disabled).toBe(false);
-    expect(option("Region", "Central Asia").disabled).toBe(true);
+    expect(option("Region", "Central Asia").disabled).toBe(false);
     expect(option("Region", "USA").disabled).toBe(true);
     expect(option("Region", "Western Europe").disabled).toBe(false);
     expect(option("Region", "Any").disabled).toBe(false);

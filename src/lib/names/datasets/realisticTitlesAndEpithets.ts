@@ -377,6 +377,82 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     m("Sahib"), m("Chairman"), f("Memsahib"), f("Chairwoman"),
     f("Madam"),
   ],
+
+  // Central Asia, six cells. The mechanism is the Chinese and Indian one: the
+  // era lists are a European clock, and "Sir Ismail al-Bukhari" is what they
+  // produce unasked.
+  //
+  // The words that carry more than their translation stay in the language:
+  // Dihqan, Tegin, Atabeg, Mirza, Beg, Qushbegi, Atalyq, Batyr. Gender follows
+  // the word, as everywhere in this file — Khan and Khanum, Beg and Begum,
+  // Amir and Amira are pairs in the language itself; Vizier, Qadi, Batyr and
+  // Biy are not. Imam is left out on purpose: Imam Quli is a given name here,
+  // and a title list must not make a given name look like a title.
+  central_asia_600_1100: [
+    // The Arab conquest, the Samanid and Ghaznavid courts, the Sogdian
+    // princes and the Turkic khaganate. Dihqan is the landed gentry the
+    // Samanids governed through; Ikhshid and Afshin are the Sogdian and
+    // Ushrusanan rulers' own titles; Tarkhan a Turkic rank of the free.
+    any("Dihqan"), any("Vizier"), any("Qadi"), any("Faqih"), any("Hajib"),
+    any("Ikhshid"), any("Afshin"), any("Tarkhan"), any("Scholar"),
+    any("Poet"), any("Astronomer"), any("Scribe"), any("Envoy"),
+    any("Merchant"), any("Commander"),
+    m("Amir"), m("Shaykh"), m("Tegin"), m("Khagan"),
+    f("Khatun"), f("Bibi"),
+  ],
+  central_asia_1100_1300: [
+    // Karakhanids, Khwarazmshahs and the first Mongol century. Atabeg is the
+    // guardian-regent of a Turkic prince; Darughachi and Bitikchi are the
+    // Mongol governor and scribe who ran the conquered towns.
+    any("Vizier"), any("Qadi"), any("Mufti"), any("Hajib"), any("Sadr"),
+    any("Darughachi"), any("Bitikchi"), any("Noyan"), any("Scholar"),
+    any("Poet"), any("Astronomer"), any("Merchant"), any("Envoy"),
+    any("Commander"),
+    m("Sultan"), m("Khan"), m("Amir"), m("Atabeg"), m("Shaykh"),
+    f("Khatun"), f("Bibi"),
+  ],
+  central_asia_1300_1550: [
+    // The Chagatai khans and the Timurids. Mirza is the Timurid prince, Beg
+    // the commander; Khanum, Begum and Agha are the women of the same court —
+    // Saray Mulk Khanum, Tuman Agha. Bakhshi is the court scribe.
+    any("Vizier"), any("Sadr"), any("Qadi"), any("Mufti"), any("Darugha"),
+    any("Bakhshi"), any("Scholar"), any("Poet"), any("Calligrapher"),
+    any("Astronomer"), any("Merchant"), any("Commander"),
+    m("Khan"), m("Sultan"), m("Mirza"), m("Beg"), m("Amir"), m("Shaykh"),
+    m("Khwaja"),
+    f("Khanum"), f("Begum"), f("Agha"), f("Bibi"),
+  ],
+  central_asia_1550_1800: [
+    // Two worlds in one cell, and the titles are bound to them the way Jarl
+    // is bound to the Norse. The khanates of Bukhara, Khiva and Kokand run on
+    // a Qushbegi (chief minister), an Atalyq (regent) and a Divanbegi; the
+    // Kazakh and Kyrgyz steppe on the Batyr, the Zhyrau (the bard-counsellor)
+    // and the Manap. Khan, Sultan, Biy, the Qadi and the Khoja are both
+    // worlds' words. Otin is the woman who taught girls to read — Jahon Otin.
+    m("Khan"), f("Khanum"), m("Sultan"), any("Biy"), any("Qadi"),
+    any("Mufti"), any("Akhund"), any("Merchant"), any("Scholar"),
+    any("Poet"), any("Commander"), m("Khoja"), m("Mullah"), f("Bibi"),
+    only(m("Mirza"), "central_asia"), only(m("Beg"), "central_asia"),
+    only(f("Begum"), "central_asia"), only(any("Qushbegi"), "central_asia"),
+    only(any("Atalyq"), "central_asia"), only(any("Divanbegi"), "central_asia"),
+    only(m("Ishan"), "central_asia"), only(f("Otin"), "central_asia"),
+    only(any("Calligrapher"), "central_asia"),
+    only(any("Batyr"), "steppe"), only(any("Zhyrau"), "steppe"),
+    only(any("Manap"), "steppe"), only(any("Tore"), "steppe"),
+  ],
+  central_asia_20th_century: [
+    // Soviet Central Asia. Akyn is the improvising poet the Soviet state made
+    // a public figure — Zhambyl. Aga and Apa are the everyday respect owed to
+    // an older man and an older woman, this row's Sensei; Aksakal, "white
+    // beard", is the village elder. Brigadier is the head of a kolkhoz
+    // brigade, the rank a party most likely has to deal with.
+    any("Comrade"), any("Academician"), any("Professor"), any("Dr."),
+    any("Director"), any("Engineer"), any("Agronomist"), any("Brigadier"),
+    any("Secretary"), any("Minister"), any("Inspector"), any("Officer"),
+    any("Captain"), any("Akyn"),
+    m("Aga"), m("Aksakal"), m("Chairman"),
+    f("Apa"), f("Chairwoman"),
+  ],
 };
 
 export const realisticEpithets: string[] = [

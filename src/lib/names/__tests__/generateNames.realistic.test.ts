@@ -96,6 +96,11 @@ const EXPECTED_PERIODS = [
   "usa_21st_century",
   "latin_america_21st_century",
   "central_asia_21st_century",
+  "central_asia_600_1100",
+  "central_asia_1100_1300",
+  "central_asia_1300_1550",
+  "central_asia_1550_1800",
+  "central_asia_20th_century",
   "india_21st_century",
   "india_600_1100",
   "india_1100_1300",
@@ -415,8 +420,9 @@ describe("generateNames (realistic)", () => {
     expect(hasRealisticPeriod("india", "1300_1550")).toBe(true);
     expect(hasRealisticPeriod("usa", "1300_1550")).toBe(false);
     expect(hasRealisticPeriod("india", "20th_century")).toBe(true);
-    // Central Asia is the last region that exists in the 21st century only.
-    expect(hasRealisticPeriod("central_asia", "1300_1550")).toBe(false);
+    // Central Asia was the last region that existed in the 21st century only.
+    expect(hasRealisticPeriod("central_asia", "1300_1550")).toBe(true);
+    expect(hasRealisticPeriod("central_asia", "20th_century")).toBe(true);
   });
 });
 
@@ -870,9 +876,11 @@ describe("neutral gender on pre-modern periods", () => {
 
   it("stays backwards compatible when no gender is passed", () => {
     expect(hasRealisticPeriod(undefined, "600_1100")).toBe(true);
-    expect(hasRealisticPeriod("central_asia", "600_1100")).toBe(false);
-    // India and Japan both have a 600-1100 cell now, and no neutral pool on
-    // either, as no pre-modern period has one.
+    expect(hasRealisticPeriod("usa", "600_1100")).toBe(false);
+    // India, Japan and Central Asia all have a 600-1100 cell now, and no
+    // neutral pool on any, as no pre-modern period has one.
+    expect(hasRealisticPeriod("central_asia", "600_1100")).toBe(true);
+    expect(hasRealisticPeriod("central_asia", "600_1100", "neutral")).toBe(false);
     expect(hasRealisticPeriod("india", "600_1100")).toBe(true);
     expect(hasRealisticPeriod("india", "600_1100", "neutral")).toBe(false);
     expect(hasRealisticPeriod("japan", "600_1100")).toBe(true);
@@ -960,16 +968,21 @@ describe("every pre-surname period", () => {
   }
 
   it("covers every period that builds bynames", () => {
-    expect(bynamePeriods).toHaveLength(9);
+    // Nine European periods and the four pre-modern Central Asian ones.
+    expect(bynamePeriods).toHaveLength(13);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {
     const { region, century } = realisticPeriodMeta[period];
 
     for (const gender of ["male", "female"] as const) {
-      const cultures = new Map(
-        realisticDataset[period][gender].map((entry) => [entry.name, entry.culture])
-      );
+      // A name can belong to more than one culture of a cell: Central Asian
+      // steppe women draw on the classical strand as well, so Fatima is both
+      // a Bukharan and a Kazakh name in 1550-1800. Each reading is checked.
+      const cultures = new Map<string, string[]>();
+      for (const entry of realisticDataset[period][gender]) {
+        cultures.set(entry.name, [...(cultures.get(entry.name) ?? []), entry.culture!]);
+      }
 
       const names = generateNames({
         setting: "realistic",
@@ -982,25 +995,31 @@ describe("every pre-surname period", () => {
       expect(names).toHaveLength(10);
 
       for (const name of names) {
-        const culture = cultures.get(firstNameOf(name));
-        expect(culture, `${name} in ${period}`).toBeDefined();
+        // Central Asian given names can run to several words (Abd al-Aziz,
+        // Pir Muhammad, Gawhar Shad), so the given name is the longest one in
+        // the pool the string starts with, not its first word.
+        const given = [...cultures.keys()]
+          .filter((candidate) => name.startsWith(`${candidate} `))
+          .sort((a, b) => b.length - a.length)[0];
+        const readings = given === undefined ? undefined : cultures.get(given);
+        expect(readings, `${name} in ${period}`).toBeDefined();
+        const second = name.slice(given!.length + 1);
 
         // A culture with no byname rule in a mixed period already carried a
         // hereditary surname, so its second element comes from the period
         // pool — and from any culture of it, since the engine pairs across the
         // region some of the time.
-        if (!realisticBynames[period]![culture!]) {
-          expect(
-            Object.values(realisticPeriodSurnames[period] ?? {}).flat(),
-            `${name} in ${period}`
-          ).toContain(surnameOf(name));
-          continue;
+        const possible = new Set<string>();
+        for (const culture of readings!) {
+          if (!realisticBynames[period]![culture]) {
+            for (const surname of Object.values(realisticPeriodSurnames[period] ?? {}).flat()) {
+              possible.add(surname);
+            }
+          } else {
+            for (const byname of possibleBynamesFor(period, culture, gender)) possible.add(byname);
+          }
         }
-
-        expect(
-          possibleBynamesFor(period, culture!, gender),
-          `${name} in ${period}`
-        ).toContain(surnameOf(name));
+        expect(possible, `${name} in ${period}`).toContain(second);
       }
     }
   });
