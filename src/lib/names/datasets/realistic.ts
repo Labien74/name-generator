@@ -68,6 +68,19 @@ type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
 
 const imported = importedForenames as Record<string, ImportedRegion>;
 
+/**
+ * Labels in the import that are not given names, dropped at load time.
+ *
+ * The import file itself is never edited — it is the CC0 source as published,
+ * and corrections belong in code where they can carry their reason, the same
+ * way the Nordic countries are regrouped rather than refiled. Both of these
+ * sit in a Tajik pool of six women's names, where one bad label in six shows.
+ */
+const NOT_A_GIVEN_NAME = new Set([
+  "Googoosh", // the stage name of an Iranian singer, Faegheh Atashin
+  "Anohito", // not a name at all
+]);
+
 // Imported names carry the country from the source dataset as their culture,
 // so the surname can usually be drawn from the same country rather than from
 // the whole region.
@@ -81,7 +94,9 @@ function importedNames(region: string, genderKey: "F" | "M"): CulturedName[] {
       : imported[region][genderKey].filter(
           (e) => region !== "western_europe" || !isNordic(e.country)
         );
-  return source.map((entry) => ({ name: entry.name, culture: entry.country }));
+  return source
+    .filter((entry) => !NOT_A_GIVEN_NAME.has(entry.name))
+    .map((entry) => ({ name: entry.name, culture: entry.country }));
 }
 
 // Tags a block of hand-written names with one culture.
