@@ -25,6 +25,22 @@ describe("Home (name generator screen)", () => {
     expect(options).toEqual(["fantasy", "realistic"]);
   });
 
+  it("picks the count from a list instead of a typed number", () => {
+    // A number input cannot be used on a phone. It has no spinner arrows
+    // there, and the value was clamped on every keystroke, so deleting the
+    // single digit snapped it straight back to 1: typing 7 went 5 -> 1 -> 17
+    // -> 10, and every attempt ended at a bound. Ten discrete values belong in
+    // a list, which is also what the other four controls on the screen are.
+    render(<Home />);
+
+    const countSelect = screen.getByLabelText("Count") as HTMLSelectElement;
+    expect(countSelect.tagName).toBe("SELECT");
+    expect(Array.from(countSelect.options).map((option) => option.value)).toEqual(
+      ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    );
+    expect(countSelect.value).toBe("5");
+  });
+
   it("generates exactly the requested count of names and switches the button to 'More'", () => {
     render(<Home />);
 
