@@ -169,17 +169,24 @@ describe("Home (name generator screen)", () => {
 
     // Nothing selected yet — every option is available.
     expect(option("Century", "1300–1550").disabled).toBe(false);
-    expect(option("Region", "India").disabled).toBe(false);
+    expect(option("Region", "Central Asia").disabled).toBe(false);
 
-    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "india" } });
+    // Central Asia is the one region that exists in the 21st century only;
+    // India used to be the example here and now has all six cells.
+    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "central_asia" } });
     expect(option("Century", "1300–1550").disabled).toBe(true);
     expect(option("Century", "20th century").disabled).toBe(true);
     expect(option("Century", "21st century").disabled).toBe(false);
     expect(option("Century", "Any").disabled).toBe(false);
 
+    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "india" } });
+    expect(option("Century", "1300–1550").disabled).toBe(false);
+    expect(option("Century", "20th century").disabled).toBe(false);
+
     fireEvent.change(screen.getByLabelText("Region"), { target: { value: "" } });
     fireEvent.change(screen.getByLabelText("Century"), { target: { value: "1300_1550" } });
-    expect(option("Region", "India").disabled).toBe(true);
+    expect(option("Region", "India").disabled).toBe(false);
+    expect(option("Region", "Central Asia").disabled).toBe(true);
     expect(option("Region", "USA").disabled).toBe(true);
     expect(option("Region", "Western Europe").disabled).toBe(false);
     expect(option("Region", "Any").disabled).toBe(false);

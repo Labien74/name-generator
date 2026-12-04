@@ -303,6 +303,80 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     any("Officer"), any("Captain"), any("Coach"), any("Secretary"),
     m("Chairman"), f("Chairwoman"),
   ],
+
+  // India, six cells. The mechanism is the Chinese one and the reason is the
+  // same: the era lists are a European clock, and "Sir Rajendra Chola" is
+  // exactly the output it produces unasked.
+  //
+  // The Indian words that carry more than their translation stay in the
+  // language: Raja and Rani, Guru and Acharya, Diwan, Zamindar, Subedar,
+  // Munshi, Begum, Nawab. The rest are the English words a table already
+  // knows.
+  //
+  // Gender follows the word, as everywhere in this file. Raja, Maharaja,
+  // Sultan and Nawab have feminine counterparts in the language itself — Rani,
+  // Maharani, Sultana, Begum — so each is restricted; Governor, Commander,
+  // Scholar and Poet are open, and Rudrama Devi ruling Warangal in her own
+  // name and Ahilyabai Holkar running Indore for thirty years are the reason a
+  // generator for a game master should not close them.
+  india_600_1100: [
+    // The Pallava, Chola, Rashtrakuta and Pala centuries: a court, a temple
+    // and a monastery. Acharya is the teacher who heads a school of thought,
+    // the word Shankara and Ramanuja are known by.
+    any("Guru"), any("Acharya"), any("Governor"), any("Minister"),
+    any("Envoy"), any("Commander"), any("Scribe"), any("Poet"),
+    any("Astronomer"), any("Merchant"), any("Steward"),
+    m("Raja"), m("Pandit"), m("Monk"), m("Abbot"), m("Priest"),
+    f("Rani"), f("Pandita"), f("Nun"), f("Abbess"), f("Priestess"),
+    f("Lady"),
+  ],
+  india_1100_1300: [
+    // The Delhi sultanate beside the southern kingdoms, which is why this list
+    // holds a Qazi and a Shaikh next to a Raja. Thakur is the landholding
+    // noble of the north, the rank a Rajput house actually carried.
+    any("Guru"), any("Acharya"), any("Qazi"), any("Minister"),
+    any("Envoy"), any("Commander"), any("Scribe"), any("Poet"),
+    any("Merchant"), any("Astrologer"),
+    m("Raja"), m("Thakur"), m("Sultan"), m("Shaikh"), m("Pandit"),
+    m("Monk"), m("Abbot"), m("Priest"),
+    f("Rani"), f("Sultana"), f("Pandita"), f("Nun"), f("Abbess"),
+    f("Lady"), f("Dowager"),
+  ],
+  india_1300_1550: [
+    // The sultanates and Vijayanagara. Diwan is the chief minister of a
+    // revenue administration, the office that ran a state whoever reigned.
+    any("Guru"), any("Acharya"), any("Diwan"), any("Qazi"),
+    any("Amir"), any("Commander"), any("Steward"), any("Merchant"),
+    any("Scribe"), any("Poet"), any("Scholar"),
+    m("Raja"), m("Sultan"), m("Thakur"), m("Pandit"), m("Monk"),
+    m("Abbot"),
+    f("Rani"), f("Sultana"), f("Begum"), f("Pandita"), f("Nun"),
+    f("Lady"), f("Dowager"),
+  ],
+  india_1550_1800: [
+    // Mughal and Maratha. Subedar is the provincial governor, Zamindar the
+    // revenue-holder, Munshi the secretary who wrote in Persian for both — the
+    // three offices a party is most likely to have to deal with.
+    any("Diwan"), any("Subedar"), any("Zamindar"), any("Munshi"),
+    any("Sardar"), any("Qazi"), any("Guru"), any("Swami"),
+    any("Scholar"), any("Commander"), any("Merchant"), any("Poet"),
+    any("Scribe"), any("Astrologer"),
+    m("Maharaja"), m("Raja"), m("Nawab"), m("Nizam"), m("Monk"),
+    f("Maharani"), f("Rani"), f("Begum"), f("Nun"), f("Lady"),
+    f("Dowager"),
+  ],
+  india_20th_century: [
+    // Pandit as an address rather than a rank — the one Nehru was known by —
+    // and Babu, the everyday respectful word for a clerk or a gentleman, which
+    // is this row's equivalent of Sensei. Subedar stays: the rank the Indian
+    // Army kept.
+    any("Pandit"), any("Babu"), any("Professor"), any("Dr."),
+    any("Advocate"), any("Director"), any("Engineer"), any("Inspector"),
+    any("Officer"), any("Captain"), any("Minister"), any("Secretary"),
+    any("Subedar"), any("Headmaster"),
+    m("Sahib"), m("Chairman"), f("Memsahib"), f("Chairwoman"),
+    f("Madam"),
+  ],
 };
 
 export const realisticEpithets: string[] = [

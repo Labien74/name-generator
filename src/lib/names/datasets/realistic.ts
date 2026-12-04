@@ -32,6 +32,13 @@ import {
   japaneseFemale20thCentury,
   japaneseNeutral20thCentury,
 } from "./japaneseHistoricalNames";
+import {
+  indianMaleByPeriod,
+  indianFemaleClassical,
+  indianFemaleIndoPersian,
+  indianFemale20thCentury,
+  indianNeutral20thCentury,
+} from "./indianHistoricalNames";
 
 type ImportedEntry = { country: string; name: string };
 type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
@@ -123,6 +130,23 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   latin_america_21st_century: { region: "latin_america", century: "21st_century", era: MODERN },
   central_asia_21st_century: { region: "central_asia", century: "21st_century", era: MODERN },
   india_21st_century: { region: "india", century: "21st_century", era: MODERN },
+  // India through its own bands: the Pallava, Chola and Rashtrakuta centuries,
+  // the Delhi sultanate, the sultanates and Vijayanagara, then the Mughal and
+  // Maratha span, and the century before the present one. Each carries its own
+  // title list, because the European era lists would hand a Chola officer
+  // Ealdorman and a Mughal noble Goodwife.
+  //
+  // None of them sets markFamilyName, and that is the difference from the
+  // Chinese and Japanese rows: an Indian label puts the personal name first,
+  // so there is nothing to disambiguate. None of them appears in
+  // realisticBynames either — the second element is drawn from a pool of clan
+  // and community words, which is what realisticPeriodSurnames does, not what
+  // a byname rule does.
+  india_600_1100: { region: "india", century: "600_1100", era: EARLY },
+  india_1100_1300: { region: "india", century: "1100_1300", era: HIGH },
+  india_1300_1550: { region: "india", century: "1300_1550", era: LATE },
+  india_1550_1800: { region: "india", century: "1550_1800", era: EARLY_MODERN },
+  india_20th_century: { region: "india", century: "20th_century", era: MODERN },
   japan_21st_century: {
     region: "japan",
     century: "21st_century",
@@ -881,6 +905,45 @@ export const realisticDataset: RealisticDataset = {
     male: [...importedNames("india", "M"), ...tag("IN", indianMale)],
     female: [...importedNames("india", "F"), ...tag("IN", indianFemale)],
     neutral: untagged(["Kiran", "Amrit", "Simran", "Jyot"]),
+  },
+  // India before the present day, counted off Wikidata — see
+  // indianHistoricalNames.ts for the method, for why the men get a pool per
+  // band while the women share one, and for why that shared pool comes in two
+  // strands. The second element comes from realisticPeriodSurnames: clan and
+  // community words, a pool per band.
+  //
+  // Neutral stays empty on the four pre-modern cells, as on every other
+  // pre-modern period — the PRD rule.
+  india_600_1100: {
+    // The one band with no Indo-Persian strand: Islam reaches northern India
+    // with Ghazni at the end of it, and the count finds 2 Indo-Persian records
+    // here against 181 in 1550-1800.
+    male: tag("india", indianMaleByPeriod["600_1100"]),
+    female: tag("india", indianFemaleClassical),
+    neutral: [],
+  },
+  india_1100_1300: {
+    male: tag("india", indianMaleByPeriod["1100_1300"]),
+    female: tag("india", [...indianFemaleClassical, ...indianFemaleIndoPersian]),
+    neutral: [],
+  },
+  india_1300_1550: {
+    male: tag("india", indianMaleByPeriod["1300_1550"]),
+    female: tag("india", [...indianFemaleClassical, ...indianFemaleIndoPersian]),
+    neutral: [],
+  },
+  india_1550_1800: {
+    male: tag("india", indianMaleByPeriod["1550_1800"]),
+    female: tag("india", [...indianFemaleClassical, ...indianFemaleIndoPersian]),
+    neutral: [],
+  },
+  // Unlike the Chinese and Japanese 20th-century cells, this one keeps a
+  // surname pool of its own rather than falling back to the modern regional
+  // one — see indianSurnames20thCentury.
+  india_20th_century: {
+    male: tag("IN", indianMaleByPeriod["20th_century"]),
+    female: tag("IN", indianFemale20thCentury),
+    neutral: untagged(indianNeutral20thCentury),
   },
   // Same thinness as the USA cell, filled the same way — see
   // datasets/japaneseNames.ts for the source and licence.

@@ -3,6 +3,10 @@ import { feminineForm } from "./surnameGender";
 import { nordicHistoricalSurnames } from "./nordicHistorical";
 import { chineseHistoricalSurnames } from "./chineseHistoricalNames";
 import { japaneseHistoricalSurnames } from "./japaneseHistoricalNames";
+import {
+  indianClansByPeriod,
+  indianSurnames20thCentury,
+} from "./indianHistoricalNames";
 
 // Surnames tied to one specific period, overriding the region-wide pool in
 // realisticSurnames.ts, and grouped by the same culture slugs the given names
@@ -208,6 +212,24 @@ export const realisticPeriodSurnames: Partial<
   japan_1100_1300: { japan: japaneseHistoricalSurnames["1100_1300"] },
   japan_1300_1550: { japan: japaneseHistoricalSurnames["1300_1550"] },
   japan_1550_1800: { japan: japaneseHistoricalSurnames["1550_1800"] },
+
+  // India: a pool per band, as Japan has, and for the same measured reason —
+  // neighbours share 12%, 48% and 40%. What the pools hold is not quite a
+  // surname, though: below the courts most people had none, and the second
+  // element of a name was a clan, a community marker or a Persian nisba. See
+  // indianClansByPeriod.
+  //
+  // The 20th-century cell is the one place in this file where a modern cell
+  // keeps a period pool. The Chinese and Japanese ones hand their century over
+  // to the region-wide modern statistics; India has no such statistics in the
+  // import — 34 surnames in all — so the counted pool of people born in the
+  // century is the better one, and it is keyed by country code because that is
+  // what the modern cells use.
+  india_600_1100: { india: indianClansByPeriod["600_1100"] },
+  india_1100_1300: { india: indianClansByPeriod["1100_1300"] },
+  india_1300_1550: { india: indianClansByPeriod["1300_1550"] },
+  india_1550_1800: { india: indianClansByPeriod["1550_1800"] },
+  india_20th_century: { IN: indianSurnames20thCentury },
 };
 
 /**
