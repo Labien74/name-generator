@@ -184,7 +184,7 @@ describe("Home (name generator screen)", () => {
   it("shows title/nickname checkboxes for both remaining settings", () => {
     render(<Home />);
 
-    // Fantasy is the default setting.
+    // The page opens on realistic.
     expect(screen.getByText("Include title")).toBeInTheDocument();
     expect(screen.getByText("Include nickname")).toBeInTheDocument();
 
@@ -196,6 +196,15 @@ describe("Home (name generator screen)", () => {
   it("includes a title and nickname in generated names when both checkboxes are checked", () => {
     render(<Home />);
 
+    // Fantasy, explicitly. This test reads the epithet off the string, and
+    // only fantasy puts one on every name: a realistic period whose byname is
+    // already descriptive skips the nickname rather than stacking "the Red
+    // the Wise" (see buildRealisticName). While the page opened on fantasy
+    // the test passed without saying so, and it went flaky the moment the
+    // default moved to realistic.
+    fireEvent.change(screen.getByLabelText("Setting"), {
+      target: { value: "fantasy" },
+    });
     fireEvent.click(screen.getByLabelText("Include title"));
     fireEvent.click(screen.getByLabelText("Include nickname"));
     fireEvent.click(screen.getByRole("button", { name: "Generate" }));
@@ -204,10 +213,11 @@ describe("Home (name generator screen)", () => {
       .getAllByRole("listitem")
       .map((item) => item.textContent ?? "");
 
+    expect(names.length).toBeGreaterThan(0);
     for (const name of names) {
       // Title is the first word, nickname is signalled by " the " somewhere
       // in the string (fantasy epithets are stored as "the X").
-      expect(name.includes(" the ")).toBe(true);
+      expect(name.includes(" the "), name).toBe(true);
     }
   });
 
