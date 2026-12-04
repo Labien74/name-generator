@@ -82,6 +82,11 @@ const EXPECTED_PERIODS = [
   "latin_america_21st_century",
   "central_asia_21st_century",
   "india_21st_century",
+  "india_600_1100",
+  "india_1100_1300",
+  "india_1300_1550",
+  "india_1550_1800",
+  "india_20th_century",
   "japan_21st_century",
   "japan_600_1100",
   "japan_1100_1300",
@@ -392,9 +397,11 @@ describe("generateNames (realistic)", () => {
     expect(hasRealisticPeriod(undefined, "1300_1550")).toBe(true);
     expect(hasRealisticPeriod("western_europe", "1300_1550")).toBe(true);
     expect(hasRealisticPeriod("japan", "21st_century")).toBe(true);
-    expect(hasRealisticPeriod("india", "1300_1550")).toBe(false);
+    expect(hasRealisticPeriod("india", "1300_1550")).toBe(true);
     expect(hasRealisticPeriod("usa", "1300_1550")).toBe(false);
-    expect(hasRealisticPeriod("india", "20th_century")).toBe(false);
+    expect(hasRealisticPeriod("india", "20th_century")).toBe(true);
+    // Central Asia is the last region that exists in the 21st century only.
+    expect(hasRealisticPeriod("central_asia", "1300_1550")).toBe(false);
   });
 });
 
@@ -848,9 +855,11 @@ describe("neutral gender on pre-modern periods", () => {
 
   it("stays backwards compatible when no gender is passed", () => {
     expect(hasRealisticPeriod(undefined, "600_1100")).toBe(true);
-    expect(hasRealisticPeriod("india", "600_1100")).toBe(false);
-    // Japan has a 600-1100 cell now, and no neutral pool on it, as no
-    // pre-modern period has one.
+    expect(hasRealisticPeriod("central_asia", "600_1100")).toBe(false);
+    // India and Japan both have a 600-1100 cell now, and no neutral pool on
+    // either, as no pre-modern period has one.
+    expect(hasRealisticPeriod("india", "600_1100")).toBe(true);
+    expect(hasRealisticPeriod("india", "600_1100", "neutral")).toBe(false);
     expect(hasRealisticPeriod("japan", "600_1100")).toBe(true);
     expect(hasRealisticPeriod("japan", "600_1100", "neutral")).toBe(false);
   });
