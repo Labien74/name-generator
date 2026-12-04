@@ -38,6 +38,16 @@ const CENTURIES: { value: RealisticCentury | ""; label: string }[] = [
   { value: "21st_century", label: "21st century" },
 ];
 
+// How many names one press generates. A list rather than a number input: ten
+// discrete values need no typing, and on a phone a number input is unusable —
+// it has no spinner arrows there, and this one clamped its value on every
+// keystroke, so clearing the single digit snapped straight back to 1 and
+// typing 7 ended up at 10. A list has no in-progress state to get wrong.
+//
+// Raising the ceiling means adding entries here, and nowhere else. Past about
+// twenty the control is the wrong one again — see ROADMAP.
+const COUNTS = Array.from({ length: 10 }, (_, index) => index + 1);
+
 export default function Home() {
   const [setting, setSetting] = useState<Setting>("fantasy");
   const [gender, setGender] = useState<Gender>("male");
@@ -180,16 +190,17 @@ export default function Home() {
 
           <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
             Count
-            <input
+            <select
               className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
-              type="number"
-              min={1}
-              max={10}
               value={count}
-              onChange={(event) =>
-                setCount(Math.min(10, Math.max(1, Number(event.target.value) || 1)))
-              }
-            />
+              onChange={(event) => setCount(Number(event.target.value))}
+            >
+              {COUNTS.map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
           </label>
 
           <div className="flex flex-col gap-2 pt-1">
