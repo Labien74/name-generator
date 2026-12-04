@@ -5,6 +5,7 @@ import { wikidataSurnames } from "./wikidataSurnames";
 import { derivedFeminineSurnames } from "./surnameGender";
 import { isNordic, swedishSurnames } from "./nordic";
 import { menaModernSurnames } from "./menaNames";
+import { tajikModernSurnames } from "./tajikSurnames";
 
 type ImportedEntry = { country: string; name: string };
 
@@ -74,9 +75,10 @@ const ALL_REGIONS: RealisticRegion[] = [
 // name can be paired with a surname from its own country.
 //
 // Country coverage differs between the two source files: CY (western Europe),
-// KG and TJ (central Asia), PK (India) and several Latin American codes have
-// forenames but no surnames, so they simply have no entry here and callers
-// fall back to the flat regional pool above.
+// PK (India) and several Latin American codes have forenames but no surnames
+// in the import, so they simply have no entry here and callers fall back to
+// the flat regional pool above. Central Asia used to be in that list; the
+// Wikidata pass since gave KG and TJ funds of their own.
 const surnamesByCultureRaw = Object.fromEntries(
   ALL_REGIONS.map((region) => [region, {} as Record<string, string[]>])
 ) as Record<RealisticRegion, Record<string, string[]>>;
@@ -100,6 +102,20 @@ for (const region of ALL_REGIONS) {
       surnamesByCultureRaw[region][country]
     );
   }
+}
+
+// Tajikistan has been leaving the Russian endings since 2007, and the
+// counted fund is almost entirely Soviet. The present-day -zoda form is
+// derived and added alongside, never substituted: the 21st-century cell is
+// everyone alive now, and the adults in it are still Karimov. See
+// tajikSurnames.ts for the rule and for why the truncated form is not
+// derived.
+const tajik = surnamesByCultureRaw.central_asia.TJ;
+if (tajik) {
+  surnamesByCultureRaw.central_asia.TJ = [
+    ...tajik,
+    ...tajikModernSurnames(tajik),
+  ];
 }
 
 // The published frequency lists these come from are almost entirely
