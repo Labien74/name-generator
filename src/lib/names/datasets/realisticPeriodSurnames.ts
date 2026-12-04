@@ -107,11 +107,39 @@ export const realisticPeriodSurnames: Partial<
     ],
   },
 
-  // Only three of the five eastern cultures appear here. Rus and Serbia are
-  // in realisticBynames for this period instead: a hereditary surname was a
+  // Four of the six eastern cultures appear here. Rus and Serbia are in
+  // realisticBynames for this period instead: a hereditary surname was a
   // privilege of rank there well past 1550, while Polish gentry, Bohemian
   // burghers and Hungarian townsmen carried one by now.
+  //
+  // Albania is here rather than in the bynames for the opposite reason. The
+  // Albanian record of this band is almost entirely the princely houses, and
+  // a house name is what those men were known by — Gjergj Kastrioti, Leke
+  // Dukagjini, Karl Thopia. The name is the house, inherited and fixed, so
+  // it behaves as a surname and not as a patronymic built from a father.
   eastern_europe_1300_1550: {
+    albania: [
+      "Kastrioti",
+      "Dukagjini",
+      "Arianiti",
+      "Thopia",
+      "Muzaka",
+      "Zenebishi",
+      "Zaharia",
+      "Balsha",
+      "Spani",
+      "Gropa",
+      "Dushmani",
+      "Jonima",
+      "Blinishti",
+      "Skuraj",
+      "Golemi",
+      "Engjelli",
+      "Matranga",
+      "Bua",
+      "Shpata",
+      "Progoni",
+    ],
     poland: [
       // Gentry names, formed from the estate: "z Tarnowa" froze into
       // Tarnowski over this period.

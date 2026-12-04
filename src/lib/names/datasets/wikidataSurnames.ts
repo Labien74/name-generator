@@ -352,6 +352,40 @@ export const wikidataSurnames: Partial<
       "Lavrič", "Bogataj", "Cerar", "Uršič", "Sever", "Janežič", "Jereb",
       "Likar", "Petek", "Mihelič", "Čeh", "Erjavec", "Kuhar",
     ],
+    // Serbia and Albania, the two countries this region was missing. Serbian
+    // -ić and Albanian -a and -i do not inflect for the bearer's sex, so
+    // neither takes a rule in surnameGender: the Russian and Bulgarian
+    // -ov/-ova next door would have invented "Jovanovića".
+    //
+    // The sample sizes differ by an order of magnitude and that is worth
+    // reading off the lists. Serbia runs from 161 Jovanović down to 10 at the
+    // bottom, so the order is a real ranking; Albania runs from 17 Hoxha down
+    // to 3 and is a list of real surnames rather than a frequency table. Both
+    // top entries are the one each country's published rankings put first.
+    RS: [
+      "Jovanović", "Marković", "Petrović", "Popović", "Janković", "Nikolić",
+      "Đorđević", "Živković", "Ilić", "Pavlović", "Milošević", "Stanković",
+      "Stojanović", "Savić", "Kovačević", "Todorović", "Mitrović",
+      "Obradović", "Marić", "Kostić", "Stevanović", "Maksimović", "Ristić",
+      "Stefanović", "Bogdanović", "Radovanović", "Jeremić", "Simić",
+      "Aleksić", "Matić", "Stanojević", "Milovanović", "Krstić", "Ivanović",
+      "Đurić", "Filipović", "Petković", "Stojković", "Knežević", "Jelić",
+      "Marjanović", "Tadić", "Živanović", "Đukić", "Cvetković", "Pešić",
+      "Lukić", "Lazić", "Milićević", "Babić", "Dimitrijević", "Marinković",
+      "Mladenović", "Milenković", "Mitić", "Tomić", "Novaković",
+      "Mihajlović", "Bošković", "Antić",
+    ],
+    AL: [
+      "Hoxha", "Bushati", "Koçi", "Berisha", "Rama", "Selmani", "Krasniqi",
+      "Beqiri", "Koka", "Agolli", "Shehu", "Mehmeti", "Morina", "Pashaj",
+      "Sokoli", "Muça", "Konomi", "Basha", "Frashëri", "Tafaj", "Zogu",
+      "Arapi", "Malaj", "Halili", "Çaushi", "Nimani", "Gjoni", "Balla",
+      "Shala", "Hajdari", "Haxhiu", "Bardhi", "Spahiu", "Gashi", "Kadiu",
+      "Starova", "Roshi", "Muçaj", "Lala", "Haliti", "Dervishi", "Dule",
+      "Ibrahimi", "Ymeri", "Bisha", "Begeja", "Doda", "Bitri", "Luarasi",
+      "Çobani", "Popa", "Plasari", "Çami", "Çani", "Çaçi", "Kuçi", "Qëndro",
+      "Vangjeli", "Xhuvani", "Nikolla",
+    ],
   },
   latin_america: {
     BO: [
