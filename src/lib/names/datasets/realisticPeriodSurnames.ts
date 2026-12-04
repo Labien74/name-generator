@@ -260,14 +260,17 @@ export const realisticPeriodSurnames: Partial<
   //
   // The two modern cells have no entry here: they use the counted country
   // pools in realisticSurnames.ts, which are real surnames.
-  mena_600_1100: { mena: menaNisbasByPeriod["600_1100"] },
-  mena_1100_1300: { mena: menaNisbasByPeriod["1100_1300"] },
+  // Copied, like the counted pools below: the feminine nisbas are pushed
+  // into these lists further down, and the data module keeps the masculine
+  // list it counted.
+  mena_600_1100: { mena: [...menaNisbasByPeriod["600_1100"]] },
+  mena_1100_1300: { mena: [...menaNisbasByPeriod["1100_1300"]] },
   mena_1300_1550: {
-    mena: menaNisbasByPeriod["1300_1550"],
+    mena: [...menaNisbasByPeriod["1300_1550"]],
     ottoman: menaOttomanNisbasByPeriod["1300_1550"],
   },
   mena_1550_1800: {
-    mena: menaNisbasByPeriod["1550_1800"],
+    mena: [...menaNisbasByPeriod["1550_1800"]],
     ottoman: menaOttomanNisbasByPeriod["1550_1800"],
   },
 
@@ -275,7 +278,7 @@ export const realisticPeriodSurnames: Partial<
   // 48%. They are not surnames; realisticBynames.ts draws them through the
   // "surname" rule beside the nasab, in the ratio the labels show. The steppe
   // names of 1550-1800 have no nisba pool: they take a patronymic only.
-  central_asia_600_1100: { central_asia: centralAsianNisbasByPeriod["600_1100"] },
+  central_asia_600_1100: { central_asia: [...centralAsianNisbasByPeriod["600_1100"]] },
   central_asia_1100_1300: { central_asia: centralAsianNisbasByPeriod["1100_1300"] },
   central_asia_1300_1550: { central_asia: centralAsianNisbasByPeriod["1300_1550"] },
   central_asia_1550_1800: { central_asia: centralAsianNisbasByPeriod["1550_1800"] },
@@ -321,6 +324,12 @@ export const realisticPeriodSurnames: Partial<
 const GENDERED_SLUGS: Record<string, string> = {
   poland: "PL",
   bohemia: "CZ",
+  // The nisba pools of both regions that write one in Arabic. The rule keys
+  // on the article rather than on the region, so the Ottoman pools beside
+  // these and the Persian bands of Central Asia after 1100 pass through
+  // untouched. See surnameGender.ts.
+  mena: "arabic",
+  central_asia: "arabic",
   // The counted cells key their pools by country code rather than by slug —
   // the 20th-century Central Asian one by "SU", the 19th-century ones by PL,
   // CZ, RU, UA and the rest — so every code that has a gender rule maps to

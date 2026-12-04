@@ -40,7 +40,32 @@ const SOVIET_CENTRAL_ASIA: GenderRule = {
   male: /(ov|ev|ow|ew|in)$/i,
 };
 
+/**
+ * The Arabic nisba, which agrees with its bearer: a man of Damascus is
+ * al-Dimashqi, a woman al-Dimashqiyya. The pools store the masculine form,
+ * because that is how the labels write it, so without this every woman in a
+ * pre-modern Middle Eastern cell carried a man's nisba.
+ *
+ * What decides whether a nisba inflects is the article, not the region. `al-`
+ * is Arabic, and Arabic agrees; a bare Bukhari or Bursali is being written in
+ * Persian or Turkish, which do not. The pools divide on that line without a
+ * remainder — 100% articled in all four Middle Eastern bands and in Central
+ * Asia 600-1100, 0% in the two Ottoman pools and in Central Asia after 1100 —
+ * so one rule serves both regions and touches neither of the others.
+ *
+ * Scoped to nisbas by that same article plus the -i ending. The epithets in
+ * the same pools (al-Attar the druggist, al-Sadiq the truthful, al-Kabir the
+ * elder) inflect too, each in its own way, and guessing at them would invent
+ * words. They stay invariant.
+ */
+const ARABIC_NISBA: GenderRule = {
+  female: /iyya$/i,
+  male: /^al-.*i$/i,
+};
+
 const RULES: Record<string, GenderRule> = {
+  arabic: ARABIC_NISBA,
+
   // Icelandic patronymics: X-sson for a son, X-sdóttir for a daughter. Still
   // live, which is why Iceland shows up this way in the Wikidata counts.
   IS: { female: /dóttir$/i, male: /s?son$/i },
@@ -130,6 +155,8 @@ const FEMININE: Record<string, Array<[RegExp, string]>> = {
   TJ: SOVIET_CENTRAL_ASIA_FEMININE,
   UZ: SOVIET_CENTRAL_ASIA_FEMININE,
   TM: SOVIET_CENTRAL_ASIA_FEMININE,
+  // One letter of morphology: the Arabic nisba takes -yya on the -i.
+  arabic: [[/i$/i, "iyya"]],
   PL: [[/dzki$/i, "dzka"], [/cki$/i, "cka"], [/ski$/i, "ska"]],
   // Czech and Slovak: -ý becomes -á, a final vowel is replaced (Kučera gives
   // Kučerová, Gallo gives Gallová), anything else takes -ová (Novák gives
