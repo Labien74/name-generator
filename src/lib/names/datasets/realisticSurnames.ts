@@ -4,6 +4,7 @@ import { japaneseSurnames } from "./japaneseSurnames";
 import { wikidataSurnames } from "./wikidataSurnames";
 import { derivedFeminineSurnames } from "./surnameGender";
 import { isNordic, swedishSurnames } from "./nordic";
+import { menaModernSurnames } from "./menaNames";
 
 type ImportedEntry = { country: string; name: string };
 
@@ -21,6 +22,13 @@ const extraSurnamesByCulture: Partial<
   japan: { JP: japaneseSurnames },
   ...wikidataSurnames,
   northern_europe: { SE: swedishSurnames },
+  // The whole Middle Eastern and North African pool is an addition: the CC0
+  // import covers none of the 21 countries. Counted off the same records the
+  // given names came from, and filed by country, so Yilmaz stays Turkish and
+  // Cohen Israeli. Both modern cells share it — a surname does not turn over
+  // between two adjacent cohorts the way a given name does, and the two halves
+  // of the count share 47% as it is.
+  mena: menaModernSurnames,
 };
 
 /**
@@ -56,6 +64,7 @@ const ALL_REGIONS: RealisticRegion[] = [
   "usa",
   "latin_america",
   "central_asia",
+  "mena",
   "india",
   "japan",
   "china",

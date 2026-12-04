@@ -52,6 +52,10 @@ const any = (text: string): Title => ({ text });
 const only = (title: Title, ...cultures: string[]): Title => ({ ...title, cultures });
 
 const ANGLO_SAXON = "anglo_saxon";
+// The two cultures the Middle Eastern and North African cells are tagged with:
+// the Arabic and Persian fund, and the Ottoman one from 1300 on.
+const MENA = "mena";
+const OTTOMAN = "ottoman";
 const NORSE = "norse";
 
 // The Scandinavian things — assemblies with a lawspeaker who recited the law
@@ -376,6 +380,92 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     any("Subedar"), any("Headmaster"),
     m("Sahib"), m("Chairman"), f("Memsahib"), f("Chairwoman"),
     f("Madam"),
+  ],
+
+  // The Middle East and North Africa, six cells. The mechanism is the Chinese,
+  // Indian and Central Asian one: the era lists are a European clock, and
+  // "Sir Ahmad al-Baghdadi" is what they produce unasked.
+  //
+  // The words that carry more than their translation stay in the language:
+  // Qadi, Katib, Hafiz, Mufti, Atabeg, Mamluk, Dey, Pasha, Efendi, Hoca,
+  // Ustaz. Gender follows the word, as everywhere in this file — Sultan and
+  // Sultana, Amir and Amira, Shaykh and Shaykha, Hajji and Hajja are pairs in
+  // the language itself, while Qadi, Vizier, Katib and Scholar are not, so
+  // those go to anybody. Rabia al-Adawiyya and Shajar al-Durr are exactly the
+  // characters a game master comes here for.
+  //
+  // One approximation, the same one Central Asia and Japan make: the engine
+  // puts the title in front, and Pasha, Efendi, Bey and Agha followed the name
+  // in life — Mehmed Pasha, not Pasha Mehmed. They are kept because they are
+  // the words a table knows.
+  mena_600_1100: [
+    any("Vizier"), any("Qadi"), any("Katib"), any("Hafiz"), any("Scholar"),
+    any("Poet"), any("Astronomer"), any("Merchant"), any("Governor"),
+    any("Translator"), any("Treasurer"), any("Envoy"),
+    m("Caliph"), m("Amir"), m("Imam"), m("Shaykh"), m("Mawla"), m("Muezzin"),
+    f("Amira"), f("Sayyida"), f("Shaykha"), f("Hurra"), f("Qayna"),
+  ],
+  // The Seljuks, the Fatimids and the Ayyubids. Atabeg is the Turkish
+  // guardian-regent the Seljuks put over a province, and Dai the Fatimid
+  // missionary — two offices with no European word.
+  mena_1100_1300: [
+    any("Qadi"), any("Vizier"), any("Mufti"), any("Faqih"), any("Muhtasib"),
+    any("Katib"), any("Scholar"), any("Astronomer"), any("Merchant"),
+    any("Dragoman"), any("Governor"), any("Steward"),
+    m("Sultan"), m("Atabeg"), m("Amir"), m("Dai"), m("Shaykh"), m("Imam"),
+    f("Sultana"), f("Khatun"), f("Sayyida"), f("Shaykha"), f("Sitt"),
+  ],
+  // The Mamluk sultanate and the Maghreb, beside the early Ottomans. A Mamluk
+  // was a soldier-slave who could end up sultan, which is why the word is
+  // worth more at a table than "Soldier"; Kadi and Celebi belong to the
+  // Ottoman names only.
+  mena_1300_1550: [
+    any("Qadi"), any("Mufti"), any("Faqih"), any("Muhtasib"), any("Katib"),
+    any("Scholar"), any("Merchant"), any("Dragoman"), any("Governor"),
+    any("Astronomer"), any("Treasurer"), any("Treasurer"),
+    m("Sultan"), m("Amir"), m("Mamluk"), m("Shaykh"), m("Sharif"), m("Hajji"),
+    f("Sultana"), f("Khatun"), f("Sayyida"), f("Shaykha"), f("Hajja"),
+    only(any("Kadi"), OTTOMAN), only(m("Bey"), OTTOMAN), only(m("Celebi"), OTTOMAN),
+    only(m("Beylerbey"), OTTOMAN), only(m("Hoca"), OTTOMAN),
+  ],
+  // The Ottoman, Safavid and Maghrebi span. Dey is the elected ruler of
+  // Algiers and Tunis, Mirza a Persian prince or secretary, Mullah a Safavid
+  // cleric, Efendi the Ottoman word for anybody lettered.
+  mena_1550_1800: [
+    any("Qadi"), any("Mufti"), any("Katib"), any("Scholar"), any("Merchant"),
+    any("Dragoman"), any("Governor"), any("Treasurer"), any("Astronomer"),
+    any("Admiral"), any("Steward"),
+    m("Sultan"), m("Amir"), m("Shaykh"), m("Sharif"), m("Hajji"),
+    f("Sultana"), f("Sayyida"), f("Shaykha"), f("Hajja"), f("Lalla"),
+    only(any("Dey"), MENA), only(m("Mirza"), MENA), only(m("Mullah"), MENA),
+    only(m("Khan"), MENA),
+    only(any("Efendi"), OTTOMAN), only(any("Reis"), OTTOMAN), only(m("Pasha"), OTTOMAN),
+    only(m("Bey"), OTTOMAN), only(m("Agha"), OTTOMAN), only(m("Hoca"), OTTOMAN),
+    only(f("Hanim"), OTTOMAN), only(f("Valide"), OTTOMAN),
+  ],
+  // The 20th century, which is why this table is keyed by period: Pasha and
+  // Bey were abolished in Egypt in 1952 and in Turkey in 1934, and Comrade
+  // says Baathist Syria and Iraq and says nothing about the 21st century.
+  //
+  // Ustaz and Engineer are the two that a European list has no equivalent
+  // for: both are everyday respectful address rather than a job — the Arabic
+  // "ya basha" and "ya bashmuhandis" — and they are what you call a man whose
+  // rank you do not know.
+  mena_20th_century: [
+    any("Ustaz"), any("Engineer"), any("Doctor"), any("Professor"),
+    any("Comrade"), any("Officer"), any("Captain"), any("Colonel"),
+    any("Director"), any("Inspector"), any("Teacher"), any("Mukhtar"),
+    any("Judge"), any("Journalist"),
+    m("Hajji"), m("Shaykh"), m("Pasha"), m("Bey"), m("Imam"),
+    f("Hajja"), f("Sitt"), f("Hanim"), f("Madame"),
+  ],
+  mena_21st_century: [
+    any("Ustaz"), any("Engineer"), any("Doctor"), any("Professor"),
+    any("Officer"), any("Captain"), any("Coach"), any("Director"),
+    any("Manager"), any("Judge"), any("Teacher"), any("Mukhtar"),
+    any("Inspector"), any("Journalist"), any("Pharmacist"),
+    m("Hajji"), m("Shaykh"), m("Imam"),
+    f("Hajja"), f("Sitt"), f("Madame"),
   ],
 
   // Central Asia, six cells. The mechanism is the Chinese and Indian one: the
