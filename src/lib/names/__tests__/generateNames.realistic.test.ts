@@ -101,6 +101,12 @@ const EXPECTED_PERIODS = [
   "central_asia_1300_1550",
   "central_asia_1550_1800",
   "central_asia_20th_century",
+  "mena_600_1100",
+  "mena_1100_1300",
+  "mena_1300_1550",
+  "mena_1550_1800",
+  "mena_20th_century",
+  "mena_21st_century",
   "india_21st_century",
   "india_600_1100",
   "india_1100_1300",
@@ -625,7 +631,7 @@ describe("culture tagging", () => {
       (period) => realisticPeriodMeta[period].century === "21st_century"
     );
 
-    expect(periods).toHaveLength(9);
+    expect(periods).toHaveLength(10);
 
     for (const period of periods) {
       for (const gender of ["male", "female"] as const) {
@@ -968,8 +974,9 @@ describe("every pre-surname period", () => {
   }
 
   it("covers every period that builds bynames", () => {
-    // Nine European periods and the four pre-modern Central Asian ones.
-    expect(bynamePeriods).toHaveLength(13);
+    // Nine European periods, the four pre-modern Central Asian ones and the
+    // four pre-modern Middle Eastern and North African ones.
+    expect(bynamePeriods).toHaveLength(17);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {
@@ -1285,6 +1292,8 @@ describe("surname coverage after the Wikidata pass", () => {
     NL: "query returns no rows for the Netherlands",
     KZ: "only the CC0 import, no Wikidata pass",
     US: "CC0 import plus SSA given names; census surnames unreachable",
+    LY: "Libya: 463 records in the 21st-century cohort, the thinnest in the region",
+    OM: "Oman: 373 records in the 21st-century cohort",
   };
 
   it("leaves no country below 50 surnames except the documented ones", () => {
@@ -1307,6 +1316,8 @@ describe("surname coverage after the Wikidata pass", () => {
     expect(realisticSurnames.latin_america.length).toBeGreaterThanOrEqual(1000);
     expect(realisticSurnames.india.length).toBeGreaterThanOrEqual(250);
     expect(realisticSurnames.china.length).toBeGreaterThanOrEqual(200);
+    // Counted off Wikidata for all 21 countries; the CC0 import covers none.
+    expect(realisticSurnames.mena.length).toBeGreaterThanOrEqual(1000);
   });
 
   it("drops pinyin tone marks so Chinese names read consistently", () => {

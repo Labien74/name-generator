@@ -8,6 +8,10 @@ import {
   indianSurnames20thCentury,
 } from "./indianHistoricalNames";
 import {
+  menaNisbasByPeriod,
+  menaOttomanNisbasByPeriod,
+} from "./menaNames";
+import {
   centralAsianNisbasByPeriod,
   centralAsianSurnames20thCentury,
 } from "./centralAsianHistoricalNames";
@@ -234,6 +238,26 @@ export const realisticPeriodSurnames: Partial<
   india_1300_1550: { india: indianClansByPeriod["1300_1550"] },
   india_1550_1800: { india: indianClansByPeriod["1550_1800"] },
   india_20th_century: { IN: indianSurnames20thCentury },
+
+  // The Middle East and North Africa: nisbas, a pool per band — neighbours
+  // share 16%, 20% and 24%. They are not surnames; realisticBynames.ts draws
+  // them through the "surname" rule beside the nasab, in the ratio the labels
+  // show. The Arabic article is part of the stored word, because the labels
+  // write it on 83% to 56% of them; the Ottoman pool has none, because they
+  // write it on 6%.
+  //
+  // The two modern cells have no entry here: they use the counted country
+  // pools in realisticSurnames.ts, which are real surnames.
+  mena_600_1100: { mena: menaNisbasByPeriod["600_1100"] },
+  mena_1100_1300: { mena: menaNisbasByPeriod["1100_1300"] },
+  mena_1300_1550: {
+    mena: menaNisbasByPeriod["1300_1550"],
+    ottoman: menaOttomanNisbasByPeriod["1300_1550"],
+  },
+  mena_1550_1800: {
+    mena: menaNisbasByPeriod["1550_1800"],
+    ottoman: menaOttomanNisbasByPeriod["1550_1800"],
+  },
 
   // Central Asia: nisbas, a pool per band — neighbours share 46%, 40% and
   // 48%. They are not surnames; realisticBynames.ts draws them through the

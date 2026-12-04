@@ -33,6 +33,12 @@ export type RealisticPeriod =
   | "usa_21st_century"
   | "latin_america_21st_century"
   | "central_asia_21st_century"
+  | "mena_600_1100"
+  | "mena_1100_1300"
+  | "mena_1300_1550"
+  | "mena_1550_1800"
+  | "mena_20th_century"
+  | "mena_21st_century"
   | "central_asia_600_1100"
   | "central_asia_1100_1300"
   | "central_asia_1300_1550"
@@ -81,6 +87,12 @@ export type RealisticRegion =
   | "usa"
   | "latin_america"
   | "central_asia"
+  /**
+   * The Middle East and North Africa: the Arabic, Persian, Ottoman Turkish and
+   * modern Hebrew funds, from Morocco to Iran. Iran is here and not in
+   * `central_asia`, which is the five post-Soviet republics.
+   */
+  | "mena"
   | "india"
   | "japan"
   | "china";

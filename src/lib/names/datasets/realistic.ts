@@ -33,6 +33,13 @@ import {
   japaneseNeutral20thCentury,
 } from "./japaneseHistoricalNames";
 import {
+  menaMaleByPeriod,
+  menaOttomanMaleByPeriod,
+  menaFemaleClassical,
+  menaFemaleOttoman,
+  menaModern,
+} from "./menaNames";
+import {
   indianMaleByPeriod,
   indianFemaleClassical,
   indianFemaleIndoPersian,
@@ -75,6 +82,12 @@ function importedNames(region: string, genderKey: "F" | "M"): CulturedName[] {
 // Tags a block of hand-written names with one culture.
 function tag(culture: string, names: string[]): CulturedName[] {
   return names.map((name) => ({ name, culture }));
+}
+
+// Names counted per country, each tagged with the country it was counted in,
+// so the surname can be drawn from the same fund.
+function countryNames(byCountry: Record<string, string[]>): CulturedName[] {
+  return Object.entries(byCountry).flatMap(([country, names]) => tag(country, names));
 }
 
 // Names with no single culture — pan-regional given names and the unverified
@@ -155,6 +168,21 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   central_asia_1300_1550: { region: "central_asia", century: "1300_1550", era: LATE },
   central_asia_1550_1800: { region: "central_asia", century: "1550_1800", era: EARLY_MODERN },
   central_asia_20th_century: { region: "central_asia", century: "20th_century", era: MODERN },
+  // The Middle East and North Africa through its own bands: the Umayyad and
+  // Abbasid caliphates; the Seljuks, the Fatimids and the Ayyubids; the Mamluks
+  // beside the early Ottomans; then the Ottoman, Safavid and Maghrebi span.
+  // Each carries its own title list, because the European era lists would make
+  // an Abbasid vizier an Ealdorman.
+  //
+  // None sets markFamilyName: the ism comes first in every label, and the
+  // second element of a pre-modern name is a nasab or a nisba, which the
+  // capitals would misreport as a family name.
+  mena_600_1100: { region: "mena", century: "600_1100", era: EARLY },
+  mena_1100_1300: { region: "mena", century: "1100_1300", era: HIGH },
+  mena_1300_1550: { region: "mena", century: "1300_1550", era: LATE },
+  mena_1550_1800: { region: "mena", century: "1550_1800", era: EARLY_MODERN },
+  mena_20th_century: { region: "mena", century: "20th_century", era: MODERN },
+  mena_21st_century: { region: "mena", century: "21st_century", era: MODERN },
   india_21st_century: { region: "india", century: "21st_century", era: MODERN },
   // India through its own bands: the Pallava, Chola and Rashtrakuta centuries,
   // the Delhi sultanate, the sultanates and Vijayanagara, then the Mughal and
@@ -976,6 +1004,65 @@ export const realisticDataset: RealisticDataset = {
     male: tag("SU", centralAsianMale20thCentury),
     female: tag("SU", centralAsianFemale20thCentury),
     neutral: untagged(centralAsianNeutral20thCentury),
+  },
+  // The Middle East and North Africa before the present day, counted off
+  // Wikidata — see menaNames.ts for the method, for why the nasab outlives
+  // Central Asia's, and for why the Ottoman world is a culture of its own from
+  // 1300. The second element is a byname: a nasab or a nisba, see
+  // realisticBynames.ts.
+  //
+  // Neutral stays empty on the four pre-modern cells, as on every other
+  // pre-modern period — the PRD rule.
+  mena_600_1100: {
+    male: tag("mena", menaMaleByPeriod["600_1100"]),
+    female: tag("mena", menaFemaleClassical),
+    neutral: [],
+  },
+  mena_1100_1300: {
+    male: tag("mena", menaMaleByPeriod["1100_1300"]),
+    female: tag("mena", menaFemaleClassical),
+    neutral: [],
+  },
+  // From 1300 the cell holds two naming systems. The Arabic one keeps its
+  // nasab and its al- nisba; the Ottoman one drops both and takes a -zade
+  // household name or a -li town name, so its names are tagged apart and draw
+  // their own second element and their own titles.
+  mena_1300_1550: {
+    male: [
+      ...tag("mena", menaMaleByPeriod["1300_1550"]),
+      ...tag("ottoman", menaOttomanMaleByPeriod["1300_1550"]),
+    ],
+    female: [
+      ...tag("mena", menaFemaleClassical),
+      ...tag("ottoman", [...menaFemaleOttoman, ...menaFemaleClassical]),
+    ],
+    neutral: [],
+  },
+  mena_1550_1800: {
+    male: [
+      ...tag("mena", menaMaleByPeriod["1550_1800"]),
+      ...tag("ottoman", menaOttomanMaleByPeriod["1550_1800"]),
+    ],
+    female: [
+      ...tag("mena", menaFemaleClassical),
+      ...tag("ottoman", [...menaFemaleOttoman, ...menaFemaleClassical]),
+    ],
+    neutral: [],
+  },
+  // The two modern cells, filed by country: the country is the culture, and
+  // the surname follows it. Both are counted off Wikidata — the first modern
+  // cells in the project that are, because the region has no open name
+  // statistics and the records here are numerous enough to carry a birth
+  // cohort. See menaNames.ts.
+  mena_20th_century: {
+    male: countryNames(menaModern["20th_century"].male),
+    female: countryNames(menaModern["20th_century"].female),
+    neutral: menaModern["20th_century"].neutral,
+  },
+  mena_21st_century: {
+    male: countryNames(menaModern["21st_century"].male),
+    female: countryNames(menaModern["21st_century"].female),
+    neutral: menaModern["21st_century"].neutral,
   },
   // The CC0 import gave India 70 names and China 40 across both genders, the
   // two thinnest regions in the set — see cc0AsianNames.ts for the sources

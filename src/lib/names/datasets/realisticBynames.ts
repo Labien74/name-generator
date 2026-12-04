@@ -30,14 +30,34 @@ import { nordicHistoricalBynames } from "./nordicHistorical";
  * The nasab gets no morphology and needs none: the father's name follows the
  * particle as it stands.
  */
-function nasabAndNisba(nisbasPerNasab: number): BynameRule[] {
+function nasabAndNisba(nisbas: number, nasabs = 1): BynameRule[] {
   return [
-    { kind: "patronymic", male: { prefix: "ibn" }, female: { prefix: "bint" } },
-    ...Array.from({ length: nisbasPerNasab }, (): BynameRule => ({ kind: "surname" })),
+    ...Array.from({ length: nasabs }, (): BynameRule => ({
+      kind: "patronymic",
+      male: { prefix: "ibn" },
+      female: { prefix: "bint" },
+    })),
+    ...Array.from({ length: nisbas }, (): BynameRule => ({ kind: "surname" })),
   ];
 }
 
 export const realisticBynames: RealisticBynames = {
+  // The Middle East and North Africa, where the same two rules carry different
+  // weights: here the nasab does not fall out of use. The labels write 2623
+  // nasabs against 1369 nisbas in 600-1100, then 978 against 719, 705 against
+  // 694 and 581 against 951 — a man of the Arab heartland stayed his father's
+  // son, where a Bukharan of 1200 was already known by his town.
+  //
+  // The Ottoman records are the opposite: 46 nasabs against 296 nisbas, then
+  // 74 against 483. What stands in the second slot there is a household or a
+  // town — Mirzazade, Köprülü, Edirneli — which is a pool, so it comes through
+  // the "surname" rule like the nisba. The pools are in
+  // realisticPeriodSurnames.ts.
+  mena_600_1100: { mena: nasabAndNisba(1, 2) },
+  mena_1100_1300: { mena: nasabAndNisba(2, 3) },
+  mena_1300_1550: { mena: nasabAndNisba(1, 1), ottoman: nasabAndNisba(6) },
+  mena_1550_1800: { mena: nasabAndNisba(3, 2), ottoman: nasabAndNisba(6) },
+
   // Central Asia. The nisba pools are in realisticPeriodSurnames.ts.
   central_asia_600_1100: { central_asia: nasabAndNisba(2) },
   central_asia_1100_1300: { central_asia: nasabAndNisba(7) },
