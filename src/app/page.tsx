@@ -35,6 +35,7 @@ const CENTURIES: { value: RealisticCentury | ""; label: string }[] = [
   { value: "1100_1300", label: "1100–1300" },
   { value: "1300_1550", label: "1300–1550" },
   { value: "1550_1800", label: "1550–1800" },
+  { value: "1800_1900", label: "1800–1900" },
   { value: "20th_century", label: "20th century" },
   { value: "21st_century", label: "21st century" },
 ];
@@ -50,7 +51,11 @@ const CENTURIES: { value: RealisticCentury | ""; label: string }[] = [
 const COUNTS = Array.from({ length: 10 }, (_, index) => index + 1);
 
 export default function Home() {
-  const [setting, setSetting] = useState<Setting>("fantasy");
+  // Opens on the realistic side. That is what most of this generator is —
+  // ten regions by six centuries of counted names against one syllable pool
+  // for fantasy — and opening on fantasy hid the region and century controls
+  // behind a select the newcomer had no reason to touch.
+  const [setting, setSetting] = useState<Setting>("realistic");
   const [gender, setGender] = useState<Gender>("male");
   const [count, setCount] = useState(5);
   const [region, setRegion] = useState<RealisticRegion | "">("");

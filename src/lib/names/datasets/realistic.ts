@@ -33,6 +33,11 @@ import {
   japaneseNeutral20thCentury,
 } from "./japaneseHistoricalNames";
 import {
+  c19,
+  c19Neutral,
+  c19CentralAsia,
+} from "./nineteenthCenturyNames";
+import {
   menaMaleByPeriod,
   menaOttomanMaleByPeriod,
   menaFemaleClassical,
@@ -140,12 +145,22 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   eastern_europe_1300_1550: { region: "eastern_europe", century: "1300_1550", era: LATE },
   northern_europe_1300_1550: { region: "northern_europe", century: "1300_1550", era: LATE },
   western_europe_1550_1800: { region: "western_europe", century: "1550_1800", era: EARLY_MODERN },
+  // The 19th century, one cell per region. The era only picks the fallback
+  // title list and every one of these has its own, so early_modern is simply
+  // the honest neighbour: hereditary surnames are still spreading through
+  // this century rather than settled. Japan and China keep markFamilyName,
+  // as the rest of their rows do.
+  western_europe_1800_1900: { region: "western_europe", century: "1800_1900", era: EARLY_MODERN },
   eastern_europe_1550_1800: { region: "eastern_europe", century: "1550_1800", era: EARLY_MODERN },
+  eastern_europe_1800_1900: { region: "eastern_europe", century: "1800_1900", era: EARLY_MODERN },
   northern_europe_1550_1800: { region: "northern_europe", century: "1550_1800", era: EARLY_MODERN },
+  northern_europe_1800_1900: { region: "northern_europe", century: "1800_1900", era: EARLY_MODERN },
   western_europe_20th_century: { region: "western_europe", century: "20th_century", era: MODERN },
   eastern_europe_20th_century: { region: "eastern_europe", century: "20th_century", era: MODERN },
   northern_europe_20th_century: { region: "northern_europe", century: "20th_century", era: MODERN },
+  usa_1800_1900: { region: "usa", century: "1800_1900", era: EARLY_MODERN },
   usa_20th_century: { region: "usa", century: "20th_century", era: MODERN },
+  latin_america_1800_1900: { region: "latin_america", century: "1800_1900", era: EARLY_MODERN },
   latin_america_20th_century: { region: "latin_america", century: "20th_century", era: MODERN },
   western_europe_21st_century: { region: "western_europe", century: "21st_century", era: MODERN },
   eastern_europe_21st_century: { region: "eastern_europe", century: "21st_century", era: MODERN },
@@ -167,6 +182,7 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   central_asia_1100_1300: { region: "central_asia", century: "1100_1300", era: HIGH },
   central_asia_1300_1550: { region: "central_asia", century: "1300_1550", era: LATE },
   central_asia_1550_1800: { region: "central_asia", century: "1550_1800", era: EARLY_MODERN },
+  central_asia_1800_1900: { region: "central_asia", century: "1800_1900", era: EARLY_MODERN },
   central_asia_20th_century: { region: "central_asia", century: "20th_century", era: MODERN },
   // The Middle East and North Africa through its own bands: the Umayyad and
   // Abbasid caliphates; the Seljuks, the Fatimids and the Ayyubids; the Mamluks
@@ -181,6 +197,7 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   mena_1100_1300: { region: "mena", century: "1100_1300", era: HIGH },
   mena_1300_1550: { region: "mena", century: "1300_1550", era: LATE },
   mena_1550_1800: { region: "mena", century: "1550_1800", era: EARLY_MODERN },
+  mena_1800_1900: { region: "mena", century: "1800_1900", era: EARLY_MODERN },
   mena_20th_century: { region: "mena", century: "20th_century", era: MODERN },
   mena_21st_century: { region: "mena", century: "21st_century", era: MODERN },
   india_21st_century: { region: "india", century: "21st_century", era: MODERN },
@@ -200,6 +217,7 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   india_1100_1300: { region: "india", century: "1100_1300", era: HIGH },
   india_1300_1550: { region: "india", century: "1300_1550", era: LATE },
   india_1550_1800: { region: "india", century: "1550_1800", era: EARLY_MODERN },
+  india_1800_1900: { region: "india", century: "1800_1900", era: EARLY_MODERN },
   india_20th_century: { region: "india", century: "20th_century", era: MODERN },
   japan_21st_century: {
     region: "japan",
@@ -243,6 +261,12 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
     era: EARLY_MODERN,
     markFamilyName: MARK_FAMILY_NAME,
   },
+  japan_1800_1900: {
+    region: "japan",
+    century: "1800_1900",
+    era: EARLY_MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
   japan_20th_century: {
     region: "japan",
     century: "20th_century",
@@ -276,6 +300,12 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   china_1550_1800: {
     region: "china",
     century: "1550_1800",
+    era: EARLY_MODERN,
+    markFamilyName: MARK_FAMILY_NAME,
+  },
+  china_1800_1900: {
+    region: "china",
+    century: "1800_1900",
     era: EARLY_MODERN,
     markFamilyName: MARK_FAMILY_NAME,
   },
@@ -1206,5 +1236,112 @@ export const realisticDataset: RealisticDataset = {
     male: tag("CN", chineseMaleByPeriod["20th_century"]),
     female: tag("CN", chineseFemale20thCentury),
     neutral: untagged(chineseNeutral20thCentury),
+  },
+  // === The 19th century: people born 1800-1899, one cell per region ===
+  //
+  // Counted off Wikidata country by country, with the country as the culture,
+  // so a Prussian given name draws a Prussian surname. See
+  // nineteenthCenturyNames.ts for the anchor, for why the Western filter is a
+  // count rather than a list, and for what is thin.
+  //
+  // Neutral is empty except where the count found epicene names with weight
+  // behind them: the United States (Marion, Jean, Shirley) and the German and
+  // British halves of western Europe (Toni, Sally, Evelyn). Those two are the
+  // only counted neutral pools in the project outside the 20th and 21st
+  // centuries.
+  western_europe_1800_1900: {
+    male: countryNames(c19.western_europe.male),
+    female: countryNames(c19.western_europe.female),
+    neutral: c19Neutral.western_europe,
+  },
+  eastern_europe_1800_1900: {
+    male: countryNames(c19.eastern_europe.male),
+    female: countryNames(c19.eastern_europe.female),
+    neutral: [],
+  },
+  // The Nordic five. Only Iceland builds a patronymic here, and the share of
+  // patronymic-shaped family names in the records is what decides it: Sweden
+  // 21%, Norway 26%, Denmark 35%, Finland 3%, Iceland 77%. The other four
+  // take the counted pool, which already holds Andersson and Hansen at that
+  // rate. See realisticBynames.
+  northern_europe_1800_1900: {
+    male: countryNames(c19.northern_europe.male),
+    female: countryNames(c19.northern_europe.female),
+    neutral: [],
+  },
+  // The first American cell before 1900: the frontier and the eastern city in
+  // one, which is what the century was.
+  usa_1800_1900: {
+    male: countryNames(c19.usa.male),
+    female: countryNames(c19.usa.female),
+    neutral: c19Neutral.usa,
+  },
+  latin_america_1800_1900: {
+    male: countryNames(c19.latin_america.male),
+    female: countryNames(c19.latin_america.female),
+    neutral: [],
+  },
+  // The Middle East and North Africa in the Tanzimat century. No byname rule,
+  // unlike the four bands before it: of 24,151 labels in this cohort 672
+  // carry a nasab and 1,870 an article, against 21,609 that are a given name
+  // plus a plain family name. The article rides inside the counted pool
+  // instead — al-Atassi, al-Alusi, El Fassi.
+  mena_1800_1900: {
+    male: countryNames(c19.mena.male),
+    female: countryNames(c19.mena.female),
+    neutral: [],
+  },
+  india_1800_1900: {
+    male: countryNames(c19.india.male),
+    female: countryNames(c19.india.female),
+    neutral: [],
+  },
+  // Bakumatsu and Meiji in one cell, because a person born in 1840 lived in
+  // both. The label order question that the earlier Japanese bands had to
+  // settle does not arise: the name comes from P735 and P734, not from a
+  // label, so which half is the family name is recorded rather than guessed.
+  japan_1800_1900: {
+    male: countryNames(c19.japan.male),
+    female: countryNames(c19.japan.female),
+    neutral: [],
+  },
+  // Late Qing. The counted female pool is 22 names — nineteenth-century
+  // Chinese women are recorded that badly — so the cell adds the dynastic
+  // female fund the four earlier cells share.
+  china_1800_1900: {
+    male: withoutToneMarks(countryNames(c19.china.male)),
+    female: [
+      ...withoutToneMarks(countryNames(c19.china.female)),
+      ...tag("CN", chineseFemaleHistorical),
+    ],
+    neutral: [],
+  },
+  // Central Asia is the one cell here that is not counted, and the reason is
+  // in the records: 26 given names for five republics, most of them Russian
+  // settlers and Polish and Baltic deportees. The khanates and the steppe
+  // kept their names through the conquest of 1868-1876, so the cell takes the
+  // 1550-1800 fund and adds the two dozen local names the count did find —
+  // Kurmanjan Datka and Jambyl among them.
+  central_asia_1800_1900: {
+    male: [
+      ...tag("central_asia", [
+        ...centralAsianMaleByPeriod["1550_1800"],
+        ...c19CentralAsia.khanates.male,
+      ]),
+      ...tag("steppe", [...centralAsianSteppeMale, ...c19CentralAsia.steppe.male]),
+    ],
+    female: [
+      ...tag("central_asia", [
+        ...centralAsianFemaleClassical,
+        ...centralAsianFemaleTurcoMongol,
+        ...centralAsianFemaleLate,
+      ]),
+      ...tag("steppe", [
+        ...centralAsianFemaleSteppe,
+        ...centralAsianFemaleClassical,
+        ...c19CentralAsia.steppe.female,
+      ]),
+    ],
+    neutral: [],
   },
 };

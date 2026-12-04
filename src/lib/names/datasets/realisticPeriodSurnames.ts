@@ -1,5 +1,5 @@
 import type { RealisticPeriod } from "../types";
-import { feminineForm } from "./surnameGender";
+import { feminineForm, genderedSurnameCultures } from "./surnameGender";
 import { nordicHistoricalSurnames } from "./nordicHistorical";
 import { chineseHistoricalSurnames } from "./chineseHistoricalNames";
 import { japaneseHistoricalSurnames } from "./japaneseHistoricalNames";
@@ -11,6 +11,7 @@ import {
   menaNisbasByPeriod,
   menaOttomanNisbasByPeriod,
 } from "./menaNames";
+import { c19 } from "./nineteenthCenturyNames";
 import {
   centralAsianNisbasByPeriod,
   centralAsianSurnames20thCentury,
@@ -28,6 +29,17 @@ import {
 //
 // Hand-curated, not imported — see data-import/README.md for why no open
 // dataset of medieval names exists and what these lists are based on.
+/**
+ * A fresh copy of a counted pool, country by country. The feminine forms are
+ * pushed into these lists below, and the imported data module must keep the
+ * masculine list it was built with.
+ */
+function copy(byCountry: Record<string, string[]>): Record<string, string[]> {
+  return Object.fromEntries(
+    Object.entries(byCountry).map(([country, names]) => [country, [...names]])
+  );
+}
+
 export const realisticPeriodSurnames: Partial<
   Record<RealisticPeriod, Record<string, string[]>>
 > = {
@@ -272,6 +284,28 @@ export const realisticPeriodSurnames: Partial<
   // present day (and 3 countries of 5). The copy matters — the feminine forms
   // are pushed into it below, and the dataset module keeps the masculine list.
   central_asia_20th_century: { SU: [...centralAsianSurnames20thCentury] },
+
+  // The 19th century. Counted per country off the same records the given
+  // names came from, so the pools are keyed by the same ISO codes and a
+  // Bavarian given name draws a Bavarian surname. The lists are copied,
+  // because the feminine forms are pushed into them below and the data module
+  // keeps the masculine list.
+  //
+  // Every region has one except Central Asia, which has no 19th-century
+  // records worth counting and takes the nisbas of the band before it —
+  // see nineteenthCenturyNames.ts.
+  western_europe_1800_1900: copy(c19.western_europe.surnames),
+  eastern_europe_1800_1900: copy(c19.eastern_europe.surnames),
+  northern_europe_1800_1900: copy(c19.northern_europe.surnames),
+  usa_1800_1900: copy(c19.usa.surnames),
+  latin_america_1800_1900: copy(c19.latin_america.surnames),
+  mena_1800_1900: copy(c19.mena.surnames),
+  india_1800_1900: copy(c19.india.surnames),
+  japan_1800_1900: copy(c19.japan.surnames),
+  china_1800_1900: copy(c19.china.surnames),
+  central_asia_1800_1900: {
+    central_asia: centralAsianNisbasByPeriod["1550_1800"],
+  },
 };
 
 /**
@@ -287,9 +321,13 @@ export const realisticPeriodSurnames: Partial<
 const GENDERED_SLUGS: Record<string, string> = {
   poland: "PL",
   bohemia: "CZ",
-  // Not a slug but a code: the 20th-century Central Asian cell keys its pool
-  // by the culture its names carry, and that is "SU".
-  SU: "SU",
+  // The counted cells key their pools by country code rather than by slug —
+  // the 20th-century Central Asian one by "SU", the 19th-century ones by PL,
+  // CZ, RU, UA and the rest — so every code that has a gender rule maps to
+  // itself. Without this a Russian woman born in 1850 drew from the handful
+  // of feminine forms the records happened to hold, and a man could draw
+  // "Ivanova".
+  ...Object.fromEntries(genderedSurnameCultures.map((code) => [code, code])),
 };
 
 // The feminine forms are derived rather than listed, the same way the modern

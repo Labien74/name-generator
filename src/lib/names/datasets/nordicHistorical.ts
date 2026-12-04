@@ -389,4 +389,17 @@ export const nordicHistoricalBynames: RealisticBynames = {
     IS: [ICELANDIC_PATRONYMIC],
     FI: [...times(2, FINNISH_PATRONYMIC), ...times(2, FAMILY)],
   },
+  // The 19th century, and Iceland is the only entry. The other four take the
+  // counted surname pool instead, because that pool already carries the
+  // patronymic at the rate the records show: of the family names recorded for
+  // people born 1800-1899, the patronymic-shaped share is 35% in Denmark, 26%
+  // in Norway, 21% in Sweden and 3% in Finland. Adding a live patronymic rule
+  // on top of Andersson and Hansen would count the same thing twice.
+  //
+  // Iceland is 77% on the same measure and never adopted surnames at all, so
+  // it keeps the rule — which is also how its 127 counted given names turn
+  // into bynames without a word list.
+  northern_europe_1800_1900: {
+    IS: [ICELANDIC_PATRONYMIC],
+  },
 };
