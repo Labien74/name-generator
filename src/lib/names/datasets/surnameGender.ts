@@ -35,6 +35,11 @@ interface GenderRule {
   maleIsDefault?: boolean;
 }
 
+const SOVIET_CENTRAL_ASIA: GenderRule = {
+  female: /(ova|eva|owa|ewa|ina)$/i,
+  male: /(ov|ev|ow|ew|in)$/i,
+};
+
 const RULES: Record<string, GenderRule> = {
   // Icelandic patronymics: X-sson for a son, X-sdóttir for a daughter. Still
   // live, which is why Iceland shows up this way in the Wikidata counts.
@@ -50,7 +55,16 @@ const RULES: Record<string, GenderRule> = {
   // decline as the Russian ones do — Karimov and Karimova, Musin and Musina —
   // while Mirzo and Ali keep one form for everyone. Turkmen Latin writes the
   // same endings with a w: Atayew and Atayewa.
-  SU: { female: /(ova|eva|owa|ewa|ina)$/i, male: /(ov|ev|ow|ew|in)$/i },
+  SU: SOVIET_CENTRAL_ASIA,
+  // The 21st-century pools are filed by country rather than under SU, and the
+  // registration habit outlived the Union, so each republic takes the same
+  // rule. Without it a man drew "Andreyeva" or "Hasanova" straight from the
+  // Kyrgyz and Tajik lists.
+  KZ: SOVIET_CENTRAL_ASIA,
+  KG: SOVIET_CENTRAL_ASIA,
+  TJ: SOVIET_CENTRAL_ASIA,
+  UZ: SOVIET_CENTRAL_ASIA,
+  TM: SOVIET_CENTRAL_ASIA,
 
   // West Slavic: Czech and Slovak add -ová, Polish swaps -ski for -ska.
   CZ: { female: /(ová|á)$/i, invariant: /í$/i, maleIsDefault: true },
@@ -95,6 +109,10 @@ export const genderedSurnameCultures = Object.keys(RULES);
  * status (-ienė for a wife, -aitė for a daughter) and picking one would be
  * inventing a fact about the character.
  */
+const SOVIET_CENTRAL_ASIA_FEMININE: Array<[RegExp, string]> = [
+  [/ov$/i, "ova"], [/ev$/i, "eva"], [/ow$/i, "owa"], [/ew$/i, "ewa"], [/in$/i, "ina"],
+];
+
 const FEMININE: Record<string, Array<[RegExp, string]>> = {
   IS: [[/sson$/i, "sdóttir"], [/son$/i, "sdóttir"]],
   RU: [
@@ -106,7 +124,12 @@ const FEMININE: Record<string, Array<[RegExp, string]>> = {
     [/ov$/i, "ova"], [/ev$/i, "eva"], [/iv$/i, "iva"],
   ],
   BG: [[/ski$/i, "ska"], [/ov$/i, "ova"], [/ev$/i, "eva"]],
-  SU: [[/ov$/i, "ova"], [/ev$/i, "eva"], [/ow$/i, "owa"], [/ew$/i, "ewa"], [/in$/i, "ina"]],
+  SU: SOVIET_CENTRAL_ASIA_FEMININE,
+  KZ: SOVIET_CENTRAL_ASIA_FEMININE,
+  KG: SOVIET_CENTRAL_ASIA_FEMININE,
+  TJ: SOVIET_CENTRAL_ASIA_FEMININE,
+  UZ: SOVIET_CENTRAL_ASIA_FEMININE,
+  TM: SOVIET_CENTRAL_ASIA_FEMININE,
   PL: [[/dzki$/i, "dzka"], [/cki$/i, "cka"], [/ski$/i, "ska"]],
   // Czech and Slovak: -ý becomes -á, a final vowel is replaced (Kučera gives
   // Kučerová, Gallo gives Gallová), anything else takes -ová (Novák gives

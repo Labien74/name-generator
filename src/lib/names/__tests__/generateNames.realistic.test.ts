@@ -1466,6 +1466,43 @@ describe("gender agreement", () => {
       }
     }
   });
+
+  it("agrees Central Asian 21st-century surnames with the bearer", () => {
+    // The 20th-century cell had a rule under SU; the 21st-century pools are
+    // filed by country (KZ, KG, TJ, …) and had none, so a man could come out
+    // as "Andreyeva" or "Hasanova" straight from the Kyrgyz and Tajik lists.
+    const feminine = /(ova|eva|owa|ewa|ina)$/;
+    const masculine = /(ov|ev|ow|ew|in)$/;
+
+    for (const gender of ["male", "female"] as const) {
+      for (let batch = 0; batch < 30; batch++) {
+        const names = generateNames({
+          setting: "realistic",
+          gender,
+          count: 10,
+          region: "central_asia",
+          century: "21st_century",
+        });
+
+        for (const name of names) {
+          const surname = surnameOf(name);
+          if (gender === "male") expect(surname, name).not.toMatch(feminine);
+          else expect(surname, name).not.toMatch(masculine);
+        }
+      }
+    }
+  });
+
+  it("applies the Soviet rule to every Central Asian country code", () => {
+    for (const code of ["KZ", "KG", "TJ", "UZ", "TM"]) {
+      expect(surnameGender(code, "Karimova"), code).toBe("female");
+      expect(surnameGender(code, "Karimov"), code).toBe("male");
+      expect(feminineForm(code, "Karimov"), code).toBe("Karimova");
+      expect(feminineForm(code, "Musin"), code).toBe("Musina");
+    }
+    expect(feminineForm("TM", "Atayew")).toBe("Atayewa");
+    expect(surnameGender("TJ", "Mirzo")).toBeUndefined();
+  });
 });
 
 describe("derived feminine surnames", () => {
