@@ -27,6 +27,21 @@ const allRealisticTitles = [
 
 const titleTexts = (era: NameEra) =>
   realisticTitlesByEra[era].map((title) => title.text);
+
+// Every given name the realistic settings can draw. Needed because a few
+// titles are also real given names — Amir in the central Asian pool, Raja and
+// Rani in the Indian one — so "Raja Sharma" starts with a title word without
+// any title having been added. The same collision between two vocabularies
+// that the nickname check below had to account for.
+const allRealisticGivenNames = new Set(
+  Object.values(realisticDataset).flatMap((pool) =>
+    [...pool.male, ...pool.female, ...pool.neutral].map((entry) => entry.name)
+  )
+);
+
+const startsWithAddedTitle = (name: string) =>
+  allRealisticTitles.some((title) => name.startsWith(`${title} `)) &&
+  !allRealisticGivenNames.has(name.split(" ")[0]);
 import type {
   CulturedName,
   NameEra,
@@ -356,7 +371,7 @@ describe("generateNames (realistic)", () => {
     });
 
     for (const name of names) {
-      expect(allRealisticTitles.some((title: string) => name.startsWith(`${title} `))).toBe(false);
+      expect(startsWithAddedTitle(name), name).toBe(false);
       expect(realisticEpithets.some((epithet) => name.endsWith(` ${epithet}`))).toBe(false);
     }
   });
