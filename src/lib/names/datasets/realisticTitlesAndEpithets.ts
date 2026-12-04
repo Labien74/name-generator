@@ -57,6 +57,10 @@ const ANGLO_SAXON = "anglo_saxon";
 const MENA = "mena";
 const OTTOMAN = "ottoman";
 const NORSE = "norse";
+// The two cultures the Central Asian cells are tagged with: the khanates and
+// the Kazakh and Kyrgyz steppe.
+const CENTRAL_ASIA = "central_asia";
+const STEPPE = "steppe";
 
 // The Scandinavian things — assemblies with a lawspeaker who recited the law
 // from memory — run from the Viking age to the 13th-century law codes, and
@@ -542,6 +546,179 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     any("Captain"), any("Akyn"),
     m("Aga"), m("Aksakal"), m("Chairman"),
     f("Apa"), f("Chairwoman"),
+  ],
+
+  // The 19th century: ten cells, one per region, and every one of them has its
+  // own list for the same reason China's 20th century does. This is the
+  // century of the railway clerk, the stationmaster and the telegraphist —
+  // offices that did not exist in 1790 and were ordinary by 1870 — and of the
+  // officer corps, which is why the ranks repeat across the row.
+  //
+  // The cultures here are ISO country codes, because that is what the counted
+  // cells tag a name with. So `only` binds a word to the countries whose word
+  // it is: Junker is Prussian, Pan is Polish, Khedive is Egyptian.
+  western_europe_1800_1900: [
+    any("Professor"), any("Doctor"), any("Engineer"), any("Notary"),
+    any("Apothecary"), any("Clerk"), any("Inspector"), any("Surveyor"),
+    any("Stationmaster"), any("Telegraphist"), any("Foreman"),
+    any("Journalist"), any("Photographer"), any("Merchant"), any("Captain"),
+    any("Lieutenant"), any("Colonel"), any("Sergeant"), any("Chaplain"),
+    m("Baron"), f("Baroness"), m("Count"), f("Countess"),
+    m("Schoolmaster"), f("Schoolmistress"),
+    f("Governess"), f("Midwife"), f("Matron"), f("Widow"),
+    only(m("Squire"), "GB", "IE"), only(m("Vicar"), "GB"),
+    only(m("Curate"), "GB", "IE"), only(m("Junker"), "DE"),
+    only(any("Burgomaster"), "DE", "NL", "BE", "AT", "LU"),
+    only(m("Abbé"), "FR", "BE"), only(m("Don"), "ES", "IT", "PT"),
+    only(f("Doña"), "ES"), only(any("Maestro"), "IT", "ES"),
+  ],
+  eastern_europe_1800_1900: [
+    any("Professor"), any("Doctor"), any("Engineer"), any("Agronomist"),
+    any("Notary"), any("Apothecary"), any("Clerk"), any("Inspector"),
+    any("Surveyor"), any("Stationmaster"), any("Telegraphist"),
+    any("Merchant"), any("Captain"), any("Lieutenant"), any("Colonel"),
+    any("Sergeant"), any("Steward"),
+    m("Count"), f("Countess"), m("Baron"), f("Baroness"),
+    m("Schoolmaster"), f("Schoolmistress"),
+    f("Governess"), f("Midwife"), f("Matron"), f("Widow"),
+    // Barin is what a serf called the man who owned the estate, and the word
+    // outlived serfdom by a generation. Ispravnik is the district police
+    // chief — the official a party in 1860s Russia actually has to deal
+    // with. Batyushka is the parish priest, address rather than rank.
+    only(m("Barin"), "RU"), only(f("Barynya"), "RU"),
+    only(any("Ispravnik"), "RU"), only(m("Batyushka"), "RU", "UA", "BG"),
+    only(m("Pan"), "PL"), only(f("Pani"), "PL"),
+    only(any("Starosta"), "PL", "CZ", "SK", "UA", "SI", "HR"),
+    only(m("Ataman"), "UA", "RU"), only(any("Hussar"), "HU"),
+    only(m("Boyar"), "RO"), only(any("Voivode"), "RO"),
+  ],
+  northern_europe_1800_1900: [
+    any("Professor"), any("Doctor"), any("Engineer"), any("Apothecary"),
+    any("Clerk"), any("Inspector"), any("Surveyor"), any("Stationmaster"),
+    any("Telegraphist"), any("Foreman"), any("Merchant"), any("Captain"),
+    any("Skipper"), any("Lieutenant"), any("Sergeant"), any("Crofter"),
+    m("Pastor"), m("Schoolmaster"), f("Schoolmistress"),
+    f("Governess"), f("Midwife"), f("Matron"), f("Widow"),
+    // Lensmann is the Norwegian rural police office, Sheriff the Icelandic
+    // sýslumaður, and the lay preacher is the Haugean and Laestadian revival
+    // that ran the religious life of the north outside the state church.
+    only(any("Lensmann"), "NO"), only(any("Sheriff"), "IS"),
+    only(any("Bailiff"), "DK", "SE"),
+    only(any("Lay Preacher"), "NO", "SE", "FI"),
+    only(any("Sexton"), "DK", "SE", "FI"),
+  ],
+  usa_1800_1900: [
+    // The frontier and the eastern city in one cell, which is what the
+    // century was. Sheriff, Marshal and Judge are open to anybody, as every
+    // title in this file is: the rule is the word, never what history made
+    // rare. Schoolmarm is the one feminine-only entry, because the word is.
+    any("Sheriff"), any("Marshal"), any("Deputy"), any("Judge"),
+    any("Doctor"), any("Professor"), any("Engineer"), any("Captain"),
+    any("Colonel"), any("Sergeant"), any("Corporal"), any("Quartermaster"),
+    any("Scout"), any("Trapper"), any("Prospector"), any("Homesteader"),
+    any("Foreman"), any("Teamster"), any("Blacksmith"), any("Gunsmith"),
+    any("Telegraph Operator"), any("Stationmaster"), any("Clerk"),
+    any("Surveyor"), any("Reporter"), any("Preacher"), any("Deacon"),
+    any("Barkeep"),
+    m("Schoolmaster"), f("Schoolmarm"),
+    f("Madam"), f("Widow"), f("Midwife"), f("Governess"), f("Matron"),
+  ],
+  latin_america_1800_1900: [
+    // The independence wars and the estate that outlived them. The words are
+    // the ones the century used in Spanish and Portuguese: a Coronel of the
+    // Brazilian interior commanded no regiment, he owned the district.
+    any("General"), any("Coronel"), any("Comandante"), any("Teniente"),
+    any("Sargento"), any("Alcalde"), any("Juez"), any("Doctor"),
+    any("Ingeniero"), any("Escribano"), any("Boticario"), any("Capataz"),
+    any("Arriero"), any("Merchant"), any("Surveyor"),
+    m("Don"), f("Doña"), m("Padre"), m("Cura"),
+    m("Maestro"), f("Maestra"), m("Patrón"), f("Patrona"),
+    f("Partera"), f("Curandera"), f("Viuda"), f("Matron"),
+    only(any("Gaucho"), "AR", "UY", "PY"), only(any("Vaquero"), "MX"),
+    only(m("Hacendado"), "MX", "PE", "CL", "VE", "CO"),
+    only(m("Barão"), "BR"), only(m("Fazendeiro"), "BR"),
+    only(any("Bandeirante"), "BR"),
+  ],
+  central_asia_1800_1900: [
+    // The khanates of Bukhara, Khiva and Kokand on one side and the Kazakh
+    // and Kyrgyz steppe on the other, bound to the same two culture slugs the
+    // 1550–1800 cell uses — this is the one 19th-century cell that is not
+    // counted per country, so it has no country codes to bind to. The Russian
+    // conquest arrives inside this century and brings the Pristav, the
+    // district officer, to both.
+    m("Khan"), f("Khanum"), any("Biy"), any("Qadi"), any("Mufti"),
+    any("Akhund"), any("Merchant"), any("Scholar"), any("Poet"),
+    any("Commander"), any("Interpreter"), m("Khoja"), m("Mullah"),
+    m("Hajji"), f("Hajja"), f("Bibi"),
+    only(m("Mirza"), CENTRAL_ASIA), only(m("Beg"), CENTRAL_ASIA),
+    only(f("Begum"), CENTRAL_ASIA), only(any("Qushbegi"), CENTRAL_ASIA),
+    only(any("Divanbegi"), CENTRAL_ASIA), only(m("Ishan"), CENTRAL_ASIA),
+    only(f("Otin"), CENTRAL_ASIA),
+    only(any("Batyr"), STEPPE), only(any("Akyn"), STEPPE),
+    only(any("Manap"), STEPPE), only(any("Tore"), STEPPE),
+    only(any("Pristav"), CENTRAL_ASIA, STEPPE),
+  ],
+  mena_1800_1900: [
+    // The Tanzimat, the Khedivate and Qajar Iran. Mudir and Mutasarrif are
+    // the Ottoman provincial offices the reforms created; Khedive is Egypt
+    // alone. Dragoman is the interpreter every consulate ran on, and the
+    // reason a party gets anywhere at all.
+    any("Qadi"), any("Mufti"), any("Katib"), any("Scholar"), any("Merchant"),
+    any("Dragoman"), any("Governor"), any("Treasurer"), any("Engineer"),
+    any("Officer"), any("Colonel"), any("Inspector"), any("Mudir"),
+    any("Teacher"), any("Astronomer"),
+    m("Amir"), m("Shaykh"), m("Sharif"), m("Hajji"), m("Imam"),
+    f("Sayyida"), f("Shaykha"), f("Hajja"), f("Lalla"), f("Sitt"),
+    only(m("Khedive"), "EG"), only(any("Mutasarrif"), "TR", "SY", "LB", "IQ", "PS"),
+    only(m("Mirza"), "IR"), only(m("Mullah"), "IR", "IQ"), only(m("Khan"), "IR"),
+    only(any("Dey"), "DZ", "LY"), only(m("Bey"), "TN", "TR", "EG"),
+    only(any("Efendi"), "TR", "EG", "SY", "LB", "PS", "IL", "IQ"),
+    only(m("Pasha"), "TR", "EG", "SY", "IQ", "LB"),
+    only(m("Agha"), "TR", "IQ", "SY"), only(f("Hanim"), "TR"),
+    only(m("Sultan"), "TR", "MA"),
+  ],
+  india_1800_1900: [
+    // The Company and then the Raj. Sahib and Memsahib are what the century
+    // actually said; Munshi is the clerk and language teacher, Daroga the
+    // police officer, and Subedar, Havildar and Sepoy the Indian ranks of the
+    // Company army — the three a campaign is most likely to need.
+    any("Munshi"), any("Daroga"), any("Pandit"), any("Vakil"),
+    any("Zamindar"), any("Scholar"), any("Merchant"), any("Doctor"),
+    any("Engineer"), any("Teacher"), any("Clerk"), any("Surveyor"),
+    any("Subedar"), any("Havildar"), any("Sepoy"), any("Jemadar"),
+    m("Raja"), f("Rani"), m("Nawab"), f("Begum"), m("Thakur"),
+    m("Maulvi"), m("Guru"), m("Swami"), m("Mahant"), m("Sahib"),
+    f("Memsahib"), f("Devi"), f("Bai"), f("Amma"), f("Widow"),
+  ],
+  japan_1800_1900: [
+    // Bakumatsu on one side of 1868 and Meiji on the other, in one cell,
+    // because a person born in 1840 lived in both. Shishi is the young
+    // activist of the restoration years; Shōya the village headman the
+    // shogunate ran the countryside through; and the Professor, the Engineer
+    // and the Officer are the Meiji state, forty years later in the same
+    // lifetime.
+    any("Samurai"), any("Rōnin"), any("Daimyō"), any("Hatamoto"),
+    any("Magistrate"), any("Shōya"), any("Shishi"), any("Swordmaster"),
+    any("Scholar"), any("Merchant"), any("Interpreter"), any("Sensei"),
+    any("Professor"), any("Engineer"), any("Officer"), any("Captain"),
+    m("Monk"), m("Abbot"), m("Priest"),
+    f("Nun"), f("Abbess"), f("Lady"), f("Geisha"), f("Okami"),
+    f("Dowager"), f("Widow"),
+  ],
+  china_1800_1900: [
+    // Late Qing. Juren and Xiucai are the examination degrees below the
+    // Jinshi — the schoolmaster who got no further and the gentleman who
+    // never sat again; Taotai is the circuit intendant a treaty-port party
+    // deals with, and the Comprador is the Chinese agent of a foreign firm,
+    // the one office this century invented.
+    any("Mandarin"), any("Magistrate"), any("Taotai"), any("Viceroy"),
+    any("Censor"), any("Prefect"), any("Jinshi"), any("Juren"),
+    any("Xiucai"), any("Scholar"), any("General"), any("Merchant"),
+    any("Comprador"), any("Interpreter"), any("Steward"), any("Scribe"),
+    any("Herbalist"),
+    m("Eunuch"), m("Monk"), m("Abbot"), m("Bannerman"),
+    f("Nun"), f("Abbess"), f("Lady"), f("Madam"), f("Dowager"), f("Matron"),
+    f("Amah"),
   ],
 };
 

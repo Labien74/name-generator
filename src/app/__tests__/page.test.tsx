@@ -25,6 +25,42 @@ describe("Home (name generator screen)", () => {
     expect(options).toEqual(["fantasy", "realistic"]);
   });
 
+  it("opens on Realistic, with the region and century controls already there", () => {
+    // The generator is a tool for a game master, and the realistic side is
+    // what it mostly is: ten regions by six centuries of counted data against
+    // one syllable pool. Opening on Fantasy made the first screen the smaller
+    // half of the app and hid the region and century controls behind a
+    // switch, so the work of the last several months was invisible until you
+    // changed a select you had no reason to touch.
+    render(<Home />);
+
+    expect((screen.getByLabelText("Setting") as HTMLSelectElement).value).toBe(
+      "realistic"
+    );
+    expect(screen.getByLabelText("Region")).toBeInTheDocument();
+    expect(screen.getByLabelText("Century")).toBeInTheDocument();
+  });
+
+  it("offers the centuries in order, with no gap between 1800 and 1900", () => {
+    // The grid used to run ...1550–1800 and then jump to the 20th century,
+    // whose cells are people born from 1900. A character born in 1850 — the
+    // Wild West, the Victorians, Meiji, the Tanzimat — could not be generated
+    // in any region at all.
+    render(<Home />);
+
+    const centuries = screen.getByLabelText("Century") as HTMLSelectElement;
+    expect(Array.from(centuries.options).map((option) => option.value)).toEqual([
+      "",
+      "600_1100",
+      "1100_1300",
+      "1300_1550",
+      "1550_1800",
+      "1800_1900",
+      "20th_century",
+      "21st_century",
+    ]);
+  });
+
   it("picks the count from a list instead of a typed number", () => {
     // A number input cannot be used on a phone. It has no spinner arrows
     // there, and the value was clamped on every keystroke, so deleting the
@@ -105,11 +141,6 @@ describe("Home (name generator screen)", () => {
   it("shows region and century selects only when 'Realistic' is chosen", () => {
     render(<Home />);
 
-    expect(screen.queryByLabelText("Region")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Century")).not.toBeInTheDocument();
-
-    fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "realistic" } });
-
     expect(screen.getByLabelText("Region")).toBeInTheDocument();
     expect(screen.getByLabelText("Century")).toBeInTheDocument();
 
@@ -117,6 +148,11 @@ describe("Home (name generator screen)", () => {
 
     expect(screen.queryByLabelText("Region")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Century")).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "realistic" } });
+
+    expect(screen.getByLabelText("Region")).toBeInTheDocument();
+    expect(screen.getByLabelText("Century")).toBeInTheDocument();
   });
 
   it("restricts generated names to the chosen realistic region", () => {

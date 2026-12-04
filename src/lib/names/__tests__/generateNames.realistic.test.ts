@@ -74,7 +74,9 @@ function surnameOf(fullName: string): string {
 
 const EXPECTED_PERIODS = [
   "western_europe_1550_1800",
+  "western_europe_1800_1900",
   "eastern_europe_1550_1800",
+  "eastern_europe_1800_1900",
   "western_europe_1100_1300",
   "eastern_europe_1100_1300",
   "eastern_europe_600_1100",
@@ -82,6 +84,7 @@ const EXPECTED_PERIODS = [
   "northern_europe_1100_1300",
   "northern_europe_1300_1550",
   "northern_europe_1550_1800",
+  "northern_europe_1800_1900",
   "northern_europe_20th_century",
   "northern_europe_21st_century",
   "western_europe_600_1100",
@@ -89,7 +92,9 @@ const EXPECTED_PERIODS = [
   "eastern_europe_1300_1550",
   "western_europe_20th_century",
   "eastern_europe_20th_century",
+  "usa_1800_1900",
   "usa_20th_century",
+  "latin_america_1800_1900",
   "latin_america_20th_century",
   "western_europe_21st_century",
   "eastern_europe_21st_century",
@@ -100,11 +105,13 @@ const EXPECTED_PERIODS = [
   "central_asia_1100_1300",
   "central_asia_1300_1550",
   "central_asia_1550_1800",
+  "central_asia_1800_1900",
   "central_asia_20th_century",
   "mena_600_1100",
   "mena_1100_1300",
   "mena_1300_1550",
   "mena_1550_1800",
+  "mena_1800_1900",
   "mena_20th_century",
   "mena_21st_century",
   "india_21st_century",
@@ -112,18 +119,21 @@ const EXPECTED_PERIODS = [
   "india_1100_1300",
   "india_1300_1550",
   "india_1550_1800",
+  "india_1800_1900",
   "india_20th_century",
   "japan_21st_century",
   "japan_600_1100",
   "japan_1100_1300",
   "japan_1300_1550",
   "japan_1550_1800",
+  "japan_1800_1900",
   "japan_20th_century",
   "china_21st_century",
   "china_600_1100",
   "china_1100_1300",
   "china_1300_1550",
   "china_1550_1800",
+  "china_1800_1900",
   "china_20th_century",
 ].sort();
 
@@ -142,12 +152,26 @@ describe("realisticDataset", () => {
   it("offers neutral names only where they are not invented", () => {
     // Modern periods have a hand-picked neutral pool. Pre-modern European
     // name stocks had no epicene pool, so theirs stay empty on purpose.
+    //
+    // Two 19th-century cells are the exception, and they are the opposite of
+    // invented: the count found names carried by at least ten men and ten
+    // women each, with the smaller side at least a quarter of the larger.
+    // Marion (85 men, 136 women), Jean, Shirley, Clare, Vivian and Fay in the
+    // United States; Toni and Sally in Germany and Evelyn and Hope in Britain.
+    // Marie and Maria pass the same test by a mile and are left out, because
+    // what they measure is the Catholic compound name — Rainer Maria.
+    const COUNTED_NEUTRAL: RealisticPeriod[] = [
+      "usa_1800_1900",
+      "western_europe_1800_1900",
+    ];
     for (const period of Object.keys(realisticDataset) as RealisticPeriod[]) {
-      const isModern = realisticPeriodMeta[period].era === "modern";
+      const expected =
+        realisticPeriodMeta[period].era === "modern" ||
+        COUNTED_NEUTRAL.includes(period);
       expect(
         realisticDataset[period].neutral.length > 0,
         `${period} neutral pool`
-      ).toBe(isModern);
+      ).toBe(expected);
     }
   });
 });
@@ -894,9 +918,12 @@ describe("neutral gender on pre-modern periods", () => {
   });
 
   it("never draws a neutral name from a period that has none", () => {
-    const modernNeutral = new Set(
+    // Every period that has a neutral pool at all, which is the modern ones
+    // plus the two 19th-century cells where the count found epicene names —
+    // Marion and Shirley in the United States, Toni and Evelyn in Europe.
+    const offered = new Set(
       (Object.keys(realisticDataset) as RealisticPeriod[])
-        .filter((period) => realisticPeriodMeta[period].era === "modern")
+        .filter((period) => realisticDataset[period].neutral.length > 0)
         .flatMap((period) => namesIn(realisticDataset[period].neutral))
     );
 
@@ -908,7 +935,7 @@ describe("neutral gender on pre-modern periods", () => {
 
     expect(names).toHaveLength(10);
     for (const name of names) {
-      expect(modernNeutral).toContain(firstNameOf(name));
+      expect(offered).toContain(firstNameOf(name));
     }
   });
 
@@ -975,8 +1002,11 @@ describe("every pre-surname period", () => {
 
   it("covers every period that builds bynames", () => {
     // Nine European periods, the four pre-modern Central Asian ones and the
-    // four pre-modern Middle Eastern and North African ones.
-    expect(bynamePeriods).toHaveLength(17);
+    // four pre-modern Middle Eastern and North African ones — and two from
+    // the 19th century, where only Iceland and Central Asia still had no
+    // hereditary surname. See nineteenthCenturyNames.ts for the measurement
+    // that keeps the other eight cells out of this list.
+    expect(bynamePeriods).toHaveLength(19);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {

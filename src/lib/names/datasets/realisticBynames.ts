@@ -69,6 +69,16 @@ export const realisticBynames: RealisticBynames = {
     // because it is the only second element the steppe labels carry.
     steppe: [{ kind: "patronymic", male: { suffix: "uly" }, female: { suffix: "kyzy" } }],
   },
+  // The 19th century, which in Central Asia is still the khanates and the
+  // steppe: registration arrives with Soviet rule in the 1920s, not with the
+  // conquest of the 1870s. So the forms are the ones the band before used —
+  // a nisba for Bukhara, Khiva and Kokand, the one-word patronymic for the
+  // Kazakh and Kyrgyz steppe. The nisba pool is the 1550-1800 one; see
+  // nineteenthCenturyNames.ts for why this cell is not counted.
+  central_asia_1800_1900: {
+    central_asia: nasabAndNisba(7),
+    steppe: [{ kind: "patronymic", male: { suffix: "uly" }, female: { suffix: "kyzy" } }],
+  },
 
   // Northern Europe 1100-1800: patronymic, with family names mixed in. See
   // nordicHistorical.ts.

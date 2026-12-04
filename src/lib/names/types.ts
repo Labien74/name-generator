@@ -20,12 +20,17 @@ export type RealisticPeriod =
   | "eastern_europe_1300_1550"
   | "northern_europe_1300_1550"
   | "western_europe_1550_1800"
+  | "western_europe_1800_1900"
   | "eastern_europe_1550_1800"
+  | "eastern_europe_1800_1900"
   | "northern_europe_1550_1800"
+  | "northern_europe_1800_1900"
   | "western_europe_20th_century"
   | "eastern_europe_20th_century"
   | "northern_europe_20th_century"
+  | "usa_1800_1900"
   | "usa_20th_century"
+  | "latin_america_1800_1900"
   | "latin_america_20th_century"
   | "western_europe_21st_century"
   | "eastern_europe_21st_century"
@@ -37,30 +42,35 @@ export type RealisticPeriod =
   | "mena_1100_1300"
   | "mena_1300_1550"
   | "mena_1550_1800"
+  | "mena_1800_1900"
   | "mena_20th_century"
   | "mena_21st_century"
   | "central_asia_600_1100"
   | "central_asia_1100_1300"
   | "central_asia_1300_1550"
   | "central_asia_1550_1800"
+  | "central_asia_1800_1900"
   | "central_asia_20th_century"
   | "india_21st_century"
   | "india_600_1100"
   | "india_1100_1300"
   | "india_1300_1550"
   | "india_1550_1800"
+  | "india_1800_1900"
   | "india_20th_century"
   | "japan_21st_century"
   | "japan_600_1100"
   | "japan_1100_1300"
   | "japan_1300_1550"
   | "japan_1550_1800"
+  | "japan_1800_1900"
   | "japan_20th_century"
   | "china_21st_century"
   | "china_600_1100"
   | "china_1100_1300"
   | "china_1300_1550"
   | "china_1550_1800"
+  | "china_1800_1900"
   | "china_20th_century";
 
 /**
@@ -102,6 +112,13 @@ export type RealisticCentury =
   | "1100_1300"
   | "1300_1550"
   | "1550_1800"
+  /**
+   * The 19th century, by birth rather than by reign: people born 1800–1899.
+   * It was missing — the grid jumped from 1550–1800 straight to the 20th
+   * century, whose cells start at births in 1900, so a hundred years had no
+   * cell in any region. See data-import/README.md.
+   */
+  | "1800_1900"
   | "20th_century"
   | "21st_century";
 
