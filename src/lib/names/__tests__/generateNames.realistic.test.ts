@@ -92,13 +92,13 @@ const EXPECTED_PERIODS = [
   "eastern_europe_1300_1550",
   "western_europe_20th_century",
   "eastern_europe_20th_century",
-  "usa_1800_1900",
-  "usa_20th_century",
+  "north_america_1800_1900",
+  "north_america_20th_century",
   "latin_america_1800_1900",
   "latin_america_20th_century",
   "western_europe_21st_century",
   "eastern_europe_21st_century",
-  "usa_21st_century",
+  "north_america_21st_century",
   "latin_america_21st_century",
   "central_asia_21st_century",
   "central_asia_600_1100",
@@ -161,7 +161,7 @@ describe("realisticDataset", () => {
     // Marie and Maria pass the same test by a mile and are left out, because
     // what they measure is the Catholic compound name — Rainer Maria.
     const COUNTED_NEUTRAL: RealisticPeriod[] = [
-      "usa_1800_1900",
+      "north_america_1800_1900",
       "western_europe_1800_1900",
     ];
     for (const period of Object.keys(realisticDataset) as RealisticPeriod[]) {
@@ -268,13 +268,13 @@ describe("generateNames (realistic)", () => {
 
   it("combines region and century to a single matching period", () => {
     const gender = "male";
-    const validNames = new Set(namesIn(realisticDataset.usa_20th_century[gender]));
+    const validNames = new Set(namesIn(realisticDataset.north_america_20th_century[gender]));
 
     const names = generateNames({
       setting: "realistic",
       gender,
       count: 5,
-      region: "usa",
+      region: "north_america",
       century: "20th_century",
     });
 
@@ -290,7 +290,7 @@ describe("generateNames (realistic)", () => {
         setting: "realistic",
         gender: "male",
         count: 5,
-        region: "usa",
+        region: "north_america",
         century: "1300_1550",
       })
     ).not.toThrow();
@@ -299,7 +299,7 @@ describe("generateNames (realistic)", () => {
       setting: "realistic",
       gender: "male",
       count: 5,
-      region: "usa",
+      region: "north_america",
       century: "1300_1550",
     });
     expect(names).toHaveLength(5);
@@ -448,7 +448,7 @@ describe("generateNames (realistic)", () => {
     expect(hasRealisticPeriod("western_europe", "1300_1550")).toBe(true);
     expect(hasRealisticPeriod("japan", "21st_century")).toBe(true);
     expect(hasRealisticPeriod("india", "1300_1550")).toBe(true);
-    expect(hasRealisticPeriod("usa", "1300_1550")).toBe(false);
+    expect(hasRealisticPeriod("north_america", "1300_1550")).toBe(false);
     expect(hasRealisticPeriod("india", "20th_century")).toBe(true);
     // Central Asia was the last region that existed in the 21st century only.
     expect(hasRealisticPeriod("central_asia", "1300_1550")).toBe(true);
@@ -529,18 +529,18 @@ describe("western_europe_1300_1550 (late medieval spike cell)", () => {
   });
 
   it("still falls back to the regional surname pool for periods without their own", () => {
-    expect(realisticPeriodSurnames.usa_20th_century).toBeUndefined();
+    expect(realisticPeriodSurnames.north_america_20th_century).toBeUndefined();
 
     const names = generateNames({
       setting: "realistic",
       gender: "male",
       count: 10,
-      region: "usa",
+      region: "north_america",
       century: "20th_century",
     });
 
     for (const name of names) {
-      expect(realisticSurnames.usa).toContain(surnameOf(name));
+      expect(realisticSurnames.north_america).toContain(surnameOf(name));
     }
   });
 });
@@ -915,7 +915,7 @@ describe("neutral gender on pre-modern periods", () => {
 
   it("stays backwards compatible when no gender is passed", () => {
     expect(hasRealisticPeriod(undefined, "600_1100")).toBe(true);
-    expect(hasRealisticPeriod("usa", "600_1100")).toBe(false);
+    expect(hasRealisticPeriod("north_america", "600_1100")).toBe(false);
     // India, Japan and Central Asia all have a 600-1100 cell now, and no
     // neutral pool on any, as no pre-modern period has one.
     expect(hasRealisticPeriod("central_asia", "600_1100")).toBe(true);
@@ -1218,8 +1218,8 @@ describe("sourced name pools", () => {
   // the CC0 dataset, which made a batch of ten repeat itself. Locks in the
   // sourced expansion so a later edit cannot quietly shrink them again.
   const EXPECTED_MINIMUM = {
-    usa_21st_century: 70,
-    usa_20th_century: 70,
+    north_america_21st_century: 70,
+    north_america_20th_century: 70,
     japan_21st_century: 150,
     latin_america_20th_century: 55,
   } as const;
@@ -1234,7 +1234,7 @@ describe("sourced name pools", () => {
   );
 
   it("tags the sourced US and Japanese names with their country", () => {
-    for (const period of ["usa_21st_century", "usa_20th_century"] as const) {
+    for (const period of ["north_america_21st_century", "north_america_20th_century"] as const) {
       for (const entry of realisticDataset[period].male) {
         expect(entry.culture).toBe("US");
       }
@@ -1634,7 +1634,7 @@ describe("family name marking", () => {
   });
 
   it("leaves every other region alone", () => {
-    for (const region of ["western_europe", "eastern_europe", "usa"] as const) {
+    for (const region of ["western_europe", "eastern_europe", "north_america"] as const) {
       const names = generateNames({
         setting: "realistic",
         gender: "male",

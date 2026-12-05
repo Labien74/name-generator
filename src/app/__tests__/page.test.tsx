@@ -159,7 +159,7 @@ describe("Home (name generator screen)", () => {
     render(<Home />);
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "realistic" } });
-    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "usa" } });
+    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "north_america" } });
     fireEvent.change(screen.getByLabelText("Century"), { target: { value: "20th_century" } });
     fireEvent.change(screen.getByLabelText("Gender"), { target: { value: "male" } });
     fireEvent.click(screen.getByRole("button", { name: "Generate" }));
@@ -170,13 +170,13 @@ describe("Home (name generator screen)", () => {
 
     // Taken from the dataset rather than copied: an inline literal here went
     // stale the moment the pool grew.
-    const usaMaleNames = realisticDataset.usa_20th_century.male.map(
+    const northAmericaMaleNames = realisticDataset.north_america_20th_century.male.map(
       (entry) => entry.name
     );
 
     for (const name of names) {
       const firstName = name?.split(" ")[0];
-      expect(usaMaleNames).toContain(firstName);
+      expect(northAmericaMaleNames).toContain(firstName);
       expect(name?.includes(" ")).toBe(true);
     }
   });
@@ -231,12 +231,13 @@ describe("Home (name generator screen)", () => {
 
     // Nothing selected yet — every option is available.
     expect(option("Century", "1300–1550").disabled).toBe(false);
-    expect(option("Region", "USA").disabled).toBe(false);
+    expect(option("Region", "North America").disabled).toBe(false);
 
-    // The USA has a 20th and a 21st century and nothing before them. Central
-    // Asia used to be the example here, the last region with one cell of six,
-    // and now has all six.
-    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "usa" } });
+    // North America has a 19th, a 20th and a 21st century and nothing before
+    // them — the 1550-1800 band is measured and coming, the three earlier
+    // ones are not. Central Asia used to be the example here, the last region
+    // with one cell of six, and now has all six.
+    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "north_america" } });
     expect(option("Century", "1300–1550").disabled).toBe(true);
     expect(option("Century", "20th century").disabled).toBe(false);
     expect(option("Century", "21st century").disabled).toBe(false);
@@ -250,7 +251,7 @@ describe("Home (name generator screen)", () => {
     fireEvent.change(screen.getByLabelText("Century"), { target: { value: "1300_1550" } });
     expect(option("Region", "India").disabled).toBe(false);
     expect(option("Region", "Central Asia").disabled).toBe(false);
-    expect(option("Region", "USA").disabled).toBe(true);
+    expect(option("Region", "North America").disabled).toBe(true);
     expect(option("Region", "Western Europe").disabled).toBe(false);
     expect(option("Region", "Any").disabled).toBe(false);
   });

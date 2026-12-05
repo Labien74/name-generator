@@ -607,7 +607,7 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     only(any("Lay Preacher"), "NO", "SE", "FI"),
     only(any("Sexton"), "DK", "SE", "FI"),
   ],
-  usa_1800_1900: [
+  north_america_1800_1900: [
     // The frontier and the eastern city in one cell, which is what the
     // century was. Sheriff, Marshal and Judge are open to anybody, as every
     // title in this file is: the rule is the word, never what history made

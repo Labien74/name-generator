@@ -19,6 +19,7 @@ import {
   indianFemale,
 } from "./cc0AsianNames";
 import { isNordic, swedishMale2010s, swedishFemale2010s } from "./nordic";
+import { importRegionKey } from "./importRegions";
 import { nordicHistoricalNames } from "./nordicHistorical";
 import {
   chineseMaleByPeriod,
@@ -92,7 +93,7 @@ function importedNames(region: string, genderKey: "F" | "M"): CulturedName[] {
   const source =
     region === "northern_europe"
       ? imported.western_europe[genderKey].filter((e) => isNordic(e.country))
-      : imported[region][genderKey].filter(
+      : imported[importRegionKey(region)][genderKey].filter(
           (e) => region !== "western_europe" || !isNordic(e.country)
         );
   return source
@@ -174,14 +175,14 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   western_europe_20th_century: { region: "western_europe", century: "20th_century", era: MODERN },
   eastern_europe_20th_century: { region: "eastern_europe", century: "20th_century", era: MODERN },
   northern_europe_20th_century: { region: "northern_europe", century: "20th_century", era: MODERN },
-  usa_1800_1900: { region: "usa", century: "1800_1900", era: EARLY_MODERN },
-  usa_20th_century: { region: "usa", century: "20th_century", era: MODERN },
+  north_america_1800_1900: { region: "north_america", century: "1800_1900", era: EARLY_MODERN },
+  north_america_20th_century: { region: "north_america", century: "20th_century", era: MODERN },
   latin_america_1800_1900: { region: "latin_america", century: "1800_1900", era: EARLY_MODERN },
   latin_america_20th_century: { region: "latin_america", century: "20th_century", era: MODERN },
   western_europe_21st_century: { region: "western_europe", century: "21st_century", era: MODERN },
   eastern_europe_21st_century: { region: "eastern_europe", century: "21st_century", era: MODERN },
   northern_europe_21st_century: { region: "northern_europe", century: "21st_century", era: MODERN },
-  usa_21st_century: { region: "usa", century: "21st_century", era: MODERN },
+  north_america_21st_century: { region: "north_america", century: "21st_century", era: MODERN },
   latin_america_21st_century: { region: "latin_america", century: "21st_century", era: MODERN },
   central_asia_21st_century: { region: "central_asia", century: "21st_century", era: MODERN },
   // Central Asia through its own bands: the Arab conquest, the Samanids and
@@ -1078,7 +1079,7 @@ export const realisticDataset: RealisticDataset = {
   },
   // Top names of the 1920s and 1940s straight from the SSA tabulations,
   // rather than an impression of what mid-century America sounded like.
-  usa_20th_century: {
+  north_america_20th_century: {
     male: tag("US", [
       ...ssaMale20thCentury,
       // Below the SSA top 50 but distinctive, kept from the earlier pass.
@@ -1155,9 +1156,9 @@ export const realisticDataset: RealisticDataset = {
   // top names of the 2010s are added on top. The overlap between the two is
   // deliberate: a name that is popular in both lists simply comes up more
   // often, which is what popularity means.
-  usa_21st_century: {
-    male: [...importedNames("usa", "M"), ...tag("US", ssaMale2010s)],
-    female: [...importedNames("usa", "F"), ...tag("US", ssaFemale2010s)],
+  north_america_21st_century: {
+    male: [...importedNames("north_america", "M"), ...tag("US", ssaMale2010s)],
+    female: [...importedNames("north_america", "F"), ...tag("US", ssaFemale2010s)],
     neutral: untagged(["Jordan", "Riley", "Avery", "Rowan"]),
   },
   latin_america_21st_century: {
@@ -1459,10 +1460,10 @@ export const realisticDataset: RealisticDataset = {
   },
   // The first American cell before 1900: the frontier and the eastern city in
   // one, which is what the century was.
-  usa_1800_1900: {
-    male: countryNames(c19.usa.male),
-    female: countryNames(c19.usa.female),
-    neutral: c19Neutral.usa,
+  north_america_1800_1900: {
+    male: countryNames(c19.north_america.male),
+    female: countryNames(c19.north_america.female),
+    neutral: c19Neutral.north_america,
   },
   latin_america_1800_1900: {
     male: countryNames(c19.latin_america.male),
