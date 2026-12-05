@@ -39,6 +39,7 @@ import {
   c19CentralAsia,
 } from "./nineteenthCenturyNames";
 import { balkanModernNames } from "./balkanNames";
+import { canadianNames } from "./canadianNames";
 import {
   menaMaleByPeriod,
   menaOttomanMaleByPeriod,
@@ -126,6 +127,18 @@ function tag(culture: string, names: string[]): CulturedName[] {
 // so the surname can be drawn from the same fund.
 function countryNames(byCountry: Record<string, string[]>): CulturedName[] {
   return Object.entries(byCountry).flatMap(([country, names]) => tag(country, names));
+}
+
+// A North American cell: the United States pool it already had, plus Canada in
+// its two counted funds. Canada is not in any of the three import files, so it
+// is added here rather than refiled on load the way the Nordic and Greek
+// countries are. See canadianNames.ts.
+function canadaAnd(
+  band: "1800_1900" | "20th_century" | "21st_century",
+  gender: "male" | "female",
+  unitedStates: CulturedName[]
+): CulturedName[] {
+  return [...unitedStates, ...countryNames(canadianNames[band][gender])];
 }
 
 // Names with no single culture — pan-regional given names and the unverified
@@ -1131,18 +1144,18 @@ export const realisticDataset: RealisticDataset = {
   // Top names of the 1920s and 1940s straight from the SSA tabulations,
   // rather than an impression of what mid-century America sounded like.
   north_america_20th_century: {
-    male: tag("US", [
+    male: canadaAnd("20th_century", "male", tag("US", [
       ...ssaMale20thCentury,
       // Below the SSA top 50 but distinctive, kept from the earlier pass.
       "Chester", "Vernon", "Floyd", "Lyle", "Wendell", "Delbert", "Orville",
       "Virgil", "Roscoe", "Alton", "Elmer", "Glenn", "Leroy", "Dale",
       "Clifford", "Warren",
-    ]),
-    female: tag("US", [
+    ])),
+    female: canadaAnd("20th_century", "female", tag("US", [
       ...ssaFemale20thCentury,
       "Geraldine", "Eileen", "Wanda", "Darlene", "Arlene", "Rosemary",
       "Harriet", "Maxine", "Opal", "Vivian", "Marlene", "Juanita",
-    ]),
+    ])),
     neutral: untagged(["Francis", "Marion", "Leslie", "Jordan"]),
   },
   // Deliberately untagged: these are pan-Hispanic given names used across the
@@ -1207,9 +1220,18 @@ export const realisticDataset: RealisticDataset = {
   // top names of the 2010s are added on top. The overlap between the two is
   // deliberate: a name that is popular in both lists simply comes up more
   // often, which is what popularity means.
+  // Canada joins both modern cells and the 19th century, counted off
+  // Wikidata in two funds — canada_en and canada_fr. The import has no Canada
+  // at all, so none of it arrives through importedNames. See canadianNames.ts.
   north_america_21st_century: {
-    male: [...importedNames("north_america", "M"), ...tag("US", ssaMale2010s)],
-    female: [...importedNames("north_america", "F"), ...tag("US", ssaFemale2010s)],
+    male: canadaAnd("21st_century", "male", [
+      ...importedNames("north_america", "M"),
+      ...tag("US", ssaMale2010s),
+    ]),
+    female: canadaAnd("21st_century", "female", [
+      ...importedNames("north_america", "F"),
+      ...tag("US", ssaFemale2010s),
+    ]),
     neutral: untagged(["Jordan", "Riley", "Avery", "Rowan"]),
   },
   latin_america_21st_century: {
@@ -1512,8 +1534,12 @@ export const realisticDataset: RealisticDataset = {
   // The first American cell before 1900: the frontier and the eastern city in
   // one, which is what the century was.
   north_america_1800_1900: {
-    male: countryNames(c19.north_america.male),
-    female: countryNames(c19.north_america.female),
+    male: canadaAnd("1800_1900", "male", countryNames(c19.north_america.male)),
+    female: canadaAnd(
+      "1800_1900",
+      "female",
+      countryNames(c19.north_america.female)
+    ),
     neutral: c19Neutral.north_america,
   },
   latin_america_1800_1900: {

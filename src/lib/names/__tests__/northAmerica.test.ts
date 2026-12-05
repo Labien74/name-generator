@@ -13,9 +13,10 @@ import type { Gender, RealisticPeriod } from "../types";
  *
  * Decision in ROADMAP, «План: закрытие сетки», пункт 1: the region is named
  * after the continent, as the southern one already is, and it takes Canada.
- * This is the rename half — the slug, the period keys and the label. Canada's
- * own names are the other half and arrive next; until then the region holds
- * the United States only, which is written down in «Известные дыры».
+ * This file is the rename half — the slug, the period keys and the label.
+ * Canada's own names were the other half and arrived in v0.16.0, in two funds
+ * (`canada_en`, `canada_fr`), which is why the culture checks below no longer
+ * say «US and nothing else». See canada.test.ts for that half.
  *
  * Mexico stays in `latin_america` whatever the continent says: the criterion
  * here is the name fund, not the land mass.
@@ -54,14 +55,19 @@ describe("North America, renamed from usa", () => {
   });
 
   it("still gets its names through the import, whose key did not change", () => {
+    // Until v0.16.0 this asked that every name in the region carry the culture
+    // `US`. That was true of the rename and is deliberately false now: the
+    // second country arrived. What the rename is still answerable for is that
+    // the American half comes through the import under its unchanged key, so
+    // the check is that `US` is there and sizeable, not that it is alone.
     for (const cell of CELLS) {
       for (const gender of ["male", "female"] as Gender[]) {
         const pool = realisticDataset[cell][gender];
         expect(pool.length, `${cell} ${gender}`).toBeGreaterThan(60);
         expect(
-          pool.every((entry) => entry.culture === "US"),
-          `${cell} ${gender} carries a culture that is not US yet`
-        ).toBe(true);
+          pool.filter((entry) => entry.culture === "US").length,
+          `${cell} ${gender} lost the American pool`
+        ).toBeGreaterThan(60);
       }
     }
     // The counted 19th-century cell and the only pre-20th-century neutral

@@ -77,12 +77,18 @@ describe("the 19th century, region by region", () => {
       }
 
       // The counted cells are filed by country, so every culture is an ISO
-      // code. Central Asia is the one that is not counted — it inherits the
-      // khanate and steppe slugs of the 1550-1800 band.
+      // code. Two cells are not: Central Asia, which is not counted at all and
+      // inherits the khanate and steppe slugs of the 1550-1800 band, and North
+      // America since v0.16.0 — Canada is counted but arrives as two funds
+      // rather than one country, because under a single culture four names in
+      // ten would have crossed them (canadianNames.ts).
+      const SLUGGED: Partial<Record<RealisticPeriod, string[]>> = {
+        central_asia_1800_1900: ["central_asia", "steppe"],
+        north_america_1800_1900: ["US", "canada_en", "canada_fr"],
+      };
       const expected =
-        period === "central_asia_1800_1900"
-          ? ["central_asia", "steppe"]
-          : [...cultures].filter((culture) => /^[A-Z]{2}$/.test(culture));
+        SLUGGED[period] ??
+        [...cultures].filter((culture) => /^[A-Z]{2}$/.test(culture));
       expect([...cultures].sort(), period).toEqual(expected.sort());
     }
   });
