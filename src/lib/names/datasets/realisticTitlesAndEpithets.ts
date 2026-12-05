@@ -921,18 +921,39 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     // kingdoms. Catechist and Interpreter are the two offices a mission or a
     // trading party ran on; Griot is the Mande bard and genealogist, and the
     // reason anybody knows who anyone's grandfather was.
-    any("Chief"), any("Elder"), any("Headman"), any("Catechist"),
-    any("Interpreter"), any("Scribe"), any("Trader"), any("Caravan Leader"),
-    any("Blacksmith"), any("Herbalist"), any("Diviner"), any("Drummer"),
-    any("Hunter"), any("Askari"), any("Teacher"), any("Storekeeper"),
-    m("Pastor"), m("Reverend"), m("Father"), m("Warrior"),
-    f("Mother"), f("Midwife"), f("Sister"), f("Trader-Woman"),
+    //
+    // This is the one cell of the region where the generic titles had to be
+    // bound too, and South Africa is why: it carries an Afrikaans fund, and
+    // "Diviner Johannes Botha" is as wrong as "Veldkornet Kwame Mensah". So
+    // the words the mission and the trading post gave every coast stay open to
+    // all five countries, and the ones that belong to an African court or an
+    // Afrikaner commando name their own.
+    any("Catechist"), any("Interpreter"), any("Scribe"), any("Trader"),
+    any("Teacher"), any("Storekeeper"),
+    m("Pastor"), m("Reverend"), m("Father"), m("Blacksmith"), m("Hunter"),
+    f("Mother"), f("Midwife"), f("Sister"),
+    only(any("Chief"), "NG", "GH", "SN", "ET"),
+    only(any("Elder"), "NG", "GH", "SN", "ET"),
+    only(any("Headman"), "NG", "GH", "SN", "ET"),
+    only(any("Herbalist"), "NG", "GH", "SN", "ET"),
+    only(any("Diviner"), "NG", "GH", "SN", "ET"),
+    only(any("Drummer"), "NG", "GH", "SN", "ET"),
+    only(m("Caravan Leader"), "NG", "GH", "SN", "ET"),
+    only(m("Askari"), "NG", "GH", "SN", "ET"),
+    only(m("Warrior"), "NG", "GH", "SN", "ET"),
+    only(f("Trader-Woman"), "NG", "GH", "SN", "ET"),
     only(m("Oba"), "NG"), only(m("Emir"), "NG"), only(m("Alhaji"), "NG"),
     only(m("Mallam"), "NG"), only(f("Iyalode"), "NG"),
     only(any("Linguist"), "GH"), only(f("Queen Mother"), "GH"),
     only(m("Ras"), "ET"), only(m("Dejazmach"), "ET"), only(m("Abuna"), "ET"),
     only(f("Weyzero"), "ET"),
     only(any("Marabout"), "SN"), only(any("Griot"), "SN"),
+    // The Boer republics and the Cape, in the offices a GM can use: the field
+    // cornet and the commandant of a commando, the magistrate of a district,
+    // the minister of the Dutch Reformed church and his form of address.
+    only(m("Veldkornet"), "ZA"), only(m("Kommandant"), "ZA"),
+    only(m("Landdrost"), "ZA"), only(m("Dominee"), "ZA"),
+    only(m("Predikant"), "ZA"), only(f("Mevrou"), "ZA"),
   ],
   subsaharan_africa_20th_century: [
     // Colonial service on one side of independence and the new state on the

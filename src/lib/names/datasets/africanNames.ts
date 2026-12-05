@@ -198,33 +198,63 @@ export const africanModernSurnames: Record<string, string[]> =
  * `c19-names.json` has no African key, and import files are not edited — they
  * are counts as published, and a correction that cannot carry its reason is
  * not a correction. So this band is counted here instead, by the same anchor
- * the file used: the modern country of the birthplace (`P19` → `P17`) or
+ * the file used: the modern country of the birthplace (`P19` -> `P17`) or
  * citizenship (`P27`), either one.
  *
- * **Four countries, and South Africa is not one of them.** It had by far the
- * largest cohort — 2 253 people against Nigeria's 189 — and the cell leaves it
- * out, because no count available separates the settler fund from the African
- * one there:
+ * **The anchor is the whole filter, and that is the measurement of this cell.**
+ * Three filters were tried on top of it and all three cut names people
+ * actually bore:
  *
- * - The western filter removes 311 of 482 men's names, and the 171 that remain
- *   are Afrikaans: Stephanus, Marthinus, Christoffel, Gert, Danie, Japie,
- *   Sarel, Wynand, with Steyn, Botha, Cloete, Pienaar, De Wet and Hofmeyr
- *   behind them. The filter counts a name as European if the European and
- *   American cells of this cohort hold it at least 30 times and at least five
- *   times more often than the region being cleaned — and the Netherlands
- *   barely recorded these families, who had been in Africa for a century and
- *   a half. The same failure as the Anglo-Indian surnames of v0.10.0, except
- *   that there it was a tail and here it is the whole cell.
- * - Filtering against this project's own African fund instead — the trick that
- *   worked for Serbia, where the neighbour is the right yardstick and Europe
- *   is not — returns John, William, Charles, Smith and Murray, because the
- *   modern funds of Kenya, Uganda, Zimbabwe and Nigeria are full of English
- *   Christian names too.
+ * - The western one — a name is European if the European and American cells of
+ *   this cohort hold it at least 30 times and five times more often than the
+ *   cell being cleaned — removed 49 of Nigeria's 69 men's names. The 49 are
+ *   John, James, Samuel, Thomas, Herbert: Samuel Ajayi Crowther and Herbert
+ *   Macaulay, the mission-educated Lagos elite whose names were exactly these.
+ *   Ghana lost 50 of 66 the same way.
+ * - This project's own African fund, the trick that closed Serbia, returns
+ *   John and Smith: the modern funds of Kenya, Uganda and Nigeria are full of
+ *   English Christian names too, so the yardstick agrees with what it should
+ *   be separating.
+ * - Each country's own modern fund, a tighter yardstick still, drops Afua,
+ *   Olumuyiwa and Ngalandou — Akan, Yoruba and Wolof names that are simply
+ *   absent from a modern sample. Which is the failure every filter here has in
+ *   common: it keeps what is common and drops what is rare.
  *
- * Two filters, both measured, both failed. A cell carrying 171 Afrikaans names
- * out of 275 would be a second colonial pool wearing an African label, so
- * South Africa has no 19th-century cell. Nigeria, Ghana, Senegal and Ethiopia
- * do, and they are thin: 79 men's names and 16 women's for the whole band.
+ * A fourth route, the birthplace anchor alone, was meant to tell a settler
+ * from an official — a Boer was born there, a Belgian administrator was not —
+ * and it fails on recording rather than on history: Nigeria falls from 69 men's
+ * names to 31, because `P19` of a 19th-century African is a historical polity
+ * whose `P17` is the Sokoto Caliphate and not Nigeria.
+ *
+ * So a name borne by a person born in the country or holding its citizenship
+ * is a name of that country. Whose great-grandfather he was is not something
+ * this count can see, and three attempts to guess it cost real names each time.
+ *
+ * **South Africa is in the cell, with the Afrikaans half of its fund.**
+ * Johannes, Jacobus, Stephanus, Petrus, Hendrik, Willem and Christiaan stand
+ * next to John and William, and Steyn, Botha, Malan, Marais, Viljoen, Erasmus
+ * and De Wet next to Smith and Murray. That is the honest record of the
+ * 19th-century Cape and Transvaal: the Boers had been born there for a century
+ * and a half, and a fund is restricted by language, never by what history made
+ * rare. The African fund of that cell is a different matter and a real hole:
+ * of 496 counted men's names exactly one, Kgosi, is African, and it is a
+ * Tswana word for chief. Wikidata's 19th-century South Africans are the people
+ * colonial record-keeping wrote down.
+ *
+ * **Five countries, and the floor is 30 men's names.** South Africa, Nigeria,
+ * Ghana, Senegal and Ethiopia clear it; the break is the data's own, 34 for
+ * Senegal against 17 for Uganda and Congo, 15 for Cameroon, 10 for Zimbabwe,
+ * 7 for Ivory Coast and 4 for Kenya. It also turns away, without a rule that
+ * has to tell a resident from a visitor, exactly the four countries whose
+ * 19th-century record is the colonial administration itself: Alfons, Isidor
+ * and Karl in Congo, Cecil and Tredgold in Zimbabwe, Ludwig and Rudolf in
+ * Cameroon, Mackay and Tucker in Uganda.
+ *
+ * Ethiopia is the one country where European names are taken out by hand, and
+ * the reason is stated rather than counted: it was never colonised in that
+ * century and had no settler community, so Gaetano, Sebastiano and Wilhelm in
+ * its labels are travellers. See DROP_C19 in the import notes for the rest of
+ * the hand cleaning, Tolkien's two brothers included.
  */
 export const africanNineteenthCentury = africanC19Data as {
   male: Record<string, string[]>;

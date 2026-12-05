@@ -222,7 +222,7 @@ describe("sub-Saharan Africa as the eleventh region", () => {
     }
   });
 
-  it("takes the 19th century where the count reaches, and not South Africa", () => {
+  it("takes the 19th century where the count reaches, South Africa included", () => {
     // The cell cannot come out of c19-names.json: that file has no African key
     // and import files are not edited. It is counted in africanNames.ts
     // instead, on the same 1800-1899 cohort as the other ten cells.
@@ -231,27 +231,66 @@ describe("sub-Saharan Africa as the eleventh region", () => {
       "GH",
       "NG",
       "SN",
+      "ZA",
     ]);
     for (const country of Object.keys(africanNineteenthCentury.male)) {
       expect(AFRICAN_COUNTRIES, country).toContain(country);
     }
-    // South Africa had the largest cohort of the eleven — 2 253 against
-    // Nigeria's 189 — and is out, because neither the western filter nor the
-    // project's own African fund separates its settler names from its African
-    // ones. A cell carrying 171 Afrikaans names out of 275 would be a second
-    // colonial pool wearing an African label.
-    const all = Object.values(africanNineteenthCentury.male).flat();
-    for (const settler of ["Johannes", "Stephanus", "Marthinus", "Gert"]) {
-      expect(all, settler).not.toContain(settler);
+    // The floor is 30 men's names, and the break is the data's own: 34 for
+    // Senegal against 17 for Uganda and Congo, 10 for Zimbabwe, 4 for Kenya.
+    for (const country of ["UG", "CD", "CM", "ZW", "KE", "CI"]) {
+      expect(
+        africanNineteenthCentury.male[country],
+        country
+      ).toBeUndefined();
     }
-    expect(
-      Object.values(africanNineteenthCentury.surnames).flat()
-    ).not.toContain("Botha");
+    // South Africa carries the Afrikaans half of its fund, and that is the
+    // point of this cell rather than a leak in it: the Boers had been born
+    // there for a century and a half, so the fund is restricted by language
+    // and not by what history made rare. Three filters were tried on top of
+    // the anchor and each cut names people bore — the western one took 49 of
+    // Nigeria's 69 men's names, John and Samuel among them.
+    for (const afrikaans of ["Johannes", "Jacobus", "Stephanus", "Petrus"]) {
+      expect(africanNineteenthCentury.male.ZA, afrikaans).toContain(afrikaans);
+    }
+    for (const surname of ["Steyn", "Botha", "Malan", "Viljoen", "De Wet"]) {
+      expect(africanNineteenthCentury.surnames.ZA, surname).toContain(surname);
+    }
+    // And the mission-educated coast keeps the names the western filter used
+    // to take: Samuel Ajayi Crowther and Herbert Macaulay were Nigerians.
+    for (const mission of ["Samuel", "Herbert", "John"]) {
+      expect(africanNineteenthCentury.male.NG, mission).toContain(mission);
+    }
+    // While the African names of the same cohorts are still there — the filter
+    // that would have protected them is the one that removed them.
+    expect(africanNineteenthCentury.male.GH).toContain("Kwame");
+    expect(africanNineteenthCentury.male.SN).toContain("Amadou");
+    expect(africanNineteenthCentury.male.ET).toContain("Menelik");
+    expect(africanNineteenthCentury.female.GH).toContain("Afua");
     // And the band has a surname pool of its own, not the modern regional one:
     // Casely-Hayford and Ofori-Atta belong to the Gold Coast of that century.
     const band = realisticPeriodSurnames.subsaharan_africa_1800_1900;
     expect(band?.GH).toContain("Casely-Hayford");
     expect(band?.NG).toContain("Tinubu");
+  });
+
+  it("does not hand an Afrikaner an African court title, or the reverse", () => {
+    // The only cell of the region with two funds under one century, so the
+    // generic titles are bound here as well: a diviner is not a Boer office
+    // and a veldkornet is not an Ashanti one.
+    const titles = titleListFor("subsaharan_africa_1800_1900");
+    const cultures = (word: string) =>
+      titles.find((t) => t.text === word)?.cultures;
+    for (const african of ["Chief", "Diviner", "Askari", "Caravan Leader"]) {
+      expect(cultures(african), african).toEqual(["NG", "GH", "SN", "ET"]);
+    }
+    for (const boer of ["Veldkornet", "Kommandant", "Landdrost", "Dominee"]) {
+      expect(cultures(boer), boer).toEqual(["ZA"]);
+    }
+    // The words a mission or a trading post gave every coast stay open.
+    for (const shared of ["Catechist", "Interpreter", "Trader", "Teacher"]) {
+      expect(cultures(shared), shared).toBeUndefined();
+    }
   });
 
   it("carries its own titles instead of the European era lists", () => {
