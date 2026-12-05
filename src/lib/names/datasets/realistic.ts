@@ -57,6 +57,8 @@ import {
   africanModern,
   africanNineteenthCentury,
 } from "./africanNames";
+import { westernEurope20thCentury } from "./westernEurope20thCenturyNames";
+import { centralAsianModern } from "./centralAsianModernNames";
 import {
   indianMaleByPeriod,
   indianFemaleClassical,
@@ -137,6 +139,25 @@ function tag(culture: string, names: string[]): CulturedName[] {
 // so the surname can be drawn from the same fund.
 function countryNames(byCountry: Record<string, string[]>): CulturedName[] {
   return Object.entries(byCountry).flatMap(([country, names]) => tag(country, names));
+}
+
+// A cell fed by more than one source, with each name kept once per culture.
+//
+// Not belt-and-braces: sources that count the same people overlap by
+// construction, and until v0.18.0 nothing merged the three American ones, so
+// seventeen of the eighty names in that cell were twice as likely as their
+// neighbours and no test could see it. Central Asia's 21st century has the
+// same shape — the CC0 import and the Wikidata count, both filed by country.
+function mergedCell(...sources: CulturedName[][]): CulturedName[] {
+  const seen = new Set<string>();
+  const out: CulturedName[] = [];
+  for (const entry of sources.flat()) {
+    const key = `${entry.culture ?? ""}/${entry.name}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(entry);
+  }
+  return out;
 }
 
 // A North American cell: the American pool and Canada in its two counted
@@ -1040,46 +1061,20 @@ export const realisticDataset: RealisticDataset = {
   // 20th-century periods are hand-picked but tagged with ISO country codes,
   // the same keys the region-wide surname pools use — so these pair by
   // country for free.
+  // People born 1900-1970 in the thirteen countries the count admits, filed
+  // by country so the surname follows the given name's own fund. Counted off
+  // Wikidata — see westernEurope20thCenturyNames.ts for the cohort sizes, the
+  // threshold that let Switzerland in and kept Liechtenstein out, the cap that
+  // had to go to 250 to reach Welsh and Basque, and for why the diacritics
+  // stay here while the African ones came off.
+  //
+  // This replaces the forty men's and thirty-three women's names an early
+  // spike wrote by hand. The count holds 69 of those 73 inside the cap; the
+  // four it does not are the spike's taste rather than the fund.
   western_europe_20th_century: {
-    male: [
-      ...tag("DE", [
-        "Heinrich", "Klaus", "Hans", "Werner", "Günther", "Helmut", "Dieter",
-        "Wolfgang", "Horst", "Manfred",
-      ]),
-      ...tag("FR", [
-        "Jean", "Pierre", "André", "Michel", "Jacques", "Robert", "Henri",
-        "Marcel",
-      ]),
-      ...tag("IT", [
-        "Giovanni", "Luigi", "Giuseppe", "Salvatore", "Franco", "Mario",
-        "Carlo", "Bruno",
-      ]),
-      ...tag("ES", [
-        "José", "Manuel", "Francisco", "Jesús", "Rafael", "Enrique",
-      ]),
-      ...tag("GB", [
-        "Albert", "Harold", "Reginald", "Cyril", "Stanley", "Norman",
-        "Leonard", "Alfred",
-      ]),
-    ],
-    female: [
-      ...tag("DE", [
-        "Brigitte", "Greta", "Elsa", "Renate", "Ursula", "Helga", "Gisela",
-        "Ingeborg", "Hannelore",
-      ]),
-      ...tag("FR", [
-        "Margot", "Simone", "Jacqueline", "Monique", "Colette", "Yvonne",
-        "Denise",
-      ]),
-      ...tag("IT", [
-        "Francesca", "Giuseppina", "Rosa", "Angela", "Carmela", "Teresa",
-      ]),
-      ...tag("ES", ["Carmen", "Pilar", "Dolores", "Josefa", "Concepción"]),
-      ...tag("GB", [
-        "Doris", "Vera", "Joyce", "Edith", "Marjorie", "Gwendolyn",
-      ]),
-    ],
-    neutral: untagged(["Jean", "Andrea", "Kim", "Noel"]),
+    male: countryNames(westernEurope20thCentury.male),
+    female: countryNames(westernEurope20thCentury.female),
+    neutral: westernEurope20thCentury.neutral,
   },
   // Born roughly 1920-1960: the grandparents. The Nordic stocks of the time
   // barely overlap with the 21st-century ones — Gösta, Bengt and Kerstin
@@ -1307,10 +1302,25 @@ export const realisticDataset: RealisticDataset = {
     female: importedNames("latin_america", "F"),
     neutral: untagged(["Ángel", "Cruz", "Guadalupe", "Trinidad"]),
   },
+  // The five republics, people born 1975-2010, counted off Wikidata and added
+  // to the CC0 import rather than put in its place. The two sources hold
+  // different funds — the import is a frequency list of births, where the
+  // Kazakh and Kyrgyz names are; the count is the record of notable people,
+  // where more than half the words are Russian — so substituting one for the
+  // other would have made the cell less Kazakh than its 24 names were. See
+  // centralAsianModernNames.ts for the cohort sizes, for why the threshold is
+  // one occurrence and not the project's usual two, and for why there is no
+  // neutral pool.
   central_asia_21st_century: {
-    male: importedNames("central_asia", "M"),
-    female: importedNames("central_asia", "F"),
-    neutral: untagged(["Ayan", "Nurlan", "Dinara", "Aidos"]),
+    male: mergedCell(
+      importedNames("central_asia", "M"),
+      countryNames(centralAsianModern.male)
+    ),
+    female: mergedCell(
+      importedNames("central_asia", "F"),
+      countryNames(centralAsianModern.female)
+    ),
+    neutral: [],
   },
   // Central Asia before the present day, counted off Wikidata — see
   // centralAsianHistoricalNames.ts for the method and for why the women share

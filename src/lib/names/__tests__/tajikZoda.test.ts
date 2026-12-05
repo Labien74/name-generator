@@ -49,12 +49,27 @@ describe("the Tajik -zoda form", () => {
     // in 2007 and became Rahmon. Deliberately not derived: out of Karimov,
     // Safarov and Nazarov it makes Karim, Safar and Nazar, which are given
     // names, and a surname pool full of given names reads as a bug.
+    //
+    // This used to be checked the short way round — no TJ surname may also be
+    // a given name of the cell — and that proxy died in v0.21.0, when the
+    // counted pool took the cell from 24 given names to 585 and Sultan turned
+    // out to be both. Not a defect but the region's practice, which this
+    // project already records for Kazakh: a father's given name becomes the
+    // son's surname with no suffix at all, which is where Bolat, Ali and
+    // Anvar come from in the counted surname pools.
+    //
+    // So the test says what it meant: no -ov or -ev surname in the pool has
+    // its own bare stem sitting beside it.
     const tj = realisticSurnamesByCulture.central_asia.TJ ?? [];
-    const given = new Set(
-      realisticDataset.central_asia_21st_century.male.map((e) => e.name)
-    );
+    const pool = new Set(tj);
     for (const surname of tj) {
-      expect(given.has(surname), surname).toBe(false);
+      const stem = surname.replace(/(ova|eva|ov|ev)$/, "");
+      if (stem === surname) continue;
+      expect(pool.has(stem), `${surname} -> ${stem}`).toBe(false);
+    }
+    // And the derived forms are -zoda, never a stem.
+    for (const derived of tajikModernSurnames(tj)) {
+      expect(derived.endsWith("zoda")).toBe(true);
     }
   });
 

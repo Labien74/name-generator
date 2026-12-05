@@ -95,7 +95,14 @@ describe("Canada in the North American cells", () => {
     const names = generateNames({
       setting: "realistic",
       gender: "male",
-      count: 400,
+      // Two thousand and not four hundred, and that is a fix rather than a
+      // round number: at 400 only ten to twenty draws carry a French given
+      // name, so the measured rate swung about fifteen points between runs and
+      // the assertion below sat roughly one standard deviation from its floor.
+      // It failed about one run in twelve, on main as much as on a branch.
+      // Widening the sample tightens the measurement instead of lowering the
+      // bar.
+      count: 2000,
       region: "north_america",
       century: "20th_century",
     });
