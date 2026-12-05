@@ -897,6 +897,76 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     f("Nun"), f("Abbess"), f("Lady"), f("Madam"), f("Dowager"), f("Matron"),
     f("Amah"),
   ],
+
+  // Sub-Saharan Africa, three cells. More of these are bound to a culture than
+  // anywhere else in this file, and that is not caution: the region holds a
+  // Muslim Sahel, a Christian south, Yoruba and Akan kingship and an Ethiopian
+  // court that borrowed from none of them. "Alhaji Inkosi" is the same mistake
+  // as "Fray Moctezuma" — Alhaji is what northern Nigeria calls a man back
+  // from the hajj, and Inkosi is Zulu for a chief.
+  //
+  // The everyday respectful forms go in without hesitation, the same way Ustaz
+  // did for Arabic and Sensei for Japanese: Mzee, Mwalimu and Weyzero are what
+  // a person is actually called, and an English list has no word for any of
+  // them.
+  //
+  // Nine words were counted out rather than chosen out, and the rule is the
+  // one Imam Quli set in Central Asia: a title list must not make a given name
+  // look like a title. Nana, Serigne, Thierno, Papa, Abba, Mama and Almamy are
+  // all given names in the counted pools; Nkosi is a South African surname, so
+  // the Zulu word for the office stands here instead — Inkosi; and Smith and
+  // Clerk are surnames in this region as much as anywhere else.
+  subsaharan_africa_1800_1900: [
+    // The century of the caravan routes, the missions and the last independent
+    // kingdoms. Catechist and Interpreter are the two offices a mission or a
+    // trading party ran on; Griot is the Mande bard and genealogist, and the
+    // reason anybody knows who anyone's grandfather was.
+    any("Chief"), any("Elder"), any("Headman"), any("Catechist"),
+    any("Interpreter"), any("Scribe"), any("Trader"), any("Caravan Leader"),
+    any("Blacksmith"), any("Herbalist"), any("Diviner"), any("Drummer"),
+    any("Hunter"), any("Askari"), any("Teacher"), any("Storekeeper"),
+    m("Pastor"), m("Reverend"), m("Father"), m("Warrior"),
+    f("Mother"), f("Midwife"), f("Sister"), f("Trader-Woman"),
+    only(m("Oba"), "NG"), only(m("Emir"), "NG"), only(m("Alhaji"), "NG"),
+    only(m("Mallam"), "NG"), only(f("Iyalode"), "NG"),
+    only(any("Linguist"), "GH"), only(f("Queen Mother"), "GH"),
+    only(m("Ras"), "ET"), only(m("Dejazmach"), "ET"), only(m("Abuna"), "ET"),
+    only(f("Weyzero"), "ET"),
+    only(any("Marabout"), "SN"), only(any("Griot"), "SN"),
+  ],
+  subsaharan_africa_20th_century: [
+    // Colonial service on one side of independence and the new state on the
+    // other, in one cell, because a person born in 1930 lived in both. Askari
+    // is the colonial soldier; Comrade and Honourable are what replaced Bwana.
+    any("Teacher"), any("Headmaster"), any("Pastor"), any("Reverend"),
+    any("Doctor"), any("Nurse"), any("Bookkeeper"), any("Catechist"),
+    any("Chief"), any("Paramount Chief"), any("Elder"), any("Councillor"),
+    any("Comrade"), any("Honourable"), any("Officer"), any("Sergeant"),
+    any("Askari"), any("Engineer"), any("Magistrate"), any("Journalist"),
+    m("Father"), m("Brother"), m("Imam"),
+    f("Sister"), f("Madam"), f("Matron"),
+    only(m("Oba"), "NG"), only(m("Alaafin"), "NG"), only(m("Emir"), "NG"),
+    only(m("Alhaji"), "NG"), only(f("Alhaja"), "NG"), only(m("Mallam"), "NG"),
+    only(m("Inkosi"), "ZA"), only(f("Nkosazana"), "ZA"),
+    only(f("Queen Mother"), "GH"), only(any("Linguist"), "GH"),
+    only(m("Ras"), "ET"), only(m("Abuna"), "ET"), only(f("Weyzero"), "ET"),
+    only(m("Mzee"), "KE"), only(any("Mwalimu"), "KE"),
+  ],
+  subsaharan_africa_21st_century: [
+    any("Doctor"), any("Professor"), any("Pastor"), any("Reverend"),
+    any("Teacher"), any("Coach"), any("Officer"), any("Inspector"),
+    any("Councillor"), any("Honourable"), any("Director"), any("Manager"),
+    any("Engineer"), any("Journalist"), any("Captain"), any("Elder"),
+    any("Chief"), any("Nurse"), any("Pharmacist"), any("Advocate"),
+    m("Imam"), m("Brother"),
+    f("Sister"), f("Madam"),
+    only(m("Oba"), "NG"), only(m("Alhaji"), "NG"), only(f("Alhaja"), "NG"),
+    only(m("Mallam"), "NG"),
+    only(m("Inkosi"), "ZA"), only(f("Nkosazana"), "ZA"),
+    only(f("Queen Mother"), "GH"),
+    only(m("Ras"), "ET"), only(m("Abuna"), "ET"), only(f("Weyzero"), "ET"),
+    only(m("Mzee"), "KE"), only(any("Mwalimu"), "KE"),
+  ],
 };
 
 export const realisticEpithets: string[] = [

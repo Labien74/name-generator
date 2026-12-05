@@ -138,6 +138,9 @@ const EXPECTED_PERIODS = [
   "china_1550_1800",
   "china_1800_1900",
   "china_20th_century",
+  "subsaharan_africa_1800_1900",
+  "subsaharan_africa_20th_century",
+  "subsaharan_africa_21st_century",
 ].sort();
 
 describe("realisticDataset", () => {
@@ -684,7 +687,7 @@ describe("culture tagging", () => {
       (period) => realisticPeriodMeta[period].century === "21st_century"
     );
 
-    expect(periods).toHaveLength(10);
+    expect(periods).toHaveLength(11);
 
     // Canada is the one exception, and it is not an imported name: the import
     // has no Canada at all, and the counted fund comes in two halves rather

@@ -12,6 +12,7 @@ import {
   menaOttomanNisbasByPeriod,
 } from "./menaNames";
 import { c19 } from "./nineteenthCenturyNames";
+import { africanNineteenthCentury } from "./africanNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
 import { northAmericanColonialSurnames } from "./northAmericanColonialNames";
 import { latinAmericanColonialSurnames } from "./latinAmericanPremodernNames";
@@ -498,6 +499,12 @@ export const realisticPeriodSurnames: Partial<
   latin_america_1550_1800: { ...latinAmericanColonialSurnames },
   latin_america_1800_1900: copy(c19.latin_america.surnames),
   mena_1800_1900: copy(c19.mena.surnames),
+  // Africa south of the Sahara in the 19th century. Its own counted pool, not
+  // a slice of c19-names.json: that file has no African key and import files
+  // are not edited. Nigeria, Ghana, Senegal and Ethiopia — 89 surnames, with
+  // Casely-Hayford and Ofori-Atta on the Gold Coast and Walda-Giyorgis and
+  // Habte-Mikael in Ethiopia. See africanNames.ts.
+  subsaharan_africa_1800_1900: copy(africanNineteenthCentury.surnames),
   india_1800_1900: copy(c19.india.surnames),
   japan_1800_1900: copy(c19.japan.surnames),
   china_1800_1900: copy(c19.china.surnames),

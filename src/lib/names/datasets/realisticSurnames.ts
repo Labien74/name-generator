@@ -6,6 +6,7 @@ import { derivedFeminineSurnames } from "./surnameGender";
 import { swedishSurnames } from "./nordic";
 import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
+import { africanModernSurnames } from "./africanNames";
 import { tajikModernSurnames } from "./tajikSurnames";
 import { canadianSurnames } from "./canadianNames";
 import { unitedStatesSurnames } from "./unitedStatesNames";
@@ -33,6 +34,13 @@ const extraSurnamesByCulture: Partial<
   // between two adjacent cohorts the way a given name does, and the two halves
   // of the count share 47% as it is.
   mena: menaModernSurnames,
+  // The whole sub-Saharan African pool is an addition too, for the same
+  // reason: the CC0 import covers none of the eleven countries. Counted on the
+  // same records as the given names and filed by country, so Ndiaye stays
+  // Senegalese and Mensah Ghanaian, and shared by both modern cells — see
+  // africanNames.ts for why sharing is what keeps three of them above the
+  // fifty-surname floor.
+  subsaharan_africa: africanModernSurnames,
   // Canada, in its two funds. The whole of it is an addition too: the import
   // files one country under this region, the United States, so until v0.16.0
   // the region had no Canadian surname at all. Counted on the same cohort as
@@ -87,7 +95,18 @@ function plainChinese(region: RealisticRegion, names: string[]): string[] {
   );
 }
 
-const ALL_REGIONS: RealisticRegion[] = [
+/**
+ * Every region, written out, because nothing in the code holds a runtime list
+ * of them: the union is a type and types are gone by then.
+ *
+ * Written out and then checked by the compiler. The list used to be a plain
+ * `RealisticRegion[]`, which type-checks while a region is missing from it —
+ * and a region missing here gets no entry in the records below, so
+ * `realisticSurnames.<region>` is `undefined` at run time and the first draw
+ * for it throws. `_NoRegionLeftOut` turns that into a compile error: adding a
+ * region to the union without adding it here no longer builds.
+ */
+const ALL_REGIONS = [
   "western_europe",
   "eastern_europe",
   "northern_europe",
@@ -95,10 +114,21 @@ const ALL_REGIONS: RealisticRegion[] = [
   "latin_america",
   "central_asia",
   "mena",
+  "subsaharan_africa",
   "india",
   "japan",
   "china",
-];
+] as const satisfies readonly RealisticRegion[];
+
+/**
+ * Compile error if a region of the union is missing from ALL_REGIONS. Never
+ * referenced on purpose — the check is that it resolves at all.
+ */
+type AllListed<T extends never> = T;
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+type _NoRegionLeftOut = AllListed<
+  Exclude<RealisticRegion, (typeof ALL_REGIONS)[number]>
+>;
 
 // The same imported data, grouped by country instead of flattened, so a given
 // name can be paired with a surname from its own country.
