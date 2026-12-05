@@ -61,6 +61,12 @@ const NORSE = "norse";
 // the Kazakh and Kyrgyz steppe.
 const CENTRAL_ASIA = "central_asia";
 const STEPPE = "steppe";
+// The four cultures of the North American 1550-1800 band: the two colonial
+// funds and the two indigenous language families.
+const BRITISH_AMERICA = "british_america";
+const NEW_FRANCE = "new_france";
+const ALGONQUIAN = "algonquian";
+const IROQUOIAN = "iroquoian";
 
 // The Scandinavian things — assemblies with a lawspeaker who recited the law
 // from memory — run from the Viking age to the 13th-century law codes, and
@@ -606,6 +612,64 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     only(any("Bailiff"), "DK", "SE"),
     only(any("Lay Preacher"), "NO", "SE", "FI"),
     only(any("Sexton"), "DK", "SE", "FI"),
+  ],
+  north_america_1550_1800: [
+    // Four funds in one cell, and every word here is bound to one of them —
+    // the only list in this file with no open title at all. That is not
+    // tidiness: an open word would put "Goodwife Weetamoo" and "Marshal
+    // Tecumseh" in the output, which is the same mistake as "Parson Diego".
+    //
+    // British America: the New England parish and town meeting, and the
+    // colonial militia. Goodman and Goodwife are what a householder below
+    // gentry rank was called, and Goody is the contraction the Salem records
+    // are full of; Mister and Mistress were still rank and not courtesy.
+    only(m("Goodman"), BRITISH_AMERICA), only(f("Goodwife"), BRITISH_AMERICA),
+    only(f("Goody"), BRITISH_AMERICA), only(m("Mister"), BRITISH_AMERICA),
+    only(f("Mistress"), BRITISH_AMERICA), only(any("Reverend"), BRITISH_AMERICA),
+    only(any("Deacon"), BRITISH_AMERICA), only(any("Elder"), BRITISH_AMERICA),
+    only(m("Parson"), BRITISH_AMERICA), only(any("Selectman"), BRITISH_AMERICA),
+    only(any("Constable"), BRITISH_AMERICA), only(any("Sheriff"), BRITISH_AMERICA),
+    only(any("Magistrate"), BRITISH_AMERICA), only(any("Justice"), BRITISH_AMERICA),
+    only(any("Governor"), BRITISH_AMERICA), only(any("Captain"), BRITISH_AMERICA),
+    only(any("Colonel"), BRITISH_AMERICA), only(any("Major"), BRITISH_AMERICA),
+    only(any("Ensign"), BRITISH_AMERICA), only(any("Surveyor"), BRITISH_AMERICA),
+    only(any("Apothecary"), BRITISH_AMERICA), only(any("Blacksmith"), BRITISH_AMERICA),
+    only(any("Cooper"), BRITISH_AMERICA), only(any("Miller"), BRITISH_AMERICA),
+    only(any("Innkeeper"), BRITISH_AMERICA), only(any("Trader"), BRITISH_AMERICA),
+    only(m("Schoolmaster"), BRITISH_AMERICA), only(f("Schoolmistress"), BRITISH_AMERICA),
+    only(f("Widow"), BRITISH_AMERICA), only(f("Midwife"), BRITISH_AMERICA),
+    // New France: the seigneury, the Church and the fur trade, in the words
+    // the colony used. Sieur goes in front of a name, Seigneur names the
+    // holder of the land; Habitant is the censitaire who farmed it, and the
+    // coureur des bois is the one who left without a licence.
+    only(m("Sieur"), NEW_FRANCE), only(m("Seigneur"), NEW_FRANCE),
+    only(f("Dame"), NEW_FRANCE), only(f("Madame"), NEW_FRANCE),
+    only(m("Curé"), NEW_FRANCE), only(m("Abbé"), NEW_FRANCE),
+    only(f("Mère"), NEW_FRANCE), only(f("Soeur"), NEW_FRANCE),
+    only(any("Intendant"), NEW_FRANCE), only(any("Notaire"), NEW_FRANCE),
+    only(any("Chirurgien"), NEW_FRANCE), only(any("Capitaine"), NEW_FRANCE),
+    only(any("Habitant"), NEW_FRANCE), only(any("Voyageur"), NEW_FRANCE),
+    only(any("Coureur des bois"), NEW_FRANCE), only(any("Marchand"), NEW_FRANCE),
+    only(any("Interprète"), NEW_FRANCE), only(any("Meunier"), NEW_FRANCE),
+    only(any("Forgeron"), NEW_FRANCE), only(f("Veuve"), NEW_FRANCE),
+    only(f("Sage-femme"), NEW_FRANCE),
+    // The Algonquian-speaking nations. Sachem and sagamore are the words the
+    // colonies borrowed and used in writing; sakima, ogimaa and okimaw are
+    // the same office in Lenape, Ojibwe and Cree. Weroance and weroansqua are
+    // the Powhatan pair, and the feminine one is a real office: Cockacoeske
+    // held it for thirty years.
+    only(any("Sachem"), ALGONQUIAN, IROQUOIAN), only(any("Sagamore"), ALGONQUIAN),
+    only(any("Sakima"), ALGONQUIAN), only(any("Ogimaa"), ALGONQUIAN),
+    only(any("Okimaw"), ALGONQUIAN), only(any("Pniese"), ALGONQUIAN),
+    only(m("Weroance"), ALGONQUIAN), only(f("Weroansqua"), ALGONQUIAN),
+    // The Iroquoian-speaking nations. Hoyaneh is the League title a clan
+    // mother confers and can withdraw; a Pine Tree Chief is raised for merit
+    // and holds no inherited seat. Beloved Woman is the Cherokee Ghigau,
+    // which is what Nanyehi was.
+    only(any("Hoyaneh"), IROQUOIAN), only(any("Faithkeeper"), IROQUOIAN),
+    only(any("Pine Tree Chief"), IROQUOIAN), only(any("War Chief"), IROQUOIAN),
+    only(f("Clan Mother"), IROQUOIAN), only(any("Uku"), IROQUOIAN),
+    only(f("Beloved Woman"), IROQUOIAN),
   ],
   north_america_1800_1900: [
     // The frontier and the eastern city in one cell, which is what the

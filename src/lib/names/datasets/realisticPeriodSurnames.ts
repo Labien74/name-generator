@@ -13,6 +13,7 @@ import {
 } from "./menaNames";
 import { c19 } from "./nineteenthCenturyNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
+import { northAmericanColonialSurnames } from "./northAmericanColonialNames";
 import {
   centralAsianNisbasByPeriod,
   centralAsianSurnames20thCentury,
@@ -467,6 +468,12 @@ export const realisticPeriodSurnames: Partial<
   western_europe_1800_1900: copy(c19.western_europe.surnames),
   eastern_europe_1800_1900: copy(c19.eastern_europe.surnames),
   northern_europe_1800_1900: copy(c19.northern_europe.surnames),
+  // The two colonial funds of the 1550-1800 band. The Algonquian and
+  // Iroquoian cultures of the same cell are not here: their second element is
+  // a byname, see realisticBynames. Mixed cell, exactly like
+  // eastern_europe_1300_1550.
+  north_america_1550_1800: { ...northAmericanColonialSurnames },
+
   // The United States out of the count, Canada out of its own count on the
   // same cohort: the import has no Canada, so c19 holds one country here.
   north_america_1800_1900: {

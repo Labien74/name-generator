@@ -92,6 +92,7 @@ const EXPECTED_PERIODS = [
   "eastern_europe_1300_1550",
   "western_europe_20th_century",
   "eastern_europe_20th_century",
+  "north_america_1550_1800",
   "north_america_1800_1900",
   "north_america_20th_century",
   "latin_america_1800_1900",
@@ -1035,11 +1036,15 @@ describe("every pre-surname period", () => {
 
   it("covers every period that builds bynames", () => {
     // Nine European periods, the four pre-modern Central Asian ones and the
-    // four pre-modern Middle Eastern and North African ones — and two from
+    // four pre-modern Middle Eastern and North African ones — two from
     // the 19th century, where only Iceland and Central Asia still had no
-    // hereditary surname. See nineteenthCenturyNames.ts for the measurement
-    // that keeps the other eight cells out of this list.
-    expect(bynamePeriods).toHaveLength(19);
+    // hereditary surname — and the North American colonial band, which is
+    // here for only two of its four cultures: the Algonquian and Iroquoian
+    // names have no second element, while the colonists already carry
+    // hereditary family names (measured: 83% of the records). See
+    // nineteenthCenturyNames.ts for the measurement that keeps the other
+    // eight 19th-century cells out of this list.
+    expect(bynamePeriods).toHaveLength(20);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {
