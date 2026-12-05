@@ -170,10 +170,20 @@ describe("realisticDataset", () => {
       "north_america_1800_1900",
       "western_europe_1800_1900",
     ];
+    // And one modern cell that has none, which is the same rule read the
+    // other way. Central Asia's 21st century gives nothing at the project's
+    // floor of five records behind each sex, nothing at Africa's three, and
+    // at one it gives three single-sex names with one miscoded record each:
+    // Darya (1 man, 13 women), Aigerim (1/8), Alisher (7/1). The four the
+    // early spike wrote by hand were not epicene either — Ayan 1 man and no
+    // women, Nurlan 9/0, Aidos 3/0, Dinara 0/11 — so they went to the pools
+    // they belong in. See centralAsianModernNames.ts.
+    const NO_NEUTRAL_COUNTED: RealisticPeriod[] = ["central_asia_21st_century"];
     for (const period of Object.keys(realisticDataset) as RealisticPeriod[]) {
       const expected =
-        realisticPeriodMeta[period].era === "modern" ||
-        COUNTED_NEUTRAL.includes(period);
+        !NO_NEUTRAL_COUNTED.includes(period) &&
+        (realisticPeriodMeta[period].era === "modern" ||
+          COUNTED_NEUTRAL.includes(period));
       expect(
         realisticDataset[period].neutral.length > 0,
         `${period} neutral pool`

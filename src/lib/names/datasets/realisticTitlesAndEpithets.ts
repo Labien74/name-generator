@@ -614,6 +614,37 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     f("Apa"), f("Chairwoman"),
   ],
 
+  // Central Asia, 21st century. The cell took the generic modern list until
+  // v0.21.0, which is the same gap the Chinese and African cells had: the
+  // offices of a post-Soviet republic have their own words, and some of them
+  // are the Soviet ones that outlived the Union.
+  //
+  // Akim is the Kazakh mayor or governor and Hakim its Uzbek and Tajik
+  // counterpart; Aksakal, "white beard", is still the village elder; Aga and
+  // Apa are the respect owed to an older man and woman, this row's Sensei.
+  // Akyn is the improvising poet, Manaschy the reciter of the Manas, Bakhshi
+  // the Turkmen bard — all three are living professions, not antiquarian
+  // words. Domullo and Ustoz are the religious and the secular teacher.
+  //
+  // The cultures are the five ISO codes the cell tags its names with, so
+  // `only` binds a word to the republics whose word it is: "Manaschy Serdar"
+  // is as wrong as "Alhaji Inkosi".
+  central_asia_21st_century: [
+    any("Doctor"), any("Professor"), any("Director"), any("Engineer"),
+    any("Coach"), any("Officer"), any("Inspector"), any("Deputy"),
+    any("Teacher"), any("Journalist"), any("Captain"), any("Manager"),
+    any("Agronomist"), any("Prosecutor"), any("Advocate"), any("Pharmacist"),
+    any("Academician"), any("Minister"), any("Secretary"),
+    m("Imam"), m("Mullah"), m("Hoji"),
+    f("Nurse"), f("Chairwoman"), m("Chairman"),
+    only(m("Aksakal"), "KZ", "KG", "UZ", "TJ", "TM"),
+    only(m("Aga"), "KZ", "KG", "TM"), only(f("Apa"), "KZ", "KG", "TM"),
+    only(any("Akim"), "KZ"), only(any("Akyn"), "KZ", "KG"),
+    only(any("Manaschy"), "KG"), only(any("Bakhshi"), "TM", "UZ"),
+    only(any("Hakim"), "UZ", "TJ"), only(m("Domullo"), "TJ", "UZ"),
+    only(any("Ustoz"), "UZ", "TJ"), only(m("Qori"), "UZ"),
+  ],
+
   // The 19th century: ten cells, one per region, and every one of them has its
   // own list for the same reason China's 20th century does. This is the
   // century of the railway clerk, the stationmaster and the telegraphist —

@@ -58,6 +58,7 @@ import {
   africanNineteenthCentury,
 } from "./africanNames";
 import { westernEurope20thCentury } from "./westernEurope20thCenturyNames";
+import { centralAsianModern } from "./centralAsianModernNames";
 import {
   indianMaleByPeriod,
   indianFemaleClassical,
@@ -138,6 +139,25 @@ function tag(culture: string, names: string[]): CulturedName[] {
 // so the surname can be drawn from the same fund.
 function countryNames(byCountry: Record<string, string[]>): CulturedName[] {
   return Object.entries(byCountry).flatMap(([country, names]) => tag(country, names));
+}
+
+// A cell fed by more than one source, with each name kept once per culture.
+//
+// Not belt-and-braces: sources that count the same people overlap by
+// construction, and until v0.18.0 nothing merged the three American ones, so
+// seventeen of the eighty names in that cell were twice as likely as their
+// neighbours and no test could see it. Central Asia's 21st century has the
+// same shape — the CC0 import and the Wikidata count, both filed by country.
+function mergedCell(...sources: CulturedName[][]): CulturedName[] {
+  const seen = new Set<string>();
+  const out: CulturedName[] = [];
+  for (const entry of sources.flat()) {
+    const key = `${entry.culture ?? ""}/${entry.name}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(entry);
+  }
+  return out;
 }
 
 // A North American cell: the American pool and Canada in its two counted
@@ -1282,10 +1302,25 @@ export const realisticDataset: RealisticDataset = {
     female: importedNames("latin_america", "F"),
     neutral: untagged(["Ángel", "Cruz", "Guadalupe", "Trinidad"]),
   },
+  // The five republics, people born 1975-2010, counted off Wikidata and added
+  // to the CC0 import rather than put in its place. The two sources hold
+  // different funds — the import is a frequency list of births, where the
+  // Kazakh and Kyrgyz names are; the count is the record of notable people,
+  // where more than half the words are Russian — so substituting one for the
+  // other would have made the cell less Kazakh than its 24 names were. See
+  // centralAsianModernNames.ts for the cohort sizes, for why the threshold is
+  // one occurrence and not the project's usual two, and for why there is no
+  // neutral pool.
   central_asia_21st_century: {
-    male: importedNames("central_asia", "M"),
-    female: importedNames("central_asia", "F"),
-    neutral: untagged(["Ayan", "Nurlan", "Dinara", "Aidos"]),
+    male: mergedCell(
+      importedNames("central_asia", "M"),
+      countryNames(centralAsianModern.male)
+    ),
+    female: mergedCell(
+      importedNames("central_asia", "F"),
+      countryNames(centralAsianModern.female)
+    ),
+    neutral: [],
   },
   // Central Asia before the present day, counted off Wikidata — see
   // centralAsianHistoricalNames.ts for the method and for why the women share
