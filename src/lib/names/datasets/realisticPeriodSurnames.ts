@@ -14,6 +14,7 @@ import {
 import { c19 } from "./nineteenthCenturyNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
 import { northAmericanColonialSurnames } from "./northAmericanColonialNames";
+import { latinAmericanColonialSurnames } from "./latinAmericanPremodernNames";
 import { unitedStatesSurnames19thCentury } from "./unitedStatesNames";
 import {
   centralAsianNisbasByPeriod,
@@ -489,6 +490,12 @@ export const realisticPeriodSurnames: Partial<
       ...unitedStatesSurnames19thCentury,
     ],
   },
+  // The two colonial funds of the 1550-1800 band. The pre-Columbian
+  // cultures of the band below it are not here: their second element is a
+  // byname, see realisticBynames. Hereditary rather than a byname, and that
+  // is measured — see latinAmericanPremodernNames.ts for the share and for
+  // why the share alone was not the argument.
+  latin_america_1550_1800: { ...latinAmericanColonialSurnames },
   latin_america_1800_1900: copy(c19.latin_america.surnames),
   mena_1800_1900: copy(c19.mena.surnames),
   india_1800_1900: copy(c19.india.surnames),

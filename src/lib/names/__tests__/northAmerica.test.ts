@@ -11,7 +11,7 @@ import type { Gender, RealisticPeriod } from "../types";
 /**
  * The region `usa` renamed to `north_america`.
  *
- * Decision in ROADMAP, «План: закрытие сетки», пункт 1: the region is named
+ * Decision in ROADMAP, v0.14.0: the region is named
  * after the continent, as the southern one already is, and it takes Canada.
  * This file is the rename half — the slug, the period keys and the label.
  * Canada's own names were the other half and arrived in v0.16.0, in two funds

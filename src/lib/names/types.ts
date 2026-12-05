@@ -31,6 +31,8 @@ export type RealisticPeriod =
   | "north_america_1550_1800"
   | "north_america_1800_1900"
   | "north_america_20th_century"
+  | "latin_america_1300_1550"
+  | "latin_america_1550_1800"
   | "latin_america_1800_1900"
   | "latin_america_20th_century"
   | "western_europe_21st_century"

@@ -1,6 +1,7 @@
 import type { BynameRule, RealisticBynames } from "../types";
 import { nordicHistoricalBynames } from "./nordicHistorical";
 import { northAmericanIndigenousBynames } from "./northAmericanColonialNames";
+import { latinAmericanPreColumbianBynames } from "./latinAmericanPremodernNames";
 
 /**
  * Bynames for periods that predate hereditary surnames.
@@ -52,6 +53,15 @@ export const realisticBynames: RealisticBynames = {
   // a toponymic one: "Metacomet of the Wampanoag". Mixed cell, the same shape
   // as eastern_europe_1300_1550.
   north_america_1550_1800: northAmericanIndigenousBynames,
+  // Latin America 1300-1550, both of its cultures. A Nahua or Quechua name
+  // has no second element of its own, and unlike the colonists next door
+  // there is no counted surname pool to borrow one from: of the 18 family-name
+  // objects in the Mexican cohort and the 11 in the Peruvian, all but four are
+  // Spanish — Salazar, Díaz, Cortés, de Mendoza. So the place carries the
+  // second slot: "Nezahualcoyotl of Texcoco". The colonial band above it is
+  // absent from this table entirely, because by then the surname is
+  // hereditary — measured, see latinAmericanPremodernNames.ts.
+  latin_america_1300_1550: latinAmericanPreColumbianBynames,
   // The Middle East and North Africa, where the same two rules carry different
   // weights: here the nasab does not fall out of use. The labels write 2623
   // nasabs against 1369 nisbas in 600-1100, then 978 against 719, 705 against

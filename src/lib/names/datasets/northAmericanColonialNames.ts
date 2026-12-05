@@ -30,9 +30,11 @@ import type { Gender, ToponymicByname } from "../types";
  * José, Juan, Francisco, Antonio, Manuel — is counted inside the United
  * States by this anchor and is left out. The criterion of this project is the
  * name fund and not the land mass, which is the same rule that keeps Mexico
- * in `latin_america`; that region's own 1550-1800 band is plan item 2 and is
- * where those names belong. Keeping them here would have paired Juan with
- * Winthrop.
+ * in `latin_america`; that region's own 1550-1800 band is where those names
+ * belong, and took them in v0.19.0 — the frontier is 55 records across
+ * Florida, New Mexico, California and Texas, a tail inside `spanish_america`
+ * rather than a culture of its own. Keeping them here would have paired Juan
+ * with Winthrop.
  *
  * The Dutch of New Netherland and the German Palatines are NOT split off:
  * Johannes (21 records), Johann (17) and Jacobus (13) sit inside

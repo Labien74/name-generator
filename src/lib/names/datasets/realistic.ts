@@ -43,6 +43,10 @@ import { canadianNames } from "./canadianNames";
 import { unitedStatesNames } from "./unitedStatesNames";
 import { northAmericanColonialNames } from "./northAmericanColonialNames";
 import {
+  latinAmericanPreColumbianNames,
+  latinAmericanColonialNames,
+} from "./latinAmericanPremodernNames";
+import {
   menaMaleByPeriod,
   menaOttomanMaleByPeriod,
   menaFemaleClassical,
@@ -234,6 +238,15 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   north_america_1550_1800: { region: "north_america", century: "1550_1800", era: EARLY_MODERN },
   north_america_1800_1900: { region: "north_america", century: "1800_1900", era: EARLY_MODERN },
   north_america_20th_century: { region: "north_america", century: "20th_century", era: MODERN },
+  // The two bands the region did not have until v0.19.0, and two rather than
+  // four: before 1300 the anchor finds 23 records for Mexico and 4 for Peru.
+  // The early one is taken although North America's equivalent is not, because
+  // the Aztec and Inca nobility were written down by the Spanish — see
+  // latinAmericanPremodernNames.ts. Neither sets markFamilyName: the early
+  // band's second element is a byname, which must never be shouted, and the
+  // colonial one puts the given name first anyway.
+  latin_america_1300_1550: { region: "latin_america", century: "1300_1550", era: LATE },
+  latin_america_1550_1800: { region: "latin_america", century: "1550_1800", era: EARLY_MODERN },
   latin_america_1800_1900: { region: "latin_america", century: "1800_1900", era: EARLY_MODERN },
   latin_america_20th_century: { region: "latin_america", century: "20th_century", era: MODERN },
   western_europe_21st_century: { region: "western_europe", century: "21st_century", era: MODERN },
@@ -1578,6 +1591,24 @@ export const realisticDataset: RealisticDataset = {
       countryNames(c19.north_america.female)
     ),
     neutral: c19Neutral.north_america,
+  },
+  // The Nahua and Quechua polities before the conquest. Attested individuals
+  // rather than a counted fund — one bearer per name — and the second element
+  // is the altepetl or the province. See latinAmericanPremodernNames.ts for
+  // why the count could not produce this list and why the cultures are
+  // polities rather than countries.
+  latin_america_1300_1550: {
+    male: countryNames(latinAmericanPreColumbianNames.male),
+    female: countryNames(latinAmericanPreColumbianNames.female),
+    neutral: [],
+  },
+  // The colonial band: the Spanish Indies and Portuguese Brazil. Two funds
+  // and not three — Mexico and Peru share 85% and 88% of their cohort weight,
+  // so splitting them would be a split with nothing on either side.
+  latin_america_1550_1800: {
+    male: countryNames(latinAmericanColonialNames.male),
+    female: countryNames(latinAmericanColonialNames.female),
+    neutral: [],
   },
   latin_america_1800_1900: {
     male: countryNames(c19.latin_america.male),
