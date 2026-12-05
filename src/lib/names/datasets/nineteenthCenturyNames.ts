@@ -1,6 +1,6 @@
 import type { CulturedName } from "../types";
 import raw from "../data-import/c19-names.json";
-import { regionOfImportKey } from "./importRegions";
+import { regionHere, regionOfImportKey } from "./importRegions";
 
 /**
  * The 19th century: people born 1800–1899, counted off Wikidata (CC0).
@@ -80,13 +80,35 @@ const data = raw as Record<string, Cell>;
  * The counted cells, by region as this project names them. Central Asia is
  * not here — see above.
  *
- * Re-keyed on load: the file files the American cell under `usa`, the name
- * that region had when it was counted, and the file is not edited. See
- * importRegions.ts.
+ * Re-filed on load, in two ways, because the file is not edited: it is the
+ * count as published. The American cell is keyed `usa` there, the name that
+ * region had when it was counted; and Greece and Cyprus are counted inside
+ * western Europe, while this project files them in eastern since v0.15.0.
+ * Both moves come from importRegions.ts, so this cell and the modern ones
+ * cannot drift apart.
+ *
+ * The Nordic countries need no move here, unlike in the modern import: this
+ * count was run per region after they had become one, so the file already
+ * holds a northern_europe cell of its own.
  */
-export const c19: Record<string, Cell> = Object.fromEntries(
-  Object.entries(data).map(([key, cell]) => [regionOfImportKey(key), cell])
-);
+const PARTS = ["male", "female", "surnames"] as const;
+
+export const c19: Record<string, Cell> = (() => {
+  const out: Record<string, Cell> = {};
+  const cellOf = (region: string) =>
+    (out[region] ??= { male: {}, female: {}, surnames: {} });
+
+  for (const [key, cell] of Object.entries(data)) {
+    const sourceRegion = regionOfImportKey(key);
+    cellOf(sourceRegion);
+    for (const part of PARTS) {
+      for (const [country, names] of Object.entries(cell[part])) {
+        cellOf(regionHere(sourceRegion, country))[part][country] = names;
+      }
+    }
+  }
+  return out;
+})();
 
 /**
  * Names the count found with at least ten bearers of each gender and the
