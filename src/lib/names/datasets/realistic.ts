@@ -58,6 +58,7 @@ import {
   africanNineteenthCentury,
 } from "./africanNames";
 import { westernEurope20thCentury } from "./westernEurope20thCenturyNames";
+import { westernEurope21stCentury } from "./westernEurope21stCenturyNames";
 import { centralAsianModern } from "./centralAsianModernNames";
 import {
   indianMaleByPeriod,
@@ -1254,11 +1255,34 @@ export const realisticDataset: RealisticDataset = {
   // 21st-century periods below are built from a real CC0-licensed dataset
   // (popular given names by country, mostly 2010s) rather than hand-picked —
   // see src/lib/names/data-import/README.md for source, license, and scope.
-  // "neutral" has no source data (the dataset is F/M only) and is hand-picked.
+  // "neutral" has no source data in the import (it is F/M only), so it is
+  // hand-picked except where a cell has counted its own: western Europe has
+  // 22 counted names, central Asia a measured zero.
+  // The thirteen countries, people born 1975-2010, counted off Wikidata and
+  // added to the CC0 import rather than put in its place. See
+  // westernEurope21stCenturyNames.ts for the cohort sizes, the threshold that
+  // kept the roster at thirteen and brought Switzerland in, the caps the
+  // second-language probe left where they were, and the counted neutral pool
+  // that replaces the four words written here by hand.
+  //
+  // Added and not substituted, which is the Central Asian answer rather than
+  // the one the 20th century took with its hand-written list: the import is a
+  // frequency list of real births and holds seven words the count has not,
+  // among them the Basque Oihan and the Irish Fiadh. The merge is by culture
+  // and name, and it has two jobs here — the two sources overlap by
+  // construction, and the import on its own carried GB/Oliver and GB/Olivia
+  // four times each, which made them four times as likely as their
+  // neighbours.
   western_europe_21st_century: {
-    male: importedNames("western_europe", "M"),
-    female: importedNames("western_europe", "F"),
-    neutral: untagged(["Charlie", "Alex", "Sam", "Noor"]),
+    male: mergedCell(
+      importedNames("western_europe", "M"),
+      countryNames(westernEurope21stCentury.male)
+    ),
+    female: mergedCell(
+      importedNames("western_europe", "F"),
+      countryNames(westernEurope21stCentury.female)
+    ),
+    neutral: westernEurope21stCentury.neutral,
   },
   // The Nordic countries come from the same import as western Europe and are
   // moved here; Sweden, which the import does not have, from SCB — see
