@@ -18,8 +18,8 @@ import {
   indianMale,
   indianFemale,
 } from "./cc0AsianNames";
-import { isNordic, swedishMale2010s, swedishFemale2010s } from "./nordic";
-import { importRegionKey } from "./importRegions";
+import { swedishMale2010s, swedishFemale2010s } from "./nordic";
+import { regionHere, regionOfImportKey } from "./importRegions";
 import { nordicHistoricalNames } from "./nordicHistorical";
 import {
   chineseMaleByPeriod,
@@ -83,22 +83,38 @@ const NOT_A_GIVEN_NAME = new Set([
   "Anohito", // not a name at all
 ]);
 
-// Imported names carry the country from the source dataset as their culture,
-// so the surname can usually be drawn from the same country rather than from
-// the whole region.
-//
-// The import files the Nordic countries under western Europe; they are moved
-// to northern Europe here rather than in the file. See nordic.ts.
+/**
+ * Every imported given name, filed under the region this project puts its
+ * country in rather than the region the source file puts it in.
+ *
+ * The files are never edited — they are the CC0 counts as published — so the
+ * two moves live here: the Nordic countries go from western Europe to
+ * northern, Greece and Cyprus from western to eastern. Both are one line in
+ * regionHere; this index is what makes them one line rather than a special
+ * case at every call site, which is what it used to be when northern Europe
+ * was the only move.
+ *
+ * The country stays on the name as its culture, so the surname can usually be
+ * drawn from the same country rather than from the whole region.
+ */
+const importedByRegion: Record<string, { F: CulturedName[]; M: CulturedName[] }> = {};
+
+for (const sourceKey of Object.keys(imported)) {
+  const sourceRegion = regionOfImportKey(sourceKey);
+  for (const genderKey of ["F", "M"] as const) {
+    for (const entry of imported[sourceKey][genderKey]) {
+      if (NOT_A_GIVEN_NAME.has(entry.name)) continue;
+      const region = regionHere(sourceRegion, entry.country);
+      (importedByRegion[region] ??= { F: [], M: [] })[genderKey].push({
+        name: entry.name,
+        culture: entry.country,
+      });
+    }
+  }
+}
+
 function importedNames(region: string, genderKey: "F" | "M"): CulturedName[] {
-  const source =
-    region === "northern_europe"
-      ? imported.western_europe[genderKey].filter((e) => isNordic(e.country))
-      : imported[importRegionKey(region)][genderKey].filter(
-          (e) => region !== "western_europe" || !isNordic(e.country)
-        );
-  return source
-    .filter((entry) => !NOT_A_GIVEN_NAME.has(entry.name))
-    .map((entry) => ({ name: entry.name, culture: entry.country }));
+  return importedByRegion[region]?.[genderKey] ?? [];
 }
 
 // Tags a block of hand-written names with one culture.
@@ -1053,6 +1069,31 @@ export const realisticDataset: RealisticDataset = {
       ...tag("HU", ["Zoltán", "László", "Ferenc", "Gábor", "Attila", "Sándor"]),
       ...tag("RO", ["Mihai", "Ion", "Gheorghe", "Nicolae", "Vasile"]),
       ...tag("BG", ["Georgi", "Dimitar", "Todor", "Stoyan", "Kiril"]),
+      // Greece and Cyprus arrive with the move of v0.15.0, and this cell is
+      // the one place the move could not just re-file them: it is written by
+      // hand, country by country, and neither country was ever in it — not
+      // here and not in the western cell they came from. So the names are
+      // counted, like the modern Middle Eastern and Serbian pools, off people
+      // born 1900-1970 with Greek or Cypriot citizenship or birthplace.
+      //
+      // The demotic form is kept and the formal twin dropped — Giorgos, not
+      // Georgios; Giannis, not Ioannis; Kostas, not Konstantinos. The count
+      // writes both for the same men (884 against 428, 469 against 256), and
+      // the short form is what a Greek of this century was called.
+      ...tag("GR", [
+        "Giorgos", "Dimitris", "Nikos", "Giannis", "Kostas", "Vasilis",
+        "Christos", "Andreas", "Panagiotis", "Antonis", "Spiros",
+        "Alexandros",
+      ]),
+      // Cyprus shares the fund and keeps its own weighting: Andreas leads it
+      // by a wide margin, and Kyriakos, Panicos and Marios are far more
+      // Cypriot than mainland. Mehmet is in the count and is not here: the
+      // Turkish Cypriot fund is Turkish, and tagged CY it would draw a Greek
+      // surname. Same call as the Hungarian names of 19th-century Vojvodina.
+      ...tag("CY", [
+        "Andreas", "Kyriakos", "Panicos", "Marios", "Michalis", "Stelios",
+        "Pavlos", "Stavros",
+      ]),
       ...countryNames(balkanModernNames["20th_century"].male),
     ],
     female: [
@@ -1068,6 +1109,16 @@ export const realisticDataset: RealisticDataset = {
       ...tag("SI", ["Vesna", "Mojca", "Metka", "Darja"]),
       ...tag("CZ", ["Jarmila", "Vera", "Hana", "Libuse", "Dagmar"]),
       ...tag("RO", ["Ioana", "Aurelia", "Lenuta", "Rodica"]),
+      ...tag("GR", [
+        "Maria", "Eleni", "Anna", "Katerina", "Sofia", "Angeliki",
+        "Christina", "Ioanna", "Alexandra",
+      ]),
+      // Three names, and that is the whole count: Cyprus is small and its
+      // women of this cohort are recorded worse than its men — 18 records
+      // against 161 for Andreas alone. Elena is folded into Eleni, the same
+      // name in two spellings. Listed as thin in ROADMAP rather than padded
+      // by hand.
+      ...tag("CY", ["Maria", "Eleni", "Stella"]),
       ...countryNames(balkanModernNames["20th_century"].female),
     ],
     // Jovan, Nikola and Dragan used to sit here. They are not neutral names

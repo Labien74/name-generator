@@ -3,8 +3,8 @@ import importedSurnames from "../data-import/imported-surnames.json";
 import { japaneseSurnames } from "./japaneseSurnames";
 import { wikidataSurnames } from "./wikidataSurnames";
 import { derivedFeminineSurnames } from "./surnameGender";
-import { isNordic, swedishSurnames } from "./nordic";
-import { importRegionKey } from "./importRegions";
+import { swedishSurnames } from "./nordic";
+import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
 import { tajikModernSurnames } from "./tajikSurnames";
 
@@ -32,17 +32,6 @@ const extraSurnamesByCulture: Partial<
   // of the count share 47% as it is.
   mena: menaModernSurnames,
 };
-
-/**
- * The region a surname source entry belongs to here. The import and the
- * Wikidata pass both file Denmark, Finland, Iceland and Norway under western
- * Europe; they are moved to northern Europe at load time. See nordic.ts.
- */
-function regionHere(sourceRegion: RealisticRegion, country: string): RealisticRegion {
-  return sourceRegion === "western_europe" && isNordic(country)
-    ? "northern_europe"
-    : sourceRegion;
-}
 
 /**
  * Drops pinyin tone marks from the Chinese pool, matching what realistic.ts
@@ -86,13 +75,13 @@ const surnamesByCultureRaw = Object.fromEntries(
 
 for (const sourceRegion of ALL_REGIONS) {
   for (const entry of imported[importRegionKey(sourceRegion)] ?? []) {
-    const region = regionHere(sourceRegion, entry.country);
+    const region = regionHere(sourceRegion, entry.country) as RealisticRegion;
     (surnamesByCultureRaw[region][entry.country] ??= []).push(entry.name);
   }
   for (const [country, extra] of Object.entries(
     extraSurnamesByCulture[sourceRegion] ?? {}
   )) {
-    const region = regionHere(sourceRegion, country);
+    const region = regionHere(sourceRegion, country) as RealisticRegion;
     (surnamesByCultureRaw[region][country] ??= []).push(...extra);
   }
 }

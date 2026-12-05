@@ -201,8 +201,19 @@ describe("generateNames (realistic)", () => {
 
     const names = generateNames({ setting: "realistic", gender, count: 10 });
 
+    // Matched on any leading run of words, not on the first word alone. The
+    // dataset holds 876 given names that contain a space — the Spanish and
+    // Portuguese compounds (María Fernanda, Ana Maria), the Arabic ones
+    // (Umm Kulthum, Abd al-Aziz) — and firstNameOf returns one word, so
+    // drawing one of those read as "Umm" and failed a test that was about
+    // something else. It went red about one run in ten and had done since
+    // long before anything in this branch.
     for (const name of names) {
-      expect(validNames.has(firstNameOf(name))).toBe(true);
+      const words = name.split(" ");
+      const given = words.some((_, index) =>
+        validNames.has(words.slice(0, index + 1).join(" "))
+      );
+      expect(given, name).toBe(true);
     }
   });
 
@@ -648,8 +659,14 @@ describe("eastern_europe_1300_1550 (the mixed cell)", () => {
       if (entry.culture !== "rus") rus.delete(entry.name);
     }
 
+    // 400 draws and not 40, because the set above is four names — Evdokia,
+    // Agrafena, Vasilisa and Praskovya — against the cell's fifty-odd. At 40
+    // the chance of drawing none of them is about one run in twenty, which
+    // is what it started doing once Byzantium took Maria and Anastasia out
+    // of the Russian-only set in v0.13.0. The assertion inside the loop is
+    // the point of the test; `seen` only guards against measuring nothing.
     let seen = 0;
-    for (const name of batch("female", 40)) {
+    for (const name of batch("female", 400)) {
       if (!rus.has(firstNameOf(name))) continue;
       seen += 1;
       expect(surnameOf(name), name).toMatch(/(ova|eva|ovna|yevna)$/);
@@ -1286,10 +1303,12 @@ describe("Wikidata surname pools", () => {
     const byCulture = realisticSurnamesByCulture;
 
     // Were 10, 7, 10 and 7 respectively; CY, PK, KG and TJ had none at all.
+    // Greece and Cyprus are read under eastern Europe since v0.15.0, where
+    // the move put them; the pools themselves are the same ones.
     expect(byCulture.western_europe.DE.length).toBeGreaterThanOrEqual(60);
-    expect(byCulture.western_europe.GR.length).toBeGreaterThanOrEqual(60);
+    expect(byCulture.eastern_europe.GR.length).toBeGreaterThanOrEqual(60);
     expect(byCulture.western_europe.MT.length).toBeGreaterThanOrEqual(60);
-    expect(byCulture.western_europe.CY.length).toBeGreaterThanOrEqual(50);
+    expect(byCulture.eastern_europe.CY.length).toBeGreaterThanOrEqual(50);
     expect(byCulture.india.IN.length).toBeGreaterThanOrEqual(60);
     expect(byCulture.india.PK.length).toBeGreaterThanOrEqual(50);
     expect(byCulture.central_asia.KG.length).toBeGreaterThanOrEqual(50);
@@ -1311,7 +1330,9 @@ describe("Wikidata surname pools", () => {
     // PR is the one still missing, and it is listed so the gap is explicit.
     const known = realisticSurnamesByCulture;
     for (const [region, codes] of [
-      ["western_europe", ["DE", "GR", "MT", "CY"]],
+      ["western_europe", ["DE", "MT"]],
+      // Greece and Cyprus moved east in v0.15.0; see greeceCyprus.test.ts.
+      ["eastern_europe", ["GR", "CY"]],
       ["india", ["IN", "PK"]],
       ["central_asia", ["KG", "TJ"]],
       ["latin_america", ["BO", "EC", "UY", "VE"]],
@@ -1348,10 +1369,12 @@ describe("surname coverage after the Wikidata pass", () => {
   });
 
   it("covers every region with a sizeable pool", () => {
-    // Was 1300 before Denmark, Finland, Iceland and Norway moved north.
-    expect(realisticSurnames.western_europe.length).toBeGreaterThanOrEqual(1100);
+    // Was 1300 before Denmark, Finland, Iceland and Norway moved north, and
+    // 1100 before Greece and Cyprus moved east in v0.15.0 — that move took
+    // 127 surnames with it, so the west reads 1018 and the east 1397.
+    expect(realisticSurnames.western_europe.length).toBeGreaterThanOrEqual(1000);
     expect(realisticSurnames.northern_europe.length).toBeGreaterThanOrEqual(380);
-    expect(realisticSurnames.eastern_europe.length).toBeGreaterThanOrEqual(800);
+    expect(realisticSurnames.eastern_europe.length).toBeGreaterThanOrEqual(1300);
     expect(realisticSurnames.latin_america.length).toBeGreaterThanOrEqual(1000);
     expect(realisticSurnames.india.length).toBeGreaterThanOrEqual(250);
     expect(realisticSurnames.china.length).toBeGreaterThanOrEqual(200);
