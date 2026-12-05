@@ -42,14 +42,15 @@ describe("North America, renamed from usa", () => {
     }
   });
 
-  it("has no band before 1800, and that is the measurement", () => {
-    // 600-1100 and 1100-1300 find ~0 records, 1300-1550 finds 4 in Canada and
-    // ~0 in the United States. The band that does exist — 1550-1800, with
-    // 11 442 records — is the other half of this work and not here yet.
-    for (const century of ["600_1100", "1100_1300", "1300_1550", "1550_1800"] as const) {
+  it("has no band before 1550, and that is the measurement", () => {
+    // 600-1100 and 1100-1300 find ~0 records and 1300-1550 finds 4 in Canada
+    // and ~0 in the United States, so those three stay empty. 1550-1800 is
+    // the one band that is there in the records, and it arrived in v0.17.0 —
+    // see northAmericaColonial.test.ts.
+    for (const century of ["600_1100", "1100_1300", "1300_1550"] as const) {
       expect(hasRealisticPeriod("north_america", century), century).toBe(false);
     }
-    for (const century of ["1800_1900", "20th_century", "21st_century"] as const) {
+    for (const century of ["1550_1800", "1800_1900", "20th_century", "21st_century"] as const) {
       expect(hasRealisticPeriod("north_america", century), century).toBe(true);
     }
   });

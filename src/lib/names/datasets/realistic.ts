@@ -40,6 +40,7 @@ import {
 } from "./nineteenthCenturyNames";
 import { balkanModernNames } from "./balkanNames";
 import { canadianNames } from "./canadianNames";
+import { northAmericanColonialNames } from "./northAmericanColonialNames";
 import {
   menaMaleByPeriod,
   menaOttomanMaleByPeriod,
@@ -204,6 +205,12 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   western_europe_20th_century: { region: "western_europe", century: "20th_century", era: MODERN },
   eastern_europe_20th_century: { region: "eastern_europe", century: "20th_century", era: MODERN },
   northern_europe_20th_century: { region: "northern_europe", century: "20th_century", era: MODERN },
+  // The band the region did not have until v0.17.0. One new band and not
+  // four: the three earlier ones find ~0 records on that land, this one finds
+  // 14 366 American and 1 873 Canadian. Mixed, like eastern_europe_1300_1550 —
+  // two colonial funds on hereditary family names and two indigenous cultures
+  // on a byname. markFamilyName is not set: a byname must never be shouted.
+  north_america_1550_1800: { region: "north_america", century: "1550_1800", era: EARLY_MODERN },
   north_america_1800_1900: { region: "north_america", century: "1800_1900", era: EARLY_MODERN },
   north_america_20th_century: { region: "north_america", century: "20th_century", era: MODERN },
   latin_america_1800_1900: { region: "latin_america", century: "1800_1900", era: EARLY_MODERN },
@@ -1533,6 +1540,15 @@ export const realisticDataset: RealisticDataset = {
   },
   // The first American cell before 1900: the frontier and the eastern city in
   // one, which is what the century was.
+  // The colonial band: British America and New France side by side with the
+  // Algonquian- and Iroquoian-speaking nations. See
+  // northAmericanColonialNames.ts for the count, the four cultures and why the
+  // Spanish fund of Florida and New Mexico is not among them.
+  north_america_1550_1800: {
+    male: countryNames(northAmericanColonialNames.male),
+    female: countryNames(northAmericanColonialNames.female),
+    neutral: [],
+  },
   north_america_1800_1900: {
     male: canadaAnd("1800_1900", "male", countryNames(c19.north_america.male)),
     female: canadaAnd(

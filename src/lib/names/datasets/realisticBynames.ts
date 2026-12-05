@@ -1,5 +1,6 @@
 import type { BynameRule, RealisticBynames } from "../types";
 import { nordicHistoricalBynames } from "./nordicHistorical";
+import { northAmericanIndigenousBynames } from "./northAmericanColonialNames";
 
 /**
  * Bynames for periods that predate hereditary surnames.
@@ -42,6 +43,15 @@ function nasabAndNisba(nisbas: number, nasabs = 1): BynameRule[] {
 }
 
 export const realisticBynames: RealisticBynames = {
+  // North America 1550-1800, and only two of its four cultures. The two
+  // colonial funds carry hereditary family names by this date — measured, 83%
+  // of the American records and 78% of the Canadian hold a family-name object,
+  // and the pool is shared (Smith on 167 people of the cohort) rather than
+  // built from a father — so they are in realisticPeriodSurnames instead. The
+  // Algonquian and Iroquoian names have no second element at all, so they take
+  // a toponymic one: "Metacomet of the Wampanoag". Mixed cell, the same shape
+  // as eastern_europe_1300_1550.
+  north_america_1550_1800: northAmericanIndigenousBynames,
   // The Middle East and North Africa, where the same two rules carry different
   // weights: here the nasab does not fall out of use. The labels write 2623
   // nasabs against 1369 nisbas in 600-1100, then 978 against 719, 705 against
