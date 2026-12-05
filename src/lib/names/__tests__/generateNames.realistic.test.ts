@@ -683,9 +683,16 @@ describe("culture tagging", () => {
 
     expect(periods).toHaveLength(10);
 
+    // Canada is the one exception, and it is not an imported name: the import
+    // has no Canada at all, and the counted fund comes in two halves rather
+    // than one country — `canada_en` and `canada_fr`, measured apart because
+    // under one culture four names in ten would have crossed the two funds.
+    // See canadianNames.ts. Every other modern culture is still a country.
+    const CANADA = ["canada_en", "canada_fr"];
     for (const period of periods) {
       for (const gender of ["male", "female"] as const) {
         for (const entry of realisticDataset[period][gender]) {
+          if (CANADA.includes(entry.culture ?? "")) continue;
           expect(entry.culture).toMatch(/^[A-Z]{2}$/);
         }
       }
@@ -1251,10 +1258,19 @@ describe("sourced name pools", () => {
   );
 
   it("tags the sourced US and Japanese names with their country", () => {
+    // The two American cells held one culture until v0.16.0 and now hold
+    // three: the sourced American pool plus Canada's two counted funds. The
+    // claim worth keeping is that the sourced names are tagged at all and that
+    // nothing untagged crept in, since an untagged name draws its surname from
+    // the whole region.
+    const AMERICAN = ["US", "canada_en", "canada_fr"];
     for (const period of ["north_america_21st_century", "north_america_20th_century"] as const) {
       for (const entry of realisticDataset[period].male) {
-        expect(entry.culture).toBe("US");
+        expect(AMERICAN, entry.name).toContain(entry.culture);
       }
+      expect(
+        realisticDataset[period].male.filter((entry) => entry.culture === "US").length
+      ).toBeGreaterThan(60);
     }
 
     const japanCultures = new Set(

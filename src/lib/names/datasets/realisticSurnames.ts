@@ -7,6 +7,7 @@ import { swedishSurnames } from "./nordic";
 import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
 import { tajikModernSurnames } from "./tajikSurnames";
+import { canadianSurnames } from "./canadianNames";
 
 type ImportedEntry = { country: string; name: string };
 
@@ -31,6 +32,12 @@ const extraSurnamesByCulture: Partial<
   // between two adjacent cohorts the way a given name does, and the two halves
   // of the count share 47% as it is.
   mena: menaModernSurnames,
+  // Canada, in its two funds. The whole of it is an addition too: the import
+  // files one country under this region, the United States, so until v0.16.0
+  // the region had no Canadian surname at all. Counted on the same cohort as
+  // the German and Greek pools above and shared by both modern cells — see
+  // canadianNames.ts.
+  north_america: canadianSurnames,
 };
 
 /**
