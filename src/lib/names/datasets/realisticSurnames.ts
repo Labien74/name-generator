@@ -4,6 +4,7 @@ import { japaneseSurnames } from "./japaneseSurnames";
 import { wikidataSurnames } from "./wikidataSurnames";
 import { derivedFeminineSurnames } from "./surnameGender";
 import { isNordic, swedishSurnames } from "./nordic";
+import { importRegionKey } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
 import { tajikModernSurnames } from "./tajikSurnames";
 
@@ -62,7 +63,7 @@ const ALL_REGIONS: RealisticRegion[] = [
   "western_europe",
   "eastern_europe",
   "northern_europe",
-  "usa",
+  "north_america",
   "latin_america",
   "central_asia",
   "mena",
@@ -84,7 +85,7 @@ const surnamesByCultureRaw = Object.fromEntries(
 ) as Record<RealisticRegion, Record<string, string[]>>;
 
 for (const sourceRegion of ALL_REGIONS) {
-  for (const entry of imported[sourceRegion] ?? []) {
+  for (const entry of imported[importRegionKey(sourceRegion)] ?? []) {
     const region = regionHere(sourceRegion, entry.country);
     (surnamesByCultureRaw[region][entry.country] ??= []).push(entry.name);
   }

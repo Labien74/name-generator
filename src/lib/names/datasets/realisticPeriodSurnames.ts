@@ -466,7 +466,7 @@ export const realisticPeriodSurnames: Partial<
   western_europe_1800_1900: copy(c19.western_europe.surnames),
   eastern_europe_1800_1900: copy(c19.eastern_europe.surnames),
   northern_europe_1800_1900: copy(c19.northern_europe.surnames),
-  usa_1800_1900: copy(c19.usa.surnames),
+  north_america_1800_1900: copy(c19.north_america.surnames),
   latin_america_1800_1900: copy(c19.latin_america.surnames),
   mena_1800_1900: copy(c19.mena.surnames),
   india_1800_1900: copy(c19.india.surnames),

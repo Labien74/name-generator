@@ -23,7 +23,7 @@ const REGIONS: RealisticRegion[] = [
   "western_europe",
   "eastern_europe",
   "northern_europe",
-  "usa",
+  "north_america",
   "latin_america",
   "central_asia",
   "mena",
@@ -144,7 +144,7 @@ describe("the 19th century, region by region", () => {
     ).toBeGreaterThan(50);
 
     expect(realisticBynames.mena_1800_1900).toBeUndefined();
-    expect(realisticBynames.usa_1800_1900).toBeUndefined();
+    expect(realisticBynames.north_america_1800_1900).toBeUndefined();
   });
 
   it("marks the family name in Japan and China, as the other cells of those regions do", () => {

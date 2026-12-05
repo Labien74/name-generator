@@ -1,5 +1,6 @@
 import type { CulturedName } from "../types";
 import raw from "../data-import/c19-names.json";
+import { regionOfImportKey } from "./importRegions";
 
 /**
  * The 19th century: people born 1800–1899, counted off Wikidata (CC0).
@@ -75,8 +76,17 @@ interface Cell {
 
 const data = raw as Record<string, Cell>;
 
-/** The counted cells, by region. Central Asia is not here — see above. */
-export const c19 = data;
+/**
+ * The counted cells, by region as this project names them. Central Asia is
+ * not here — see above.
+ *
+ * Re-keyed on load: the file files the American cell under `usa`, the name
+ * that region had when it was counted, and the file is not edited. See
+ * importRegions.ts.
+ */
+export const c19: Record<string, Cell> = Object.fromEntries(
+  Object.entries(data).map(([key, cell]) => [regionOfImportKey(key), cell])
+);
 
 /**
  * Names the count found with at least ten bearers of each gender and the
@@ -95,7 +105,7 @@ export const c19 = data;
  * that handed "Maria" to a man on its own would be wrong about him.
  */
 export const c19Neutral: Record<string, CulturedName[]> = {
-  usa: [
+  north_america: [
     { name: "Marion", culture: "US" },
     { name: "Jean", culture: "US" },
     { name: "Shirley", culture: "US" },
