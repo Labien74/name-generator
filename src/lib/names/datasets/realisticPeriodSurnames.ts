@@ -14,6 +14,7 @@ import {
 import { c19 } from "./nineteenthCenturyNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
 import { northAmericanColonialSurnames } from "./northAmericanColonialNames";
+import { unitedStatesSurnames19thCentury } from "./unitedStatesNames";
 import {
   centralAsianNisbasByPeriod,
   centralAsianSurnames20thCentury,
@@ -479,6 +480,14 @@ export const realisticPeriodSurnames: Partial<
   north_america_1800_1900: {
     ...copy(c19.north_america.surnames),
     ...copy(canadianSurnames19thCentury),
+    // The American pool of this cell is the counted 150 of the import plus 220
+    // more counted on the 1800-1900 cohort alone. Spread last and written out,
+    // because a bare spread would replace the import's list rather than join
+    // it — the two halves are the same country.
+    US: [
+      ...c19.north_america.surnames.US,
+      ...unitedStatesSurnames19thCentury,
+    ],
   },
   latin_america_1800_1900: copy(c19.latin_america.surnames),
   mena_1800_1900: copy(c19.mena.surnames),

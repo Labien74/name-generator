@@ -40,6 +40,7 @@ import {
 } from "./nineteenthCenturyNames";
 import { balkanModernNames } from "./balkanNames";
 import { canadianNames } from "./canadianNames";
+import { unitedStatesNames } from "./unitedStatesNames";
 import { northAmericanColonialNames } from "./northAmericanColonialNames";
 import {
   menaMaleByPeriod,
@@ -130,16 +131,36 @@ function countryNames(byCountry: Record<string, string[]>): CulturedName[] {
   return Object.entries(byCountry).flatMap(([country, names]) => tag(country, names));
 }
 
-// A North American cell: the United States pool it already had, plus Canada in
-// its two counted funds. Canada is not in any of the three import files, so it
-// is added here rather than refiled on load the way the Nordic and Greek
-// countries are. See canadianNames.ts.
-function canadaAnd(
+// A North American cell: the American pool and Canada in its two counted
+// funds. Neither country is served whole by the import — Canada is not in any
+// of the three files at all, and the United States gets twenty names there —
+// so both halves are added here rather than refiled on load the way the Nordic
+// and Greek countries are. See canadianNames.ts and unitedStatesNames.ts.
+//
+// The American side is de-duplicated, and that is not belt-and-braces: it
+// arrives from up to three sources — the CC0 import, the SSA decade
+// tabulations and the Wikidata count — which overlap by construction. Until
+// v0.18.0 nothing merged them, and seventeen of the eighty names in the
+// 21st-century cell were in both the import and the SSA list, which made each
+// of them twice as likely as its neighbour. Canada needs no such pass: its two
+// funds are one counted source, and the ten surnames they share are shared on
+// purpose.
+function northAmericanCell(
   band: "1800_1900" | "20th_century" | "21st_century",
   gender: "male" | "female",
   unitedStates: CulturedName[]
 ): CulturedName[] {
-  return [...unitedStates, ...countryNames(canadianNames[band][gender])];
+  const seen = new Set<string>();
+  const american: CulturedName[] = [];
+  for (const entry of [
+    ...unitedStates,
+    ...tag("US", unitedStatesNames[band][gender]),
+  ]) {
+    if (seen.has(entry.name)) continue;
+    seen.add(entry.name);
+    american.push(entry);
+  }
+  return [...american, ...countryNames(canadianNames[band][gender])];
 }
 
 // Names with no single culture — pan-regional given names and the unverified
@@ -1151,14 +1172,14 @@ export const realisticDataset: RealisticDataset = {
   // Top names of the 1920s and 1940s straight from the SSA tabulations,
   // rather than an impression of what mid-century America sounded like.
   north_america_20th_century: {
-    male: canadaAnd("20th_century", "male", tag("US", [
+    male: northAmericanCell("20th_century", "male", tag("US", [
       ...ssaMale20thCentury,
       // Below the SSA top 50 but distinctive, kept from the earlier pass.
       "Chester", "Vernon", "Floyd", "Lyle", "Wendell", "Delbert", "Orville",
       "Virgil", "Roscoe", "Alton", "Elmer", "Glenn", "Leroy", "Dale",
       "Clifford", "Warren",
     ])),
-    female: canadaAnd("20th_century", "female", tag("US", [
+    female: northAmericanCell("20th_century", "female", tag("US", [
       ...ssaFemale20thCentury,
       "Geraldine", "Eileen", "Wanda", "Darlene", "Arlene", "Rosemary",
       "Harriet", "Maxine", "Opal", "Vivian", "Marlene", "Juanita",
@@ -1231,11 +1252,11 @@ export const realisticDataset: RealisticDataset = {
   // Wikidata in two funds — canada_en and canada_fr. The import has no Canada
   // at all, so none of it arrives through importedNames. See canadianNames.ts.
   north_america_21st_century: {
-    male: canadaAnd("21st_century", "male", [
+    male: northAmericanCell("21st_century", "male", [
       ...importedNames("north_america", "M"),
       ...tag("US", ssaMale2010s),
     ]),
-    female: canadaAnd("21st_century", "female", [
+    female: northAmericanCell("21st_century", "female", [
       ...importedNames("north_america", "F"),
       ...tag("US", ssaFemale2010s),
     ]),
@@ -1550,8 +1571,8 @@ export const realisticDataset: RealisticDataset = {
     neutral: [],
   },
   north_america_1800_1900: {
-    male: canadaAnd("1800_1900", "male", countryNames(c19.north_america.male)),
-    female: canadaAnd(
+    male: northAmericanCell("1800_1900", "male", countryNames(c19.north_america.male)),
+    female: northAmericanCell(
       "1800_1900",
       "female",
       countryNames(c19.north_america.female)

@@ -8,6 +8,7 @@ import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
 import { tajikModernSurnames } from "./tajikSurnames";
 import { canadianSurnames } from "./canadianNames";
+import { unitedStatesSurnames } from "./unitedStatesNames";
 
 type ImportedEntry = { country: string; name: string };
 
@@ -37,7 +38,11 @@ const extraSurnamesByCulture: Partial<
   // the region had no Canadian surname at all. Counted on the same cohort as
   // the German and Greek pools above and shared by both modern cells — see
   // canadianNames.ts.
-  north_america: canadianSurnames,
+  // Canada, and the second rank of the American fund. The import files one
+  // country under this region, the United States, and gives it the census top
+  // hundred; the count adds 320 words below that rank. See
+  // unitedStatesNames.ts for why the American half needed counting at all.
+  north_america: { ...canadianSurnames, US: unitedStatesSurnames },
 };
 
 /**
