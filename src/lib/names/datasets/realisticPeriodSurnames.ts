@@ -40,6 +40,137 @@ function copy(byCountry: Record<string, string[]>): Record<string, string[]> {
   );
 }
 
+/**
+ * The Byzantine houses, a pool per band.
+ *
+ * A house name here behaves as a surname and not as a byname: it was
+ * inherited, it was not built from a father, and it is what a man was known
+ * by — Alexios Komnenos, Michael Palaiologos. That is the same call the
+ * Albanian princely houses got in v0.12.0, and it is why Byzantium takes
+ * period surnames while Rus and Serbia next door keep patronymics.
+ *
+ * Three pools rather than one shared, and that is not a guess: the houses of
+ * the tenth century are gone by the fourteenth. Phokas, Skleros, Lekapenos
+ * and Kourkouas end with the Macedonian era; Palaiologos, Kantakouzenos,
+ * Notaras and Sphrantzes only begin after it. One pool would seat a
+ * Palaiologos at the court of Basil II.
+ *
+ * The feminine forms are listed, not derived, which is the one place this
+ * culture differs from every other gendered pool in the file. Byzantine house
+ * names agree with their bearer and the agreement is irregular: -os gives
+ * Komnene but also Palaiologina, -as gives Doukaina, and -tes gives the
+ * -issa of Tarchaneiotissa. No single rule yields all of them, so a derived
+ * form would invent words — see surnameGender.ts on why the Arabic epithets
+ * are left alone for the same reason. Only well-attested forms are in:
+ * Anna Komnene, Eirene Doukaina, Theodora Raoulaina, Anna Dalassene,
+ * Maria Skleraina, Theodora Palaiologina.
+ */
+const byzantineHouses = {
+  "600_1100": [
+    // The military houses of Anatolia and the dynasties they made, which is
+    // when a Byzantine family name starts being written at all: the practice
+    // appears in the ninth century and is settled by the eleventh.
+    "Phokas",
+    "Skleros",
+    "Doukas",
+    "Argyros",
+    "Maleinos",
+    "Kourkouas",
+    "Lekapenos",
+    "Melissenos",
+    "Botaneiates",
+    "Bryennios",
+    "Komnenos",
+    "Dalassenos",
+    "Diogenes",
+    "Monomachos",
+    "Tornikios",
+    "Taronites",
+    "Krinites",
+    "Kourtikes",
+    "Phokaina",
+    "Skleraina",
+    "Doukaina",
+    "Lekapene",
+    "Melissene",
+    "Botaneiatissa",
+    "Bryennissa",
+    "Komnene",
+    "Dalassene",
+    "Diogenissa",
+  ],
+  "1100_1300": [
+    // The Komnenian aristocracy and the houses of Nicaea. Raoul is here on
+    // purpose: the family descends from a Norman in imperial service and had
+    // become Byzantine by this band — Theodora Raoulaina is its own best
+    // evidence.
+    "Komnenos",
+    "Doukas",
+    "Angelos",
+    "Palaiologos",
+    "Kantakouzenos",
+    "Laskaris",
+    "Vatatzes",
+    "Branas",
+    "Kamateros",
+    "Tornikes",
+    "Petraliphas",
+    "Tarchaneiotes",
+    "Philanthropenos",
+    "Kontostephanos",
+    "Strategopoulos",
+    "Mouzalon",
+    "Raoul",
+    "Maliasenos",
+    "Gabalas",
+    "Bryennios",
+    "Komnene",
+    "Doukaina",
+    "Angelina",
+    "Palaiologina",
+    "Kantakouzene",
+    "Laskarina",
+    "Raoulaina",
+    "Tarchaneiotissa",
+    "Bryennissa",
+  ],
+  "1300_1550": [
+    // The Palaiologan court and the men of the fall, who are in the record
+    // as scholars and envoys rather than as generals: Metochites, Choumnos,
+    // Chrysoloras, Kabasilas, Notaras, Sphrantzes.
+    "Palaiologos",
+    "Kantakouzenos",
+    "Asanes",
+    "Laskaris",
+    "Philanthropenos",
+    "Tarchaneiotes",
+    "Metochites",
+    "Choumnos",
+    "Apokaukos",
+    "Gabras",
+    "Notaras",
+    "Sphrantzes",
+    "Chrysoloras",
+    "Kabasilas",
+    "Argyropoulos",
+    "Doukas",
+    "Angelos",
+    "Komnenos",
+    "Raoul",
+    "Tornikes",
+    "Eudaimonoioannes",
+    "Palaiologina",
+    "Kantakouzene",
+    "Asanina",
+    "Komnene",
+    "Doukaina",
+    "Angelina",
+    "Laskarina",
+    "Raoulaina",
+    "Tarchaneiotissa",
+  ],
+};
+
 export const realisticPeriodSurnames: Partial<
   Record<RealisticPeriod, Record<string, string[]>>
 > = {
@@ -107,7 +238,13 @@ export const realisticPeriodSurnames: Partial<
     ],
   },
 
-  // Four of the six eastern cultures appear here. Rus and Serbia are in
+  // Byzantium is the only culture of these two cells with a surname pool;
+  // the Slavic ones and Hungary build a byname instead and never reach here.
+  // See byzantineHouses above.
+  eastern_europe_600_1100: { byzantium: byzantineHouses["600_1100"] },
+  eastern_europe_1100_1300: { byzantium: byzantineHouses["1100_1300"] },
+
+  // Five of the seven eastern cultures appear here. Rus and Serbia are in
   // realisticBynames for this period instead: a hereditary surname was a
   // privilege of rank there well past 1550, while Polish gentry, Bohemian
   // burghers and Hungarian townsmen carried one by now.
@@ -140,6 +277,7 @@ export const realisticPeriodSurnames: Partial<
       "Shpata",
       "Progoni",
     ],
+    byzantium: byzantineHouses["1300_1550"],
     poland: [
       // Gentry names, formed from the estate: "z Tarnowa" froze into
       // Tarnowski over this period.
@@ -352,6 +490,12 @@ export const realisticPeriodSurnames: Partial<
 const GENDERED_SLUGS: Record<string, string> = {
   poland: "PL",
   bohemia: "CZ",
+  // The Byzantine houses, whose feminine forms are listed in the pools
+  // rather than derived from them. The slug is registered here so the index
+  // in generateNames.ts learns which form belongs to which bearer; the
+  // derivation loop below finds no rule for it and adds nothing, which is
+  // the point. See surnameGender.ts.
+  byzantium: "byzantium",
   // The nisba pools of both regions that write one in Arabic. The rule keys
   // on the article rather than on the region, so the Ottoman pools beside
   // these and the Persian bands of Central Asia after 1100 pass through
