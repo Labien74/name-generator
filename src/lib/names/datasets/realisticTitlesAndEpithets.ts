@@ -897,6 +897,97 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     f("Nun"), f("Abbess"), f("Lady"), f("Madam"), f("Dowager"), f("Matron"),
     f("Amah"),
   ],
+
+  // Sub-Saharan Africa, three cells. More of these are bound to a culture than
+  // anywhere else in this file, and that is not caution: the region holds a
+  // Muslim Sahel, a Christian south, Yoruba and Akan kingship and an Ethiopian
+  // court that borrowed from none of them. "Alhaji Inkosi" is the same mistake
+  // as "Fray Moctezuma" — Alhaji is what northern Nigeria calls a man back
+  // from the hajj, and Inkosi is Zulu for a chief.
+  //
+  // The everyday respectful forms go in without hesitation, the same way Ustaz
+  // did for Arabic and Sensei for Japanese: Mzee, Mwalimu and Weyzero are what
+  // a person is actually called, and an English list has no word for any of
+  // them.
+  //
+  // Nine words were counted out rather than chosen out, and the rule is the
+  // one Imam Quli set in Central Asia: a title list must not make a given name
+  // look like a title. Nana, Serigne, Thierno, Papa, Abba, Mama and Almamy are
+  // all given names in the counted pools; Nkosi is a South African surname, so
+  // the Zulu word for the office stands here instead — Inkosi; and Smith and
+  // Clerk are surnames in this region as much as anywhere else.
+  subsaharan_africa_1800_1900: [
+    // The century of the caravan routes, the missions and the last independent
+    // kingdoms. Catechist and Interpreter are the two offices a mission or a
+    // trading party ran on; Griot is the Mande bard and genealogist, and the
+    // reason anybody knows who anyone's grandfather was.
+    //
+    // This is the one cell of the region where the generic titles had to be
+    // bound too, and South Africa is why: it carries an Afrikaans fund, and
+    // "Diviner Johannes Botha" is as wrong as "Veldkornet Kwame Mensah". So
+    // the words the mission and the trading post gave every coast stay open to
+    // all five countries, and the ones that belong to an African court or an
+    // Afrikaner commando name their own.
+    any("Catechist"), any("Interpreter"), any("Scribe"), any("Trader"),
+    any("Teacher"), any("Storekeeper"),
+    m("Pastor"), m("Reverend"), m("Father"), m("Blacksmith"), m("Hunter"),
+    f("Mother"), f("Midwife"), f("Sister"),
+    only(any("Chief"), "NG", "GH", "SN", "ET"),
+    only(any("Elder"), "NG", "GH", "SN", "ET"),
+    only(any("Headman"), "NG", "GH", "SN", "ET"),
+    only(any("Herbalist"), "NG", "GH", "SN", "ET"),
+    only(any("Diviner"), "NG", "GH", "SN", "ET"),
+    only(any("Drummer"), "NG", "GH", "SN", "ET"),
+    only(m("Caravan Leader"), "NG", "GH", "SN", "ET"),
+    only(m("Askari"), "NG", "GH", "SN", "ET"),
+    only(m("Warrior"), "NG", "GH", "SN", "ET"),
+    only(f("Trader-Woman"), "NG", "GH", "SN", "ET"),
+    only(m("Oba"), "NG"), only(m("Emir"), "NG"), only(m("Alhaji"), "NG"),
+    only(m("Mallam"), "NG"), only(f("Iyalode"), "NG"),
+    only(any("Linguist"), "GH"), only(f("Queen Mother"), "GH"),
+    only(m("Ras"), "ET"), only(m("Dejazmach"), "ET"), only(m("Abuna"), "ET"),
+    only(f("Weyzero"), "ET"),
+    only(any("Marabout"), "SN"), only(any("Griot"), "SN"),
+    // The Boer republics and the Cape, in the offices a GM can use: the field
+    // cornet and the commandant of a commando, the magistrate of a district,
+    // the minister of the Dutch Reformed church and his form of address.
+    only(m("Veldkornet"), "ZA"), only(m("Kommandant"), "ZA"),
+    only(m("Landdrost"), "ZA"), only(m("Dominee"), "ZA"),
+    only(m("Predikant"), "ZA"), only(f("Mevrou"), "ZA"),
+  ],
+  subsaharan_africa_20th_century: [
+    // Colonial service on one side of independence and the new state on the
+    // other, in one cell, because a person born in 1930 lived in both. Askari
+    // is the colonial soldier; Comrade and Honourable are what replaced Bwana.
+    any("Teacher"), any("Headmaster"), any("Pastor"), any("Reverend"),
+    any("Doctor"), any("Nurse"), any("Bookkeeper"), any("Catechist"),
+    any("Chief"), any("Paramount Chief"), any("Elder"), any("Councillor"),
+    any("Comrade"), any("Honourable"), any("Officer"), any("Sergeant"),
+    any("Askari"), any("Engineer"), any("Magistrate"), any("Journalist"),
+    m("Father"), m("Brother"), m("Imam"),
+    f("Sister"), f("Madam"), f("Matron"),
+    only(m("Oba"), "NG"), only(m("Alaafin"), "NG"), only(m("Emir"), "NG"),
+    only(m("Alhaji"), "NG"), only(f("Alhaja"), "NG"), only(m("Mallam"), "NG"),
+    only(m("Inkosi"), "ZA"), only(f("Nkosazana"), "ZA"),
+    only(f("Queen Mother"), "GH"), only(any("Linguist"), "GH"),
+    only(m("Ras"), "ET"), only(m("Abuna"), "ET"), only(f("Weyzero"), "ET"),
+    only(m("Mzee"), "KE"), only(any("Mwalimu"), "KE"),
+  ],
+  subsaharan_africa_21st_century: [
+    any("Doctor"), any("Professor"), any("Pastor"), any("Reverend"),
+    any("Teacher"), any("Coach"), any("Officer"), any("Inspector"),
+    any("Councillor"), any("Honourable"), any("Director"), any("Manager"),
+    any("Engineer"), any("Journalist"), any("Captain"), any("Elder"),
+    any("Chief"), any("Nurse"), any("Pharmacist"), any("Advocate"),
+    m("Imam"), m("Brother"),
+    f("Sister"), f("Madam"),
+    only(m("Oba"), "NG"), only(m("Alhaji"), "NG"), only(f("Alhaja"), "NG"),
+    only(m("Mallam"), "NG"),
+    only(m("Inkosi"), "ZA"), only(f("Nkosazana"), "ZA"),
+    only(f("Queen Mother"), "GH"),
+    only(m("Ras"), "ET"), only(m("Abuna"), "ET"), only(f("Weyzero"), "ET"),
+    only(m("Mzee"), "KE"), only(any("Mwalimu"), "KE"),
+  ],
 };
 
 export const realisticEpithets: string[] = [

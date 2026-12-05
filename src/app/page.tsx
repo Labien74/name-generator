@@ -24,6 +24,7 @@ const REGIONS: { value: RealisticRegion | ""; label: string }[] = [
   { value: "latin_america", label: "Latin America" },
   { value: "central_asia", label: "Central Asia" },
   { value: "mena", label: "Middle East & North Africa" },
+  { value: "subsaharan_africa", label: "Sub-Saharan Africa" },
   { value: "india", label: "India" },
   { value: "japan", label: "Japan" },
   { value: "china", label: "China" },

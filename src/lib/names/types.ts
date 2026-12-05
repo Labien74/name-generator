@@ -74,7 +74,10 @@ export type RealisticPeriod =
   | "china_1300_1550"
   | "china_1550_1800"
   | "china_1800_1900"
-  | "china_20th_century";
+  | "china_20th_century"
+  | "subsaharan_africa_1800_1900"
+  | "subsaharan_africa_20th_century"
+  | "subsaharan_africa_21st_century";
 
 /**
  * A given name together with the culture it was drawn from, so a surname can
@@ -106,6 +109,17 @@ export type RealisticRegion =
    * `central_asia`, which is the five post-Soviet republics.
    */
   | "mena"
+  /**
+   * Africa south of the Sahara: the Bantu, West African, Sahelian and
+   * Ethiopian funds, counted per country. Named for the part of the continent
+   * it holds rather than for the continent, because the other part is in
+   * `mena` and stays there — Morocco, Algeria, Tunisia, Libya, Egypt and
+   * Sudan were counted with the Arabic fund and share it.
+   *
+   * Three cells, not seven: the pre-modern bands are a measurement, not a
+   * gap. See ROADMAP and africanNames.ts.
+   */
+  | "subsaharan_africa"
   | "india"
   | "japan"
   | "china";

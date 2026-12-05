@@ -54,6 +54,10 @@ import {
   menaModern,
 } from "./menaNames";
 import {
+  africanModern,
+  africanNineteenthCentury,
+} from "./africanNames";
+import {
   indianMaleByPeriod,
   indianFemaleClassical,
   indianFemaleIndoPersian,
@@ -287,6 +291,29 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   mena_1800_1900: { region: "mena", century: "1800_1900", era: EARLY_MODERN },
   mena_20th_century: { region: "mena", century: "20th_century", era: MODERN },
   mena_21st_century: { region: "mena", century: "21st_century", era: MODERN },
+  // Africa south of the Sahara, in three cells and not seven. The four early
+  // bands are absent by measurement, not by omission: 33 records for Aksum and
+  // 19 for the Mali empire over 600-1800, and zero for Songhai, the Ethiopian
+  // empire, Benin, Ashanti, Kongo and the Zulu kingdom. See africanNames.ts.
+  //
+  // None sets markFamilyName: the given name comes first in every label here
+  // too, and the Ethiopian second element is a patronymic, which the capitals
+  // would misreport as a family name.
+  subsaharan_africa_1800_1900: {
+    region: "subsaharan_africa",
+    century: "1800_1900",
+    era: EARLY_MODERN,
+  },
+  subsaharan_africa_20th_century: {
+    region: "subsaharan_africa",
+    century: "20th_century",
+    era: MODERN,
+  },
+  subsaharan_africa_21st_century: {
+    region: "subsaharan_africa",
+    century: "21st_century",
+    era: MODERN,
+  },
   india_21st_century: { region: "india", century: "21st_century", era: MODERN },
   // India through its own bands: the Pallava, Chola and Rashtrakuta centuries,
   // the Delhi sultanate, the sultanates and Vijayanagara, then the Mughal and
@@ -1397,6 +1424,23 @@ export const realisticDataset: RealisticDataset = {
     female: countryNames(menaModern["21st_century"].female),
     neutral: menaModern["21st_century"].neutral,
   },
+  // Africa south of the Sahara, the same way: eleven countries, the country as
+  // the culture, both cells counted on a birth cohort. The neutral pools are
+  // counted too, at three records a side rather than the Middle East's five —
+  // at five the 20th-century cell came out empty, and three leaves 4 names
+  // there and 16 in the 21st century: Blessing, Favour, Taiwo, Kehinde,
+  // Damilola, Abiola. Most of them Yoruba, where a name says what happened at
+  // the birth rather than which child it was. See africanNames.ts.
+  subsaharan_africa_20th_century: {
+    male: countryNames(africanModern["20th_century"].male),
+    female: countryNames(africanModern["20th_century"].female),
+    neutral: africanModern["20th_century"].neutral,
+  },
+  subsaharan_africa_21st_century: {
+    male: countryNames(africanModern["21st_century"].male),
+    female: countryNames(africanModern["21st_century"].female),
+    neutral: africanModern["21st_century"].neutral,
+  },
   // The CC0 import gave India 70 names and China 40 across both genders, the
   // two thinnest regions in the set — see cc0AsianNames.ts for the sources
   // and for what each one does and does not cover.
@@ -1623,6 +1667,18 @@ export const realisticDataset: RealisticDataset = {
   mena_1800_1900: {
     male: countryNames(c19.mena.male),
     female: countryNames(c19.mena.female),
+    neutral: [],
+  },
+  // Africa south of the Sahara in the century of the caravan routes and the
+  // missions. Nigeria, Ghana, Senegal and Ethiopia; South Africa had the
+  // largest cohort of the eleven and is not in the cell, because neither the
+  // western filter nor the neighbour filter could separate its settler fund
+  // from its African one. The pools are the thinnest in the row — 79 men's
+  // names and 16 women's — and that is the record, not the cleaning. See
+  // africanNames.ts.
+  subsaharan_africa_1800_1900: {
+    male: countryNames(africanNineteenthCentury.male),
+    female: countryNames(africanNineteenthCentury.female),
     neutral: [],
   },
   india_1800_1900: {
