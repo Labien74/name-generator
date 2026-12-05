@@ -34,6 +34,33 @@ const extraSurnamesByCulture: Partial<
 };
 
 /**
+ * Records the CC0 count shipped in Cyrillic, with the Latin form this project
+ * files them under.
+ *
+ * Two of Kazakhstan's 33 surnames were never converted: «Серик» and
+ * «Серикбай». They are not foreign strays in a Kazakh list — the same slice
+ * already carries Amangeldy, Bolat, Marat and Murat, the modern Kazakh
+ * practice of taking the father's given name as a surname with no suffix.
+ * Those four arrived romanised and these two did not, so the fix is
+ * transliteration, not deletion: dropping them would cost two real surnames
+ * out of a fund of 33, and leaving them generates "Aigul Серик".
+ *
+ * The forms follow the ones the count itself uses rather than a standard:
+ * this list writes Цой as Tsoi, so ай becomes ai and Серікбай becomes
+ * Serikbai. Picking BGN/PCGN here would put Serikbay next to Tsoi and
+ * Iusupov, which is the kind of mixed romanisation that reads as a bug.
+ *
+ * The source file is not edited — it is the count as published, and
+ * corrections live in code where they can carry their reason. Same rule as
+ * the Nordic and Greek moves (importRegions.ts) and the names the count calls
+ * given names and this project does not (NOT_A_GIVEN_NAME in realistic.ts).
+ */
+const ROMANISED: Record<string, string> = {
+  Серик: "Serik",
+  Серикбай: "Serikbai",
+};
+
+/**
  * Drops pinyin tone marks from the Chinese pool, matching what realistic.ts
  * does to the Chinese given names. Without this the two halves disagree and
  * a name comes out as "Yuze Chén" — no tones on one side, tones on the other.
@@ -76,7 +103,9 @@ const surnamesByCultureRaw = Object.fromEntries(
 for (const sourceRegion of ALL_REGIONS) {
   for (const entry of imported[importRegionKey(sourceRegion)] ?? []) {
     const region = regionHere(sourceRegion, entry.country) as RealisticRegion;
-    (surnamesByCultureRaw[region][entry.country] ??= []).push(entry.name);
+    (surnamesByCultureRaw[region][entry.country] ??= []).push(
+      ROMANISED[entry.name] ?? entry.name
+    );
   }
   for (const [country, extra] of Object.entries(
     extraSurnamesByCulture[sourceRegion] ?? {}
