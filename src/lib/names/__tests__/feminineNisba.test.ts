@@ -96,7 +96,12 @@ describe("the feminine nisba", () => {
         region: period.startsWith("central_asia") ? "central_asia" : "mena",
         century: century as never,
       });
-      for (const name of women) {
+      // Only where the second element is a nisba. A nasab carries the
+      // father's name, and a father can be Abd al-Hadi or Abd al-Ali, so
+      // "Buthaina bint Abd al-Hadi" ends in something nisba-shaped while
+      // containing no nisba at all. Checking every name made this test fail
+      // about one run in six, on whether that father was drawn.
+      for (const name of women.filter((n) => !n.includes(" bint "))) {
         expect(/^al-.*i$/.test(lastWord(name)), `${period}: ${name}`).toBe(false);
       }
 
@@ -107,7 +112,7 @@ describe("the feminine nisba", () => {
         region: period.startsWith("central_asia") ? "central_asia" : "mena",
         century: century as never,
       });
-      for (const name of men) {
+      for (const name of men.filter((n) => !n.includes(" ibn "))) {
         expect(lastWord(name).endsWith("iyya"), `${period}: ${name}`).toBe(false);
       }
     }

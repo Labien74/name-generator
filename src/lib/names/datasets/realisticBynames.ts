@@ -480,6 +480,48 @@ export const realisticBynames: RealisticBynames = {
         places: ["Zala", "Nyitra", "Somogy", "Bihar", "Veszprem", "Sopron"],
       },
     ],
+    // Serbia is in this band now, so it needs a second element here like the
+    // other four. A patronymic, not a surname: a hereditary name was a
+    // privilege of rank in these lands for centuries yet, and the dynasty's
+    // own name is a patronymic of exactly this shape — the Nemanjici are the
+    // sons of Nemanja. Spelled out rather than suffixed because the stem
+    // changes: Nemanja gives Nemanjic, Radoslav gives Radosavljevic.
+    //
+    // One list for both sexes, as in 1300-1550: Serbian -ic does not inflect
+    // for the bearer. The 600-1100 rule above does carry a separate feminine
+    // -ova, which is the older Slavic form and is left as it stands.
+    serbia: [
+      {
+        kind: "patronymic",
+        male: {},
+        female: {},
+        forms: {
+          Nemanja: "Nemanjic",
+          Stefan: "Stefanovic",
+          Vukan: "Vukanovic",
+          Uros: "Urosevic",
+          Radoslav: "Radosavljevic",
+          Vladislav: "Vladislavljevic",
+          Dragutin: "Dragutinovic",
+          Milutin: "Milutinovic",
+          Tihomir: "Tihomirovic",
+          Miroslav: "Miroslavljevic",
+          Zavida: "Zavidic",
+          Desa: "Desic",
+          Djordje: "Djordjevic",
+          Dmitar: "Dmitrovic",
+          Rastko: "Rastkovic",
+          Prvoslav: "Prvoslavljevic",
+          Grubesa: "Grubesic",
+          Strez: "Strezovic",
+        },
+      },
+      {
+        kind: "toponymic",
+        particle: "of",
+        places: ["Ras", "Zeta", "Hum", "Travunija", "Duklja", "Raska"],
+      },
+    ],
   },
 
   // 1300-1550 in the east, and only for two of its five cultures.

@@ -37,6 +37,7 @@ import {
   c19Neutral,
   c19CentralAsia,
 } from "./nineteenthCenturyNames";
+import { balkanModernNames } from "./balkanNames";
 import {
   menaMaleByPeriod,
   menaOttomanMaleByPeriod,
@@ -542,6 +543,17 @@ export const realisticDataset: RealisticDataset = {
         "Bela", "Andras", "Kalman", "Imre", "Geza", "Istvan", "Lorand",
         "Csaba", "Jakab", "Domokos",
       ]),
+      // Serbia had this band and only this one missing: it is in 600-1100
+      // with the Vlastimirovic princes and in 1300-1550 with the despots,
+      // and the two centuries of the Grand Principality of Raska in between
+      // fell through the gap. These are the Nemanjic house and its
+      // neighbours — Zavida and his sons Tihomir, Miroslav and Nemanja,
+      // then Nemanja's own sons Vukan, Stefan and Rastko, who became Sava.
+      ...tag("serbia", [
+        "Stefan", "Nemanja", "Vukan", "Rastko", "Uros", "Radoslav",
+        "Vladislav", "Dragutin", "Milutin", "Desa", "Tihomir", "Miroslav",
+        "Zavida", "Strez", "Prvoslav", "Grubesa", "Djordje", "Dmitar",
+      ]),
     ],
     female: [
       ...tag("rus", [
@@ -555,6 +567,12 @@ export const realisticDataset: RealisticDataset = {
       ...tag("bohemia", [
         "Konstancie", "Anezka", "Marketa", "Bozena", "Zdislava", "Eliska",
         "Vratislava", "Bohuslava",
+      ]),
+      // Recorded women of the same house and its marriages, which ran to
+      // Byzantium and Venice: Jevdokija was an Angelina, Ana a Dandolo.
+      ...tag("serbia", [
+        "Ana", "Jelena", "Beloslava", "Jelisaveta", "Marija", "Teodora",
+        "Jevdokija", "Komnena", "Vukosava", "Katarina",
       ]),
       ...tag("hungary", [
         "Erzsebet", "Margit", "Ilona", "Jolan", "Piroska", "Sarolta",
@@ -645,6 +663,22 @@ export const realisticDataset: RealisticDataset = {
         "Timofey",
       ]),
       ...tag("serbia", ["Stefan", "Lazar", "Vuk", "Milos", "Djuradj", "Nikola"]),
+      // Albania starts here and not earlier, and that is a measurement: the
+      // anchor finds 3 people born in that land before 1100 and 7 in
+      // 1100-1300, against 47 in this band. The ethnonym is first recorded
+      // in 1079 and the onomastic record of the territory before that is
+      // Byzantine. Same shape of decision as the Ottoman culture, which
+      // starts at 1300 too.
+      //
+      // The princely houses of the century before the conquest and of
+      // Skanderbeg's wars: Kastrioti, Dukagjini, Arianiti, Thopia, Muzaka,
+      // Zenebishi, Zaharia. Gjergj is Skanderbeg, Gjon his father, Hamza his
+      // nephew, Moisi and Tanush his captains.
+      ...tag("albania", [
+        "Gjergj", "Gjon", "Pal", "Tanush", "Leke", "Andrea", "Arianit",
+        "Karl", "Theodor", "Nikolle", "Gjin", "Koja", "Moisi", "Hamza",
+        "Depe", "Pjeter", "Dhimiter", "Balsha",
+      ]),
     ],
     female: [
       ...tag("poland", [
@@ -656,6 +690,13 @@ export const realisticDataset: RealisticDataset = {
         "Zdenka",
       ]),
       ...tag("serbia", ["Milica", "Jelena", "Mara", "Olivera", "Despina"]),
+      // The Kastrioti and Arianiti women, who are recorded by name: Vojsava
+      // was Skanderbeg's mother, Donika his wife, Mamica, Mara, Jella and
+      // Vlajka his sisters.
+      ...tag("albania", [
+        "Mamica", "Vojsava", "Donika", "Angjelina", "Mara", "Jella",
+        "Vlajka", "Jerina", "Despina", "Zanfina",
+      ]),
       ...tag("rus", [
         "Anastasia", "Evdokia", "Maria", "Agrafena", "Vasilisa", "Praskovya",
       ]),
@@ -757,6 +798,24 @@ export const realisticDataset: RealisticDataset = {
         "Istvan", "Janos", "Ferenc", "Mihaly", "Andras", "Gyorgy", "Peter",
         "Pal", "Balazs", "Gergely",
       ]),
+      // Ottoman Serbia: the patriarchs of Pec, the hajduks of the songs and
+      // the generation of the Great Migration of 1690. Arsenije is the
+      // patriarch who led it; Novak and Grujica are the outlaws of the epic.
+      ...tag("RS", [
+        "Arsenije", "Maksim", "Jovan", "Pavle", "Petar", "Vuk", "Stanoje",
+        "Stojan", "Novak", "Grujica", "Radivoje", "Mihailo", "Djordje",
+        "Nikola", "Vasilije", "Gavrilo", "Sava", "Lazar", "Milutin",
+        "Dositej",
+      ]),
+      // Ottoman Albania, and all three of its funds at once, because all
+      // three were there: the Muslim majority and the pashas of Scutari and
+      // Yanina, the Catholic north of the first Albanian writers — Buzuku,
+      // Budi, Bardhi, Bogdani — and the Orthodox south.
+      ...tag("AL", [
+        "Ali", "Mehmet", "Mahmud", "Mustafa", "Kurt", "Sulejman", "Ibrahim",
+        "Hasan", "Pjeter", "Gjon", "Frang", "Nikolle", "Dhimiter",
+        "Kostandin", "Jani", "Spiro", "Ahmet", "Omer", "Veli", "Teodor",
+      ]),
     ],
     female: [
       ...tag("PL", [
@@ -774,6 +833,19 @@ export const realisticDataset: RealisticDataset = {
       ...tag("HU", [
         "Erzsebet", "Katalin", "Judit", "Zsuzsanna", "Borbala", "Ilona",
         "Agota", "Orsolya",
+      ]),
+      // The women of this band are recorded worse than the men everywhere in
+      // the project, and worst under Ottoman rule. The Serbian list is the
+      // traditional fund the folk songs carry; the Albanian one is eight
+      // names across three religious communities, and it is thin because the
+      // record is.
+      ...tag("RS", [
+        "Jelena", "Jovana", "Milica", "Stana", "Smiljana", "Andjelija",
+        "Jela", "Ruza", "Mileva", "Stanija",
+      ]),
+      ...tag("AL", [
+        "Hatixhe", "Emine", "Ajshe", "Marie", "Drande", "Tereze", "Sofia",
+        "Vangjelia",
       ]),
     ],
     neutral: [],
@@ -892,6 +964,7 @@ export const realisticDataset: RealisticDataset = {
       ...tag("HU", ["Zoltán", "László", "Ferenc", "Gábor", "Attila", "Sándor"]),
       ...tag("RO", ["Mihai", "Ion", "Gheorghe", "Nicolae", "Vasile"]),
       ...tag("BG", ["Georgi", "Dimitar", "Todor", "Stoyan", "Kiril"]),
+      ...countryNames(balkanModernNames["20th_century"].male),
     ],
     female: [
       ...tag("RU", [
@@ -906,8 +979,14 @@ export const realisticDataset: RealisticDataset = {
       ...tag("SI", ["Vesna", "Mojca", "Metka", "Darja"]),
       ...tag("CZ", ["Jarmila", "Vera", "Hana", "Libuse", "Dagmar"]),
       ...tag("RO", ["Ioana", "Aurelia", "Lenuta", "Rodica"]),
+      ...countryNames(balkanModernNames["20th_century"].female),
     ],
-    neutral: untagged(["Sasha", "Jovan", "Nikola", "Dragan"]),
+    // Jovan, Nikola and Dragan used to sit here. They are not neutral names
+    // in any of these languages — they are Serbian men's names, and they sat
+    // in the neutral list because Serbia had no culture of its own to put
+    // them in. It has one now. Sasha is the one that belongs: it is the short
+    // form of both Aleksandar and Aleksandra.
+    neutral: untagged(["Sasha"]),
   },
   // Top names of the 1920s and 1940s straight from the SSA tabulations,
   // rather than an impression of what mid-century America sounded like.
@@ -974,8 +1053,14 @@ export const realisticDataset: RealisticDataset = {
     neutral: untagged(["Kim", "Robin", "Alex", "Charlie"]),
   },
   eastern_europe_21st_century: {
-    male: importedNames("eastern_europe", "M"),
-    female: importedNames("eastern_europe", "F"),
+    male: [
+      ...importedNames("eastern_europe", "M"),
+      ...countryNames(balkanModernNames["21st_century"].male),
+    ],
+    female: [
+      ...importedNames("eastern_europe", "F"),
+      ...countryNames(balkanModernNames["21st_century"].female),
+    ],
     neutral: untagged(["Sasha", "Vanya", "Zlata", "Miron"]),
   },
   // The CC0 dataset gives the USA only twenty names per gender, so the SSA
