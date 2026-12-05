@@ -865,10 +865,15 @@ describe("titles by era", () => {
   });
 
   it("uses the era-appropriate title list for each century", () => {
+    // The modern probe is the 21st century and not the 20th, because since
+    // v0.21.0 the 20th-century cell carries a list of its own — Herr Doktor,
+    // Monsieur l'abbé, Signora — the way the Chinese and African modern cells
+    // do. The era list is still what every western European cell without an
+    // override takes, which is what this checks.
     const expected = {
       "600_1100": titleTexts("early_medieval"),
       "1300_1550": titleTexts("late_medieval"),
-      "20th_century": titleTexts("modern"),
+      "21st_century": titleTexts("modern"),
     } as const;
 
     for (const [century, titles] of Object.entries(expected)) {

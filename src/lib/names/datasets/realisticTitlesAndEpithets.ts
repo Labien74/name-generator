@@ -549,6 +549,57 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     only(any("Batyr"), "steppe"), only(any("Zhyrau"), "steppe"),
     only(any("Manap"), "steppe"), only(any("Tore"), "steppe"),
   ],
+  // Western Europe, 20th century. The cell used to take the generic modern
+  // list — Dr., Professor, Captain, Judge — which is not wrong and is not this
+  // century either: between 1900 and 1970 a European was addressed in his own
+  // language, and the words are the point of a list like this one. The
+  // cultures are ISO country codes, as in the 19th-century row, so `only`
+  // binds a word to the countries whose word it is.
+  //
+  // `Don` was measured out and not reasoned out: it is a British and Dutch
+  // given name in these very pools (short for Donald), so it breaks the Imam
+  // Quli rule. Señor and Doña carry Spain instead.
+  western_europe_20th_century: [
+    any("Doctor"), any("Professor"), any("Engineer"), any("Director"),
+    any("Inspector"), any("Journalist"), any("Architect"), any("Notary"),
+    any("Chemist"), any("Conductor"), any("Headmaster"), any("Postmaster"),
+    any("Stationmaster"), any("Foreman"), any("Clerk"), any("Bookkeeper"),
+    any("Councillor"), any("Mayor"), any("Magistrate"), any("Prefect"),
+    any("Captain"), any("Lieutenant"), any("Colonel"), any("Major"),
+    any("Sergeant"), any("Constable"), any("Chaplain"), any("Reverend"),
+    any("Curate"), any("Canon"), any("Pharmacist"),
+    f("Matron"), f("Sister"), f("Midwife"), f("Schoolmistress"),
+    // German-speaking: the doctorate is part of the address, and Fräulein is
+    // the word the century actually used.
+    only(m("Herr Doktor"), "DE", "AT", "CH"),
+    only(f("Frau Doktor"), "DE", "AT", "CH"),
+    only(m("Herr"), "DE", "AT", "CH"), only(f("Frau"), "DE", "AT", "CH"),
+    only(f("Fräulein"), "DE", "AT", "CH"),
+    only(m("Pfarrer"), "DE", "AT", "CH"),
+    only(m("Burgomaster"), "DE", "AT", "NL", "BE"),
+    // French-speaking: Maître is how a lawyer or a notary is addressed, and
+    // Monsieur l'abbé the parish priest.
+    only(m("Monsieur"), "FR", "BE", "LU", "CH"),
+    only(f("Madame"), "FR", "BE", "LU", "CH"),
+    only(f("Mademoiselle"), "FR", "BE", "LU", "CH"),
+    only(any("Maître"), "FR", "BE", "LU", "CH"),
+    only(m("Monsieur l'abbé"), "FR", "BE", "LU"),
+    only(m("Curé"), "FR", "BE"), only(m("Gendarme"), "FR", "BE", "LU"),
+    // Italian: Cavaliere and Commendatore are the orders of merit a
+    // mid-century Italian was actually called by.
+    only(m("Signor"), "IT", "CH"), only(f("Signora"), "IT", "CH"),
+    only(f("Signorina"), "IT", "CH"),
+    only(m("Cavaliere"), "IT"), only(m("Commendatore"), "IT"),
+    only(m("Padre"), "IT", "ES", "PT"),
+    only(m("Señor"), "ES"), only(f("Señora"), "ES"), only(f("Doña"), "ES"),
+    only(m("Senhor"), "PT"), only(f("Dona"), "PT"), only(m("Dom"), "PT"),
+    only(m("Mijnheer"), "NL", "BE"), only(f("Mevrouw"), "NL", "BE"),
+    only(m("Sir"), "GB"), only(f("Dame"), "GB"),
+    only(any("Alderman"), "GB", "IE"), only(any("Brigadier"), "GB"),
+    only(any("Squadron Leader"), "GB"), only(any("Garda"), "IE"),
+    only(m("Vicar"), "GB", "IE"),
+  ],
+
   central_asia_20th_century: [
     // Soviet Central Asia. Akyn is the improvising poet the Soviet state made
     // a public figure — Zhambyl. Aga and Apa are the everyday respect owed to

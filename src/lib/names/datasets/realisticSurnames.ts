@@ -7,6 +7,7 @@ import { swedishSurnames } from "./nordic";
 import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
 import { africanModernSurnames } from "./africanNames";
+import { westernEurope20thSurnames } from "./westernEurope20thCenturyNames";
 import { tajikModernSurnames } from "./tajikSurnames";
 import { canadianSurnames } from "./canadianNames";
 import { unitedStatesSurnames } from "./unitedStatesNames";
@@ -26,6 +27,21 @@ const extraSurnamesByCulture: Partial<
 > = {
   japan: { JP: japaneseSurnames },
   ...wikidataSurnames,
+  // Western Europe keeps everything the import and the earlier Wikidata pass
+  // gave it and adds the 20th-century count on top, per country. The fault
+  // this fixes is per culture, not per region: the engine takes the surname
+  // from the given name's own culture seven times in ten, and the region's
+  // pools ran from 27 words (Netherlands) to 110 (Portugal), with Switzerland
+  // holding none at all. See westernEurope20thCenturyNames.ts.
+  western_europe: {
+    ...wikidataSurnames.western_europe,
+    ...Object.fromEntries(
+      Object.entries(westernEurope20thSurnames).map(([country, counted]) => [
+        country,
+        [...(wikidataSurnames.western_europe?.[country] ?? []), ...counted],
+      ])
+    ),
+  },
   northern_europe: { SE: swedishSurnames },
   // The whole Middle Eastern and North African pool is an addition: the CC0
   // import covers none of the 21 countries. Counted off the same records the

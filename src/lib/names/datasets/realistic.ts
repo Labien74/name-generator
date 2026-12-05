@@ -57,6 +57,7 @@ import {
   africanModern,
   africanNineteenthCentury,
 } from "./africanNames";
+import { westernEurope20thCentury } from "./westernEurope20thCenturyNames";
 import {
   indianMaleByPeriod,
   indianFemaleClassical,
@@ -1040,46 +1041,20 @@ export const realisticDataset: RealisticDataset = {
   // 20th-century periods are hand-picked but tagged with ISO country codes,
   // the same keys the region-wide surname pools use — so these pair by
   // country for free.
+  // People born 1900-1970 in the thirteen countries the count admits, filed
+  // by country so the surname follows the given name's own fund. Counted off
+  // Wikidata — see westernEurope20thCenturyNames.ts for the cohort sizes, the
+  // threshold that let Switzerland in and kept Liechtenstein out, the cap that
+  // had to go to 250 to reach Welsh and Basque, and for why the diacritics
+  // stay here while the African ones came off.
+  //
+  // This replaces the forty men's and thirty-three women's names an early
+  // spike wrote by hand. The count holds 69 of those 73 inside the cap; the
+  // four it does not are the spike's taste rather than the fund.
   western_europe_20th_century: {
-    male: [
-      ...tag("DE", [
-        "Heinrich", "Klaus", "Hans", "Werner", "Günther", "Helmut", "Dieter",
-        "Wolfgang", "Horst", "Manfred",
-      ]),
-      ...tag("FR", [
-        "Jean", "Pierre", "André", "Michel", "Jacques", "Robert", "Henri",
-        "Marcel",
-      ]),
-      ...tag("IT", [
-        "Giovanni", "Luigi", "Giuseppe", "Salvatore", "Franco", "Mario",
-        "Carlo", "Bruno",
-      ]),
-      ...tag("ES", [
-        "José", "Manuel", "Francisco", "Jesús", "Rafael", "Enrique",
-      ]),
-      ...tag("GB", [
-        "Albert", "Harold", "Reginald", "Cyril", "Stanley", "Norman",
-        "Leonard", "Alfred",
-      ]),
-    ],
-    female: [
-      ...tag("DE", [
-        "Brigitte", "Greta", "Elsa", "Renate", "Ursula", "Helga", "Gisela",
-        "Ingeborg", "Hannelore",
-      ]),
-      ...tag("FR", [
-        "Margot", "Simone", "Jacqueline", "Monique", "Colette", "Yvonne",
-        "Denise",
-      ]),
-      ...tag("IT", [
-        "Francesca", "Giuseppina", "Rosa", "Angela", "Carmela", "Teresa",
-      ]),
-      ...tag("ES", ["Carmen", "Pilar", "Dolores", "Josefa", "Concepción"]),
-      ...tag("GB", [
-        "Doris", "Vera", "Joyce", "Edith", "Marjorie", "Gwendolyn",
-      ]),
-    ],
-    neutral: untagged(["Jean", "Andrea", "Kim", "Noel"]),
+    male: countryNames(westernEurope20thCentury.male),
+    female: countryNames(westernEurope20thCentury.female),
+    neutral: westernEurope20thCentury.neutral,
   },
   // Born roughly 1920-1960: the grandparents. The Nordic stocks of the time
   // barely overlap with the 21st-century ones — Gösta, Bengt and Kerstin
