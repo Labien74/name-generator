@@ -67,6 +67,15 @@ const BRITISH_AMERICA = "british_america";
 const NEW_FRANCE = "new_france";
 const ALGONQUIAN = "algonquian";
 const IROQUOIAN = "iroquoian";
+// The four cultures of the two Latin American pre-modern bands: the Nahua and
+// Quechua polities before the conquest, then the Spanish Indies and
+// Portuguese Brazil. Two colonial funds and not three — the Mexico/Peru split
+// the plan expected has nothing on either side of it, measured; see
+// latinAmericanPremodernNames.ts.
+const AZTEC = "aztec";
+const INCA = "inca";
+const SPANISH_AMERICA = "spanish_america";
+const BRAZIL = "brazil";
 
 // The Scandinavian things — assemblies with a lawspeaker who recited the law
 // from memory — run from the Viking age to the 13th-century law codes, and
@@ -670,6 +679,110 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     only(any("Pine Tree Chief"), IROQUOIAN), only(any("War Chief"), IROQUOIAN),
     only(f("Clan Mother"), IROQUOIAN), only(any("Uku"), IROQUOIAN),
     only(f("Beloved Woman"), IROQUOIAN),
+  ],
+  // The two Latin American pre-modern bands. Like the North American colonial
+  // list, every word in both is bound to a culture and none is open: an open
+  // word here produces "Fray Moctezuma" and "Tlatoani Esteban", which is the
+  // same mistake as "Parson Diego".
+  //
+  // Bound by culture, never by gender beyond what the word itself carries:
+  // Tlatoani goes to women too, and the record agrees — Tlapalizquixochtzin
+  // ruled Ecatepec and Atotoztli ruled Tenochtitlan. Cihuacoatl is literally
+  // "woman-snake" and was always held by a man; it stays open to both, by the
+  // project's rule that the language decides and not what history made rare.
+  latin_america_1300_1550: [
+    // The Nahua altepetl: the offices of Tenochtitlan, Texcoco and Tlacopan.
+    // Tlatoani is the speaker a city raised, Huey Tlatoani the one the Triple
+    // Alliance answered to; Tlacochcalcatl and Tlacateccatl are the two war
+    // commands, Calpixqui the tribute steward, Pochtecatl the long-distance
+    // merchant of the guild, Tlamatini the sage and Tlacuilo the painter of
+    // books. Cuauhpilli and Ocelopilli are the eagle and jaguar ranks a
+    // commoner could be raised to by capture.
+    only(any("Tlatoani"), AZTEC), only(any("Huey Tlatoani"), AZTEC),
+    only(any("Cihuacoatl"), AZTEC), only(any("Tlacochcalcatl"), AZTEC),
+    only(any("Tlacateccatl"), AZTEC), only(any("Tecuhtli"), AZTEC),
+    only(any("Pilli"), AZTEC), only(any("Cuauhpilli"), AZTEC),
+    only(any("Ocelopilli"), AZTEC), only(any("Tequihua"), AZTEC),
+    only(any("Calpixqui"), AZTEC), only(any("Pochtecatl"), AZTEC),
+    only(any("Tlamacazqui"), AZTEC), only(any("Teopixqui"), AZTEC),
+    only(any("Tlamatini"), AZTEC), only(any("Tlacuilo"), AZTEC),
+    only(any("Ticitl"), AZTEC), only(any("Petlacalcatl"), AZTEC),
+    only(any("Tetiachcauh"), AZTEC),
+    only(f("Cihuapilli"), AZTEC), only(f("Cihuatecuhtli"), AZTEC),
+    // Tawantinsuyu. Curaca is the lord of a kin group and Hatun Curaca the
+    // lord of a province; Villac Umu is the high priest of the sun and
+    // Tarpuntay the sacrificing priest; Tucuyricuc is the inspector whose
+    // name means "he who sees all", Quipucamayoc the keeper of the knotted
+    // cords, Amauta the teacher of the nobles' sons, Chasqui the relay
+    // runner. Coya is the Sapa Inca's queen, Mamacuna the mistress of the
+    // chosen women and Aclla one of them, Ñusta a princess of the panaca.
+    //
+    // Apu, Sinchi and Auqui are deliberately absent although they are real
+    // offices: each is the first word of a name in the pool — Apu Mayta,
+    // Sinchi Roca, Auqui Toma — and the generator would hand back "Apu Apu
+    // Mayta".
+    only(any("Sapa Inca"), INCA), only(any("Curaca"), INCA),
+    only(any("Hatun Curaca"), INCA), only(any("Villac Umu"), INCA),
+    only(any("Tarpuntay"), INCA), only(any("Tucuyricuc"), INCA),
+    only(any("Quipucamayoc"), INCA), only(any("Amauta"), INCA),
+    only(any("Chasqui"), INCA), only(any("Apupanaca"), INCA),
+    only(any("Camayoc"), INCA),
+    only(f("Coya"), INCA), only(f("Mamacuna"), INCA), only(f("Aclla"), INCA),
+    only(f("Ñusta"), INCA),
+  ],
+  latin_america_1550_1800: [
+    // The Spanish Indies: the audiencia, the cabildo, the encomienda and the
+    // Church, in the words the viceroyalties used. Alcalde Mayor is the
+    // district office of New Spain and Corregidor its Peruvian counterpart,
+    // but both words were written on both sides of the ocean and the fund is
+    // one, so neither is split off. Cacique and Curaca are the Spanish
+    // borrowings for the indigenous lord the Crown governed through — the one
+    // word that carries the earlier band into this one.
+    only(any("Virrey"), SPANISH_AMERICA), only(any("Oidor"), SPANISH_AMERICA),
+    only(any("Corregidor"), SPANISH_AMERICA),
+    only(any("Alcalde"), SPANISH_AMERICA),
+    only(any("Alcalde Mayor"), SPANISH_AMERICA),
+    only(any("Regidor"), SPANISH_AMERICA), only(any("Alguacil"), SPANISH_AMERICA),
+    only(any("Escribano"), SPANISH_AMERICA),
+    only(any("Encomendero"), SPANISH_AMERICA),
+    only(any("Hacendado"), SPANISH_AMERICA),
+    only(any("Adelantado"), SPANISH_AMERICA),
+    only(any("Visitador"), SPANISH_AMERICA),
+    only(any("Capitán"), SPANISH_AMERICA), only(any("Alférez"), SPANISH_AMERICA),
+    only(any("Cacique"), SPANISH_AMERICA), only(any("Curaca"), SPANISH_AMERICA),
+    only(any("Licenciado"), SPANISH_AMERICA),
+    only(any("Bachiller"), SPANISH_AMERICA),
+    only(any("Mayordomo"), SPANISH_AMERICA),
+    only(any("Mercader"), SPANISH_AMERICA), only(any("Arriero"), SPANISH_AMERICA),
+    only(any("Minero"), SPANISH_AMERICA), only(any("Boticario"), SPANISH_AMERICA),
+    only(any("Platero"), SPANISH_AMERICA),
+    only(m("Don"), SPANISH_AMERICA), only(f("Doña"), SPANISH_AMERICA),
+    only(m("Fray"), SPANISH_AMERICA), only(m("Cura"), SPANISH_AMERICA),
+    only(m("Maestro"), SPANISH_AMERICA), only(f("Maestra"), SPANISH_AMERICA),
+    only(f("Sor"), SPANISH_AMERICA), only(f("Beata"), SPANISH_AMERICA),
+    only(f("Partera"), SPANISH_AMERICA), only(f("Viuda"), SPANISH_AMERICA),
+    // Portuguese America: the captaincy, the sugar mill and the bandeira.
+    // Donatário holds a captaincy by royal grant, Senhor de engenho the mill
+    // and the land around it; a Bandeirante went inland for slaves and gold
+    // and a Sertanista stayed there. Padre is the one word both funds spell
+    // the same way, so it is bound to both rather than duplicated.
+    only(any("Padre"), SPANISH_AMERICA, BRAZIL),
+    only(any("Obispo"), SPANISH_AMERICA), only(any("Bispo"), BRAZIL),
+    only(any("Governador"), BRAZIL), only(any("Capitão-mor"), BRAZIL),
+    only(any("Donatário"), BRAZIL), only(any("Senhor de engenho"), BRAZIL),
+    only(any("Bandeirante"), BRAZIL), only(any("Sertanista"), BRAZIL),
+    only(any("Desembargador"), BRAZIL), only(any("Ouvidor"), BRAZIL),
+    only(any("Provedor"), BRAZIL), only(any("Almotacé"), BRAZIL),
+    only(any("Meirinho"), BRAZIL), only(any("Juiz"), BRAZIL),
+    only(any("Vigário"), BRAZIL), only(any("Cônego"), BRAZIL),
+    only(any("Bacharel"), BRAZIL), only(any("Feitor"), BRAZIL),
+    only(any("Lavrador"), BRAZIL), only(any("Tropeiro"), BRAZIL),
+    only(any("Almocreve"), BRAZIL), only(any("Alferes"), BRAZIL),
+    only(m("Dom"), BRAZIL), only(f("Dona"), BRAZIL),
+    only(m("Frei"), BRAZIL), only(m("Mestre"), BRAZIL),
+    only(f("Sóror"), BRAZIL), only(f("Madre"), BRAZIL),
+    only(f("Sinhá"), BRAZIL), only(f("Parteira"), BRAZIL),
+    only(f("Viúva"), BRAZIL),
   ],
   north_america_1800_1900: [
     // The frontier and the eastern city in one cell, which is what the

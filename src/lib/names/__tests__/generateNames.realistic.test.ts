@@ -95,6 +95,8 @@ const EXPECTED_PERIODS = [
   "north_america_1550_1800",
   "north_america_1800_1900",
   "north_america_20th_century",
+  "latin_america_1300_1550",
+  "latin_america_1550_1800",
   "latin_america_1800_1900",
   "latin_america_20th_century",
   "western_europe_21st_century",
@@ -1043,8 +1045,12 @@ describe("every pre-surname period", () => {
     // names have no second element, while the colonists already carry
     // hereditary family names (measured: 83% of the records). See
     // nineteenthCenturyNames.ts for the measurement that keeps the other
-    // eight 19th-century cells out of this list.
-    expect(bynamePeriods).toHaveLength(20);
+    // eight 19th-century cells out of this list — plus the Latin American
+    // band of 1300-1550, both of whose cultures are here for the same reason
+    // the indigenous North American ones are: a Nahua or Quechua name has no
+    // second element, and the band above it already carries hereditary
+    // Spanish and Portuguese surnames.
+    expect(bynamePeriods).toHaveLength(21);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {

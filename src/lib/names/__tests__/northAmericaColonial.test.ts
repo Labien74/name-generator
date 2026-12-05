@@ -9,7 +9,7 @@ import type { Gender, RealisticPeriod } from "../types";
 /**
  * North America, 1550-1800: the band the region did not have.
  *
- * Decision in ROADMAP, «План: закрытие сетки», пункт 1. One new band and not
+ * Decision in ROADMAP, v0.17.0. One new band and not
  * four: 600-1100 and 1100-1300 find ~0 records, 1300-1550 finds four in
  * Canada and ~0 in the United States, and this one finds 14 366 and 1 873.
  *
