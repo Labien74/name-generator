@@ -441,6 +441,33 @@ export const realisticDataset: RealisticDataset = {
         "Vlastimir", "Mutimir", "Caslav", "Strojimir", "Gojnik", "Pribislav",
         "Klonimir", "Tihomir", "Zavida", "Desa",
       ]),
+      // Byzantium, counted rather than written: citizenship of the empire
+      // (P27) finds 453 people born in this band, carrying 150 distinct
+      // given-name labels. Most of that 150 is one name in a dozen
+      // spellings — Ioannes arrives as John, Giovanni, Jean, Juan, Joan,
+      // Ioan and Ioane — so the labels are folded onto the Greek form, which
+      // is what no frequency rule can do for you. See data-import/README.md.
+      //
+      // The empire's own citizenship is the anchor in all three bands. The
+      // modern-country anchor, which the measurement in ROADMAP used for
+      // reach, hands back Ottomans, Seljuks, Lusignans and Venetians, and
+      // those have cultures of their own.
+      ...tag("byzantium", [
+        "Konstantinos", "Michael", "Ioannes", "Leon", "Nikephoros",
+        "Theodoros", "Basileios", "Gregorios", "Stephanos", "Georgios",
+        "Eustathios", "Anastasios", "Manuel", "Symeon", "Theophanes",
+        "Kosmas", "Isaakios", "Kallinikos", "Niketas", "Ignatios",
+        "Damianos", "Theodosios", "Petros", "Paulos", "Antonios",
+        "Nikolaos", "Leontios", "Theophilos", "Ioseph", "Germanos",
+        "Alexios", "Photios", "Christophoros", "Demetrios", "Eustratios",
+        "Euthymios", "Elias", "Epiphanios", "Eugenios", "Euphemios",
+        "Eutychios", "Thomas", "Gabriel", "Kyrillos", "Andreas", "Lazaros",
+        "Bardas", "Loukas", "Methodios", "Athanasios", "Anthimos", "Neilos",
+        "Orestes", "Paschalis", "Platon", "Romanos", "Sergios", "Sisinnios",
+        "Stylianos", "Theophylaktos", "Andronikos", "Alexandros", "Arethas",
+        "Herakleios", "Ioakeim", "Konstantios", "Makarios", "Nikon",
+        "Tiberios", "David",
+      ]),
     ],
     female: [
       ...tag("rus", [
@@ -459,6 +486,17 @@ export const realisticDataset: RealisticDataset = {
       ...tag("serbia", [
         "Jelena", "Vojislava", "Radoslava", "Desislava", "Ljubica", "Zorka",
         "Vida", "Mirjana",
+      ]),
+      // Twenty names against seventy for the men, and that is the record
+      // rather than the curation: the count finds 32 female labels here,
+      // which fold onto about fifteen names. The empire reused a very short
+      // list of women's names for seven centuries, so these pools overlap
+      // heavily from band to band — unlike the men's, which turn over.
+      ...tag("byzantium", [
+        "Anna", "Maria", "Theodora", "Theophano", "Eirene", "Eudokia",
+        "Thekla", "Zoe", "Anastasia", "Theodosia", "Helena", "Aikaterine",
+        "Paraskeve", "Kassia", "Thomais", "Anthousa", "Sophia",
+        "Euphrosyne", "Martina", "Fausta",
       ]),
     ],
     neutral: [],
@@ -554,6 +592,19 @@ export const realisticDataset: RealisticDataset = {
         "Vladislav", "Dragutin", "Milutin", "Desa", "Tihomir", "Miroslav",
         "Zavida", "Strez", "Prvoslav", "Grubesa", "Djordje", "Dmitar",
       ]),
+      // The Komnenian and Nicaean centuries: 315 people, 79 labels. The
+      // Norman and Frankish mercenaries the count brings with them —
+      // Roussel, Rainer, Roger, Baldwin — are dropped. They served the
+      // empire and were not of it, and western Europe holds their names.
+      ...tag("byzantium", [
+        "Ioannes", "Theodoros", "Konstantinos", "Manuel", "Georgios",
+        "Nikephoros", "Michael", "Alexios", "Andronikos", "Gregorios",
+        "Demetrios", "Isaakios", "Leon", "Ioseph", "Basileios", "Stephanos",
+        "Nikolaos", "Eustathios", "Euthymios", "Athanasios", "Isidoros",
+        "Leontios", "Matthaios", "Maximos", "Niketas", "Neilos",
+        "Philaretos", "Theodosios", "Symeon", "Barlaam", "Antonios",
+        "Thomas", "David", "Kyrillos", "Petros",
+      ]),
     ],
     female: [
       ...tag("rus", [
@@ -573,6 +624,16 @@ export const realisticDataset: RealisticDataset = {
       ...tag("serbia", [
         "Ana", "Jelena", "Beloslava", "Jelisaveta", "Marija", "Teodora",
         "Jevdokija", "Komnena", "Vukosava", "Katarina",
+      ]),
+      // Twelve names, and the count's own twenty-six are fewer than that
+      // once the western brides are taken out: Constance, Berthe, Yolande,
+      // Violante, Kunegunda and Margit married into the house, they did not
+      // come out of its name stock. Agnes of France is the case that proves
+      // the rule — on marriage she was renamed Anna.
+      ...tag("byzantium", [
+        "Maria", "Theodora", "Eirene", "Anna", "Sophia", "Eudokia",
+        "Euphrosyne", "Helena", "Zoe", "Aikaterine", "Anastasia",
+        "Theophano",
       ]),
       ...tag("hungary", [
         "Erzsebet", "Margit", "Ilona", "Jolan", "Piroska", "Sarolta",
@@ -679,6 +740,24 @@ export const realisticDataset: RealisticDataset = {
         "Karl", "Theodor", "Nikolle", "Gjin", "Koja", "Moisi", "Hamza",
         "Depe", "Pjeter", "Dhimiter", "Balsha",
       ]),
+      // The last band, and the empire ends inside it: 232 people, 84
+      // labels. The scholars of the fall are in here by name — Bessarion,
+      // Gennadios, Markos, Isidoros, Arsenios — because that is who the
+      // record of these two centuries is made of.
+      //
+      // The Latin lords the count brings along (William, Boniface, Otto of
+      // Montferrat and Athens) are dropped for the same reason as the
+      // Normans of the band before.
+      ...tag("byzantium", [
+        "Ioannes", "Manuel", "Georgios", "Theodoros", "Demetrios",
+        "Konstantinos", "Andronikos", "Michael", "Alexios", "Thomas",
+        "Symeon", "Gregorios", "Ioseph", "Markos", "Isidoros", "Isaakios",
+        "Matthaios", "Theophanes", "Athanasios", "Kallistos", "Philotheos",
+        "Basileios", "Kyriakos", "Euthymios", "Gennadios", "Ioakeim",
+        "Leon", "Leontios", "Loukas", "Maximos", "Niketas", "Nikolaos",
+        "Nikephoros", "Petros", "Raphael", "Bessarion", "Dionysios",
+        "Arsenios", "Zacharias", "Iakovos", "Alexandros",
+      ]),
     ],
     female: [
       ...tag("poland", [
@@ -696,6 +775,15 @@ export const realisticDataset: RealisticDataset = {
       ...tag("albania", [
         "Mamica", "Vojsava", "Donika", "Angjelina", "Mara", "Jella",
         "Vlajka", "Jerina", "Despina", "Zanfina",
+      ]),
+      // The same twelve, minus Theophano and plus Theodosia. The Italian
+      // brides of the Palaiologoi — Cleofa and Sophia Malatesta, Amadea,
+      // Fiorenza, Guglielma, Creusa — are taken out on the rule the band
+      // before set.
+      ...tag("byzantium", [
+        "Anna", "Maria", "Theodora", "Helena", "Eirene", "Sophia",
+        "Eudokia", "Aikaterine", "Zoe", "Anastasia", "Euphrosyne",
+        "Theodosia",
       ]),
       ...tag("rus", [
         "Anastasia", "Evdokia", "Maria", "Agrafena", "Vasilisa", "Praskovya",

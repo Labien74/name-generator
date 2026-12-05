@@ -96,6 +96,18 @@ const RULES: Record<string, GenderRule> = {
   SK: { female: /(ová|á)$/i, invariant: /í$/i, maleIsDefault: true },
   PL: { female: /(ska|cka|dzka)$/i, male: /(ski|cki|dzki)$/i },
 
+  // The Byzantine houses, where the name agrees with its bearer: Komnenos
+  // and Komnene, Doukas and Doukaina, Palaiologos and Palaiologina,
+  // Tarchaneiotes and Tarchaneiotissa. Three endings carry the feminine and
+  // which one a house takes is not predictable from its masculine form, so
+  // the pools list both and this rule only has to tell them apart — there is
+  // no entry in FEMININE below, deliberately. See realisticPeriodSurnames.ts.
+  //
+  // maleIsDefault, as Czech has it: every house name in the pool is one or
+  // the other, and the masculine forms share no ending to match on
+  // (Phokas, Skleros, Botaneiates, Mouzalon, Raoul).
+  byzantium: { female: /(ina|ene|issa)$/i, maleIsDefault: true },
+
   // Lithuanian marks it on both sides: -as/-is/-us for men, -ienė or the
   // unmarried -aitė/-ytė/-utė for women.
   LT: { female: /(ienė|aitė|ytė|utė)$/i, male: /(as|is|us|ys)$/i },

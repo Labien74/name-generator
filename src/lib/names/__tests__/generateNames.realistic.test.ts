@@ -633,11 +633,20 @@ describe("eastern_europe_1300_1550 (the mixed cell)", () => {
   it("builds Russian patronymics that agree with the bearer", () => {
     // -ov/-ovich for a son, -ova/-ovna for a daughter, and the stem is
     // irregular besides: Andrei gives Andreyev, not Andreiov.
+    //
+    // Counted only over the names no other culture of the cell carries. Maria
+    // and Anastasia are shared with Byzantium, which arrived in this cell in
+    // v0.13.0 and draws a house name, so a drawn "Anastasia" may be a
+    // Kantakouzene and including her would measure the overlap rather than
+    // the patronymic. Same reasoning as the Serbian pairing test next door.
     const rus = new Set(
       realisticDataset[PERIOD].female
         .filter((entry) => entry.culture === "rus")
         .map((entry) => entry.name)
     );
+    for (const entry of realisticDataset[PERIOD].female) {
+      if (entry.culture !== "rus") rus.delete(entry.name);
+    }
 
     let seen = 0;
     for (const name of batch("female", 40)) {

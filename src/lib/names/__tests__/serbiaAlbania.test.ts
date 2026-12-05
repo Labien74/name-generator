@@ -192,7 +192,16 @@ describe("Serbia and Albania across the column", () => {
     // about two dozen and the rate ranged 0.44 to 1.00 over twenty trials,
     // which fails a threshold at random. At 3000 it stayed inside
     // 0.589-0.793, so 0.5 holds with room.
-    expect(serbian.length).toBeGreaterThan(50);
+    //
+    // The sample guard is 40 and not 50, which it was until v0.13.0: it only
+    // has to say the rate was measured on more than a handful, and 50 sat on
+    // the edge of the distribution. Over twenty trials the sample ran 49 to
+    // 77, so "> 50" went red about one run in twenty — an hour of CI for
+    // nothing. It is bounded above by the data, not by the draw count:
+    // generateNames deduplicates, and 31 Serbian-only given names against
+    // this cell's surnames plateau near 60 distinct pairs however many
+    // draws are asked for. The rate over those same trials was 0.638-0.818.
+    expect(serbian.length).toBeGreaterThan(40);
     const own = serbian.filter(([, ...rest]) => serbianSurnames.has(rest.join(" ")));
     expect(own.length / serbian.length).toBeGreaterThan(0.5);
   });
