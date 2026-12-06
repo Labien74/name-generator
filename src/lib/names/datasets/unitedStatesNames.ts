@@ -124,6 +124,7 @@ export const unitedStatesNames: Record<
       "Hobart", "Adolf", "Alden", "Watson", "Hall", "Dewey", "Justin",
       "Williams", "Philo", "Alpheus", "Adrian", "Johannes", "Maxwell",
       "Bryan", "Rollin", "Henri", "Merrill",
+      "Carl", "Stanley", "Christian", "Rudolph", "Emory", "Anson", "Eric",
     ],
     female: [
       "Minnie", "Miriam", "Vera", "Winifred", "Estelle", "Constance",
@@ -174,6 +175,7 @@ export const unitedStatesNames: Record<
       "Carolina", "Hanna", "Bridget", "Hildegarde", "Stephanie", "Mercy",
       "Bell", "Rosemary", "Mercedes", "Mariah", "Hortense", "Adrienne",
       "Adaline",
+      "Julia", "Bernice", "Euphemia",
     ],
   },
   // Born 1900–1969.
@@ -223,6 +225,8 @@ export const unitedStatesNames: Record<
       "Clinton", "Aleksandr", "Butch", "Sherman", "Winston", "Darren",
       "Morgan", "Lincoln", "Carlton", "Mack", "Salvatore", "Emmett",
       "Reed",
+      "Carl", "Steven", "Eric", "Stanley", "Terry", "Mel", "Christian",
+      "Reggie", "Gregg",
     ],
     female: [
       "Anne", "Ellen", "Laura", "Jennifer", "Deborah", "Julie", "Lynn",
@@ -271,6 +275,7 @@ export const unitedStatesNames: Record<
       "Henrietta", "Dora", "Lucinda", "Sybil", "Brooke", "Bette",
       "Selma", "Jennie", "Kristine", "Crystal", "Bernadette", "Sophie",
       "Alberta", "Mia", "Lorna", "Antonia",
+      "Lisa", "Suzanne", "Julia", "Terry", "Bernice", "Faye",
     ],
   },
   // Born 1970–2009.
@@ -321,6 +326,8 @@ export const unitedStatesNames: Record<
       "Damian", "Kent", "Geoffrey", "Amir", "Jaylen", "Frederick",
       "Manuel", "Leo", "Bryant", "Roderick", "Fernando", "Jamar",
       "Maxwell",
+      "Eric", "Steven", "Christian", "Drew", "Isaiah", "Reggie", "Carl",
+      "Terry", "Terrence", "Terrell", "Cedric",
     ],
     female: [
       "Jessica", "Nicole", "Lauren", "Michelle", "Rachel", "Ashley",
@@ -370,6 +377,8 @@ export const unitedStatesNames: Record<
       "Eileen", "Daisy", "Anastasia", "Miriam", "Angelina", "Yvette",
       "Lana", "Cassie", "Eleanor", "Tess", "Elle", "Mara", "Corinne",
       "Juliana", "Debbie", "Marina", "Liza", "Kathy", "Anita",
+      "Lisa", "Julia", "Marissa", "Suzanne", "Sasha", "Brittney", "Noelle",
+      "Tori", "Kerry",
     ],
   },
 };

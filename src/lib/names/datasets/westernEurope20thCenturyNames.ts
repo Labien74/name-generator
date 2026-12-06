@@ -105,12 +105,34 @@ export const WESTERN_EUROPE_20TH_COUNTRIES = [
  * thirteen countries.
  *
  * Luxembourg, Malta and Portugal never reach the cap; the other ten do.
+ *
+ * **The cap bounds how deep the count was taken, not how long a list may be**,
+ * and v0.23.0 is where that distinction started to matter. The counts of this
+ * project asked Wikidata for English labels, and Wikidata has since moved the
+ * labels of name objects onto one multilingual label with the code `mul`,
+ * which has no English label at all. Those objects were invisible to the
+ * query, so a word that belonged inside the cap could be missing from the list
+ * entirely: `Klein` at rank 15 of the German surnames, 241 people; `Thomas`
+ * and `Roux` at ranks 8 and 9 of the French, 194 and 191.
+ *
+ * The refill adds them and removes nothing, so the lists now run slightly past
+ * the cap. The excess is the measure of the defect, not of a loosened rule.
  */
 export const WESTERN_EUROPE_20TH_CAPS = {
   male: 250,
   female: 200,
   surnames: 250,
 } as const;
+
+/**
+ * The deepest a `mul` refill pushed one list past its cap: fourteen words, on
+ * the French surnames. Men's and women's lists took at most five (Britain,
+ * Belgium).
+ *
+ * Named and tested rather than left as slack, so a later refill that reached
+ * further would fail the suite instead of passing quietly.
+ */
+export const WESTERN_EUROPE_20TH_REFILL_MAX = 14;
 
 type Cell = {
   male: Record<string, string[]>;

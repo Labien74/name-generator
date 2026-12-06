@@ -53,6 +53,7 @@ export const balkanModernNames: Record<
       "Bogdan", "Boris", "Duško", "Bojan", "Rajko", "Velimir", "Radoslav",
       "Dragoslav", "Ferenc", "Radovan", "Ratko", "Pavle", "Ilija",
       "Dragutin", "Svetozar",
+      "Ljubomir",
     ],
     AL: [
       "Agim", "Arben", "Fatmir", "Skënder", "Ali", "Fatos", "Vasil",
@@ -64,6 +65,7 @@ export const balkanModernNames: Record<
       "Andrea", "Adrian", "Shpëtim", "Adem", "Avni", "Ardian", "Teodor",
       "Gazmend", "Kastriot", "Hasan", "Azem", "Hysni", "Sokol", "Tonin",
       "Pjetër", "Ahmet", "Ramiz", "Ferdinand",
+      "Sulejman",
     ],
   },
   female: {
@@ -75,6 +77,7 @@ export const balkanModernNames: Record<
       "Ljubica", "Danica", "Katarina", "Slavica", "Jasna", "Lidija",
       "Tamara", "Dubravka", "Dobrila", "Tatjana", "Sanja", "Dragana",
       "Tanja", "Milka",
+      "Snežana", "Nataša",
     ],
     AL: [
       "Anila", "Valentina", "Elvira", "Vera", "Drita", "Marie", "Shpresa",
@@ -83,6 +86,7 @@ export const balkanModernNames: Record<
       "Eglantina", "Suzana", "Edi", "Liza", "Jolanda", "Zamira", "Anita",
       "Adriana", "Merita", "Violeta", "Kristina", "Tefta", "Albina",
       "Adelina", "Mira", "Liri", "Brunilda", "Valbona", "Vjollca", "Laura",
+      "Afërdita", "Fitnete", "Teuta",
     ],
   },
   },
@@ -119,6 +123,7 @@ export const balkanModernNames: Record<
       "Sonja", "Iva", "Tanja", "Dragana", "Nevena", "Jana", "Biljana",
       "Ksenija", "Andrea", "Irena", "Mirjana", "Tatjana", "Danica",
       "Yelena", "Sandra", "Anđela", "Alexandra", "Isidora", "Dunja",
+      "Nataša", "Snežana",
     ],
     AL: [
       "Sara", "Rovena", "Klea", "Dea", "Matilda", "Elisa", "Aurora", "Alma",
@@ -127,6 +132,7 @@ export const balkanModernNames: Record<
       "Diana", "Adelina", "Venera", "Arta", "Suela", "Natalia", "Viola",
       "Angela", "Arbana", "Merita", "Lea", "Majlinda", "Lori", "Rudina",
       "Izabel", "Anisa", "Lindita", "Paola",
+      "Egla", "Lisa",
     ],
   },
   },

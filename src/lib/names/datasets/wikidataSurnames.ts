@@ -36,6 +36,7 @@ export const wikidataSurnames: Partial<
       "Keller", "Günther", "König", "Friedrich", "Beck", "Walter", "Jung",
       "Simon", "Huber", "Baumann", "Franke", "Lorenz", "Lang", "Meier",
       "Ludwig", "Maier",
+      "Klein",
     ],
     GR: [
       "Papadopoulos", "Ioannidis", "Papaioannou", "Nicolaides",
@@ -64,6 +65,7 @@ export const wikidataSurnames: Partial<
       "Cauchi", "Pisani", "Vassallo", "Cutajar", "Cilia", "Mallia",
       "Brincat", "Holland", "Saliba", "Cardona", "Darmanin", "Cuschieri",
       "Zerafa", "Magri", "Said", "Frendo", "Sultana",
+      "Grima", "Bajada",
     ],
     CY: [
       "Ioannou", "Georgiou", "Michaelides", "Konstantinou", "Papadopoulos",
@@ -79,6 +81,7 @@ export const wikidataSurnames: Partial<
       "Efstathiou", "Anastasiadis", "Anastasiou", "Stavrakis", "Drakos",
       "Assiotis", "Angelides", "Erotokritou", "Themistocleous",
       "Theodoulou", "Moushiouttas", "Mouskos",
+      "Nicolaou",
     ],
     IS: [
       "Jónsson", "Guðmundsson", "Ólafsson", "Jónsdóttir", "Einarsson",
@@ -94,6 +97,7 @@ export const wikidataSurnames: Partial<
       "Stefánsdóttir", "Thors", "Sigurjónsson", "Atlason", "Bjarnadóttir",
       "Bragason", "Kristjánsdóttir", "Tómasson", "Baldvinsson",
       "Jóhannesdóttir", "Hermannsson", "Masson",
+      "Guðmundsdóttir", "Arnalds", "Baldursson",
     ],
     NO: [
       "Hansen", "Jacobsen", "Andersen", "Johansen", "Olsen", "Larsen",
@@ -107,6 +111,7 @@ export const wikidataSurnames: Partial<
       "Paulsen", "Martinsen", "Andresen", "Mathisen", "Knutsen",
       "Kristoffersen", "Myhre", "Sæther", "Simonsen", "Strøm", "Hanssen",
       "Arnesen", "Gulbrandsen",
+      "Solberg", "Eide", "Holm",
     ],
     GB: [
       "Smith", "Jones", "Williams", "Davies", "Brown", "Taylor", "Wilson",
@@ -131,6 +136,7 @@ export const wikidataSurnames: Partial<
       "De Ridder", "Bogaert", "Desmet", "Renard", "De Groote", "Van Hecke",
       "De Clerck", "Lambrecht", "Bogaerts", "De Meyer", "Petit", "Thys",
       "Heylen",
+      "Lemaire",
     ],
     IE: [
       "Murphy", "Ryan", "Kelly", "O'Brien", "Byrne", "O'Connor",
@@ -143,6 +149,7 @@ export const wikidataSurnames: Partial<
       "Gallagher", "O'Donnell", "McCormack", "O'Shea", "Maher", "Martin",
       "Hogan", "Crowley", "Cronin", "Smyth", "McKenna", "Kenny", "Lawlor",
       "Hughes", "Joyce", "O'Keeffe", "Barrett", "Fitzpatrick",
+      "Dunne", "Daly", "Casey", "Healy", "Roche",
     ],
     FI: [
       "Korhonen", "Mäkelä", "Virtanen", "Nieminen", "Lehtonen", "Laine",
@@ -168,6 +175,7 @@ export const wikidataSurnames: Partial<
       "Dumas", "Berger", "Guérin", "Lemoine", "Faure", "Aubert",
       "Gaillard", "Rey", "Picard", "Meunier", "Brun", "Marchand",
       "Gautier", "Roy", "Arnaud",
+      "Thomas", "Roux", "Lévy", "Roche", "Dufour",
     ],
     LU: [
       "Hoffmann", "Schmit", "Wagner", "Thill", "Weber", "Becker", "Kremer",
@@ -180,6 +188,7 @@ export const wikidataSurnames: Partial<
       "Linster", "Reding", "Mersch", "Ries", "Kohl", "Bauer", "Jacoby",
       "Decker", "Pauly", "Kohn", "Maas", "Kayser", "Clement", "Michels",
       "Gillen", "Wolter",
+      "Klein", "Schumacher",
     ],
     ES: [
       "García", "Fernández", "Martínez", "González", "López", "Rodríguez",
@@ -191,6 +200,7 @@ export const wikidataSurnames: Partial<
       "Soler", "Lozano", "Núñez", "Serra", "Méndez", "Grau", "Peña",
       "Puig", "Vila", "Marín", "Ramírez", "Santos", "Costa", "Prieto",
       "Calvo", "Garcia", "Martí", "Campos", "Herrero", "Durán", "Rey",
+      "Gutiérrez", "Ferrer", "Garrido",
     ],
     AT: [
       "Fischer", "Müller", "Berger", "Huber", "Bauer", "Wagner", "Mayer",
@@ -202,6 +212,7 @@ export const wikidataSurnames: Partial<
       "Ebner", "Posch", "Kaiser", "Koch", "Kaufmann", "Reiter", "Richter",
       "Strobl", "Strasser", "Hoffmann", "Hofmann", "Stadler", "Riedl",
       "Lechner", "Deutsch", "Zimmermann", "Hauser", "Böhm", "Haider",
+      "Klein",
     ],
     PT: [
       "Silva", "Santos", "Pereira", "Costa", "Ferreira", "Martins",
@@ -214,6 +225,7 @@ export const wikidataSurnames: Partial<
       "Pires", "Antunes", "Barbosa", "Araújo", "Castro", "Pinheiro",
       "Cabral", "Faria", "Abreu", "Moura", "Borges", "Amaral", "Andrade",
       "Campos", "Morais",
+      "dos Santos",
     ],
   },
   eastern_europe: {
@@ -228,6 +240,7 @@ export const wikidataSurnames: Partial<
       "Molnár", "Popovici", "Bălan", "Anghel", "Iordache", "Vasile",
       "Simion", "Szilágyi", "Enache", "Antal", "László", "Vasilescu",
       "Cosma", "Coman", "Preda",
+      "Stan", "Lupu", "Neagu", "Avram",
     ],
     RU: [
       "Ivanov", "Kuznetsov", "Popov", "Smirnov", "Petrov", "Vasilyev",
@@ -279,6 +292,7 @@ export const wikidataSurnames: Partial<
       "Kavaliauskas", "Žilinskas", "Kaminskas", "Klimas", "Grigonis",
       "Petrulis", "Kairys", "Vitkauskas", "Baranauskas", "Ramanauskas",
       "Geniušas", "Milašius", "Mikalauskaitė", "Balčiūnas", "Jasaitis",
+      "Vanagas",
     ],
     PL: [
       "Kowalski", "Zieliński", "Wójcik", "Dąbrowski", "Kamiński",
@@ -293,6 +307,8 @@ export const wikidataSurnames: Partial<
       "Stępień", "Baran", "Marciniak", "Chmielewski", "Włodarczyk",
       "Markiewicz", "Sawicki", "Bąk", "Szczepański", "Borowski", "Cieślak",
       "Duda", "Czarnecki",
+      "Nowak", "Wiśniewski", "Wojciechowski", "Jankowski", "Pawlak",
+      "Zalewski", "Zakrzewski", "Jarosz",
     ],
     SK: [
       "Horváth", "Tóth", "Novák", "Kováč", "Nagy", "Szabó", "Urban",
@@ -304,6 +320,7 @@ export const wikidataSurnames: Partial<
       "Švec", "Veselý", "Klimková", "Adamec", "Gábor", "Lauko", "Blanár",
       "Sopko", "Huba", "Koller", "Klimo", "Harman", "Baran", "Bartoš",
       "Moravčík", "Král", "Mikuš", "Králik",
+      "Rusnák",
     ],
     UA: [
       "Shevchenko", "Boiko", "Savchenko", "Bondarenko", "Kovalenko",
@@ -328,6 +345,7 @@ export const wikidataSurnames: Partial<
       "Kertész", "Gulyás", "Erdélyi", "Somogyi", "Bálint", "Fülöp",
       "Faragó", "Szalay", "Orbán", "Katona", "Vincze", "Gáspár", "Antal",
       "Fábián", "Lakatos", "Bognár", "Vajda", "Nemes", "Novák",
+      "Kocsis",
     ],
     HR: [
       "Horvat", "Popović", "Marić", "Babić", "Petrović", "Tomić",
@@ -385,6 +403,7 @@ export const wikidataSurnames: Partial<
       "Ibrahimi", "Ymeri", "Bisha", "Begeja", "Doda", "Bitri", "Luarasi",
       "Çobani", "Popa", "Plasari", "Çami", "Çani", "Çaçi", "Kuçi", "Qëndro",
       "Vangjeli", "Xhuvani", "Nikolla",
+      "Kurti", "Bajrami",
     ],
   },
   latin_america: {
@@ -399,6 +418,7 @@ export const wikidataSurnames: Partial<
       "Montero", "Áñez", "Ramírez", "Jordan", "Aguilar", "González",
       "Pinto", "Otero", "Rocha", "Guardia", "Ruiz", "Salinas", "Zapata",
       "Machado", "Angulo",
+      "Gutiérrez", "Ribera",
     ],
     EC: [
       "Hurtado", "Zambrano", "Moreno", "Valencia", "González", "Rodríguez",
@@ -411,6 +431,7 @@ export const wikidataSurnames: Partial<
       "Guerra", "Estrada", "Ortiz", "Ponce", "Serrano", "Guevara",
       "Bonilla", "Chiriboga", "Mosquera", "Fernández", "Tenorio",
       "Padilla", "Valverde", "Carrión", "Bravo", "Medina", "Vallejo",
+      "Vera", "Gutiérrez", "Alcívar",
     ],
     UY: [
       "Martínez", "González", "Rodríguez", "Fernández", "Pérez", "Silva",
@@ -423,6 +444,7 @@ export const wikidataSurnames: Partial<
       "Costa", "Morales", "Silveira", "Peralta", "Duarte", "Risso",
       "Barboza", "Castillo", "Varela", "Torres", "Reyes", "Lima",
       "Ribeiro", "Da Silva", "Miranda", "Bianchi",
+      "Sosa", "Gutiérrez", "Vera",
     ],
     VE: [
       "González", "Pérez", "Rodríguez", "Martínez", "Díaz", "López",
@@ -435,6 +457,7 @@ export const wikidataSurnames: Partial<
       "Quintero", "Guerra", "Campos", "Muñoz", "León", "Guzmán", "Pinto",
       "Acosta", "Escobar", "Gil", "Barrios", "Zambrano", "Navarro",
       "Rosales", "Peña", "Marcano",
+      "Gutiérrez", "Vera",
     ],
     CO: [
       "González", "Gómez", "Martínez", "López", "García", "Rodríguez",
@@ -447,6 +470,7 @@ export const wikidataSurnames: Partial<
       "Duque", "Mendoza", "Giraldo", "Botero", "Silva", "Parra", "Acosta",
       "Vélez", "Guerrero", "Reyes", "Fernández", "Hurtado", "Mora",
       "Trujillo", "Lozano", "Angulo",
+      "Gutiérrez",
     ],
     PY: [
       "González", "Martínez", "Romero", "Fernández", "López", "Franco",
@@ -459,6 +483,7 @@ export const wikidataSurnames: Partial<
       "Ruiz", "Delgado", "Gamarra", "Brizuela", "Aranda", "Cabrera",
       "Morel", "Olmedo", "Jara", "Espínola", "Ramos", "Bareiro", "Silva",
       "Bobadilla", "Lezcano", "Arce", "Pereira", "Cardozo",
+      "Villalba", "Vera", "Sosa", "Amarilla",
     ],
     CR: [
       "González", "Rodríguez", "Mora", "Vargas", "Fernández", "Aguilar",
@@ -471,6 +496,7 @@ export const wikidataSurnames: Partial<
       "Calderón", "Arrieta", "Oviedo", "Castillo", "Carvajal", "Granados",
       "Pacheco", "Martínez", "Muñoz", "Solís", "Peña", "Acosta", "Mena",
       "Scott", "Arias",
+      "Solano", "Gutiérrez", "Madrigal", "Guillén",
     ],
     CU: [
       "González", "Rodríguez", "Martínez", "Fernández", "Pérez", "García",
@@ -483,6 +509,7 @@ export const wikidataSurnames: Partial<
       "Cabrera", "Estrada", "Brito", "Ortiz", "Espinosa", "Moreno",
       "Iglesias", "Perez", "Campos", "León", "Ortega", "Borges",
       "Caballero", "Gil", "Carbonell",
+      "Gutiérrez", "Fuentes", "Leyva", "Valle",
     ],
     DO: [
       "Martínez", "García", "Peña", "Ramírez", "Pérez", "Rodríguez",
@@ -495,6 +522,7 @@ export const wikidataSurnames: Partial<
       "Torres", "Batista", "Taveras", "Mejía", "Matos", "Peguero",
       "Bautista", "Garcia", "Perez", "Feliz", "Báez", "Muñoz", "Méndez",
       "Lugo", "Gil", "Acosta",
+      "Sosa",
     ],
     PE: [
       "García", "Rodríguez", "Flores", "Sánchez", "Torres", "Fernández",
@@ -507,6 +535,7 @@ export const wikidataSurnames: Partial<
       "Ortiz", "Luna", "Pacheco", "Muñoz", "Villanueva", "Alvarado",
       "Reyes", "Silva", "Medina", "Cavero", "Figueroa", "Miranda", "Gómez",
       "Huamán", "Guzmán", "Hernández", "Calderón",
+      "Gutiérrez", "Rivera",
     ],
     BR: [
       "Silva", "Alves", "Santos", "da Silva", "Pereira", "Oliveira",
@@ -519,6 +548,7 @@ export const wikidataSurnames: Partial<
       "Nascimento", "Pinto", "Reis", "Miranda", "Santana", "Castro",
       "Moreira", "Braga", "Maia", "Pires", "Da Silva", "Moura",
       "de Almeida", "Marques", "Rosa", "Freitas", "Cunha", "Mendes",
+      "dos Santos",
     ],
   },
   india: {
@@ -533,6 +563,7 @@ export const wikidataSurnames: Partial<
       "Prasad", "Joseph", "Anand", "Bose", "Chakraborty", "Reddy", "Sen",
       "Modi", "Verma", "Pandey", "Rath", "Dwivedi", "Mehra", "Patil",
       "Menon",
+      "Mitra", "Thomas",
     ],
     PK: [
       "Khan", "Ahmad", "Ali", "Ahmed", "Chowdhury", "Hussain", "Rahman",
@@ -544,6 +575,7 @@ export const wikidataSurnames: Partial<
       "Begum", "Aziz", "Bukhari", "Saleem", "Abbas", "Haider", "Abbasi",
       "Muhammad", "Mahmood", "Rehman", "Mir", "Karim", "Zaman", "Kamal",
       "Usmani", "Sidhwa", "Gilani", "Baig", "Masud",
+      "Ditta",
     ],
     BD: [
       "Chowdhury", "Rahman", "Hossain", "Islam", "Khan", "Ahmed", "Haque",
@@ -567,6 +599,7 @@ export const wikidataSurnames: Partial<
       "Bajracharya", "Yadav", "Norgay", "Mahato", "Bhattarai", "Agrahari",
       "Moran", "Jha", "Aufschnaiter", "Panta", "Babu", "Nepal", "Gopal",
       "Oli",
+      "Rimal", "Sash Dev",
     ],
   },
   central_asia: {
@@ -582,6 +615,7 @@ export const wikidataSurnames: Partial<
       "Wacker", "Mamedov", "Abdraimov", "Bechterew", "Messmer", "Kulov",
       "Nazarov", "Nagorny", "Mashkevitch", "Begalijew", "Babanov",
       "Kazakbayev", "Sukharev",
+      "Israilov", "Sharipov",
     ],
     TJ: [
       "Nazarov", "Negmatov", "Rakhimov", "Abdullayev", "Karimov",
@@ -595,6 +629,7 @@ export const wikidataSurnames: Partial<
       "Rakhmonov", "Jalil", "Sysoyev", "Makhmudov", "Manasyan", "Qafarov",
       "Abduvaliyev", "Knitel", "Kuinova", "Makhsumov", "Ergashev",
       "Niyazova", "Malikov", "Suvonqulov",
+      "Sherali", "Tursunov",
     ],
   },
   china: {
@@ -606,6 +641,7 @@ export const wikidataSurnames: Partial<
       "Song", "Ye", "Lü", "Yao", "Fang", "Jin", "Peng", "Jiang", "Zeng",
       "Du", "Tian", "Bai", "Qian", "Dai", "Lu", "Fan", "Tan", "Fu", "Wei",
       "Gu", "Jia", "Liao", "Ren",
+      "Chan",
     ],
     TW: [
       "Chen", "Lin", "Li", "Zhang", "Wang", "Huang", "Wu", "Liu", "Yang",
