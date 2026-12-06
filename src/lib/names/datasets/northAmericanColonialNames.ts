@@ -73,6 +73,7 @@ export const northAmericanColonialNames: Record<
       "Ichabod", "Patrick", "Franklin", "Julius", "Bartholomew", "Edwin",
       "Ambrose", "Jasper", "Zephaniah",
       "Christian", "Abijah",
+      "Duncan",
     ],
     // New France: Canada, Acadia and the Illinois Country. The compound names
     // are the record, not a flourish — Jean-Baptiste (46 records),
@@ -181,6 +182,7 @@ export const northAmericanColonialNames: Record<
       "Marianne", "Joice", "Zipporah", "Helena", "Hendrietta", "Floride",
       "Hepzibah", "Hester", "Hilletje", "Irene", "Isabela",
       "Julia", "Bathsheba", "Angelica",
+      "Maria",
     ],
     new_france: [
       "Anne", "Catherine", "Charlotte", "Marie", "Thérèse", "Françoise",
@@ -243,6 +245,7 @@ export const northAmericanColonialSurnames: Record<string, string[]> = {
       "Coolidge", "Steele", "Peters", "Pickering", "Pierce", "Caldwell",
       "Carr", "Hunter", "Mather", "Appleton",
       "Henderson", "Hunt", "Strong", "Bond", "Moulton", "Putnam",
+      "Thomas", "Dickson", "McLean", "Cutler", "Sargent", "Stuart",
     ],
   new_france: [
       "Martin", "Boucher", "Hertel", "Panet", "Perrault", "Legardeur",
