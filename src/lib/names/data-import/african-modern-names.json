@@ -250,7 +250,21 @@
    "Sanders",
    "Stander",
    "Van Heerden",
-   "Whitehead"
+   "Whitehead",
+   "du Toit",
+   "Roux",
+   "de Villiers",
+   "Thomas",
+   "van Tonder",
+   "Mthembu",
+   "Cassiem",
+   "Daniels",
+   "Loubser",
+   "Vilakazi",
+   "Boshoff",
+   "Human",
+   "Koekemoer",
+   "Mkhari"
   ],
   "NG": [
    "Bello",
@@ -502,7 +516,20 @@
    "Phillips",
    "Simon",
    "Ugwu",
-   "Uwaifo"
+   "Uwaifo",
+   "Adegoke",
+   "Bakare",
+   "Daniels",
+   "Francis",
+   "Odia",
+   "Oriakhi",
+   "Abdulkadir",
+   "Adedoyin",
+   "Adetunji",
+   "Alade",
+   "Ameh",
+   "Aremu",
+   "Dawam"
   ],
   "GH": [
    "Mensah",
@@ -754,7 +781,16 @@
    "Umar",
    "Yamoah",
    "Yaro",
-   "Yidana"
+   "Yidana",
+   "Adjei",
+   "Ankomah",
+   "Annor",
+   "Aryee",
+   "Ampofo",
+   "Atanga",
+   "Baba",
+   "Musah",
+   "Prempeh"
   ],
   "KE": [
    "Rotich",
@@ -924,7 +960,17 @@
    "Wanyama",
    "Wanyonyi",
    "Waweru",
-   "Were"
+   "Were",
+   "Ochieng",
+   "Mwangi",
+   "Kipyego",
+   "Jelagat",
+   "Kimaiyo",
+   "Maingi",
+   "Maiyo",
+   "Makau",
+   "Ngetich",
+   "Njenga"
   ],
   "SN": [
    "Ndiaye",
@@ -1059,7 +1105,12 @@
    "Sembene",
    "Sock",
    "Yade",
-   "Youm"
+   "Youm",
+   "Diop",
+   "Ba",
+   "Dia",
+   "Ndir",
+   "Niasse"
   ],
   "UG": [
    "Kayondo",
@@ -1146,7 +1197,14 @@
    "Wapakhabulo",
    "Wasswa",
    "Watambala",
-   "Wavamunno"
+   "Wavamunno",
+   "Karungi",
+   "Kizza",
+   "Mugisha",
+   "Atim",
+   "Kiplimo",
+   "Lalam",
+   "Mugabi"
   ],
   "CM": [
    "Owona",
@@ -1271,7 +1329,12 @@
    "Tene",
    "Tsimi",
    "Zeh",
-   "Zogo"
+   "Zogo",
+   "Ndongo",
+   "Agbor",
+   "Dongmo",
+   "Germoh",
+   "Mbassi"
   ],
   "CD": [
    "Kazadi",
@@ -1347,7 +1410,8 @@
    "Tshilumba",
    "Tshisekedi",
    "Tumba",
-   "Zakuani"
+   "Zakuani",
+   "Zola"
   ],
   "CI": [
    "Kone",
@@ -1458,7 +1522,13 @@
    "Zamble",
    "Zohouri",
    "Zolobe",
-   "Zoma"
+   "Zoma",
+   "Doumbia",
+   "Okou",
+   "Soumahoro",
+   "Guindo",
+   "Kanon",
+   "Seidou"
   ],
   "ZW": [
    "Moyo",
@@ -1533,7 +1603,9 @@
    "Verma",
    "Walker",
    "Wolhuter",
-   "Wood"
+   "Wood",
+   "Nyoni",
+   "Mavunga"
   ],
   "ET": [
    "Bekele",
@@ -1990,7 +2062,13 @@
     "Sean",
     "Stuart",
     "Tim",
-    "Vernon"
+    "Vernon",
+    "Eric",
+    "Stanley",
+    "Carl",
+    "Cedric",
+    "Steven",
+    "Christian"
    ],
    "NG": [
     "Muhammad",
@@ -2192,7 +2270,10 @@
     "Sulaiman",
     "Taiwo",
     "Uche",
-    "Uchenna"
+    "Uchenna",
+    "Christian",
+    "Ike",
+    "Wole"
    ],
    "GH": [
     "Joseph",
@@ -2328,7 +2409,12 @@
     "Rocky",
     "Roland",
     "Steve",
-    "Winston"
+    "Winston",
+    "Eric",
+    "Christian",
+    "Isaiah",
+    "Rudolph",
+    "Stanley"
    ],
    "KE": [
     "John",
@@ -2431,7 +2517,9 @@
     "Vic",
     "Willy",
     "Wycliffe",
-    "Yusuf"
+    "Yusuf",
+    "Eric",
+    "Stanley"
    ],
    "SN": [
     "Mamadou",
@@ -2517,7 +2605,10 @@
     "Seydou",
     "Sylvestre",
     "Theodore",
-    "William"
+    "William",
+    "Christian",
+    "Elhadj",
+    "Eric"
    ],
    "UG": [
     "John",
@@ -2737,7 +2828,9 @@
     "Theophile",
     "Youssoufa",
     "Yves",
-    "Zacharie"
+    "Zacharie",
+    "Christian",
+    "Eric"
    ],
    "CD": [
     "Jean",
@@ -2878,7 +2971,9 @@
     "Roland",
     "Sam",
     "Sebastien",
-    "Tharcisse"
+    "Tharcisse",
+    "Christian",
+    "Noël"
    ],
    "CI": [
     "Alain",
@@ -2988,7 +3083,8 @@
     "Tiemoko",
     "Venance",
     "Vincent",
-    "Yves"
+    "Yves",
+    "Noël"
    ],
    "ZW": [
     "David",
@@ -3078,7 +3174,8 @@
     "Sylvester",
     "Walter",
     "Wayne",
-    "Wilson"
+    "Wilson",
+    "Stanley"
    ],
    "ET": [
     "Tadesse",
@@ -3434,7 +3531,9 @@
     "Mariette",
     "Nozipho",
     "Rhoda",
-    "Susanne"
+    "Susanne",
+    "Julia",
+    "Marita"
    ],
    "NG": [
     "Grace",
@@ -3564,7 +3663,8 @@
     "Saratu",
     "Uduak",
     "Veronica",
-    "Yinka"
+    "Yinka",
+    "Christie"
    ],
    "GH": [
     "Grace",
@@ -3625,7 +3725,8 @@
     "Sarah",
     "Theodora",
     "Victoria",
-    "Yvonne"
+    "Yvonne",
+    "Bernice"
    ],
    "KE": [
     "Margaret",
@@ -3853,7 +3954,8 @@
     "Safiatou",
     "Salla",
     "Seynabou",
-    "Viviane"
+    "Viviane",
+    "Nafissatou"
    ],
    "UG": [
     "Sarah",
@@ -3910,7 +4012,8 @@
     "Theopista",
     "Theresa",
     "Violet",
-    "Yasmin"
+    "Yasmin",
+    "Julia"
    ],
    "CM": [
     "Marie",
@@ -3960,7 +4063,8 @@
     "Paule",
     "Rosette",
     "Sarah",
-    "Virginie"
+    "Virginie",
+    "Suzanne"
    ],
    "CD": [
     "Adele",
@@ -4174,7 +4278,8 @@
     "Sylva",
     "Tanella",
     "Valentine",
-    "Yaba"
+    "Yaba",
+    "Béatrice"
    ],
    "ZW": [
     "Elizabeth",
@@ -4579,7 +4684,10 @@
     "Rory",
     "Sibusiso",
     "Steve",
-    "Tristan"
+    "Tristan",
+    "Steven",
+    "Carl",
+    "Eric"
    ],
    "NG": [
     "Emmanuel",
@@ -4781,7 +4889,13 @@
     "Wilfred",
     "William",
     "Aaron",
-    "Karim"
+    "Karim",
+    "Christian",
+    "Stanley",
+    "Ike",
+    "Eric",
+    "Mohammed",
+    "Steven"
    ],
    "GH": [
     "Emmanuel",
@@ -4949,7 +5063,11 @@
     "Theophilus",
     "Wahab",
     "Yeboah",
-    "Zakaria"
+    "Zakaria",
+    "Eric",
+    "Christian",
+    "Mohammed",
+    "Stanley"
    ],
    "KE": [
     "David",
@@ -5079,7 +5197,10 @@
     "Reuben",
     "Rodgers",
     "Samwel",
-    "Wycliffe"
+    "Wycliffe",
+    "Eric",
+    "Stanley",
+    "Christian"
    ],
    "SN": [
     "Mamadou",
@@ -5203,7 +5324,10 @@
     "Sidy",
     "Yannick",
     "Youssou",
-    "Zakaria"
+    "Zakaria",
+    "Elhadj",
+    "Bocar",
+    "Christian"
    ],
    "UG": [
     "Richard",
@@ -5330,7 +5454,10 @@
     "Victor",
     "Vincent",
     "William",
-    "Yasin"
+    "Yasin",
+    "Eric",
+    "Stanley",
+    "Steven"
    ],
    "CM": [
     "Jean",
@@ -5521,7 +5648,10 @@
     "Teddy",
     "Valentine",
     "Yaya",
-    "Yvon"
+    "Yvon",
+    "Christian",
+    "Carl",
+    "Steven"
    ],
    "CD": [
     "Patrick",
@@ -5665,7 +5795,9 @@
     "Raoul",
     "Robert",
     "Thomas",
-    "Willy"
+    "Willy",
+    "Christian",
+    "Jérémy"
    ],
    "CI": [
     "Jean",
@@ -5820,7 +5952,8 @@
     "William",
     "Willy",
     "Xavier",
-    "Yao"
+    "Yao",
+    "Christian"
    ],
    "ZW": [
     "Brian",
@@ -5916,7 +6049,10 @@
     "Timothy",
     "Tino",
     "Wellington",
-    "Willard"
+    "Willard",
+    "Stanley",
+    "Steven",
+    "Tashinga"
    ],
    "ET": [
     "Daniel",
@@ -6272,7 +6408,11 @@
     "Tatiana",
     "Thandi",
     "Tiffany",
-    "Veronique"
+    "Veronique",
+    "Julia",
+    "Tanya",
+    "Kerry",
+    "Lisa"
    ],
    "NG": [
     "Blessing",
@@ -6424,7 +6564,8 @@
     "Priscilla",
     "Sophie",
     "Temitayo",
-    "Wendy"
+    "Wendy",
+    "Lisa"
    ],
    "GH": [
     "Elizabeth",
@@ -6603,7 +6744,8 @@
     "Rebecca",
     "Selina",
     "Teresa",
-    "Wendy"
+    "Wendy",
+    "Julia"
    ],
    "SN": [
     "Fatou",
@@ -6654,7 +6796,9 @@
     "Sira",
     "Sona",
     "Sophie",
-    "Victorine"
+    "Victorine",
+    "Oumy",
+    "Saly"
    ],
    "UG": [
     "Mary",
@@ -6884,7 +7028,10 @@
     "Victorine",
     "Viviane",
     "Yvette",
-    "Yvonne"
+    "Yvonne",
+    "Sandrine",
+    "Noëlle",
+    "Julia"
    ],
    "CD": [
     "Grace",
@@ -6988,7 +7135,8 @@
     "Salimata",
     "Saran",
     "Valerie",
-    "Vanessa"
+    "Vanessa",
+    "Sandrine"
    ],
    "ZW": [
     "Samantha",
@@ -7134,7 +7282,8 @@
     "Virginia",
     "Xanthe",
     "Yolanda",
-    "Zoe"
+    "Zoe",
+    "Tanya"
    ],
    "ET": [
     "Tigist",

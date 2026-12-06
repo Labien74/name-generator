@@ -10,6 +10,7 @@ import {
   westernEurope20thCentury,
   WESTERN_EUROPE_20TH_COUNTRIES,
   WESTERN_EUROPE_20TH_CAPS,
+  WESTERN_EUROPE_20TH_REFILL_MAX,
 } from "../datasets/westernEurope20thCenturyNames";
 import type { Gender } from "../types";
 
@@ -56,10 +57,15 @@ describe("Western Europe, 20th century: the cell is counted, not written", () =>
 
   it("keeps every country inside its cap, and the cap is the same for all", () => {
     const { male, female, surnames } = WESTERN_EUROPE_20TH_CAPS;
+    // The cap bounds how deep the count went, and a list may run past it only
+    // by the words the old `LANG = "en"` filter could not see at all — objects
+    // Wikidata moved onto the multilingual `mul` label. Fourteen words at the
+    // most, on the French surnames; see WESTERN_EUROPE_20TH_REFILL_MAX.
+    const slack = WESTERN_EUROPE_20TH_REFILL_MAX;
     for (const country of WESTERN_EUROPE_20TH_COUNTRIES) {
-      expect(westernEurope20thCentury.male[country].length).toBeLessThanOrEqual(male);
-      expect(westernEurope20thCentury.female[country].length).toBeLessThanOrEqual(female);
-      expect(westernEurope20thCentury.surnames[country].length).toBeLessThanOrEqual(surnames);
+      expect(westernEurope20thCentury.male[country].length).toBeLessThanOrEqual(male + slack);
+      expect(westernEurope20thCentury.female[country].length).toBeLessThanOrEqual(female + slack);
+      expect(westernEurope20thCentury.surnames[country].length).toBeLessThanOrEqual(surnames + slack);
     }
     // The cap has to be this deep to reach a country's second fund: Basque
     // starts at rank 175 in Spain (Andoni), Italian-Swiss at 247 (Chiara),

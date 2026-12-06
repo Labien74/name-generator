@@ -74,6 +74,7 @@ export const canadianNames: Record<
         "Billy", "Sydney", "Theodore", "Christopher", "Nicholas", "Hubert",
         "Moses", "Cyril", "Newton", "Russell", "Frederic", "Abraham", "Leo",
         "Sidney", "Nathaniel", "Neil",
+        "Stanley", "Eric",
       ],
       canada_fr: [
         "Joseph", "Charles", "Robert", "Louis", "Alfred", "Albert", "Ernest",
@@ -108,6 +109,7 @@ export const canadianNames: Record<
         "Carrie", "Olivia", "Eleanor", "Christina", "Doris", "Phoebe",
         "Gwendolyn", "Betty", "Agatha", "Rachel", "Phyllis", "Roberta",
         "Rosanna", "Eileen", "Donalda", "Pearl",
+        "Julia",
       ],
       canada_fr: [
         "Marie", "Alice", "Annie", "Louise", "Emma", "Anna", "Jane", "Caroline",
@@ -140,6 +142,7 @@ export const canadianNames: Record<
         "Dennis", "Tim", "Randy", "Leonard", "Normand", "Colin", "Andy",
         "Craig", "Leo", "Art", "Earl", "Vincent", "Brad", "Norm", "Russell",
         "Glenn", "Grant",
+        "Terry", "Carl", "Stanley", "Steven", "Eric",
       ],
       canada_fr: [
         "Robert", "Paul", "Pierre", "Michel", "Jean", "Jacques", "Claude",
@@ -151,6 +154,7 @@ export const canadianNames: Record<
         "Georges", "Philippe", "Fernand", "Henri", "Sylvain", "Éric",
         "Jean-Claude", "Lucien", "Gilbert", "Vincent", "Jean-François", "Bruno",
         "Gaston",
+        "Christian", "Eric",
       ],
     },
     female: {
@@ -170,6 +174,7 @@ export const canadianNames: Record<
         "Yvonne", "Isabel", "Angela", "Gail", "Kathy", "Sonia", "Lori",
         "Colleen", "Lois", "Rita", "Kate", "Edith", "Pat", "Cheryl", "Andrea",
         "Rebecca", "Joy", "Lynne", "Audrey",
+        "Lisa", "Suzanne",
       ],
       canada_fr: [
         "Louise", "Anne", "Marie", "Monique", "Catherine", "Hélène", "Sylvie",
@@ -183,6 +188,7 @@ export const canadianNames: Record<
         "Marguerite", "Brigitte", "Charlotte", "Marie-Claude", "Anne-Marie",
         "Dominique", "Yvonne", "Isabel", "Ginette", "Sonia", "Yvette", "Edith",
         "Huguette", "Claudette",
+        "Suzanne",
       ],
     },
   },
@@ -205,6 +211,7 @@ export const canadianNames: Record<
         "Chad", "Stefan", "Lucas", "Curtis", "Brent", "Jared", "Kris", "Max",
         "Cory", "Tyson", "Corey", "Louis", "Tom", "Zachary", "Jack", "Erik",
         "George", "Karl", "Spencer", "Andy", "Tristan", "Gregory",
+        "Steven", "Drew", "Eric", "Christian",
       ],
       canada_fr: [
         "David", "Daniel", "Kevin", "Jonathan", "Jordan", "Simon", "Paul",
@@ -215,6 +222,7 @@ export const canadianNames: Record<
         "Pierre", "Frédéric", "Marc-André", "Antoine", "Francis", "Julien",
         "Jean-Philippe", "Pascal", "Bryan", "Noah", "Stefan", "Lucas", "Louis",
         "Tom", "Hugo", "Karl", "Alexis", "Tristan", "Félix", "Gregory",
+        "Eric", "Christian",
       ],
     },
     female: {
@@ -235,6 +243,7 @@ export const canadianNames: Record<
         "Roxanne", "Alyssa", "Dawn", "Maria", "Amber", "Alice", "Nikki",
         "Cynthia", "Sydney", "Rose", "Kaitlyn", "Nadine", "Jane", "Nadia",
         "Bianca", "Jenny",
+        "Lisa", "Julia",
       ],
       canada_fr: [
         "Sarah", "Catherine", "Jennifer", "Julie", "Alexandra", "Marie",
@@ -248,6 +257,7 @@ export const canadianNames: Record<
         "Jacqueline", "Amélie", "Maya", "Louise", "Marie-Pier", "Genevieve",
         "Alicia", "Roxanne", "Alice", "Cynthia", "Hélène", "Nadine", "Chloé",
         "Nadia", "Virginie",
+        "Lisa", "Julia",
       ],
     },
   },
