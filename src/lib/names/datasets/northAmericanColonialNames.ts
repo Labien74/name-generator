@@ -71,7 +71,9 @@ export const northAmericanColonialNames: Record<
       "Gilbert", "Chester", "Ezekiel", "Valentine", "Gamaliel", "Obadiah",
       "Theophilus", "Austin", "Abram", "Horatio", "Horace", "Amasa", "Peleg",
       "Ichabod", "Patrick", "Franklin", "Julius", "Bartholomew", "Edwin",
-      "Ambrose", "Jasper", "Zephaniah",    ],
+      "Ambrose", "Jasper", "Zephaniah",
+      "Christian", "Abijah",
+    ],
     // New France: Canada, Acadia and the Illinois Country. The compound names
     // are the record, not a flourish — Jean-Baptiste (46 records),
     // François-Xavier, Louis-Joseph — and so is the weight of Joseph and
@@ -86,7 +88,9 @@ export const northAmericanColonialNames: Record<
       "Norbert", "Paschal", "Louis-Joseph", "Julien", "Denis-Benjamin",
       "Laurent", "Louis-Charles", "Louis-Marie", "Eustache", "Louis-Philippe",
       "Joseph-Marie", "Félix", "Jérôme", "François-Marie", "Jean-Jacques",
-      "Bonaventure", "Jean-Antoine", "Timothée", "Denis",    ],
+      "Bonaventure", "Jean-Antoine", "Timothée", "Denis",
+      "Noël",
+    ],
     /**
      * The Algonquian-speaking peoples: Wampanoag, Narragansett, Lenape,
      * Shawnee, Powhatan, Abenaki, Mi'kmaq, Ojibwe, Odawa, Cree and their
@@ -175,7 +179,9 @@ export const northAmericanColonialNames: Record<
       "Juliana", "Abby", "Agnes", "Patience", "Patty", "Joanna", "Jerusha",
       "Fanny", "Theodosia", "Betty", "Prudence", "Virginia", "Winifred",
       "Marianne", "Joice", "Zipporah", "Helena", "Hendrietta", "Floride",
-      "Hepzibah", "Hester", "Hilletje", "Irene", "Isabela",    ],
+      "Hepzibah", "Hester", "Hilletje", "Irene", "Isabela",
+      "Julia", "Bathsheba", "Angelica",
+    ],
     new_france: [
       "Anne", "Catherine", "Charlotte", "Marie", "Thérèse", "Françoise",
       "Jeanne", "Marie-Louise", "Anne-Marie", "Sophie", "Marguerite",
@@ -235,7 +241,9 @@ export const northAmericanColonialSurnames: Record<string, string[]> = {
       "Peck", "Read", "West", "Goddard", "Phillips", "Henry", "Brooks",
       "Sherman", "Bryan", "Thayer", "Abbot", "Stockton", "Hyde", "Pendleton",
       "Coolidge", "Steele", "Peters", "Pickering", "Pierce", "Caldwell",
-      "Carr", "Hunter", "Mather", "Appleton",  ],
+      "Carr", "Hunter", "Mather", "Appleton",
+      "Henderson", "Hunt", "Strong", "Bond", "Moulton", "Putnam",
+    ],
   new_france: [
       "Martin", "Boucher", "Hertel", "Panet", "Perrault", "Legardeur",
       "Viger", "Le Moyne", "Roy", "Bédard", "Amiot", "Taschereau", "Papineau",
@@ -252,7 +260,9 @@ export const northAmericanColonialSurnames: Record<string, string[]> = {
       "Massue", "Bourdages", "Bourdon", "Bissot", "Mariauchau", "Paquet",
       "Paré", "Maillou", "Pascaud", "de Gaspé", "Bertrand", "Berthelot",
       "Legendre", "Berthelet", "Le Ber", "Peuvret", "Larocque", "Plante",
-      "Lambert", "Lacroix", "Poirier", "Bruneau", "Poulin", "Jolliet",  ],
+      "Lambert", "Lacroix", "Poirier", "Bruneau", "Poulin", "Jolliet",
+      "de Villiers", "Juchereau Duchesnay", "Dufour", "Lagueux", "Méthot",
+    ],
 };
 
 /**
