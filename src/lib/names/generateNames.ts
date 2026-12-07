@@ -155,8 +155,11 @@ function surnamePoolFor(
     return widePool;
   }
 
-  // Cultures with no surnames of their own (CY, KG, TJ, PK and several Latin
-  // American codes) fall back to the wide pool.
+  // A culture with no surnames of its own falls back to the wide pool. Counted
+  // in v0.24.0, this is now one country — Puerto Rico, whose notable people
+  // are recorded in Wikidata as citizens of the United States — plus the
+  // hand-written slugs of the pre-modern bands, which take bynames instead.
+  // The older list here (CY, KG, TJ, PK) was closed by the Wikidata passes.
   const ownPool = periodPools
     ? periodPools[culture]
     : realisticSurnamesByCulture[realisticPeriodMeta[period].region][culture];
