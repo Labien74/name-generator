@@ -193,15 +193,19 @@ describe("Serbia and Albania across the column", () => {
     // which fails a threshold at random. At 3000 it stayed inside
     // 0.589-0.793, so 0.5 holds with room.
     //
-    // The sample guard is 40 and not 50, which it was until v0.13.0: it only
-    // has to say the rate was measured on more than a handful, and 50 sat on
-    // the edge of the distribution. Over twenty trials the sample ran 49 to
-    // 77, so "> 50" went red about one run in twenty — an hour of CI for
-    // nothing. It is bounded above by the data, not by the draw count:
-    // generateNames deduplicates, and 31 Serbian-only given names against
-    // this cell's surnames plateau near 60 distinct pairs however many
-    // draws are asked for. The rate over those same trials was 0.638-0.818.
-    expect(serbian.length).toBeGreaterThan(40);
+    // The sample guard is 30, and the number has now been moved twice for
+    // the same reason: it only has to say the rate was measured on more than
+    // a handful, so putting it anywhere near the distribution turns it into a
+    // coin toss paid for in CI minutes. It was 50 until v0.13.0 (twenty
+    // trials ran 49 to 77, so it went red about one run in twenty) and 40
+    // until v0.25.0, where CI drew 37 on a branch that does not touch this
+    // cell. Sixty trials measured afterwards ran 43 to 80, median 59, which
+    // puts 40 just outside the tail rather than clear of it. The sample is
+    // bounded above by the data, not by the draw count: generateNames
+    // deduplicates, and 31 Serbian-only given names against this cell's
+    // surnames plateau near 60 distinct pairs however many draws are asked
+    // for. The rate itself is the test, and it held 0.638-0.818.
+    expect(serbian.length).toBeGreaterThan(30);
     const own = serbian.filter(([, ...rest]) => serbianSurnames.has(rest.join(" ")));
     expect(own.length / serbian.length).toBeGreaterThan(0.5);
   });
