@@ -58,6 +58,7 @@ import {
   africanNineteenthCentury,
 } from "./africanNames";
 import { westernEurope20thCentury } from "./westernEurope20thCenturyNames";
+import { easternEuropeModernNames } from "./easternEuropeModernNames";
 import { westernEurope21stCentury } from "./westernEurope21stCenturyNames";
 import { centralAsianModern } from "./centralAsianModernNames";
 import {
@@ -1132,20 +1133,13 @@ export const realisticDataset: RealisticDataset = {
   },
   eastern_europe_20th_century: {
     male: [
-      ...tag("RU", [
-        "Ivan", "Dmitri", "Viktor", "Nikolai", "Sergei", "Vladimir", "Boris",
-        "Yuri", "Pavel", "Anatoly",
-      ]),
-      ...tag("PL", [
-        "Andrzej", "Tomasz", "Zbigniew", "Jerzy", "Stanislaw", "Henryk",
-        "Ryszard", "Marek",
-      ]),
-      ...tag("CZ", [
-        "Karel", "Jaroslav", "Milos", "Vaclav", "Zdenek", "Frantisek",
-      ]),
-      ...tag("HU", ["Zoltán", "László", "Ferenc", "Gábor", "Attila", "Sándor"]),
-      ...tag("RO", ["Mihai", "Ion", "Gheorghe", "Nicolae", "Vasile"]),
-      ...tag("BG", ["Georgi", "Dimitar", "Todor", "Stoyan", "Kiril"]),
+      // Eleven countries, counted on the 1900-1970 cohort in v0.25.0. Until
+      // then this was six hand-written lists of five to ten words, against
+      // sixty-odd counted Serbian and Albanian ones in the same cell — so the
+      // region answered with Serbs and Albanians, and four countries of it
+      // were missing outright. Replaced rather than merged; see
+      // easternEurope20thCenturyNames.ts for why, and for the cap.
+      ...countryNames(easternEuropeModernNames["20th_century"].male),
       // Greece and Cyprus arrive with the move of v0.15.0, and this cell is
       // the one place the move could not just re-file them: it is written by
       // hand, country by country, and neither country was ever in it — not
@@ -1174,18 +1168,7 @@ export const realisticDataset: RealisticDataset = {
       ...countryNames(balkanModernNames["20th_century"].male),
     ],
     female: [
-      ...tag("RU", [
-        "Natasha", "Elena", "Olga", "Galina", "Tatiana", "Svetlana",
-        "Lyudmila", "Nina", "Valentina",
-      ]),
-      ...tag("PL", [
-        "Katarzyna", "Irena", "Magda", "Halina", "Danuta", "Krystyna",
-        "Bozena",
-      ]),
-      ...tag("HU", ["Zsófia", "Erzsébet", "Ildikó", "Márta", "Piroska"]),
-      ...tag("SI", ["Vesna", "Mojca", "Metka", "Darja"]),
-      ...tag("CZ", ["Jarmila", "Vera", "Hana", "Libuse", "Dagmar"]),
-      ...tag("RO", ["Ioana", "Aurelia", "Lenuta", "Rodica"]),
+      ...countryNames(easternEuropeModernNames["20th_century"].female),
       ...tag("GR", [
         "Maria", "Eleni", "Anna", "Katerina", "Sofia", "Angeliki",
         "Christina", "Ioanna", "Alexandra",
@@ -1292,15 +1275,23 @@ export const realisticDataset: RealisticDataset = {
     female: [...importedNames("northern_europe", "F"), ...tag("SE", swedishFemale2010s)],
     neutral: untagged(["Kim", "Robin", "Alex", "Charlie"]),
   },
+  // Eleven countries counted on the 1975-2010 cohort in v0.25.0 and merged
+  // with the import rather than put in its place: the import is a frequency
+  // list of real births, which is a record, unlike the hand-written lists the
+  // 20th-century cell carried. Merging is also what keeps a name that is in
+  // both sources from falling twice as often — the defect found in the
+  // western cell in v0.18.0. See easternEuropeModernNames.ts.
   eastern_europe_21st_century: {
-    male: [
-      ...importedNames("eastern_europe", "M"),
-      ...countryNames(balkanModernNames["21st_century"].male),
-    ],
-    female: [
-      ...importedNames("eastern_europe", "F"),
-      ...countryNames(balkanModernNames["21st_century"].female),
-    ],
+    male: mergedCell(
+      importedNames("eastern_europe", "M"),
+      countryNames(easternEuropeModernNames["21st_century"].male),
+      countryNames(balkanModernNames["21st_century"].male)
+    ),
+    female: mergedCell(
+      importedNames("eastern_europe", "F"),
+      countryNames(easternEuropeModernNames["21st_century"].female),
+      countryNames(balkanModernNames["21st_century"].female)
+    ),
     neutral: untagged(["Sasha", "Vanya", "Zlata", "Miron"]),
   },
   // The CC0 dataset gives the USA only twenty names per gender, so the SSA
