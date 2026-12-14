@@ -1,5 +1,14 @@
 export type Gender = "male" | "female" | "neutral";
 
+/**
+ * What the screen can ask for, which is not the same thing as what the data
+ * holds. `Gender` describes a pool — a name is filed as masculine, feminine
+ * or epicene — while a request can also decline to choose at all, the way the
+ * region and century filters can. "Any" lifts the filter; it is not a fourth
+ * pool, and nothing is ever filed under it.
+ */
+export type GenderRequest = Gender | "any";
+
 export type Setting = "fantasy" | "realistic";
 
 export interface SyllablePool {

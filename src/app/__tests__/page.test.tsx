@@ -256,7 +256,32 @@ describe("Home (name generator screen)", () => {
     expect(option("Region", "Any").disabled).toBe(false);
   });
 
-  it("disables the Neutral gender on pre-modern centuries", () => {
+  it("offers Any first among the genders, and no Neutral at all", () => {
+    // "Any" is a property of the request, like Any region and Any century:
+    // it lifts the filter. "Neutral" was a property of the fund — a separate
+    // unisex pool — and the two are not the same promise, so the item is
+    // replaced rather than renamed. Male stays the default.
+    render(<Home />);
+
+    const genders = screen.getByLabelText("Gender") as HTMLSelectElement;
+    expect(Array.from(genders.options).map((option) => option.value)).toEqual([
+      "any",
+      "male",
+      "female",
+    ]);
+    expect(Array.from(genders.options).map((option) => option.text)).toEqual([
+      "Any",
+      "Male",
+      "Female",
+    ]);
+    expect(genders.value).toBe("male");
+  });
+
+  it("keeps Any lit wherever a cell has names, and darkens it where none has", () => {
+    // What used to be measured here was the neutral pool being absent before
+    // the 19th century. Any asks a different question — does this cell hold
+    // any names at all — so the pre-modern centuries stay available and only
+    // the nine genuinely empty cells go dark.
     render(<Home />);
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "realistic" } });
@@ -264,34 +289,45 @@ describe("Home (name generator screen)", () => {
     const option = (label: string, text: string) =>
       within(screen.getByLabelText(label)).getByRole("option", { name: text }) as HTMLOptionElement;
 
-    // Nothing narrowed yet: the modern periods still offer neutral names.
-    expect(option("Gender", "Neutral").disabled).toBe(false);
+    expect(option("Gender", "Any").disabled).toBe(false);
 
     fireEvent.change(screen.getByLabelText("Century"), { target: { value: "600_1100" } });
-    expect(option("Gender", "Neutral").disabled).toBe(true);
+    expect(option("Gender", "Any").disabled).toBe(false);
     expect(option("Gender", "Male").disabled).toBe(false);
     expect(option("Gender", "Female").disabled).toBe(false);
 
     fireEvent.change(screen.getByLabelText("Century"), { target: { value: "1300_1550" } });
-    expect(option("Gender", "Neutral").disabled).toBe(true);
+    expect(option("Gender", "Any").disabled).toBe(false);
 
     fireEvent.change(screen.getByLabelText("Century"), { target: { value: "21st_century" } });
-    expect(option("Gender", "Neutral").disabled).toBe(false);
+    expect(option("Gender", "Any").disabled).toBe(false);
+
+    // Sub-Saharan Africa before 1800 is one of the nine empty cells: no male
+    // names, no female names, so nothing for Any to lift a filter on either.
+    fireEvent.change(screen.getByLabelText("Century"), { target: { value: "600_1100" } });
+    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "subsaharan_africa" } });
+    expect(option("Gender", "Any").disabled).toBe(true);
+    expect(option("Gender", "Male").disabled).toBe(true);
+    expect(option("Gender", "Female").disabled).toBe(true);
   });
 
-  it("disables pre-modern centuries once Neutral is chosen", () => {
+  it("leaves the centuries open once Any is chosen, bar the empty cells", () => {
     render(<Home />);
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "realistic" } });
-    fireEvent.change(screen.getByLabelText("Gender"), { target: { value: "neutral" } });
+    fireEvent.change(screen.getByLabelText("Gender"), { target: { value: "any" } });
 
     const option = (label: string, text: string) =>
       within(screen.getByLabelText(label)).getByRole("option", { name: text }) as HTMLOptionElement;
 
-    expect(option("Century", "600–1100").disabled).toBe(true);
-    expect(option("Century", "1300–1550").disabled).toBe(true);
+    expect(option("Century", "600–1100").disabled).toBe(false);
+    expect(option("Century", "1300–1550").disabled).toBe(false);
     expect(option("Century", "20th century").disabled).toBe(false);
     expect(option("Century", "21st century").disabled).toBe(false);
+
+    fireEvent.change(screen.getByLabelText("Region"), { target: { value: "north_america" } });
+    expect(option("Century", "1300–1550").disabled).toBe(true);
+    expect(option("Century", "1550–1800").disabled).toBe(false);
   });
 
   it("keeps every gender available for Fantasy", () => {
@@ -300,16 +336,16 @@ describe("Home (name generator screen)", () => {
     const option = (label: string, text: string) =>
       within(screen.getByLabelText(label)).getByRole("option", { name: text }) as HTMLOptionElement;
 
-    expect(option("Gender", "Neutral").disabled).toBe(false);
+    expect(option("Gender", "Any").disabled).toBe(false);
     expect(option("Gender", "Male").disabled).toBe(false);
     expect(option("Gender", "Female").disabled).toBe(false);
   });
 
   it("clears region and century when the setting changes", () => {
     // Otherwise they survive a trip through Fantasy and come back paired
-    // with a gender their period cannot serve: pick 600-1100 + Male, switch
-    // to Fantasy, pick Neutral there, come back, and the screen would claim
-    // 600-1100 + Neutral while generating 21st-century names.
+    // with a gender their period cannot serve: pick 600-1100 + Male in a
+    // region that has nothing there, switch to Fantasy, pick another gender,
+    // come back, and the screen would claim a combination it cannot generate.
     render(<Home />);
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "realistic" } });
@@ -317,15 +353,15 @@ describe("Home (name generator screen)", () => {
     expect((screen.getByLabelText("Century") as HTMLSelectElement).value).toBe("600_1100");
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
-    fireEvent.change(screen.getByLabelText("Gender"), { target: { value: "neutral" } });
+    fireEvent.change(screen.getByLabelText("Gender"), { target: { value: "any" } });
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "realistic" } });
 
     expect((screen.getByLabelText("Century") as HTMLSelectElement).value).toBe("");
     expect((screen.getByLabelText("Region") as HTMLSelectElement).value).toBe("");
 
-    const neutral = within(screen.getByLabelText("Gender")).getByRole("option", {
-      name: "Neutral",
+    const any = within(screen.getByLabelText("Gender")).getByRole("option", {
+      name: "Any",
     }) as HTMLOptionElement;
-    expect(neutral.disabled).toBe(false);
+    expect(any.disabled).toBe(false);
   });
 });
