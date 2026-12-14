@@ -2,17 +2,28 @@
 
 import { useState } from "react";
 import { generateNames, hasRealisticPeriod } from "@/lib/names/generateNames";
-import type { Gender, RealisticCentury, RealisticRegion, Setting } from "@/lib/names/types";
+import type {
+  GenderRequest,
+  RealisticCentury,
+  RealisticRegion,
+  Setting,
+} from "@/lib/names/types";
 
 const SETTINGS: { value: Setting; label: string }[] = [
   { value: "fantasy", label: "Fantasy" },
   { value: "realistic", label: "Realistic" },
 ];
 
-const GENDERS: { value: Gender; label: string }[] = [
+// "Any" sits first, next to Any region and Any century, and means the same
+// thing they do: no filter. It replaces "Neutral", which promised something
+// else — a separate unisex fund, hand-picked and never comparable between
+// cells — and which below the engine quietly meant "masculine, only without
+// a title": the patronymic took the male form and the surname filter merely
+// dropped the gendered surnames. Male stays the default.
+const GENDERS: { value: GenderRequest; label: string }[] = [
+  { value: "any", label: "Any" },
   { value: "male", label: "Male" },
   { value: "female", label: "Female" },
-  { value: "neutral", label: "Neutral" },
 ];
 
 const REGIONS: { value: RealisticRegion | ""; label: string }[] = [
@@ -57,7 +68,7 @@ export default function Home() {
   // for fantasy — and opening on fantasy hid the region and century controls
   // behind a select the newcomer had no reason to touch.
   const [setting, setSetting] = useState<Setting>("realistic");
-  const [gender, setGender] = useState<Gender>("male");
+  const [gender, setGender] = useState<GenderRequest>("male");
   const [count, setCount] = useState(5);
   const [region, setRegion] = useState<RealisticRegion | "">("");
   const [century, setCentury] = useState<RealisticCentury | "">("");
@@ -172,14 +183,16 @@ export default function Home() {
             <select
               className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
               value={gender}
-              onChange={(event) => setGender(event.target.value as Gender)}
+              onChange={(event) => setGender(event.target.value as GenderRequest)}
             >
               {GENDERS.map((option) => (
                 <option
                   key={option.value}
                   value={option.value}
-                  // Only the realistic setting has periods that lack a gender:
-                  // the pre-modern ones carry no neutral names.
+                  // Only the realistic setting has cells that can be empty.
+                  // Nine of them are — pre-modern North America, Latin
+                  // America and sub-Saharan Africa — and there not even Any
+                  // has anything to lift a filter on.
                   disabled={
                     setting === "realistic" &&
                     !hasRealisticPeriod(

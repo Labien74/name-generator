@@ -18,6 +18,7 @@ import {
 import type {
   BynameRule,
   Gender,
+  GenderRequest,
   RealisticCentury,
   RealisticPeriod,
   RealisticRegion,
@@ -34,7 +35,7 @@ const FANTASY_REAL_NAME_CHANCE = 0.4;
 
 export interface GenerateNamesOptions {
   setting: Setting;
-  gender: Gender;
+  gender: GenderRequest;
   count: number;
   region?: RealisticRegion;
   century?: RealisticCentury;
@@ -73,17 +74,37 @@ export function periodSupportsGender(
   return realisticDataset[period][gender].length > 0;
 }
 
+/**
+ * Whether a period can serve what was asked for. "Any" is served by either
+ * pool, so it is dark only where the cell holds no names at all — the nine
+ * pre-modern cells of North America, Latin America and sub-Saharan Africa.
+ * The neutral pool is not consulted: lifting the filter opens the two funds
+ * the data is filed under, not a third one.
+ */
+export function periodSupportsRequest(
+  period: RealisticPeriod,
+  gender: GenderRequest
+): boolean {
+  if (gender === "any") {
+    return (
+      periodSupportsGender(period, "male") ||
+      periodSupportsGender(period, "female")
+    );
+  }
+  return periodSupportsGender(period, gender);
+}
+
 function periodMatches(
   period: RealisticPeriod,
   region: RealisticRegion | undefined,
   century: RealisticCentury | undefined,
-  gender: Gender | undefined
+  gender: GenderRequest | undefined
 ): boolean {
   const meta = realisticPeriodMeta[period];
   return (
     (!region || meta.region === region) &&
     (!century || meta.century === century) &&
-    (!gender || periodSupportsGender(period, gender))
+    (!gender || periodSupportsRequest(period, gender))
   );
 }
 
@@ -93,7 +114,7 @@ function periodMatches(
 export function hasRealisticPeriod(
   region: RealisticRegion | undefined,
   century: RealisticCentury | undefined,
-  gender?: Gender
+  gender?: GenderRequest
 ): boolean {
   return allRealisticPeriods.some((period) =>
     periodMatches(period, region, century, gender)
@@ -105,6 +126,16 @@ function resolveRealisticPeriods(
   century: RealisticCentury | undefined,
   gender: Gender
 ): RealisticPeriod[] {
+  // "any" is resolved into a real gender one level up, in buildName, so that
+  // the coin lands once per name. Should it ever get this far it would be
+  // read as a pool name and match nothing, so say which assumption broke
+  // instead of silently falling back to the full mix.
+  if ((gender as string) === "any") {
+    throw new Error(
+      'Gender "any" reached resolveRealisticPeriods: it must be resolved per name in buildName'
+    );
+  }
+
   const withGender = allRealisticPeriods.filter((period) =>
     periodSupportsGender(period, gender)
   );
@@ -125,9 +156,12 @@ function resolveRealisticPeriods(
     periodMatches(period, region, century, gender)
   );
 
-  // No period matches this combination (e.g. sparse data, or "neutral" on a
-  // pre-modern century) — fall back to the full mix for that gender rather
-  // than returning nothing.
+  // No period matches this combination (sparse data: the nine pre-modern
+  // cells of North America, Latin America and sub-Saharan Africa hold no
+  // names at all) — fall back to the full mix for that gender rather than
+  // returning nothing. That fallback releases the region instead of the
+  // century, which is the interface defect on the ROADMAP; the screen keeps
+  // those combinations disabled so it is not normally reachable.
   return matching.length > 0 ? matching : withGender;
 }
 
@@ -383,14 +417,44 @@ function buildFantasyName(
   );
 }
 
+/**
+ * Resolves "any" into a gender the pools are actually filed under. The one
+ * place the coin is flipped, and it is flipped here because this runs once
+ * per name: asked for twenty names and told the asker does not care, the
+ * generator should answer the question twenty times rather than once. A coin
+ * per request would hand back twenty men and read as a broken filter.
+ *
+ * The realistic side gets the two pools the data is filed under. The neutral
+ * one stays out: 166 of its 230 entries are already in the masculine or
+ * feminine pool of the same cell, and its thresholds were never comparable
+ * between cells (ROADMAP, v0.24.0). Fantasy gets all three, because there the
+ * third set is a third sound palette — eight prefixes and eight suffixes of
+ * its own — rather than a count or a duplicate.
+ *
+ * Measured before this was written: no cell holds one gender and not the
+ * other, so the coin cannot land on an empty pool. If one ever does, the
+ * fallback in resolveRealisticPeriods releases the region — the interface
+ * defect already on the list, not something this introduces.
+ */
+const REALISTIC_ANY: Gender[] = ["male", "female"];
+const FANTASY_ANY: Gender[] = ["male", "female", "neutral"];
+
+function resolveGender(setting: Setting, gender: GenderRequest): Gender {
+  if (gender !== "any") {
+    return gender;
+  }
+  return pickRandom(setting === "realistic" ? REALISTIC_ANY : FANTASY_ANY);
+}
+
 function buildName(
   setting: Setting,
-  gender: Gender,
+  requested: GenderRequest,
   region: RealisticRegion | undefined,
   century: RealisticCentury | undefined,
   includeTitle: boolean,
   includeNickname: boolean
 ): string {
+  const gender = resolveGender(setting, requested);
   if (setting === "realistic") {
     return buildRealisticName(gender, region, century, includeTitle, includeNickname);
   }
