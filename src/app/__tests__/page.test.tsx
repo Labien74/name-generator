@@ -5,6 +5,10 @@ import { realisticDataset } from "@/lib/names/datasets/realistic";
 import { fantasyDataset } from "@/lib/names/datasets/fantasy";
 import { fantasyRealNames } from "@/lib/names/datasets/fantasyRealNames";
 import { offeredFantasyCultures } from "@/lib/names/generateNames";
+import {
+  fantasyCompoundStems,
+  fantasyCompoundHeads,
+} from "@/lib/names/datasets/fantasyCompoundBynames";
 
 describe("Home (name generator screen)", () => {
   it("renders all controls with no results yet", () => {
@@ -216,9 +220,14 @@ describe("Home (name generator screen)", () => {
 
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) {
-      // Title is the first word, nickname is signalled by " the " somewhere
-      // in the string (fantasy epithets are stored as "the X").
-      expect(name.includes(" the "), name).toBe(true);
+      // Title is the first word. The nickname is one of two shapes: the
+      // epithet "the X", or a compound like "Storm-Helm" — the two split the
+      // draw evenly, so the check has to accept either.
+      const [stem, head] = (name.split(" ").at(-1) ?? "").split("-");
+      const hasEpithet = name.includes(" the ");
+      const hasCompound =
+        fantasyCompoundStems.includes(stem) && fantasyCompoundHeads.includes(head);
+      expect(hasEpithet || hasCompound, name).toBe(true);
     }
   });
 

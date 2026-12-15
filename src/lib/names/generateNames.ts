@@ -8,6 +8,7 @@ import {
   fantasySurnamesByCulture,
 } from "./datasets/fantasySurnames";
 import { fantasyTitles, fantasyEpithets } from "./datasets/fantasyTitlesAndEpithets";
+import { fantasyCompoundByname } from "./datasets/fantasyCompoundBynames";
 import { realisticDataset, realisticPeriodMeta } from "./datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "./datasets/realisticSurnames";
 import {
@@ -23,6 +24,7 @@ import {
 } from "./datasets/realisticTitlesAndEpithets";
 import type {
   BynameRule,
+  CompoundByname,
   FantasyCulture,
   FantasyCultureRequest,
   Gender,
@@ -238,6 +240,30 @@ export function patronymicOf(
   return `${prefix ? `${prefix} ` : ""}${father}${ending}`;
 }
 
+/**
+ * Склеивает прозвище из основы и вершины. Вынесено и экспортировано, потому
+ * что собирают его обе половины приложения: реалистичная через правило бинама,
+ * фэнтезийная — как необязательное прозвище.
+ */
+export function compoundOf(rule: CompoundByname): string {
+  return `${pickRandom(rule.stems)}${rule.joiner}${pickRandom(rule.heads)}`;
+}
+
+/**
+ * Фэнтезийное прозвище: половина случаев — прежний эпитет «the Wise», половина
+ * — словосложение `Iron-Hand`.
+ *
+ * Пополам, а не вместо: 42 эпитета остаются каноном жанра, их никто не
+ * отменял, а словосложение добавляет к ним 480 комбинаций. Если бы оно
+ * вытеснило эпитет совсем, пропала бы форма, которую мастер и ждёт от
+ * фэнтези; если бы выпадало редко, механизм не окупил бы себя.
+ */
+function pickFantasyNickname(): string {
+  return Math.random() < 0.5
+    ? pickRandom(fantasyEpithets)
+    : compoundOf(fantasyCompoundByname);
+}
+
 function applyByname(
   rule: BynameRule,
   period: RealisticPeriod,
@@ -249,6 +275,9 @@ function applyByname(
   }
   if (rule.kind === "descriptive") {
     return `${rule.particle} ${pickRandom(rule.epithets)}`;
+  }
+  if (rule.kind === "compound") {
+    return compoundOf(rule);
   }
   if (rule.kind === "surname") {
     const own = realisticPeriodSurnames[period]?.[culture] ?? [];
@@ -299,7 +328,14 @@ function buildByname(
 
   const rule = pickRandom(rules);
   const text = applyByname(rule, period, culture!, gender);
-  return text ? { text, isDescriptive: rule.kind === "descriptive" } : undefined;
+  if (!text) {
+    return undefined;
+  }
+  // Составное прозвище — такое же описательное, как «the Red»: оно тоже
+  // говорит, каков человек, и вешать поверх него ещё и эпитет значит выдать
+  // «Bloodaxe the Wise». Поэтому оно гасит необязательное прозвище так же.
+  const isDescriptive = rule.kind === "descriptive" || rule.kind === "compound";
+  return { text, isDescriptive };
 }
 
 /**
@@ -514,7 +550,7 @@ function buildFantasyName(
   return withTitleAndNickname(
     baseName,
     includeTitle ? pickRandom(fantasyTitles[gender]) : undefined,
-    includeNickname ? pickRandom(fantasyEpithets) : undefined
+    includeNickname ? pickFantasyNickname() : undefined
   );
 }
 

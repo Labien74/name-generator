@@ -276,6 +276,27 @@ export interface DescriptiveByname {
 }
 
 /**
+ * A byname built by compounding rather than drawn from a list: a stem and a
+ * head joined into one word. `Bloodaxe`, `Forkbeard`, `Iron-Hand`.
+ *
+ * It exists for the same reason the patronymic rule does — a product instead
+ * of a sum. Twenty-four stems and twenty heads are forty-four written words
+ * and 480 bynames, where a list of 480 would have to be typed out.
+ *
+ * `joiner` is "" or "-", and the choice is not cosmetic. English
+ * historiography writes the Norse ones solid (`Bluetooth`, `Ironside`), so
+ * the realistic side joins with nothing. The fantasy side hyphenates, because
+ * its surnames are themselves solid compounds (`Barkhelm`, `Grumbeck`) and a
+ * solid byname after one reads as a second surname.
+ */
+export interface CompoundByname {
+  kind: "compound";
+  stems: string[];
+  heads: string[];
+  joiner: string;
+}
+
+/**
  * A hereditary family name, drawn from the period surname pool of the same
  * culture. For cells that were patronymic for most people and had family
  * names for a few: Danish and Swedish nobility from the 15th century, the
@@ -290,6 +311,7 @@ export type BynameRule =
   | PatronymicByname
   | ToponymicByname
   | DescriptiveByname
+  | CompoundByname
   | SurnameByname;
 
 /**

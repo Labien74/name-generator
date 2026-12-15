@@ -770,6 +770,10 @@ describe("western_europe_600_1100 (pre-surname era)", () => {
         for (const place of rule.places) out.add(`${rule.particle} ${place}`);
       } else if (rule.kind === "descriptive") {
         for (const epithet of rule.epithets) out.add(`${rule.particle} ${epithet}`);
+      } else if (rule.kind === "compound") {
+        for (const stem of rule.stems) {
+          for (const head of rule.heads) out.add(`${stem}${rule.joiner}${head}`);
+        }
       } else if (rule.forms) {
         for (const form of Object.values(rule.forms)) out.add(form);
       } else {
@@ -1038,6 +1042,10 @@ describe("every pre-surname period", () => {
         for (const place of rule.places) out.add(`${rule.particle} ${place}`);
       } else if (rule.kind === "descriptive") {
         for (const epithet of rule.epithets) out.add(`${rule.particle} ${epithet}`);
+      } else if (rule.kind === "compound") {
+        for (const stem of rule.stems) {
+          for (const head of rule.heads) out.add(`${stem}${rule.joiner}${head}`);
+        }
       } else if (rule.formsByGender) {
         const forms =
           gender === "female"
