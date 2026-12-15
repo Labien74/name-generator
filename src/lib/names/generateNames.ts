@@ -1,6 +1,12 @@
 import { fantasyDataset } from "./datasets/fantasy";
-import { fantasyRealNames } from "./datasets/fantasyRealNames";
-import { fantasySurnames } from "./datasets/fantasySurnames";
+import {
+  fantasyRealNames,
+  fantasyRealNamesByCulture,
+} from "./datasets/fantasyRealNames";
+import {
+  fantasySurnames,
+  fantasySurnamesByCulture,
+} from "./datasets/fantasySurnames";
 import { fantasyTitles, fantasyEpithets } from "./datasets/fantasyTitlesAndEpithets";
 import { realisticDataset, realisticPeriodMeta } from "./datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "./datasets/realisticSurnames";
@@ -17,6 +23,8 @@ import {
 } from "./datasets/realisticTitlesAndEpithets";
 import type {
   BynameRule,
+  FantasyCulture,
+  FantasyCultureRequest,
   Gender,
   GenderRequest,
   RealisticCentury,
@@ -39,6 +47,12 @@ export interface GenerateNamesOptions {
   count: number;
   region?: RealisticRegion;
   century?: RealisticCentury;
+  /**
+   * Фонетический регистр фэнтезийного имени. Не указан или `"any"` — фильтр
+   * снят, и достаётся весь фонд ровно как до фазы 2, импортированные слова
+   * без регистра включая. На реалистичной стороне не значит ничего.
+   */
+  culture?: FantasyCultureRequest;
   includeTitle?: boolean;
   includeNickname?: boolean;
 }
@@ -398,16 +412,103 @@ function buildRealisticName(
   );
 }
 
+/**
+ * Регистры, которые экран имеет право показать.
+ *
+ * Порог тот же, которым фаза 1 выбирала 212 фамилий: задача о днях рождения
+ * `1 - ∏(1 - k/N)`, группа из шести персонажей, ниже 10% совпадений. При
+ * N = 143 формула даёт 10,1% — это и есть минимум, и он проверяется на обеих
+ * половинах имени, потому что повторяется та половина, которая мельче.
+ *
+ * Почему порог, а не «показать всё, что размечено»: регистр, под которым
+ * лежит горстка слов, в выпадающем списке хуже, чем его отсутствие —
+ * мастер выберет «гнома» и получит одно и то же имя через раз. Пустой
+ * список здесь не недоработка фазы 2, а её замер.
+ */
+export const FANTASY_CULTURE_MIN_POOL = 143;
+
+export interface FantasyCultureDepth {
+  surnames: number;
+  /**
+   * Минимум по мужскому и женскому фонду, а не сумма: регистр, у которого
+   * пусто в одном поле, не может обслужить запрос этого пола. Третий набор
+   * в счёт не идёт — из селектора пола он не спрашивается с v0.26.0.
+   */
+  firstNames: number;
+}
+
+export function fantasyCultureDepth(culture: FantasyCulture): FantasyCultureDepth {
+  const names = fantasyRealNamesByCulture[culture];
+  // Своя слоговая решётка регистра сюда прибавится в фазе 3; сейчас её нет
+  // ни у одного регистра, и подставить чужую нельзя — замер показал, что
+  // три существующие решётки это гном, эльф и полурослик, каждый в одном
+  // поле из двух (см. fantasyRealNames.ts).
+  return {
+    surnames: fantasySurnamesByCulture[culture]?.length ?? 0,
+    firstNames: Math.min(
+      names?.male?.length ?? 0,
+      names?.female?.length ?? 0
+    ),
+  };
+}
+
+export function fantasyCultureIsOffered(depth: FantasyCultureDepth): boolean {
+  return (
+    depth.surnames >= FANTASY_CULTURE_MIN_POOL &&
+    depth.firstNames >= FANTASY_CULTURE_MIN_POOL
+  );
+}
+
+const ALL_FANTASY_CULTURES: FantasyCulture[] = [
+  "elvish",
+  "dwarvish",
+  "orcish",
+  "halfling",
+  "draconic",
+  "infernal",
+  "human_north",
+  "human_south",
+];
+
+/**
+ * Считается из самих данных, а не перечисляется руками: фаза 3 включит
+ * селектор тем, что допишет слова, не трогая ни движок, ни экран.
+ */
+export const offeredFantasyCultures: FantasyCulture[] = ALL_FANTASY_CULTURES.filter(
+  (culture) => fantasyCultureIsOffered(fantasyCultureDepth(culture))
+);
+
+function fantasyFirstNamePool(
+  culture: FantasyCulture,
+  gender: Gender
+): string[] {
+  const pool = fantasyRealNamesByCulture[culture]?.[gender] ?? [];
+  if (pool.length === 0) {
+    // Молчаливая подстановка решётки выдала бы «Thorgard» за дракона: решётки
+    // звучат гномом, эльфом и полуросликом, и чужой регистр тут хуже отказа.
+    throw new Error(
+      `Fantasy culture "${culture}" has no ${gender} names: its pools are phase 3 work`
+    );
+  }
+  return pool;
+}
+
 function buildFantasyName(
   gender: Gender,
+  culture: FantasyCultureRequest,
   includeTitle: boolean,
   includeNickname: boolean
 ): string {
   const firstName =
-    Math.random() < FANTASY_REAL_NAME_CHANCE
-      ? pickRandom(fantasyRealNames[gender])
-      : buildSyllableName(fantasyDataset, gender);
-  const surname = pickRandom(fantasySurnames);
+    culture === "any"
+      ? Math.random() < FANTASY_REAL_NAME_CHANCE
+        ? pickRandom(fantasyRealNames[gender])
+        : buildSyllableName(fantasyDataset, gender)
+      : pickRandom(fantasyFirstNamePool(culture, gender));
+  const surname =
+    culture === "any"
+      ? pickRandom(fantasySurnames)
+      : pickRandom(fantasySurnamesByCulture[culture] ?? fantasySurnames);
   const baseName = `${firstName} ${surname}`;
 
   return withTitleAndNickname(
@@ -451,6 +552,7 @@ function buildName(
   requested: GenderRequest,
   region: RealisticRegion | undefined,
   century: RealisticCentury | undefined,
+  culture: FantasyCultureRequest,
   includeTitle: boolean,
   includeNickname: boolean
 ): string {
@@ -458,7 +560,7 @@ function buildName(
   if (setting === "realistic") {
     return buildRealisticName(gender, region, century, includeTitle, includeNickname);
   }
-  return buildFantasyName(gender, includeTitle, includeNickname);
+  return buildFantasyName(gender, culture, includeTitle, includeNickname);
 }
 
 export function generateNames({
@@ -467,6 +569,7 @@ export function generateNames({
   count,
   region,
   century,
+  culture = "any",
   includeTitle = false,
   includeNickname = false,
 }: GenerateNamesOptions): string[] {
@@ -475,7 +578,9 @@ export function generateNames({
 
   let attempts = 0;
   while (names.size < count && attempts < maxAttempts) {
-    names.add(buildName(setting, gender, region, century, includeTitle, includeNickname));
+    names.add(
+      buildName(setting, gender, region, century, culture, includeTitle, includeNickname)
+    );
     attempts++;
   }
 
