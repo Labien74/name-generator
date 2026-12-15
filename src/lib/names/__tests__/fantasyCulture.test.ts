@@ -86,7 +86,7 @@ describe("разметка курированных имён по регистр
     const census: Record<FantasyCulture, Partial<Record<Gender, number>>> = {
       elvish: { male: 2, female: 7 },
       dwarvish: { male: 6 },
-      orcish: { male: 7, female: 2 },
+      orcish: { male: 7 },
       halfling: { neutral: 6 },
       draconic: {},
       infernal: { male: 6 },
@@ -126,9 +126,11 @@ describe("порог, по которому регистр попадает в �
     // в одном поле, не может обслужить запрос этого пола. У эльфов 2 и 7.
     expect(elvish.firstNames).toBe(2);
 
+    // У орков женских слов нет вовсе: два стояли, но были сняты
+    // исправленным правилом, так что минимум по полам равен нулю.
     const orcish = fantasyCultureDepth("orcish");
     expect(orcish.surnames).toBe(30);
-    expect(orcish.firstNames).toBe(2);
+    expect(orcish.firstNames).toBe(0);
 
     // Полурослики размечены только в третьем наборе, который из селектора
     // пола не спрашивается, — для порога это ноль.
@@ -194,15 +196,17 @@ describe("запрос конкретного регистра", () => {
   // верным до того, как фаза 3 допишет слова, иначе фаза 3 окажется не
   // набивкой данных, а новой работой по движку.
   it("берёт фамилию только из этого регистра", () => {
+    // Эльфы, а не орки: у орков женских имён в фонде не осталось, и запрос
+    // «женский орк» движок теперь отклоняет вслух.
     const names = generateNames({
       setting: "fantasy",
       gender: "female",
       count: 10,
-      culture: "orcish",
+      culture: "elvish",
     });
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) {
-      expect(fantasySurnamesByCulture.orcish).toContain(
+      expect(fantasySurnamesByCulture.elvish).toContain(
         name.slice(name.indexOf(" ") + 1)
       );
     }
