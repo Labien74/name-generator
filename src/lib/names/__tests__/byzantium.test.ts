@@ -132,6 +132,12 @@ describe("Byzantium as a culture of eastern Europe", () => {
     }
   });
 
+  // Двадцать секунд вместо пяти по умолчанию: тест берёт 2000 имён на каждую
+  // из трёх полос, то есть 6000 выборок, и это намеренно — несогласование рода
+  // у дома редкое, на малой выборке оно не ловится. Своим ходом тест идёт
+  // около 2,6 с, но в общем прогоне 36 файлов параллельно делят процессор, и
+  // он случайно перебирал пятисекундный лимит. Уменьшать выборку нельзя:
+  // проверка держится на её размере.
   it("never gives a Byzantine woman a man's house", () => {
     for (const century of BANDS) {
       const period = periodOf(century);
@@ -153,7 +159,7 @@ describe("Byzantium as a culture of eastern Europe", () => {
         expect(masculine.has(rest.join(" ")), `${first} ${rest.join(" ")}`).toBe(false);
       }
     }
-  });
+  }, 20_000);
 
   it("keeps the houses away from the cultures that build a byname", () => {
     // Adding a surname pool to 600-1100 and 1100-1300, which had none at all,
