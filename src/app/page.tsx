@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { generateNames, hasRealisticPeriod } from "@/lib/names/generateNames";
+import {
+  generateNames,
+  hasRealisticPeriod,
+  offeredFantasyCultures,
+} from "@/lib/names/generateNames";
 import type {
+  FantasyCulture,
   GenderRequest,
   RealisticCentury,
   RealisticRegion,
@@ -25,6 +30,25 @@ const GENDERS: { value: GenderRequest; label: string }[] = [
   { value: "male", label: "Male" },
   { value: "female", label: "Female" },
 ];
+
+// Фонетические регистры фэнтези. Названы все восемь, включая те, что порог
+// ещё не прошли и в список пока не попадают: фаза 3 открывает их, дописывая
+// слова, и название должно быть на месте заранее.
+//
+// Контрол показывается, только если порог прошёл хоть кто-то
+// (`offeredFantasyCultures`), а в фазе 2 не прошёл никто — см. ROADMAP,
+// «Фэнтези, фаза 2». Список из одного «Any» — это контрол, который ничего не
+// выбирает, и он хуже, чем его отсутствие.
+const FANTASY_CULTURE_LABELS: Record<FantasyCulture, string> = {
+  elvish: "Elvish",
+  dwarvish: "Dwarvish",
+  orcish: "Orcish",
+  halfling: "Halfling",
+  draconic: "Draconic",
+  infernal: "Infernal",
+  human_north: "Human (north)",
+  human_south: "Human (south)",
+};
 
 const REGIONS: { value: RealisticRegion | ""; label: string }[] = [
   { value: "", label: "Any" },
@@ -72,6 +96,8 @@ export default function Home() {
   const [count, setCount] = useState(5);
   const [region, setRegion] = useState<RealisticRegion | "">("");
   const [century, setCentury] = useState<RealisticCentury | "">("");
+  // "" значит «любой регистр» — то же, чем "" значит «любой регион».
+  const [culture, setCulture] = useState<FantasyCulture | "">("");
   const [includeTitle, setIncludeTitle] = useState(false);
   const [includeNickname, setIncludeNickname] = useState(false);
   const [names, setNames] = useState<string[]>([]);
@@ -84,6 +110,7 @@ export default function Home() {
         count,
         region: region || undefined,
         century: century || undefined,
+        culture: culture || "any",
         includeTitle,
         includeNickname,
       })
@@ -110,6 +137,7 @@ export default function Home() {
                 // come back paired with a gender that period cannot serve.
                 setRegion("");
                 setCentury("");
+                setCulture("");
               }}
             >
               {SETTINGS.map((option) => (
@@ -119,6 +147,26 @@ export default function Home() {
               ))}
             </select>
           </label>
+
+          {setting === "fantasy" && offeredFantasyCultures.length > 0 && (
+            <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+              Register
+              <select
+                className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+                value={culture}
+                onChange={(event) =>
+                  setCulture(event.target.value as FantasyCulture | "")
+                }
+              >
+                <option value="">Any</option>
+                {offeredFantasyCultures.map((option) => (
+                  <option key={option} value={option}>
+                    {FANTASY_CULTURE_LABELS[option]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
 
           {setting === "realistic" && (
             <>

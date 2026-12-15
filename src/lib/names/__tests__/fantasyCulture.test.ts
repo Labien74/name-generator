@@ -1,0 +1,246 @@
+import { describe, expect, it } from "vitest";
+
+import { fantasyDataset } from "../datasets/fantasy";
+import { fantasyRealNames, fantasyRealNamesByCulture } from "../datasets/fantasyRealNames";
+import { fantasySurnames, fantasySurnamesByCulture } from "../datasets/fantasySurnames";
+import {
+  FANTASY_CULTURE_MIN_POOL,
+  fantasyCultureDepth,
+  fantasyCultureIsOffered,
+  generateNames,
+  offeredFantasyCultures,
+} from "../generateNames";
+import type { FantasyCulture, Gender } from "../types";
+
+/**
+ * Фаза 2 фэнтези: ось деления — фонетический регистр (ROADMAP, «Ось деления —
+ * фонетический регистр, а не вселенная»). Здесь под тестом три вещи:
+ * разметка данных, порог, по которому регистр попадает в селектор, и
+ * неприкосновенность запроса «любой регистр».
+ */
+
+const TAGGED: FantasyCulture[] = [
+  "elvish",
+  "dwarvish",
+  "orcish",
+  "halfling",
+  "draconic",
+  "infernal",
+];
+
+const GENDERS: Gender[] = ["male", "female", "neutral"];
+
+describe("разметка фамилий по регистрам", () => {
+  it.each(TAGGED)("регистр %s держит ровно 30 фамилий фазы 1", (culture) => {
+    expect(fantasySurnamesByCulture[culture]).toHaveLength(30);
+  });
+
+  it("не делит ни одной фамилии между регистрами", () => {
+    const all = TAGGED.flatMap((culture) => fantasySurnamesByCulture[culture]);
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  it("оставляет импортированные 32 фамилии без регистра", () => {
+    // Решено в v0.27.1 и заново не открывается: импортированный блок
+    // достаётся только запросу «любой».
+    const tagged = new Set(TAGGED.flatMap((c) => fantasySurnamesByCulture[c]));
+    const untagged = fantasySurnames.filter((surname) => !tagged.has(surname));
+    expect(untagged).toHaveLength(32);
+  });
+
+  it("в сумме с импортированными даёт тот же плоский пул из 212", () => {
+    // Запрос «любой» обязан выдавать ровно то же, что и до фазы 2, поэтому
+    // плоский массив — по-прежнему весь фонд, а не склейка размеченного.
+    const tagged = TAGGED.flatMap((culture) => fantasySurnamesByCulture[culture]);
+    expect(fantasySurnames).toHaveLength(212);
+    for (const surname of tagged) {
+      expect(fantasySurnames).toContain(surname);
+    }
+  });
+});
+
+describe("разметка курированных имён по регистрам", () => {
+  it("размечает только те имена, что уже лежат в фонде своего пола", () => {
+    for (const culture of TAGGED) {
+      for (const gender of GENDERS) {
+        for (const name of fantasyRealNamesByCulture[culture]?.[gender] ?? []) {
+          expect(fantasyRealNames[gender]).toContain(name);
+        }
+      }
+    }
+  });
+
+  it("не записывает одно имя в два регистра", () => {
+    const all = TAGGED.flatMap((culture) =>
+      GENDERS.flatMap((gender) => fantasyRealNamesByCulture[culture]?.[gender] ?? [])
+    );
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  /**
+   * Перепись, как `poolCensus.test.ts` у реалистичной части: числа взяты из
+   * замера фазы 2 (ROADMAP) и падение любого из них означает, что замер
+   * больше не верен, а не что тест устарел.
+   */
+  it("совпадает с числами замера", () => {
+    const census: Record<FantasyCulture, Partial<Record<Gender, number>>> = {
+      elvish: { male: 2, female: 7 },
+      dwarvish: { male: 6 },
+      orcish: { male: 7 },
+      halfling: { neutral: 6 },
+      draconic: {},
+      infernal: { male: 6 },
+      human_north: {},
+      human_south: {},
+    };
+    for (const culture of TAGGED) {
+      for (const gender of GENDERS) {
+        expect(
+          fantasyRealNamesByCulture[culture]?.[gender]?.length ?? 0,
+          `${culture}/${gender}`
+        ).toBe(census[culture][gender] ?? 0);
+      }
+    }
+  });
+});
+
+describe("порог, по которому регистр попадает в селектор", () => {
+  it("это тот же порог, что выбирал 212 фамилий в фазе 1", () => {
+    // Группа из шести, ниже 10% совпадений: точная формула дней рождения
+    // `1 - ∏(1 - k/N)` даёт 10,1% при N = 143.
+    expect(FANTASY_CULTURE_MIN_POOL).toBe(143);
+  });
+
+  it("пропускает регистр, только когда обе половины имени глубоки", () => {
+    const deep = FANTASY_CULTURE_MIN_POOL;
+    expect(fantasyCultureIsOffered({ surnames: deep, firstNames: deep })).toBe(true);
+    expect(fantasyCultureIsOffered({ surnames: deep - 1, firstNames: deep })).toBe(false);
+    expect(fantasyCultureIsOffered({ surnames: deep, firstNames: deep - 1 })).toBe(false);
+    expect(fantasyCultureIsOffered({ surnames: 30, firstNames: 8 })).toBe(false);
+  });
+
+  it("считает глубину регистра по его собственным словам", () => {
+    const elvish = fantasyCultureDepth("elvish");
+    expect(elvish.surnames).toBe(30);
+    // Минимум по мужскому и женскому, а не сумма: регистр, у которого пусто
+    // в одном поле, не может обслужить запрос этого пола. У эльфов 2 и 7.
+    expect(elvish.firstNames).toBe(2);
+
+    // У орков женских слов нет вовсе: два стояли, но были сняты
+    // исправленным правилом, так что минимум по полам равен нулю.
+    const orcish = fantasyCultureDepth("orcish");
+    expect(orcish.surnames).toBe(30);
+    expect(orcish.firstNames).toBe(0);
+
+    // Полурослики размечены только в третьем наборе, который из селектора
+    // пола не спрашивается, — для порога это ноль.
+    expect(fantasyCultureDepth("halfling").firstNames).toBe(0);
+    expect(fantasyCultureDepth("halfling").surnames).toBe(30);
+
+    // Человеческие регистры фэнтезийных слов не имеют вовсе: за ними в
+    // фазе 5 стоят реалистичные пулы.
+    expect(fantasyCultureDepth("human_north")).toEqual({ surnames: 0, firstNames: 0 });
+  });
+
+  it("в фазе 2 не выпускает в селектор ни одного регистра", () => {
+    // Не недоработка, а результат замера: у каждого регистра 30 фамилий, то
+    // есть 41,4% однофамильцев в группе из шести — вчетверо выше порога и
+    // тоньше самой тощей реалистичной ячейки (35 фамилий). Регистры набивает
+    // фаза 3, и селектор включится сам, без правки интерфейса.
+    expect(offeredFantasyCultures).toEqual([]);
+  });
+});
+
+describe("запрос «любой регистр» выдаёт ровно то же, что и до фазы 2", () => {
+  const anySurnames = new Set(fantasySurnames);
+  const anyFirstNames = new Set([
+    ...GENDERS.flatMap((gender) => fantasyRealNames[gender]),
+    ...GENDERS.flatMap((gender) =>
+      fantasyDataset[gender].prefixes.flatMap((prefix) =>
+        fantasyDataset[gender].suffixes.map((suffix) => `${prefix}${suffix}`)
+      )
+    ),
+  ]);
+
+  it("без указания регистра берёт весь фонд, импортированные фамилии включая", () => {
+    const seen = new Set<string>();
+    for (let round = 0; round < 400; round++) {
+      for (const name of generateNames({ setting: "fantasy", gender: "any", count: 10 })) {
+        // Фамилия — всё после первого пробела: одна импортированная записана
+        // в два слова (`Van Tahl`), и split(" ")[1] на ней врёт.
+        const space = name.indexOf(" ");
+        expect(anyFirstNames).toContain(name.slice(0, space));
+        expect(anySurnames).toContain(name.slice(space + 1));
+        seen.add(name.slice(space + 1));
+      }
+    }
+    // 4000 выдач: ни одна фамилия из 212 не должна оказаться недостижимой.
+    expect(seen.size).toBe(212);
+  });
+
+  it('"any" значит то же самое, что и отсутствие параметра', () => {
+    const names = generateNames({
+      setting: "fantasy",
+      gender: "male",
+      count: 10,
+      culture: "any",
+    });
+    for (const name of names) {
+      expect(anySurnames).toContain(name.slice(name.indexOf(" ") + 1));
+    }
+  });
+});
+
+describe("запрос конкретного регистра", () => {
+  // Из интерфейса в фазе 2 недостижим — порог пуст, — но движок обязан быть
+  // верным до того, как фаза 3 допишет слова, иначе фаза 3 окажется не
+  // набивкой данных, а новой работой по движку.
+  it("берёт фамилию только из этого регистра", () => {
+    // Эльфы, а не орки: у орков женских имён в фонде не осталось, и запрос
+    // «женский орк» движок теперь отклоняет вслух.
+    const names = generateNames({
+      setting: "fantasy",
+      gender: "female",
+      count: 10,
+      culture: "elvish",
+    });
+    expect(names.length).toBeGreaterThan(0);
+    for (const name of names) {
+      expect(fantasySurnamesByCulture.elvish).toContain(
+        name.slice(name.indexOf(" ") + 1)
+      );
+    }
+  });
+
+  it("берёт имя только из размеченных имён этого регистра", () => {
+    const names = generateNames({
+      setting: "fantasy",
+      gender: "male",
+      count: 5,
+      culture: "infernal",
+    });
+    for (const name of names) {
+      expect(fantasyRealNamesByCulture.infernal?.male).toContain(name.split(" ")[0]);
+    }
+  });
+
+  it("говорит, чего нет, вместо того чтобы подсунуть чужое звучание", () => {
+    // У `draconic` размеченных имён нет ни в одном поле, и подставить ему
+    // решётку пола нельзя: замер показал, что мужская решётка звучит
+    // гномом, женская эльфом, а третья полуросликом — драконьей нет ни
+    // одной. Молчаливая подстановка выдала бы «Thorgard» за дракона.
+    expect(() =>
+      generateNames({ setting: "fantasy", gender: "male", count: 1, culture: "draconic" })
+    ).toThrow(/draconic/);
+  });
+
+  it("не трогает реалистичную сторону", () => {
+    const names = generateNames({
+      setting: "realistic",
+      gender: "male",
+      count: 5,
+      culture: "elvish",
+    });
+    expect(names).toHaveLength(5);
+  });
+});
