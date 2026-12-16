@@ -174,13 +174,15 @@ describe("порог: эльфийский регистр его берёт, о�
     expect(offeredFantasyCultures).toContain("elvish");
   });
 
-  it("остальные четыре выдуманных регистра по-прежнему закрыты", () => {
-    for (const culture of ["orcish", "halfling", "draconic", "infernal"] as const) {
+  it("остальные три выдуманных регистра по-прежнему закрыты", () => {
+    // Полурослик из этого списка ушёл в v0.34.0 — механизмами, как гном.
+    for (const culture of ["orcish", "draconic", "infernal"] as const) {
       expect(offeredFantasyCultures, culture).not.toContain(culture);
     }
     expect(offeredFantasyCultures).toEqual([
       "elvish",
       "dwarvish",
+      "halfling",
       "human_north",
       "human_south",
     ]);

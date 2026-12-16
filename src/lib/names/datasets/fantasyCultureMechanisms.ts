@@ -8,6 +8,11 @@ import {
   elvishCompoundSurname,
   elvishSyllables,
 } from "./fantasyElvish";
+import {
+  HALFLING_CURATED_SURNAME_CHANCE,
+  halflingCompoundSurname,
+  halflingSyllables,
+} from "./fantasyHalfling";
 import type { CompoundByname, FantasyCulture, Gender, SyllablePool } from "../types";
 
 /**
@@ -77,5 +82,16 @@ export const fantasyCultureMechanisms: Partial<
     syllables: dwarvishSyllables,
     compoundSurnames: dwarvishCompoundSurname,
     curatedSurnameChance: DWARVISH_CURATED_SURNAME_CHANCE,
+  },
+  halfling: {
+    // Решётки свои на оба пола: эльфийской экономии здесь нет. Общая мужская
+    // звучит гномом, общая женская отдана эльфу, а третья — та, что по замеру
+    // фазы 2 звучит полуросликом, — собирает фамилии, а не имена. Разбор с
+    // числами лежит в [fantasyHalfling.ts](./fantasyHalfling.ts).
+    syllables: halflingSyllables,
+    // Вершины произведения предметные, а не топонимические, и это выбор по
+    // замеру: из топонимических получается настоящая английская фамилия.
+    compoundSurnames: halflingCompoundSurname,
+    curatedSurnameChance: HALFLING_CURATED_SURNAME_CHANCE,
   },
 };

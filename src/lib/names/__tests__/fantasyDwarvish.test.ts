@@ -138,19 +138,15 @@ describe("порог: гномий регистр его берёт, ненаб�
   it("ненабитые выдуманные регистры по-прежнему закрыты", () => {
     // Фаза 3 открывает регистры по одному, и это проверяется явно: иначе
     // ошибка в общем механизме выпустила бы в селектор тех, под кем так и
-    // лежат 30 фамилий и горстка имён. Эльф из этого списка ушёл в v0.33.0 —
-    // его собственный файл проверяет его так же.
-    for (const culture of [
-      "orcish",
-      "halfling",
-      "draconic",
-      "infernal",
-    ] as const) {
+    // лежат 30 фамилий и горстка имён. Эльф из этого списка ушёл в v0.33.0,
+    // полурослик в v0.34.0 — у каждого свой файл, который проверяет его так же.
+    for (const culture of ["orcish", "draconic", "infernal"] as const) {
       expect(offeredFantasyCultures, culture).not.toContain(culture);
     }
     expect(offeredFantasyCultures).toEqual([
       "elvish",
       "dwarvish",
+      "halfling",
       "human_north",
       "human_south",
     ]);
