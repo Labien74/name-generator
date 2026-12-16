@@ -26,6 +26,7 @@ import {
 } from "./cultureThreshold";
 import type { FantasyCultureDepth } from "./cultureThreshold";
 import { fantasyCultureInventory } from "./datasets/fantasyCultureInventory";
+import { fantasyCultureMechanisms } from "./datasets/fantasyCultureMechanisms";
 import {
   realisticTitlesByEra,
   realisticTitlesByPeriod,
@@ -538,19 +539,74 @@ export const offeredFantasyCultures: FantasyCulture[] = ALL_FANTASY_CULTURES.fil
   (culture) => fantasyCultureIsOffered(fantasyCultureDepth(culture))
 );
 
-function fantasyFirstNamePool(
+/**
+ * Имя под выбранным регистром: своя решётка регистра в 60% выдач,
+ * курированный фонд регистра в 40%. Те же доли, которыми запрос «любой»
+ * смешивает общую решётку с общим фондом, и то же число
+ * `FANTASY_CURATED_CHANCE`, которым их считает порог.
+ *
+ * Регистр без своей решётки берёт имя целиком из списка — поведение до фазы
+ * 3, и для пяти регистров из шести оно сегодняшнее. Чужую решётку не
+ * подставляем даже молча: она выдала бы «Thorgard» за дракона, потому что
+ * три общие решётки звучат гномом, эльфом и полуросликом.
+ */
+function buildFantasyCultureFirstName(
   culture: FantasyCulture,
   gender: Gender
-): string[] {
-  const pool = fantasyRealNamesByCulture[culture]?.[gender] ?? [];
-  if (pool.length === 0) {
-    // Молчаливая подстановка решётки выдала бы «Thorgard» за дракона: решётки
-    // звучат гномом, эльфом и полуросликом, и чужой регистр тут хуже отказа.
-    throw new Error(
-      `Fantasy culture "${culture}" has no ${gender} names: its pools are phase 3 work`
-    );
+): string {
+  const lattice = fantasyCultureMechanisms[culture]?.syllables?.[gender];
+  const curated = fantasyRealNamesByCulture[culture]?.[gender] ?? [];
+  const takeCurated =
+    curated.length > 0 &&
+    (lattice === undefined || Math.random() < FANTASY_REAL_NAME_CHANCE);
+
+  if (takeCurated) {
+    return pickRandom(curated);
   }
-  return pool;
+  if (lattice) {
+    return `${pickRandom(lattice.prefixes)}${pickRandom(lattice.suffixes)}`;
+  }
+  throw new Error(
+    `Fantasy culture "${culture}" has no ${gender} names: its pools are phase 3 work`
+  );
+}
+
+/**
+ * Фамилия под выбранным регистром: произведение словосложения, если регистр
+ * его объявил, иначе размеченный список.
+ *
+ * Произведение список **заменяет**, а не дополняет, — но не вытесняет
+ * совсем: доля размеченных тридцати выбрана там, где сумма долей повтора
+ * минимальна, и смесь повторяется реже произведения в одиночку. Расчёт лежит
+ * у данных регистра.
+ */
+function buildFantasyCultureSurname(culture: FantasyCulture): string {
+  const { compoundSurnames, curatedSurnameChance = 0 } =
+    fantasyCultureMechanisms[culture] ?? {};
+  const curated = fantasySurnamesByCulture[culture] ?? fantasySurnames;
+
+  if (compoundSurnames && Math.random() >= curatedSurnameChance) {
+    return compoundOf(compoundSurnames);
+  }
+  return pickRandom(curated);
+}
+
+/**
+ * Поля пола, которые регистр умеет выдавать. Спрашивается запросом «любой
+ * пол»: монета на три стороны отправляла бы треть запросов в пустой пул —
+ * у гнома нет третьего набора, у полурослика есть только он.
+ *
+ * Пустой ответ возвращается как есть, чтобы отказ пришёл из
+ * `buildFantasyCultureFirstName` и назвал регистр, а не из `pickRandom`
+ * одной строкой позже.
+ */
+function fantasyCultureGenders(culture: FantasyCulture): Gender[] {
+  const mechanisms = fantasyCultureMechanisms[culture];
+  return FANTASY_ANY.filter(
+    (gender) =>
+      mechanisms?.syllables?.[gender] !== undefined ||
+      (fantasyRealNamesByCulture[culture]?.[gender]?.length ?? 0) > 0
+  );
 }
 
 /**
@@ -655,11 +711,11 @@ function buildFantasyName(
       ? Math.random() < FANTASY_REAL_NAME_CHANCE
         ? pickRandom(fantasyRealNames[gender])
         : buildSyllableName(fantasyDataset, gender)
-      : pickRandom(fantasyFirstNamePool(culture, gender));
+      : buildFantasyCultureFirstName(culture, gender);
   const surname =
     culture === "any"
       ? pickRandom(fantasySurnames)
-      : pickRandom(fantasySurnamesByCulture[culture] ?? fantasySurnames);
+      : buildFantasyCultureSurname(culture);
   const baseName = `${firstName} ${surname}`;
 
   return withTitleAndNickname(
@@ -706,7 +762,17 @@ function resolveGender(
   const twoPools =
     setting === "realistic" ||
     (culture !== "any" && isFantasyHumanCulture(culture));
-  return pickRandom(twoPools ? REALISTIC_ANY : FANTASY_ANY);
+  if (twoPools) {
+    return pickRandom(REALISTIC_ANY);
+  }
+  // Выдуманный регистр — то же самое соображение, только поля у каждого свои:
+  // у гнома мужское и женское, у полурослика один третий набор. Запрос «весь
+  // фонд» берёт все три, потому что там филированы все три.
+  if (culture === "any") {
+    return pickRandom(FANTASY_ANY);
+  }
+  const served = fantasyCultureGenders(culture);
+  return pickRandom(served.length > 0 ? served : FANTASY_ANY);
 }
 
 function buildName(

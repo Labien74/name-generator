@@ -1,3 +1,4 @@
+import { dwarvishWrittenNames } from "./fantasyDwarvish";
 import type { FantasyCulture, Gender } from "../types";
 
 // First names from little-namegenerator (michael-aloys/little-namegenerator),
@@ -7,7 +8,13 @@ import type { FantasyCulture, Gender } from "../types";
 // the male list to stay clear of copyrighted IP. Blended in alongside the
 // invented syllable-generated names for extra variety. "neutral" has no
 // source data and is hand-picked (public-domain mythology/history names).
-export const fantasyRealNames: Record<Gender, string[]> = {
+//
+// Это импортированный фонд, и он один в этом файле не остался: фаза 3 пишет
+// регистрам свои слова (`fantasyDwarvish`), и они приклеиваются ниже. Шов
+// между импортированным и написанным сохранён нарочно — у импортированного
+// блока своя лицензия и своя история правок, а у написанного своя
+// фонотактика и свой замер объёма.
+const imported: Record<Gender, string[]> = {
   male: [
     "Alwin",
     "Aloysius",
@@ -171,6 +178,21 @@ export const fantasyRealNames: Record<Gender, string[]> = {
 };
 
 /**
+ * Весь курированный фонд: импортированные 155 слов плюс написанные фазой 3.
+ *
+ * Написанное приклеивается сюда, а не прячется под регистром, по той же
+ * причине, по которой 180 размеченных фамилий лежат в плоском
+ * `fantasySurnames`: «любой регистр» означает весь фонд. Слово, доступное
+ * только под своим регистром, было бы исключением без причины — и запрос
+ * «любой» от него беднел бы с каждой фазой.
+ */
+export const fantasyRealNames: Record<Gender, string[]> = {
+  male: [...imported.male, ...dwarvishWrittenNames.male],
+  female: [...imported.female, ...dwarvishWrittenNames.female],
+  neutral: imported.neutral,
+};
+
+/**
  * Те же имена, разложенные по фонетическим регистрам (фаза 2).
  *
  * ### Это замер, а не разметка на глаз
@@ -188,11 +210,16 @@ export const fantasyRealNames: Record<Gender, string[]> = {
  * | регистр | male | female | neutral |
  * |---|---|---|---|
  * | elvish | 2 | 7 | 0 |
- * | dwarvish | 6 | 0 | 0 |
+ * | dwarvish | 6 → **30** | 0 → **30** | 0 |
  * | orcish | 7 | 2 | 0 |
  * | halfling | 0 | 0 | 6 |
  * | draconic | **0** | **0** | **0** |
  * | infernal | 6 | 0 | 0 |
+ *
+ * Стрелки в гномьей строке — фаза 3 (v0.32.0): это уже не разметка
+ * импортированного, а написанные слова, и лежат они отдельным файлом
+ * ([fantasyDwarvish.ts](./fantasyDwarvish.ts)) вместе с расчётом объёма.
+ * Остальные пять строк — по-прежнему замер фазы 2.
  *
  * Итого 36 имён из 155, то есть **меньше четверти фонда имеет регистр**.
  * Не ложится никуда 108; ещё 14 — дефисные (`Hu-Ku-Mar`, `Cheng-Chi`),
@@ -219,13 +246,18 @@ export const fantasyRealNames: Record<Gender, string[]> = {
  *
  * ### Чего отсюда не следует
  *
- * Под регистром имя берётся **только** из этих списков: подставить регистру
- * слоговую решётку нельзя. Замер всех 400 комбинаций каждой решётки показал,
- * что мужская звучит гномом (195 из 400), женская эльфом (136), третья
- * полуросликом (139) — то есть каждая решётка есть ровно в одном поле из
- * двух, а орочьей, драконьей и инфернальной нет вовсе. Поэтому решётку
- * на каждый пол каждого регистра пишет фаза 3, а фаза 2 ни один регистр в
- * селектор не выпускает: 2 имени на пол — это 96% повтора в группе из шести.
+ * Подставить регистру **чужую** решётку нельзя. Замер всех 400 комбинаций
+ * каждой решётки показал, что мужская звучит гномом (195 из 400), женская
+ * эльфом (136), третья полуросликом (139) — то есть каждая решётка есть
+ * ровно в одном поле из двух, а орочьей, драконьей и инфернальной нет вовсе.
+ * Поэтому решётку на каждый пол каждого регистра пишет фаза 3, а фаза 2 ни
+ * один регистр в селектор не выпускает: 2 имени на пол — это 96% повтора в
+ * группе из шести.
+ *
+ * Своя решётка у регистра — другое дело, и с v0.32.0 у гнома она есть:
+ * имя под гномьим берётся из неё в 60% выдач и из списка выше в 40%
+ * (`fantasyCultureMechanisms`). У остальных пяти регистров решётки нет, и
+ * для них это по-прежнему единственный источник имени.
  */
 export const fantasyRealNamesByCulture: Partial<
   Record<FantasyCulture, Partial<Record<Gender, string[]>>>
@@ -234,8 +266,21 @@ export const fantasyRealNamesByCulture: Partial<
     male: ["Hanomei", "Wismaron"],
     female: ["Athala", "Arima", "Holasa", "Insalia", "Romanne", "Ullisa", "Worane"],
   },
+  // Единственный регистр, прошедший фазу 3 (v0.32.0): шесть размеченных
+  // мужских имён плюс написанные 24 мужских и 30 женских, итого по 30 на
+  // пол. Тридцать, а не точный минимум 27, — запас: 27 проходит порог с
+  // отрывом 2,3%, 30 с отрывом 10,5%. Расчёт — в `fantasyDwarvish.ts`.
   dwarvish: {
-    male: ["Bratul", "Ertor", "Gliyron", "Plimir", "Talesch", "Waldur"],
+    male: [
+      "Bratul",
+      "Ertor",
+      "Gliyron",
+      "Plimir",
+      "Talesch",
+      "Waldur",
+      ...dwarvishWrittenNames.male,
+    ],
+    female: [...dwarvishWrittenNames.female],
   },
   orcish: {
     male: ["Drung", "Frk", "Gmorg", "Krataar", "Norg", "Rogok", "Xogrok"],
