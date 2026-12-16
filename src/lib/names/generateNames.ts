@@ -17,14 +17,22 @@ import {
 } from "./datasets/realisticPeriodSurnames";
 import { realisticBynames } from "./datasets/realisticBynames";
 import { buildSurnameGenderIndex } from "./datasets/surnameGender";
+import { patronymicOf } from "./compose";
+import { secondElementCensus } from "./census";
 import {
   realisticTitlesByEra,
   realisticTitlesByPeriod,
   realisticEpithets,
 } from "./datasets/realisticTitlesAndEpithets";
+import {
+  fantasyHumanRegisters,
+  isFantasyHumanCulture,
+} from "./datasets/fantasyHumanRegisters";
+import type { FantasyHumanCulture } from "./datasets/fantasyHumanRegisters";
 import type {
   BynameRule,
   CompoundByname,
+  CulturedName,
   FantasyCulture,
   FantasyCultureRequest,
   Gender,
@@ -194,12 +202,29 @@ const SAME_CULTURE_SURNAME_CHANCE = 0.7;
 // periods span several regions.
 function surnamePoolFor(
   period: RealisticPeriod,
-  culture: string | undefined
+  culture: string | undefined,
+  /**
+   * Культуры, за которые нельзя выходить. Нужно человеческим регистрам
+   * фэнтези: «широкий» пул — это пул **региона**, а южный регистр собран
+   * фильтром внутри двух регионов, и без этого ограничения византиец три
+   * раза из десяти получал бы чешскую фамилию (`Euphrosyne Sýkorová`) —
+   * внутри реалистичной Восточной Европы это правда, внутри обещания
+   * «средиземноморье» это брак.
+   */
+  onlyCultures?: string[]
 ): string[] {
   const periodPools = realisticPeriodSurnames[period];
-  const widePool = periodPools
-    ? Object.values(periodPools).flat()
-    : realisticSurnames[realisticPeriodMeta[period].region];
+  const region = realisticPeriodMeta[period].region;
+  const widePool = onlyCultures
+    ? onlyCultures.flatMap(
+        (own) =>
+          (periodPools
+            ? periodPools[own]
+            : realisticSurnamesByCulture[region][own]) ?? []
+      )
+    : periodPools
+      ? Object.values(periodPools).flat()
+      : realisticSurnames[region];
 
   if (!culture || Math.random() >= SAME_CULTURE_SURNAME_CHANCE) {
     return widePool;
@@ -212,33 +237,15 @@ function surnamePoolFor(
   // The older list here (CY, KG, TJ, PK) was closed by the Wikidata passes.
   const ownPool = periodPools
     ? periodPools[culture]
-    : realisticSurnamesByCulture[realisticPeriodMeta[period].region][culture];
+    : realisticSurnamesByCulture[region][culture];
 
   return ownPool?.length ? ownPool : widePool;
 }
 
-/**
- * Joins the name of the father and the patronymic particle. The one piece of
- * morphology applied: a genitive s is not doubled, so Magnus gives Magnusson
- * and Niels gives Nielsen — the forms actually written — instead of
- * Magnussson and Nielssen.
- *
- * Danish keeps both after -us, so Rasmus gives Rasmussen. Languages that
- * inflect the father's name more than that (Icelandic, Finnish, Russian) list
- * their forms instead of coming through here.
- */
-export function patronymicOf(
-  father: string,
-  { prefix, suffix }: { prefix?: string; suffix?: string }
-): string {
-  const merges =
-    suffix !== undefined &&
-    father.endsWith("s") &&
-    suffix.startsWith("s") &&
-    !(suffix === "sen" && father.endsWith("us"));
-  const ending = merges ? suffix.slice(1) : suffix ?? "";
-  return `${prefix ? `${prefix} ` : ""}${father}${ending}`;
-}
+// Определение уехало в ./compose: его зовёт и перепись, которой движок
+// импортировать нельзя — вышел бы круг. Здесь остаётся реэкспорт, чтобы
+// публичный вход в модуль не менялся.
+export { patronymicOf };
 
 /**
  * Склеивает прозвище из основы и вершины. Вынесено и экспортировано, потому
@@ -414,8 +421,29 @@ function buildRealisticName(
 ): string {
   const periods = resolveRealisticPeriods(region, century, gender);
   const period = pickRandom(periods);
-  const firstName = pickRandom(realisticDataset[period][gender]);
+  return composeRealisticName(
+    period,
+    pickRandom(realisticDataset[period][gender]),
+    gender,
+    includeTitle,
+    includeNickname
+  );
+}
 
+/**
+ * Сборка имени из уже выбранных ячейки и имени — всё, что идёт после выбора.
+ * Вынесено отдельно затем, что человеческие регистры фэнтези (фаза 5) берут
+ * те же ячейки, но выбирают имя своим фильтром: байнеймы, фамилии, титулы и
+ * согласование по полу у них должны работать ровно так же, а не похоже.
+ */
+function composeRealisticName(
+  period: RealisticPeriod,
+  firstName: CulturedName,
+  gender: Gender,
+  includeTitle: boolean,
+  includeNickname: boolean,
+  onlyCultures?: string[]
+): string {
   // Periods listed in realisticBynames have no hereditary surnames, so the
   // second element is a byname instead. A culture with no rules there (the
   // untagged placeholder names) still falls back to a surname.
@@ -426,7 +454,10 @@ function buildRealisticName(
   const secondElement =
     byname?.text ??
     pickRandom(
-      surnamesFittingGender(surnamePoolFor(period, firstName.culture), gender)
+      surnamesFittingGender(
+        surnamePoolFor(period, firstName.culture, onlyCultures),
+        gender
+      )
     );
   // Chinese and Japanese periods mark which half is the family name by
   // upper-casing it; see markFamilyName in types.ts. Guarded on byname so a
@@ -474,6 +505,9 @@ export interface FantasyCultureDepth {
 }
 
 export function fantasyCultureDepth(culture: FantasyCulture): FantasyCultureDepth {
+  if (isFantasyHumanCulture(culture)) {
+    return humanRegisterDepth(culture);
+  }
   const names = fantasyRealNamesByCulture[culture];
   // Своя слоговая решётка регистра сюда прибавится в фазе 3; сейчас её нет
   // ни у одного регистра, и подставить чужую нельзя — замер показал, что
@@ -529,12 +563,97 @@ function fantasyFirstNamePool(
   return pool;
 }
 
+/**
+ * Глубина человеческого регистра считается из реалистичных данных, а не из
+ * списка слов: слов у него и нет. Обе половины меряются той же конвенцией,
+ * что и остальные регистры, — **различные слова**, минимум по мужскому и
+ * женскому полю.
+ */
+function humanRegisterDepth(culture: FantasyHumanCulture): FantasyCultureDepth {
+  const register = fantasyHumanRegisters[culture];
+  const firstNames: Record<"male" | "female", Set<string>> = {
+    male: new Set(),
+    female: new Set(),
+  };
+  const seconds: Record<"male" | "female", Set<string>> = {
+    male: new Set(),
+    female: new Set(),
+  };
+
+  for (const period of register.periods) {
+    for (const gender of ["male", "female"] as const) {
+      for (const entry of humanRegisterNames(culture, period, gender)) {
+        firstNames[gender].add(entry.name);
+      }
+      for (const word of secondElementCensus(period, gender, register.cultures)
+        .words) {
+        seconds[gender].add(word);
+      }
+    }
+  }
+
+  return {
+    surnames: Math.min(seconds.male.size, seconds.female.size),
+    firstNames: Math.min(firstNames.male.size, firstNames.female.size),
+  };
+}
+
+/**
+ * Имена ячейки, оставшиеся регистру после фильтра по культуре. Фильтра нет —
+ * ячейка берётся целиком, и это сознательно: см. `fantasyHumanRegisters`.
+ */
+function humanRegisterNames(
+  culture: FantasyHumanCulture,
+  period: RealisticPeriod,
+  gender: Gender
+): CulturedName[] {
+  const { cultures } = fantasyHumanRegisters[culture];
+  const names = realisticDataset[period][gender];
+  if (cultures === undefined) {
+    return names;
+  }
+  return names.filter(
+    (entry) => entry.culture !== undefined && cultures.includes(entry.culture)
+  );
+}
+
+/**
+ * Имя человеческого регистра собирается тем же кодом, что и реалистичное:
+ * байнейм своей культуры, фамилия со своим согласованием по полу, титул своей
+ * ячейки. Фэнтезийный титул здесь был бы хуже — `Archmage` поверх норвежца
+ * 1100 года читается как из другой игры, тогда как `Jarl` ячейка уже знает и
+ * выдаёт только скандинавам.
+ */
+function buildHumanRegisterName(
+  culture: FantasyHumanCulture,
+  gender: Gender,
+  includeTitle: boolean,
+  includeNickname: boolean
+): string {
+  const { periods, cultures } = fantasyHumanRegisters[culture];
+  const filled = periods.filter(
+    (period) => humanRegisterNames(culture, period, gender).length > 0
+  );
+  const period = pickRandom(filled);
+  return composeRealisticName(
+    period,
+    pickRandom(humanRegisterNames(culture, period, gender)),
+    gender,
+    includeTitle,
+    includeNickname,
+    cultures
+  );
+}
+
 function buildFantasyName(
   gender: Gender,
   culture: FantasyCultureRequest,
   includeTitle: boolean,
   includeNickname: boolean
 ): string {
+  if (culture !== "any" && isFantasyHumanCulture(culture)) {
+    return buildHumanRegisterName(culture, gender, includeTitle, includeNickname);
+  }
   const firstName =
     culture === "any"
       ? Math.random() < FANTASY_REAL_NAME_CHANCE
@@ -576,11 +695,22 @@ function buildFantasyName(
 const REALISTIC_ANY: Gender[] = ["male", "female"];
 const FANTASY_ANY: Gender[] = ["male", "female", "neutral"];
 
-function resolveGender(setting: Setting, gender: GenderRequest): Gender {
+function resolveGender(
+  setting: Setting,
+  gender: GenderRequest,
+  culture: FantasyCultureRequest
+): Gender {
   if (gender !== "any") {
     return gender;
   }
-  return pickRandom(setting === "realistic" ? REALISTIC_ANY : FANTASY_ANY);
+  // Человеческий регистр живёт на реалистичных данных, а они филированы двумя
+  // полями: третий набор там пуст, и монета на три стороны выдавала бы треть
+  // запросов в пустоту. Монетой решается именно это, а не вкус: третий набор
+  // у фэнтези — третья звуковая палитра, у человеческого регистра её нет.
+  const twoPools =
+    setting === "realistic" ||
+    (culture !== "any" && isFantasyHumanCulture(culture));
+  return pickRandom(twoPools ? REALISTIC_ANY : FANTASY_ANY);
 }
 
 function buildName(
@@ -592,7 +722,7 @@ function buildName(
   includeTitle: boolean,
   includeNickname: boolean
 ): string {
-  const gender = resolveGender(setting, requested);
+  const gender = resolveGender(setting, requested, culture);
   if (setting === "realistic") {
     return buildRealisticName(gender, region, century, includeTitle, includeNickname);
   }

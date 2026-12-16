@@ -137,17 +137,28 @@ describe("порог, по которому регистр попадает в �
     expect(fantasyCultureDepth("halfling").firstNames).toBe(0);
     expect(fantasyCultureDepth("halfling").surnames).toBe(30);
 
-    // Человеческие регистры фэнтезийных слов не имеют вовсе: за ними в
-    // фазе 5 стоят реалистичные пулы.
-    expect(fantasyCultureDepth("human_north")).toEqual({ surnames: 0, firstNames: 0 });
+    // Человеческие регистры фэнтезийных слов не имеют вовсе, и глубину им
+    // даёт не этот фонд, а названные ячейки реалистичной части (фаза 5).
+    expect(fantasyCultureDepth("human_north").firstNames).toBe(341);
+    expect(fantasyCultureDepth("human_south").firstNames).toBe(279);
   });
 
-  it("в фазе 2 не выпускает в селектор ни одного регистра", () => {
-    // Не недоработка, а результат замера: у каждого регистра 30 фамилий, то
-    // есть 41,4% однофамильцев в группе из шести — вчетверо выше порога и
-    // тоньше самой тощей реалистичной ячейки (35 фамилий). Регистры набивает
-    // фаза 3, и селектор включится сам, без правки интерфейса.
-    expect(offeredFantasyCultures).toEqual([]);
+  it("выпускает в селектор человеческие регистры и только их", () => {
+    // Шесть выдуманных регистров порога не берут и после фазы 5: у каждого
+    // 30 фамилий, то есть 41,4% однофамильцев в группе из шести — вчетверо
+    // выше порога и тоньше самой тощей реалистичной ячейки (35 фамилий). Их
+    // набивает фаза 3, и каждый добавится в селектор сам.
+    expect(offeredFantasyCultures).toEqual(["human_north", "human_south"]);
+    for (const culture of [
+      "elvish",
+      "dwarvish",
+      "orcish",
+      "halfling",
+      "draconic",
+      "infernal",
+    ] as const) {
+      expect(offeredFantasyCultures).not.toContain(culture);
+    }
   });
 });
 
