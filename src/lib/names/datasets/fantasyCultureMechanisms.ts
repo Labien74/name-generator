@@ -3,6 +3,11 @@ import {
   dwarvishCompoundSurname,
   dwarvishSyllables,
 } from "./fantasyDwarvish";
+import {
+  ELVISH_CURATED_SURNAME_CHANCE,
+  elvishCompoundSurname,
+  elvishSyllables,
+} from "./fantasyElvish";
 import type { CompoundByname, FantasyCulture, Gender, SyllablePool } from "../types";
 
 /**
@@ -59,6 +64,15 @@ export interface FantasyCultureMechanisms {
 export const fantasyCultureMechanisms: Partial<
   Record<FantasyCulture, FantasyCultureMechanisms>
 > = {
+  elvish: {
+    // Женская решётка здесь — общий набор, а не свой: замер профиля лежит в
+    // [fantasyElvish.ts](./fantasyElvish.ts). Это единственный регистр,
+    // который написал решётку на один пол из двух, и обошёлся на 43 слова
+    // дешевле гнома.
+    syllables: elvishSyllables,
+    compoundSurnames: elvishCompoundSurname,
+    curatedSurnameChance: ELVISH_CURATED_SURNAME_CHANCE,
+  },
   dwarvish: {
     syllables: dwarvishSyllables,
     compoundSurnames: dwarvishCompoundSurname,

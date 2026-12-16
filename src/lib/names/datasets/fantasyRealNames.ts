@@ -1,4 +1,5 @@
 import { dwarvishWrittenNames } from "./fantasyDwarvish";
+import { elvishWrittenNames } from "./fantasyElvish";
 import type { FantasyCulture, Gender } from "../types";
 
 // First names from little-namegenerator (michael-aloys/little-namegenerator),
@@ -187,8 +188,16 @@ const imported: Record<Gender, string[]> = {
  * «любой» от него беднел бы с каждой фазой.
  */
 export const fantasyRealNames: Record<Gender, string[]> = {
-  male: [...imported.male, ...dwarvishWrittenNames.male],
-  female: [...imported.female, ...dwarvishWrittenNames.female],
+  male: [
+    ...imported.male,
+    ...dwarvishWrittenNames.male,
+    ...elvishWrittenNames.male,
+  ],
+  female: [
+    ...imported.female,
+    ...dwarvishWrittenNames.female,
+    ...elvishWrittenNames.female,
+  ],
   neutral: imported.neutral,
 };
 
@@ -262,9 +271,22 @@ export const fantasyRealNames: Record<Gender, string[]> = {
 export const fantasyRealNamesByCulture: Partial<
   Record<FantasyCulture, Partial<Record<Gender, string[]>>>
 > = {
+  // Второй регистр, прошедший фазу 3 (v0.33.0): два размеченных мужских
+  // имени и семь женских плюс написанные 28 и 23, итого по 30 на пол. Решётка
+  // у него своя только на мужское поле — женское взято общее, и замер, на
+  // котором это стоит, лежит в `fantasyElvish.ts`.
   elvish: {
-    male: ["Hanomei", "Wismaron"],
-    female: ["Athala", "Arima", "Holasa", "Insalia", "Romanne", "Ullisa", "Worane"],
+    male: ["Hanomei", "Wismaron", ...elvishWrittenNames.male],
+    female: [
+      "Athala",
+      "Arima",
+      "Holasa",
+      "Insalia",
+      "Romanne",
+      "Ullisa",
+      "Worane",
+      ...elvishWrittenNames.female,
+    ],
   },
   // Единственный регистр, прошедший фазу 3 (v0.32.0): шесть размеченных
   // мужских имён плюс написанные 24 мужских и 30 женских, итого по 30 на

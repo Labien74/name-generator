@@ -130,17 +130,17 @@ describe("объём гномьего регистра", () => {
   });
 });
 
-describe("порог: гномий регистр его берёт, остальные пять — нет", () => {
+describe("порог: гномий регистр его берёт, ненабитые — нет", () => {
   it("попадает в селектор", () => {
     expect(offeredFantasyCultures).toContain("dwarvish");
   });
 
-  it("остальные пять выдуманных регистров по-прежнему закрыты", () => {
+  it("ненабитые выдуманные регистры по-прежнему закрыты", () => {
     // Фаза 3 открывает регистры по одному, и это проверяется явно: иначе
     // ошибка в общем механизме выпустила бы в селектор тех, под кем так и
-    // лежат 30 фамилий и горстка имён.
+    // лежат 30 фамилий и горстка имён. Эльф из этого списка ушёл в v0.33.0 —
+    // его собственный файл проверяет его так же.
     for (const culture of [
-      "elvish",
       "orcish",
       "halfling",
       "draconic",
@@ -148,7 +148,12 @@ describe("порог: гномий регистр его берёт, остал�
     ] as const) {
       expect(offeredFantasyCultures, culture).not.toContain(culture);
     }
-    expect(offeredFantasyCultures).toEqual(["dwarvish", "human_north", "human_south"]);
+    expect(offeredFantasyCultures).toEqual([
+      "elvish",
+      "dwarvish",
+      "human_north",
+      "human_south",
+    ]);
   });
 
   it("держится ниже планки с запасом, а не впритык", () => {
