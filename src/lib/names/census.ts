@@ -9,7 +9,7 @@ import {
   realisticSurnamesByCulture,
 } from "./datasets/realisticSurnames";
 import { buildSurnameGenderIndex } from "./datasets/surnameGender";
-import { patronymicOf } from "./generateNames";
+import { patronymicOf } from "./compose";
 import type { BynameRule, Gender, RealisticPeriod } from "./types";
 
 /**
@@ -63,11 +63,25 @@ function surnamesFittingGender(pool: string[], gender: Gender): string[] {
   return fitting.length > 0 ? fitting : pool;
 }
 
-function widePoolFor(period: RealisticPeriod): string[] {
+function widePoolFor(
+  period: RealisticPeriod,
+  onlyCultures?: string[]
+): string[] {
   const periodPools = realisticPeriodSurnames[period];
+  const region = realisticPeriodMeta[period].region;
+  if (onlyCultures) {
+    // Тот же ограниченный широкий путь, которым ходит движок: иначе перепись
+    // засчитала бы регистру фамилии, до которых он не дотягивается.
+    return onlyCultures.flatMap(
+      (culture) =>
+        (periodPools
+          ? periodPools[culture]
+          : realisticSurnamesByCulture[region][culture]) ?? []
+    );
+  }
   return periodPools
     ? Object.values(periodPools).flat()
-    : realisticSurnames[realisticPeriodMeta[period].region];
+    : realisticSurnames[region];
 }
 
 function ownPoolFor(
@@ -136,10 +150,24 @@ function bynameValues(
  */
 export function secondElementCensus(
   period: RealisticPeriod,
-  gender: Gender
+  gender: Gender,
+  /**
+   * Культуры, которыми ограничен счёт. Нужно человеческим регистрам фэнтези:
+   * «южный» регистр — это Италия, Иберия и Византия внутри ячеек, где рядом
+   * лежат Англия и Русь, и считать ему всю ячейку значило бы приписать
+   * глубину, до которой он не дотягивается.
+   */
+  onlyCultures?: string[]
 ): { words: Set<string>; byRule: boolean } {
   const words = new Set<string>();
-  const names = realisticDataset[period][gender];
+  const all = realisticDataset[period][gender];
+  const names =
+    onlyCultures === undefined
+      ? all
+      : all.filter(
+          (entry) =>
+            entry.culture !== undefined && onlyCultures.includes(entry.culture)
+        );
   if (names.length === 0) {
     return { words, byRule: false };
   }
@@ -153,7 +181,10 @@ export function secondElementCensus(
       return;
     }
     wideReachable = true;
-    for (const word of surnamesFittingGender(widePoolFor(period), gender)) {
+    for (const word of surnamesFittingGender(
+      widePoolFor(period, onlyCultures),
+      gender
+    )) {
       words.add(word);
     }
   };

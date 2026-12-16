@@ -374,15 +374,34 @@ describe("Home (name generator screen)", () => {
     }) as HTMLOptionElement;
     expect(any.disabled).toBe(false);
   });
-  it("в фазе 2 не показывает селектор регистра: порог не прошёл никто", () => {
-    // Не забытый контрол, а замер. У каждого регистра 30 фамилий — 41,4%
-    // однофамильцев в группе из шести, вчетверо выше порога фазы 1, — и не
-    // больше семи размеченных имён на пол. Регистр с горстки слов в списке
-    // хуже, чем его отсутствие. Фаза 3 включит его, дописав слова.
+  it("показывает селектор регистра и только прошедшие порог регистры", () => {
+    // Фаза 5 открыла селектор двумя человеческими регистрами: у них за спиной
+    // посчитанные реалистичные ячейки, 341 и 279 различных имён. Выдуманные
+    // шесть в списке не стоят — у каждого 30 фамилий, то есть 41,4%
+    // однофамильцев в группе из шести, и регистр с горстки слов в списке хуже,
+    // чем его отсутствие. Их добавит фаза 3, не трогая этот экран.
     render(<Home />);
 
-    expect(offeredFantasyCultures).toEqual([]);
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
-    expect(screen.queryByLabelText("Register")).not.toBeInTheDocument();
+    const register = screen.getByLabelText("Register");
+    const options = Array.from(
+      register.querySelectorAll("option"),
+      (option) => option.value
+    );
+    expect(options).toEqual(["", ...offeredFantasyCultures]);
+    expect(options).toContain("human_north");
+    expect(options).not.toContain("elvish");
+  });
+
+  it("генерирует по выбранному регистру", () => {
+    render(<Home />);
+
+    fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
+    fireEvent.change(screen.getByLabelText("Register"), {
+      target: { value: "human_north" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Generate" }));
+
+    expect(screen.getAllByRole("listitem").length).toBeGreaterThan(0);
   });
 });
