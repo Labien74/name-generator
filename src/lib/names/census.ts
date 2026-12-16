@@ -94,6 +94,14 @@ function bynameValues(
   if (rule.kind === "descriptive") {
     return rule.epithets.map((epithet) => `${rule.particle} ${epithet}`);
   }
+  if (rule.kind === "compound") {
+    // Перепись перечисляет произведение целиком, а не считает множители:
+    // достижимо именно столько разных вторых элементов, и это ровно то, что
+    // перепись и меряет.
+    return rule.stems.flatMap((stem) =>
+      rule.heads.map((head) => `${stem}${rule.joiner}${head}`)
+    );
+  }
   if (rule.kind === "surname") {
     const own = realisticPeriodSurnames[period]?.[culture] ?? [];
     return own.length > 0 ? surnamesFittingGender(own, gender) : [];

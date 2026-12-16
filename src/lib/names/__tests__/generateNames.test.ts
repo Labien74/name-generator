@@ -4,6 +4,27 @@ import { fantasyDataset } from "../datasets/fantasy";
 import { fantasyRealNames } from "../datasets/fantasyRealNames";
 import { fantasySurnames } from "../datasets/fantasySurnames";
 import { fantasyTitles, fantasyEpithets } from "../datasets/fantasyTitlesAndEpithets";
+import {
+  fantasyCompoundStems,
+  fantasyCompoundHeads,
+} from "../datasets/fantasyCompoundBynames";
+
+/**
+ * Составное ли прозвище в хвосте имени.
+ *
+ * Проверка идёт по инвентарю, а не по форме, и это не придирка: в фонде
+ * фэнтезийных фамилий есть свои дефисные — `Gong-Gong`, `Hu-Ku-Mar`, —
+ * четырнадцать штук из импортированных псевдоазиатских. По одному виду
+ * дефиса прозвище от такой фамилии не отличить, по спискам основ и вершин —
+ * отличить точно.
+ */
+function isCompoundNickname(name: string): boolean {
+  const [stem, head, ...rest] = (name.split(" ").at(-1) ?? "").split("-");
+  if (rest.length > 0) {
+    return false;
+  }
+  return fantasyCompoundStems.includes(stem) && fantasyCompoundHeads.includes(head);
+}
 
 function firstNameOf(fullName: string): string {
   return fullName.slice(0, fullName.indexOf(" "));
@@ -94,6 +115,7 @@ describe("generateNames (fantasy)", () => {
     for (const name of names) {
       expect(allTitles.some((title) => name.startsWith(`${title} `))).toBe(false);
       expect(fantasyEpithets.some((epithet) => name.endsWith(` ${epithet}`))).toBe(false);
+      expect(isCompoundNickname(name), name).toBe(false);
     }
   });
 
@@ -122,9 +144,16 @@ describe("generateNames (fantasy)", () => {
       includeNickname: true,
     });
 
+    // Прозвище теперь двух форм: прежний эпитет «the Wise» и словосложение
+    // `Storm-Helm`. Обе идут на то же место, и проверяется то, что выпало
+    // именно одна из них, а не что-то третье.
     for (const name of names) {
-      const epithet = "the " + name.split(" the ")[1];
-      expect(fantasyEpithets).toContain(epithet);
+      const tail = name.split(" the ")[1];
+      if (tail !== undefined) {
+        expect(fantasyEpithets).toContain(`the ${tail}`);
+        continue;
+      }
+      expect(isCompoundNickname(name), name).toBe(true);
     }
   });
 
@@ -143,8 +172,12 @@ describe("generateNames (fantasy)", () => {
     for (const name of names) {
       const parts = name.split(" ");
       expect(validTitles.has(parts[0])).toBe(true);
-      const epithet = "the " + name.split(" the ")[1];
-      expect(fantasyEpithets).toContain(epithet);
+      const tail = name.split(" the ")[1];
+      if (tail !== undefined) {
+        expect(fantasyEpithets).toContain(`the ${tail}`);
+        continue;
+      }
+      expect(isCompoundNickname(name), name).toBe(true);
     }
   });
 });

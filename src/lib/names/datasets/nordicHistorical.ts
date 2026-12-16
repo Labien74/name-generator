@@ -1,5 +1,6 @@
 import type {
   BynameRule,
+  CompoundByname,
   CulturedName,
   Gender,
   RealisticBynames,
@@ -127,6 +128,35 @@ const NORSE_EPITHETS: BynameRule = {
   epithets: [
     "Red", "Black", "White", "Stout", "Crooked", "Young", "Wise", "Fair",
     "Swift", "Lame",
+  ],
+};
+
+/**
+ * The other shape a Norse byname takes: not "the Red" but a compound welded
+ * into one word. The famous bearers are all of this kind — Harald Bluetooth
+ * (blátǫnn), Eirik Bloodaxe (blóðøx), Harald Fairhair (hárfagri), Svein
+ * Forkbeard (tjúguskegg), Ivar Ironside, Harald Greycloak (gráfeldr), Ragnar
+ * Hairy-breeches (loðbrók), Sitric Silkbeard.
+ *
+ * Written solid, with a lowercase head, because that is how English
+ * historiography writes them: `Bloodaxe`, not `Blood-Axe`. The fantasy
+ * inventory hyphenates instead, and the reason is in its own file.
+ *
+ * Eighteen stems against fourteen heads: thirty-two written words, 252
+ * bynames. Every stem and every head below is taken from a byname a real
+ * person carried; the pairings the rule makes are new, which is the point.
+ */
+export const norseCompoundByname: CompoundByname = {
+  kind: "compound",
+  joiner: "",
+  stems: [
+    "Blood", "Fork", "Blue", "Iron", "Fair", "Grey", "Silk", "Long",
+    "Red", "Black", "White", "Sharp", "Stout", "Broad", "Hard", "Bare",
+    "Thin", "Wry",
+  ],
+  heads: [
+    "axe", "beard", "tooth", "side", "hair", "cloak", "leg", "hand",
+    "brow", "foot", "eye", "skull", "back", "mouth",
   ],
 };
 
@@ -338,6 +368,7 @@ export const nordicHistoricalBynames: RealisticBynames = {
     norway: [
       ...times(3, NORSE_PATRONYMIC),
       NORSE_EPITHETS,
+      norseCompoundByname,
       {
         kind: "toponymic",
         particle: "of",
@@ -351,6 +382,8 @@ export const nordicHistoricalBynames: RealisticBynames = {
       ...times(3, OLD_DANISH_PATRONYMIC),
       // The Hvide clan were the White, Esbern Snare the Swift.
       NORSE_EPITHETS,
+      // And Harald Bluetooth, Svein Forkbeard — the solid compounds.
+      norseCompoundByname,
       {
         kind: "toponymic",
         particle: "of",
@@ -360,6 +393,7 @@ export const nordicHistoricalBynames: RealisticBynames = {
     sweden: [
       ...times(3, SWEDISH_PATRONYMIC),
       NORSE_EPITHETS,
+      norseCompoundByname,
       {
         kind: "toponymic",
         particle: "of",
