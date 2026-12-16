@@ -20,6 +20,13 @@ import { buildSurnameGenderIndex } from "./datasets/surnameGender";
 import { patronymicOf } from "./compose";
 import { secondElementCensus } from "./census";
 import {
+  countedPool,
+  fantasyCultureIsOffered,
+  FANTASY_CURATED_CHANCE,
+} from "./cultureThreshold";
+import type { FantasyCultureDepth } from "./cultureThreshold";
+import { fantasyCultureInventory } from "./datasets/fantasyCultureInventory";
+import {
   realisticTitlesByEra,
   realisticTitlesByPeriod,
   realisticEpithets,
@@ -49,7 +56,9 @@ const allRealisticPeriods = Object.keys(realisticDataset) as RealisticPeriod[];
 
 // Chance that a fantasy name is pulled from the curated real-name pool
 // instead of built from the invented syllable pool, for extra variety.
-const FANTASY_REAL_NAME_CHANCE = 0.4;
+// Живёт в cultureThreshold.ts: это доля источника, и порогу она нужна тем же
+// числом, что движку, — иначе они разойдутся молча.
+const FANTASY_REAL_NAME_CHANCE = FANTASY_CURATED_CHANCE;
 
 export interface GenerateNamesOptions {
   setting: Setting;
@@ -482,52 +491,33 @@ function composeRealisticName(
 /**
  * Регистры, которые экран имеет право показать.
  *
- * Порог тот же, которым фаза 1 выбирала 212 фамилий: задача о днях рождения
- * `1 - ∏(1 - k/N)`, группа из шести персонажей, ниже 10% совпадений. При
- * N = 143 формула даёт 10,1% — это и есть минимум, и он проверяется на обеих
- * половинах имени, потому что повторяется та половина, которая мельче.
- *
- * Почему порог, а не «показать всё, что размечено»: регистр, под которым
- * лежит горстка слов, в выпадающем списке хуже, чем его отсутствие —
- * мастер выберет «гнома» и получит одно и то же имя через раз. Пустой
- * список здесь не недоработка фазы 2, а её замер.
+ * Порог — доля выдач, где в группе из шести персонажей повторилась половина
+ * имени; считает его [cultureThreshold.ts](./cultureThreshold.ts), и там же
+ * записано, почему он считает долю, а не длину массива. Здесь остаётся только
+ * одно: откуда у регистра берётся описание источников.
  */
-export const FANTASY_CULTURE_MIN_POOL = 143;
-
-export interface FantasyCultureDepth {
-  surnames: number;
-  /**
-   * Минимум по мужскому и женскому фонду, а не сумма: регистр, у которого
-   * пусто в одном поле, не может обслужить запрос этого пола. Третий набор
-   * в счёт не идёт — из селектора пола он не спрашивается с v0.26.0.
-   */
-  firstNames: number;
-}
-
 export function fantasyCultureDepth(culture: FantasyCulture): FantasyCultureDepth {
-  if (isFantasyHumanCulture(culture)) {
-    return humanRegisterDepth(culture);
-  }
-  const names = fantasyRealNamesByCulture[culture];
-  // Своя слоговая решётка регистра сюда прибавится в фазе 3; сейчас её нет
-  // ни у одного регистра, и подставить чужую нельзя — замер показал, что
-  // три существующие решётки это гном, эльф и полурослик, каждый в одном
-  // поле из двух (см. fantasyRealNames.ts).
-  return {
-    surnames: fantasySurnamesByCulture[culture]?.length ?? 0,
-    firstNames: Math.min(
-      names?.male?.length ?? 0,
-      names?.female?.length ?? 0
-    ),
-  };
+  // Две сборки, но обе дают одно и то же — список источников, а порог между
+  // ними не различает ничего. Человеческий регистр источники не объявляет, а
+  // считает: за ним стоят реалистичные ячейки, и их глубину знает только
+  // перепись. Выдуманные объявляют строкой в данных.
+  return isFantasyHumanCulture(culture)
+    ? humanRegisterDepth(culture)
+    : fantasyCultureInventory[culture];
 }
 
-export function fantasyCultureIsOffered(depth: FantasyCultureDepth): boolean {
-  return (
-    depth.surnames >= FANTASY_CULTURE_MIN_POOL &&
-    depth.firstNames >= FANTASY_CULTURE_MIN_POOL
-  );
-}
+/**
+ * Порог и его тип переэкспортируются отсюда: экран и тесты знают движок, а
+ * не модуль расчёта, и знать его им незачем.
+ */
+export {
+  FANTASY_CULTURE_MAX_REPEAT,
+  FANTASY_CULTURE_MIN_POOL,
+  fantasyCultureIsOffered,
+  fantasyCultureRepeatRates,
+} from "./cultureThreshold";
+
+export type { FantasyCultureDepth } from "./cultureThreshold";
 
 const ALL_FANTASY_CULTURES: FantasyCulture[] = [
   "elvish",
@@ -566,8 +556,8 @@ function fantasyFirstNamePool(
 /**
  * Глубина человеческого регистра считается из реалистичных данных, а не из
  * списка слов: слов у него и нет. Обе половины меряются той же конвенцией,
- * что и остальные регистры, — **различные слова**, минимум по мужскому и
- * женскому полю.
+ * что и остальные регистры, — **различные слова**, и каждый пол отдельно:
+ * порог проверит обе клетки сам.
  */
 function humanRegisterDepth(culture: FantasyHumanCulture): FantasyCultureDepth {
   const register = fantasyHumanRegisters[culture];
@@ -593,8 +583,14 @@ function humanRegisterDepth(culture: FantasyHumanCulture): FantasyCultureDepth {
   }
 
   return {
-    surnames: Math.min(seconds.male.size, seconds.female.size),
-    firstNames: Math.min(firstNames.male.size, firstNames.female.size),
+    firstNames: {
+      male: countedPool(firstNames.male.size),
+      female: countedPool(firstNames.female.size),
+    },
+    surnames: {
+      male: countedPool(seconds.male.size),
+      female: countedPool(seconds.female.size),
+    },
   };
 }
 

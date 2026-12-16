@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { fantasyDataset } from "../datasets/fantasy";
 import { fantasyRealNames, fantasyRealNamesByCulture } from "../datasets/fantasyRealNames";
 import { fantasySurnames, fantasySurnamesByCulture } from "../datasets/fantasySurnames";
+import { curatedList } from "../cultureThreshold";
 import {
   FANTASY_CULTURE_MIN_POOL,
   fantasyCultureDepth,
@@ -107,40 +108,69 @@ describe("разметка курированных имён по регистр
 describe("порог, по которому регистр попадает в селектор", () => {
   it("это тот же порог, что выбирал 212 фамилий в фазе 1", () => {
     // Группа из шести, ниже 10% совпадений: точная формула дней рождения
-    // `1 - ∏(1 - k/N)` даёт 10,1% при N = 143.
+    // `1 - ∏(1 - k/N)` даёт 10,1% при N = 143. С v0.31.0 порог сравнивает
+    // саму долю, а 143 осталось якорем, из которого доля считается.
     expect(FANTASY_CULTURE_MIN_POOL).toBe(143);
   });
 
   it("пропускает регистр, только когда обе половины имени глубоки", () => {
-    const deep = FANTASY_CULTURE_MIN_POOL;
-    expect(fantasyCultureIsOffered({ surnames: deep, firstNames: deep })).toBe(true);
-    expect(fantasyCultureIsOffered({ surnames: deep - 1, firstNames: deep })).toBe(false);
-    expect(fantasyCultureIsOffered({ surnames: deep, firstNames: deep - 1 })).toBe(false);
-    expect(fantasyCultureIsOffered({ surnames: 30, firstNames: 8 })).toBe(false);
+    const deep = curatedList(FANTASY_CULTURE_MIN_POOL);
+    const thin = curatedList(FANTASY_CULTURE_MIN_POOL - 1);
+    const both = (sources: typeof deep) => ({ male: sources, female: sources });
+    expect(
+      fantasyCultureIsOffered({ surnames: both(deep), firstNames: both(deep) })
+    ).toBe(true);
+    expect(
+      fantasyCultureIsOffered({ surnames: both(thin), firstNames: both(deep) })
+    ).toBe(false);
+    expect(
+      fantasyCultureIsOffered({ surnames: both(deep), firstNames: both(thin) })
+    ).toBe(false);
+    // Один пол ниже порога — регистр не проходит: повторяется та половина,
+    // которая мельче, а не их среднее.
+    expect(
+      fantasyCultureIsOffered({
+        surnames: both(deep),
+        firstNames: { male: deep, female: curatedList(8) },
+      })
+    ).toBe(false);
   });
 
   it("считает глубину регистра по его собственным словам", () => {
-    const elvish = fantasyCultureDepth("elvish");
-    expect(elvish.surnames).toBe(30);
-    // Минимум по мужскому и женскому, а не сумма: регистр, у которого пусто
-    // в одном поле, не может обслужить запрос этого пола. У эльфов 2 и 7.
-    expect(elvish.firstNames).toBe(2);
+    const sizes = (depth: ReturnType<typeof fantasyCultureDepth>) => ({
+      surnames: depth.surnames.female.map((source) => source.variants),
+      male: depth.firstNames.male.map((source) => source.variants),
+      female: depth.firstNames.female.map((source) => source.variants),
+    });
 
-    // У орков размечены оба пола: 7 мужских и 2 женских. Минимум по полам
-    // равен двум — столько женских слов регистр и может обслужить.
-    const orcish = fantasyCultureDepth("orcish");
-    expect(orcish.surnames).toBe(30);
-    expect(orcish.firstNames).toBe(2);
+    // Каждая половина описана источниками, а не одним числом: у эльфов это
+    // список фамилий на 30 слов и курированный фонд 2 / 7. Минимума по полам
+    // больше нет — порог проверяет оба поля сам.
+    expect(sizes(fantasyCultureDepth("elvish"))).toEqual({
+      surnames: [30],
+      male: [2],
+      female: [7],
+    });
+
+    // У орков размечены оба пола: 7 мужских и 2 женских.
+    expect(sizes(fantasyCultureDepth("orcish"))).toEqual({
+      surnames: [30],
+      male: [7],
+      female: [2],
+    });
 
     // Полурослики размечены только в третьем наборе, который из селектора
-    // пола не спрашивается, — для порога это ноль.
-    expect(fantasyCultureDepth("halfling").firstNames).toBe(0);
-    expect(fantasyCultureDepth("halfling").surnames).toBe(30);
+    // пола не спрашивается, — для порога это ноль в обоих полях.
+    expect(sizes(fantasyCultureDepth("halfling"))).toEqual({
+      surnames: [30],
+      male: [0],
+      female: [0],
+    });
 
     // Человеческие регистры фэнтезийных слов не имеют вовсе, и глубину им
     // даёт не этот фонд, а названные ячейки реалистичной части (фаза 5).
-    expect(fantasyCultureDepth("human_north").firstNames).toBe(341);
-    expect(fantasyCultureDepth("human_south").firstNames).toBe(279);
+    expect(sizes(fantasyCultureDepth("human_north")).female).toEqual([341]);
+    expect(sizes(fantasyCultureDepth("human_south")).female).toEqual([279]);
   });
 
   it("выпускает в селектор человеческие регистры и только их", () => {

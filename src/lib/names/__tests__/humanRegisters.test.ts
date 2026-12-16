@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   FANTASY_CULTURE_MIN_POOL,
   fantasyCultureDepth,
+  fantasyCultureIsOffered,
   generateNames,
   offeredFantasyCultures,
 } from "../generateNames";
@@ -19,8 +20,20 @@ describe("human fantasy registers", () => {
   it("both clear the same threshold every other register is held to", () => {
     for (const culture of ["human_north", "human_south"] as const) {
       const depth = fantasyCultureDepth(culture);
-      expect(depth.firstNames).toBeGreaterThanOrEqual(FANTASY_CULTURE_MIN_POOL);
-      expect(depth.surnames).toBeGreaterThanOrEqual(FANTASY_CULTURE_MIN_POOL);
+      // Порог — доля повтора, но у человеческого регистра каждая половина это
+      // один посчитанный пул, поэтому он читается и прежним числом слов:
+      // не меньше 143 на каждой половине каждого пола.
+      for (const half of ["firstNames", "surnames"] as const) {
+        for (const gender of ["male", "female"] as const) {
+          const [source, ...rest] = depth[half][gender];
+          expect(rest).toEqual([]);
+          expect(source.chance).toBe(1);
+          expect(source.variants).toBeGreaterThanOrEqual(
+            FANTASY_CULTURE_MIN_POOL
+          );
+        }
+      }
+      expect(fantasyCultureIsOffered(depth)).toBe(true);
     }
   });
 
