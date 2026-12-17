@@ -1,5 +1,6 @@
 import { dwarvishWrittenNames } from "./fantasyDwarvish";
 import { elvishWrittenNames } from "./fantasyElvish";
+import { halflingWrittenNames } from "./fantasyHalfling";
 import type { FantasyCulture, Gender } from "../types";
 
 // First names from little-namegenerator (michael-aloys/little-namegenerator),
@@ -192,12 +193,17 @@ export const fantasyRealNames: Record<Gender, string[]> = {
     ...imported.male,
     ...dwarvishWrittenNames.male,
     ...elvishWrittenNames.male,
+    ...halflingWrittenNames.male,
   ],
   female: [
     ...imported.female,
     ...dwarvishWrittenNames.female,
     ...elvishWrittenNames.female,
+    ...halflingWrittenNames.female,
   ],
+  // Третий набор фаза 3 не пополняет и не вычищает: шесть полуросличьих имён
+  // остаются здесь как эпиценные английские, доступные запросу «любой», а
+  // полуросличьими их делает регистр ниже, а не эта палитра.
   neutral: imported.neutral,
 };
 
@@ -221,7 +227,7 @@ export const fantasyRealNames: Record<Gender, string[]> = {
  * | elvish | 2 | 7 | 0 |
  * | dwarvish | 6 → **30** | 0 → **30** | 0 |
  * | orcish | 7 | 2 | 0 |
- * | halfling | 0 | 0 | 6 |
+ * | halfling | 0 → **30** | 0 → **30** | 6 → **0** |
  * | draconic | **0** | **0** | **0** |
  * | infernal | 6 | 0 | 0 |
  *
@@ -309,8 +315,23 @@ export const fantasyRealNamesByCulture: Partial<
     // Гортанный конец женскому орочьему не противопоказан — см. выше.
     female: ["Otgaegh", "Vaegh"],
   },
+  // Третий регистр, прошедший фазу 3 (v0.34.0). Шесть размеченных имён лежали
+  // в третьем наборе, которого селектор пола не спрашивает с v0.26.0, то есть
+  // регистру не засчитывались вовсе. Замер по посчитанному английскому фонду
+  // приложения кладёт все шесть на **мужскую** сторону: ни одно не кончается
+  // произносимой гласной, а этим признаком английский фонд делит пол в
+  // отношении 17,9% к 57,4%.
+  //
+  // Признак даёт шансы, а не доказательство — и собственные данные проекта это
+  // показывают: `Robin` лежит и в женских американских списках, а `Robin` с
+  // `Rowan` — в третьем ведре `realistic.ts`. Поэтому `Wren` и `Briar`,
+  // которые современному английскому уху читаются женскими заметнее прочих,
+  // решением владельца лежат в женском поле. Цена проверена: мужских
+  // курированных 28, повтор 9,56% против планки 10,08%; третье имя туда уже не
+  // перенести — 26 дают 10,17%. Разбор — в `fantasyHalfling.ts`.
   halfling: {
-    neutral: ["Robin", "Rowan", "Ashwyn", "Sage", "Wren", "Briar"],
+    male: ["Robin", "Rowan", "Ashwyn", "Sage", ...halflingWrittenNames.male],
+    female: ["Wren", "Briar", ...halflingWrittenNames.female],
   },
   // Ни одного, и само правило тоже оказалось неверным: `-ax` / `-ith` в
   // каноне драконьего нет, там придыхательные стечения и `-ash` / `-esh`
