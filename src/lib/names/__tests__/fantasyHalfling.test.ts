@@ -30,8 +30,11 @@ import type { RealisticPeriod } from "../types";
  *
  * 1. **Шесть размеченных имён лежали в третьем наборе** (`neutral`), которого
  *    селектор пола не спрашивает с v0.26.0, то есть в зачёт регистру не шли.
- *    Замер по собственному посчитанному английскому фонду проекта решает, в
- *    какое поле их переложить, — и перекладывает все шесть в мужское.
+ *    Замер по собственному посчитанному английскому фонду проекта показывает,
+ *    в какое поле их переложить: все шесть ложатся на мужскую сторону
+ *    признака. Признак при этом даёт шансы, а не доказательство, поэтому
+ *    раскладка вышла 4 + 2 — `Wren` и `Briar` лежат в женском поле решением
+ *    владельца, и тест держит цену этого решения, а не его вкус.
  * 2. **Фамилия полурослика рискует читаться настоящей английской.** Риск
  *    измерен по тому же фонду и снят выбором вершин: предметные вершины
  *    (`barrel`, `kettle`, `whistle`) в английских фамилиях не встречаются ни
@@ -178,12 +181,15 @@ function englishSurnames(): string[] {
 }
 
 describe("объём полуросличьего регистра", () => {
-  it("набран механизмами: решётка 20×20 на пол, произведение 12×12, по 30 имён", () => {
+  it("набран механизмами: решётка 20×20 на пол, произведение 12×12, 28 и 32 имени", () => {
     for (const gender of GENDERS) {
       expect(halflingSyllables[gender].prefixes, gender).toHaveLength(20);
       expect(halflingSyllables[gender].suffixes, gender).toHaveLength(20);
-      expect(CURATED_NAMES[gender], gender).toHaveLength(30);
     }
+    // Поля неравны: шесть размеченных имён легли 4 + 2, а не 6 + 0, —
+    // см. блок про третий набор.
+    expect(CURATED_NAMES.male).toHaveLength(28);
+    expect(CURATED_NAMES.female).toHaveLength(32);
     expect(halflingCompoundSurname.stems).toHaveLength(12);
     expect(halflingCompoundSurname.heads).toHaveLength(12);
     expect(halflingCompoundSurname.joiner).toBe("");
@@ -210,12 +216,20 @@ describe("объём полуросличьего регистра", () => {
 
   it("шесть размеченных имён зачтены, а не написаны заново", () => {
     // Ровно те шесть слов, которые фаза 2 разметила полуросличьими. Они не
-    // написаны фазой 3 и в счёт 158 не входят: 24 + 6 = 30 мужских.
+    // написаны фазой 3 и в счёт 158 не входят: 24 + 4 = 28 мужских,
+    // 30 + 2 = 32 женских.
     expect(halflingWrittenNames.male).toHaveLength(24);
     expect(halflingWrittenNames.female).toHaveLength(30);
     for (const name of PHASE_2_SIX) {
-      expect(CURATED_NAMES.male, name).toContain(name);
+      expect(
+        [...CURATED_NAMES.male, ...CURATED_NAMES.female],
+        name
+      ).toContain(name);
     }
+    expect(PHASE_2_SIX.filter((name) => CURATED_NAMES.male.includes(name)))
+      .toEqual(["Robin", "Rowan", "Ashwyn", "Sage"]);
+    expect(PHASE_2_SIX.filter((name) => CURATED_NAMES.female.includes(name)))
+      .toEqual(["Wren", "Briar"]);
   });
 
   it("не повторяет слов ни внутри себя, ни с тем, что уже лежало", () => {
@@ -268,10 +282,11 @@ describe("порог: полуросличий регистр его берёт,
 
   it("держится ниже планки с запасом, а не впритык", () => {
     const rates = fantasyCultureRepeatRates(fantasyCultureDepth("halfling"));
-    // Имя: 0,36/400 от решётки плюс 0,16/30 от курированного фонда — то же
-    // число, что у гнома и эльфа, потому что та же структура источников.
-    expect(rates.firstNames.male).toBeCloseTo(0.09025, 5);
-    expect(rates.firstNames.female).toBeCloseTo(0.09025, 5);
+    // Имя: 0,36/400 от решётки плюс 0,16/N от курированного фонда. У гнома и
+    // эльфа N = 30 в обоих полях и число одно; здесь поля неравны (28 и 32),
+    // поэтому и повторы разные — и порог смотрит на худшее из двух.
+    expect(rates.firstNames.male).toBeCloseTo(0.09556, 5);
+    expect(rates.firstNames.female).toBeCloseTo(0.08559, 5);
     // Фамилия: 0,64/144 от произведения плюс 0,04/30 от списка.
     expect(rates.surnames.male).toBeCloseTo(0.08387, 5);
     expect(rates.surnames.female).toBeCloseTo(0.08387, 5);
@@ -353,7 +368,7 @@ describe("проводка: заявленные источники реальн
 
   it("«любой пол» под регистром не падает и третьего набора не берёт", () => {
     // Третий набор регистру больше не принадлежит вовсе: шесть его имён
-    // переложены в мужское поле, и `fantasyCultureGenders` спрашивает у
+    // переложены в поля пола (4 + 2), и `fantasyCultureGenders` спрашивает у
     // полурослика ровно два поля, а не три.
     const allowed = new Set([
       ...latticeWords("male"),
@@ -401,7 +416,7 @@ describe("написанные слова отвечают правилу рег
   });
 });
 
-describe("шесть имён третьего набора — замер решил, в какое поле их класть", () => {
+describe("шесть имён третьего набора — замер показал, в какое поле их класть", () => {
   it("английский фонд делит пол концом слова, и делит сильно", () => {
     // Эталон не выдуман: 903 мужских и 920 женских английских имени,
     // посчитанных реалистичной половиной проекта. Конец на произносимую
@@ -415,14 +430,41 @@ describe("шесть имён третьего набора — замер ре�
     expect(vowelEndShare(female) / vowelEndShare(male)).toBeGreaterThan(2.5);
   });
 
-  it("все шесть ложатся на мужскую сторону этого признака, а не делятся пополам", () => {
+  it("все шесть ложатся на мужскую сторону этого признака, но раскладка 4 + 2", () => {
     // Ни одно из шести не кончается произносимой гласной — то есть по
     // признаку, которым английский фонд делит пол, все шесть мужские.
-    // Поэтому экономия вышла шесть слов на одно поле, а не на два.
     expect(PHASE_2_SIX.filter(endsVowel)).toEqual([]);
-    for (const name of PHASE_2_SIX) {
-      expect(CURATED_NAMES.female, name).not.toContain(name);
-    }
+    // Признак даёт шансы, а не доказательство: 17,9% против 57,4% — это «вдвое
+    // чаще у мужских», а не «мужской». Собственные данные проекта держат часть
+    // шестёрки на женской стороне: `Robin` лежит и в американских женских
+    // списках, `Robin` с `Rowan` — в третьем ведре реалистичного фонда.
+    // Поэтому `Wren` и `Briar` положены в женское поле решением владельца, и
+    // экономия вышла 4 + 2, а не 6 + 0.
+    expect(PHASE_2_SIX.filter((name) => CURATED_NAMES.female.includes(name)))
+      .toEqual(["Wren", "Briar"]);
+  });
+
+  it("дальше двух имён перенести нельзя — третье закрывает регистр", () => {
+    // Цена раскладки считается, а не прикидывается: курированный фонд входит
+    // в повтор как 0,16/N, и мужское поле упирается в планку между 27 и 26.
+    const depth = fantasyCultureDepth("halfling");
+    const withCuratedMale = (variants: number) => ({
+      ...depth,
+      firstNames: {
+        ...depth.firstNames,
+        male: depth.firstNames.male.map((source) =>
+          source.variants === CURATED_NAMES.male.length
+            ? { ...source, variants }
+            : source
+        ),
+      },
+    });
+    expect(
+      fantasyCultureRepeatRates(withCuratedMale(27)).firstNames.male
+    ).toBeLessThan(FANTASY_CULTURE_MAX_REPEAT);
+    expect(
+      fantasyCultureRepeatRates(withCuratedMale(26)).firstNames.male
+    ).toBeGreaterThan(FANTASY_CULTURE_MAX_REPEAT);
   });
 
   it("решётки держат тот же признак и ту же сторону", () => {
