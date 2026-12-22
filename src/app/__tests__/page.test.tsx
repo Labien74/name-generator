@@ -82,7 +82,7 @@ describe("Home (name generator screen)", () => {
     expect(countSelect.value).toBe("5");
   });
 
-  it("generates exactly the requested count of names and switches the button to 'More'", () => {
+  it("generates exactly the requested count of names and switches the button to 'New names'", () => {
     render(<Home />);
 
     const countInput = screen.getByLabelText("Count");
@@ -92,10 +92,10 @@ describe("Home (name generator screen)", () => {
 
     const list = screen.getByRole("list");
     expect(within(list).getAllByRole("listitem")).toHaveLength(7);
-    expect(screen.getByRole("button", { name: "More" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "New names" })[0]).toBeInTheDocument();
   });
 
-  it("regenerates a new batch when clicking 'More' again, keeping the chosen filters", () => {
+  it("regenerates a new batch when clicking 'New names', keeping the chosen filters", () => {
     render(<Home />);
 
     const settingSelect = screen.getByLabelText("Setting") as HTMLSelectElement;
@@ -106,7 +106,7 @@ describe("Home (name generator screen)", () => {
       .getAllByRole("listitem")
       .map((item) => item.textContent);
 
-    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "New names" })[0]);
     const secondBatch = within(screen.getByRole("list"))
       .getAllByRole("listitem")
       .map((item) => item.textContent);
