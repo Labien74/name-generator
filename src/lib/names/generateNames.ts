@@ -9,6 +9,10 @@ import {
 } from "./datasets/fantasySurnames";
 import { fantasyTitles, fantasyEpithets } from "./datasets/fantasyTitlesAndEpithets";
 import { fantasyCompoundByname } from "./datasets/fantasyCompoundBynames";
+import {
+  FANTASY_OWN_TITLE_CHANCE,
+  fantasyRegisterBynames,
+} from "./datasets/fantasyRegisterBynames";
 import { realisticDataset, realisticPeriodMeta } from "./datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "./datasets/realisticSurnames";
 import {
@@ -267,18 +271,51 @@ export function compoundOf(rule: CompoundByname): string {
 }
 
 /**
- * Фэнтезийное прозвище: половина случаев — прежний эпитет «the Wise», половина
- * — словосложение `Iron-Hand`.
- *
- * Пополам, а не вместо: 42 эпитета остаются каноном жанра, их никто не
- * отменял, а словосложение добавляет к ним 480 комбинаций. Если бы оно
- * вытеснило эпитет совсем, пропала бы форма, которую мастер и ждёт от
- * фэнтези; если бы выпадало редко, механизм не окупил бы себя.
+ * Свои титулы и прозвища регистра. У «любого» и у человеческих их нет: первому
+ * нечего предпочесть, а вторые берут реалистичные, своей ячейки.
  */
-function pickFantasyNickname(): string {
-  return Math.random() < 0.5
-    ? pickRandom(fantasyEpithets)
-    : compoundOf(fantasyCompoundByname);
+function registerBynamesOf(culture: FantasyCultureRequest) {
+  return culture === "any" || isFantasyHumanCulture(culture)
+    ? undefined
+    : fantasyRegisterBynames[culture];
+}
+
+/**
+ * Фэнтезийное прозвище: половина случаев — эпитет «the Wise», половина —
+ * сращение `Iron-Hand`. Пополам, а не вместо: эпитет — форма, которую от
+ * фэнтези и ждут, а сращение даёт сотни комбинаций.
+ *
+ * Регистр сращение берёт своё всегда, эпитет — свой или общий поровну.
+ */
+function pickFantasyNickname(culture: FantasyCultureRequest): string {
+  const own = registerBynamesOf(culture);
+  if (Math.random() < 0.5) {
+    return compoundOf(own?.compound ?? fantasyCompoundByname);
+  }
+  return pickRandom(own && Math.random() < 0.5 ? own.epithets : fantasyEpithets);
+}
+
+const fitsGender = (gender: Gender) => (title: Title) =>
+  title.gender === undefined || title.gender === gender;
+
+/** Все титулы, которые может получить носитель: свои регистра и общие. */
+export function fantasyTitlesFor(
+  gender: Gender,
+  culture: FantasyCultureRequest
+): Title[] {
+  return [...(registerBynamesOf(culture)?.titles ?? []), ...fantasyTitles].filter(
+    fitsGender(gender)
+  );
+}
+
+/**
+ * Монета перед словом, а не общий котёл: своих титулов у регистра около
+ * тридцати против сотни общих, и в котле регистра не было бы слышно.
+ */
+function pickFantasyTitle(gender: Gender, culture: FantasyCultureRequest): string {
+  const own = registerBynamesOf(culture)?.titles;
+  const list = own && Math.random() < FANTASY_OWN_TITLE_CHANCE ? own : fantasyTitles;
+  return pickRandom(list.filter(fitsGender(gender))).text;
 }
 
 function applyByname(
@@ -720,8 +757,8 @@ function buildFantasyName(
 
   return withTitleAndNickname(
     baseName,
-    includeTitle ? pickRandom(fantasyTitles[gender]) : undefined,
-    includeNickname ? pickFantasyNickname() : undefined
+    includeTitle ? pickFantasyTitle(gender, culture) : undefined,
+    includeNickname ? pickFantasyNickname(culture) : undefined
   );
 }
 

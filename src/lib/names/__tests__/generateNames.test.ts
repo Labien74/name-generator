@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { generateNames } from "../generateNames";
+import { fantasyTitlesFor, generateNames } from "../generateNames";
 import { fantasyDataset } from "../datasets/fantasy";
 import { fantasyRealNames } from "../datasets/fantasyRealNames";
 import { fantasySurnames } from "../datasets/fantasySurnames";
@@ -109,7 +109,7 @@ describe("generateNames (fantasy)", () => {
     // Surnames can themselves be multi-word (e.g. "Van Tahl"), so this
     // can't just check the token count — it checks for the specific
     // title/epithet markers instead.
-    const allTitles = [...fantasyTitles.male, ...fantasyTitles.female, ...fantasyTitles.neutral];
+    const allTitles = fantasyTitles.map((title) => title.text);
     const names = generateNames({ setting: "fantasy", gender: "male", count: 10 });
 
     for (const name of names) {
@@ -121,7 +121,7 @@ describe("generateNames (fantasy)", () => {
 
   it("prepends a gender-matched title when includeTitle is true", () => {
     const gender = "female";
-    const validTitles = new Set(fantasyTitles[gender]);
+    const validTitles = fantasyTitlesFor(gender, "any").map((title) => title.text);
 
     const names = generateNames({
       setting: "fantasy",
@@ -131,8 +131,7 @@ describe("generateNames (fantasy)", () => {
     });
 
     for (const name of names) {
-      const title = name.split(" ")[0];
-      expect(validTitles.has(title)).toBe(true);
+      expect(validTitles.some((title) => name.startsWith(`${title} `)), name).toBe(true);
     }
   });
 
@@ -159,7 +158,7 @@ describe("generateNames (fantasy)", () => {
 
   it("combines title and nickname together", () => {
     const gender = "male";
-    const validTitles = new Set(fantasyTitles[gender]);
+    const validTitles = fantasyTitlesFor(gender, "any").map((title) => title.text);
 
     const names = generateNames({
       setting: "fantasy",
@@ -170,8 +169,7 @@ describe("generateNames (fantasy)", () => {
     });
 
     for (const name of names) {
-      const parts = name.split(" ");
-      expect(validTitles.has(parts[0])).toBe(true);
+      expect(validTitles.some((title) => name.startsWith(`${title} `)), name).toBe(true);
       const tail = name.split(" the ")[1];
       if (tail !== undefined) {
         expect(fantasyEpithets).toContain(`the ${tail}`);
