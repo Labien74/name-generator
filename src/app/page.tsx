@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { NameLists } from "./name-lists";
 import {
   generateNames,
   hasRealisticPeriod,
@@ -88,35 +89,61 @@ const CENTURIES: { value: RealisticCentury | ""; label: string }[] = [
 // twenty the control is the wrong one again — see ROADMAP.
 const COUNTS = Array.from({ length: 10 }, (_, index) => index + 1);
 
-export default function Home() {
+interface Settings {
+  setting: Setting;
+  gender: GenderRequest;
+  count: number;
+  region: RealisticRegion | "";
+  century: RealisticCentury | "";
+  /** "" значит «любой регистр» — то же, чем "" значит «любой регион». */
+  culture: FantasyCulture | "";
+  includeTitle: boolean;
+  includeNickname: boolean;
+}
+
+const INITIAL: Settings = {
   // Opens on the realistic side. That is what most of this generator is —
   // ten regions by six centuries of counted names against one syllable pool
   // for fantasy — and opening on fantasy hid the region and century controls
   // behind a select the newcomer had no reason to touch.
-  const [setting, setSetting] = useState<Setting>("realistic");
-  const [gender, setGender] = useState<GenderRequest>("male");
-  const [count, setCount] = useState(5);
-  const [region, setRegion] = useState<RealisticRegion | "">("");
-  const [century, setCentury] = useState<RealisticCentury | "">("");
-  // "" значит «любой регистр» — то же, чем "" значит «любой регион».
-  const [culture, setCulture] = useState<FantasyCulture | "">("");
-  const [includeTitle, setIncludeTitle] = useState(false);
-  const [includeNickname, setIncludeNickname] = useState(false);
-  const [names, setNames] = useState<string[]>([]);
+  setting: "realistic",
+  gender: "male",
+  count: 5,
+  region: "",
+  century: "",
+  culture: "",
+  includeTitle: false,
+  includeNickname: false,
+};
 
-  function handleGenerate() {
-    setNames(
-      generateNames({
-        setting,
-        gender,
-        count,
-        region: region || undefined,
-        century: century || undefined,
-        culture: culture || "any",
-        includeTitle,
-        includeNickname,
-      })
-    );
+function namesFor({ region, century, culture, ...rest }: Settings): string[] {
+  return generateNames({
+    ...rest,
+    region: region || undefined,
+    century: century || undefined,
+    culture: culture || "any",
+  });
+}
+
+export default function Home() {
+  const [settings, setSettings] = useState(INITIAL);
+  const [names, setNames] = useState<string[]>([]);
+  const { setting, gender, count, region, century, culture, includeTitle, includeNickname } =
+    settings;
+
+  /**
+   * Показанный список всегда отвечает выбранным настройкам. Раньше смена
+   * фильтра оставляла прежние имена, и под «Japan» стояли поляки: тестеры
+   * читали это как сломанный фильтр. Пересобрать лучше, чем очистить:
+   * мастер и так меняет фильтр ради новых имён, а понравившееся сохраняет
+   * звёздочкой. До первого нажатия показывать нечего.
+   */
+  function change(patch: Partial<Settings>) {
+    const next = { ...settings, ...patch };
+    setSettings(next);
+    if (names.length > 0) {
+      setNames(namesFor(next));
+    }
   }
 
   return (
@@ -133,13 +160,15 @@ export default function Home() {
               className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
               value={setting}
               onChange={(event) => {
-                setSetting(event.target.value as Setting);
                 // Region and century only exist for Realistic, but their
                 // state would otherwise survive a trip through Fantasy and
                 // come back paired with a gender that period cannot serve.
-                setRegion("");
-                setCentury("");
-                setCulture("");
+                change({
+                  setting: event.target.value as Setting,
+                  region: "",
+                  century: "",
+                  culture: "",
+                });
               }}
             >
               {SETTINGS.map((option) => (
@@ -157,7 +186,7 @@ export default function Home() {
                 className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
                 value={culture}
                 onChange={(event) =>
-                  setCulture(event.target.value as FantasyCulture | "")
+                  change({ culture: event.target.value as FantasyCulture | "" })
                 }
               >
                 <option value="">Any</option>
@@ -178,7 +207,7 @@ export default function Home() {
                   className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
                   value={region}
                   onChange={(event) =>
-                    setRegion(event.target.value as RealisticRegion | "")
+                    change({ region: event.target.value as RealisticRegion | "" })
                   }
                 >
                   {REGIONS.map((option) => (
@@ -205,7 +234,7 @@ export default function Home() {
                   className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
                   value={century}
                   onChange={(event) =>
-                    setCentury(event.target.value as RealisticCentury | "")
+                    change({ century: event.target.value as RealisticCentury | "" })
                   }
                 >
                   {CENTURIES.map((option) => (
@@ -233,7 +262,9 @@ export default function Home() {
             <select
               className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
               value={gender}
-              onChange={(event) => setGender(event.target.value as GenderRequest)}
+              onChange={(event) =>
+                change({ gender: event.target.value as GenderRequest })
+              }
             >
               {GENDERS.map((option) => (
                 <option
@@ -263,7 +294,7 @@ export default function Home() {
             <select
               className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
               value={count}
-              onChange={(event) => setCount(Number(event.target.value))}
+              onChange={(event) => change({ count: Number(event.target.value) })}
             >
               {COUNTS.map((value) => (
                 <option key={value} value={value}>
@@ -278,7 +309,7 @@ export default function Home() {
               <input
                 type="checkbox"
                 checked={includeTitle}
-                onChange={(event) => setIncludeTitle(event.target.checked)}
+                onChange={(event) => change({ includeTitle: event.target.checked })}
               />
               Include title
             </label>
@@ -286,7 +317,7 @@ export default function Home() {
               <input
                 type="checkbox"
                 checked={includeNickname}
-                onChange={(event) => setIncludeNickname(event.target.checked)}
+                onChange={(event) => change({ includeNickname: event.target.checked })}
               />
               Include nickname
             </label>
@@ -294,24 +325,13 @@ export default function Home() {
 
           <button
             className="mt-2 rounded-full bg-foreground px-5 py-3 font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
-            onClick={handleGenerate}
+            onClick={() => setNames(namesFor(settings))}
           >
             {names.length === 0 ? "Generate" : "More"}
           </button>
         </div>
 
-        {names.length > 0 && (
-          <ul className="flex flex-col gap-2 rounded-xl border border-black/[.08] bg-white p-6 dark:border-white/[.145] dark:bg-zinc-950">
-            {names.map((name, index) => (
-              <li
-                key={`${name}-${index}`}
-                className="text-lg text-black dark:text-zinc-50"
-              >
-                {name}
-              </li>
-            ))}
-          </ul>
-        )}
+        <NameLists names={names} />
       </main>
     </div>
   );
