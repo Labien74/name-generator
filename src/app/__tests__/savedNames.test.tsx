@@ -90,7 +90,7 @@ describe("сохранённые имена", () => {
   it("список остаётся, когда приходят новые имена", () => {
     const [first] = generate();
     fireEvent.click(screen.getAllByRole("button", { name: `Save ${first}` })[0]);
-    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "New names" })[0]);
     expect(within(saved()).getByText(first)).toBeInTheDocument();
   });
 

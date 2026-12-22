@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NameLists } from "./name-lists";
 import {
   generateNames,
@@ -89,6 +89,14 @@ const CENTURIES: { value: RealisticCentury | ""; label: string }[] = [
 // twenty the control is the wrong one again — see ROADMAP.
 const COUNTS = Array.from({ length: 10 }, (_, index) => index + 1);
 
+const FIELD =
+  "flex min-w-0 flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300";
+// 44 пикселя в высоту, как у кнопок имён: меньше на телефоне пальцем не попасть.
+const SELECT =
+  "min-h-11 w-full rounded-md border border-black/[.08] bg-white px-2 text-base text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50";
+const CHECK =
+  "flex min-h-11 items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300";
+
 interface Settings {
   setting: Setting;
   gender: GenderRequest;
@@ -128,6 +136,9 @@ function namesFor({ region, century, culture, ...rest }: Settings): string[] {
 export default function Home() {
   const [settings, setSettings] = useState(INITIAL);
   const [names, setNames] = useState<string[]>([]);
+  // Сколько раз нажали кнопку: по нему, а не по списку, решается прокрутка.
+  const [presses, setPresses] = useState(0);
+  const results = useRef<HTMLDivElement>(null);
   const { setting, gender, count, region, century, culture, includeTitle, includeNickname } =
     settings;
 
@@ -146,18 +157,54 @@ export default function Home() {
     }
   }
 
+  /**
+   * Count меняет длину списка, а не сами имена: с 5 на 6 — это «ещё одно»,
+   * а не «другие шесть». Движок просят о полном числе: среди стольких разных
+   * имён всегда хватит тех, которых на экране ещё нет.
+   */
+  function changeCount(nextCount: number) {
+    const next = { ...settings, count: nextCount };
+    setSettings(next);
+    if (names.length === 0) return;
+    const fresh =
+      nextCount > names.length
+        ? namesFor(next).filter((name) => !names.includes(name))
+        : [];
+    setNames([...names, ...fresh].slice(0, nextCount));
+  }
+
+  function generate() {
+    setNames(namesFor(settings));
+    setPresses(presses + 1);
+  }
+
+  /**
+   * На телефоне список стоит под формой, и без прокрутки нажатие выглядит так,
+   * будто ничего не случилось. Только по кнопке: тот, кто меняет фильтр, занят
+   * формой, и уводить его от неё нельзя.
+   */
+  useEffect(() => {
+    // Первый блок — выданные имена, под ним сохранённые: их длина не в счёт.
+    const list = results.current?.firstElementChild;
+    if (presses === 0 || !list) return;
+    const { top, bottom } = list.getBoundingClientRect();
+    if (top >= 0 && bottom <= window.innerHeight) return;
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    list.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+  }, [presses]);
+
   return (
-    <div className="flex min-h-screen flex-col items-center bg-zinc-50 px-6 py-16 font-sans dark:bg-black">
-      <main className="flex w-full max-w-xl flex-col gap-8">
-        <h1 className="text-2xl font-semibold text-black dark:text-zinc-50">
+    <div className="flex min-h-screen flex-col items-center bg-zinc-50 px-4 py-6 font-sans sm:px-6 lg:py-16 dark:bg-black">
+      <main className="grid w-full max-w-xl items-start gap-4 lg:max-w-5xl lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-8">
+        <h1 className="text-2xl font-semibold text-black lg:col-span-2 dark:text-zinc-50">
           Name Generator by Setting
         </h1>
 
-        <div className="flex flex-col gap-4 rounded-xl border border-black/[.08] bg-white p-6 dark:border-white/[.145] dark:bg-zinc-950">
-          <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-xl border border-black/[.08] bg-white p-4 sm:p-6 dark:border-white/[.145] dark:bg-zinc-950">
+          <label className={FIELD}>
             Setting
             <select
-              className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+              className={SELECT}
               value={setting}
               onChange={(event) => {
                 // Region and century only exist for Realistic, but their
@@ -179,11 +226,26 @@ export default function Home() {
             </select>
           </label>
 
+          <label className={FIELD}>
+            Count
+            <select
+              className={SELECT}
+              value={count}
+              onChange={(event) => changeCount(Number(event.target.value))}
+            >
+              {COUNTS.map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          </label>
+
           {setting === "fantasy" && offeredFantasyCultures.length > 0 && (
-            <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <label className={`${FIELD} col-span-2`}>
               Register
               <select
-                className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+                className={SELECT}
                 value={culture}
                 onChange={(event) =>
                   change({ culture: event.target.value as FantasyCulture | "" })
@@ -201,10 +263,10 @@ export default function Home() {
 
           {setting === "realistic" && (
             <>
-              <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+              <label className={`${FIELD} col-span-2`}>
                 Region
                 <select
-                  className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+                  className={SELECT}
                   value={region}
                   onChange={(event) =>
                     change({ region: event.target.value as RealisticRegion | "" })
@@ -228,10 +290,10 @@ export default function Home() {
                 </select>
               </label>
 
-              <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+              <label className={FIELD}>
                 Century
                 <select
-                  className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+                  className={SELECT}
                   value={century}
                   onChange={(event) =>
                     change({ century: event.target.value as RealisticCentury | "" })
@@ -257,10 +319,10 @@ export default function Home() {
             </>
           )}
 
-          <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+          <label className={setting === "fantasy" ? `${FIELD} col-span-2` : FIELD}>
             Gender
             <select
-              className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+              className={SELECT}
               value={gender}
               onChange={(event) =>
                 change({ gender: event.target.value as GenderRequest })
@@ -289,33 +351,20 @@ export default function Home() {
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            Count
-            <select
-              className="rounded-md border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
-              value={count}
-              onChange={(event) => change({ count: Number(event.target.value) })}
-            >
-              {COUNTS.map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <div className="flex flex-col gap-2 pt-1">
-            <label className="flex items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+          <div className="col-span-2 flex flex-wrap gap-x-4">
+            <label className={CHECK}>
               <input
                 type="checkbox"
+                className="size-5"
                 checked={includeTitle}
                 onChange={(event) => change({ includeTitle: event.target.checked })}
               />
               Include title
             </label>
-            <label className="flex items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <label className={CHECK}>
               <input
                 type="checkbox"
+                className="size-5"
                 checked={includeNickname}
                 onChange={(event) => change({ includeNickname: event.target.checked })}
               />
@@ -324,14 +373,16 @@ export default function Home() {
           </div>
 
           <button
-            className="mt-2 rounded-full bg-foreground px-5 py-3 font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
-            onClick={() => setNames(namesFor(settings))}
+            className="col-span-2 rounded-full bg-foreground px-5 py-3 font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+            onClick={generate}
           >
-            {names.length === 0 ? "Generate" : "More"}
+            {names.length === 0 ? "Generate" : "New names"}
           </button>
         </div>
 
-        <NameLists names={names} />
+        <div ref={results} className="flex min-w-0 flex-col gap-4 *:scroll-mt-4 lg:gap-8">
+          <NameLists names={names} onMore={generate} />
+        </div>
       </main>
     </div>
   );

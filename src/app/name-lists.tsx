@@ -11,7 +11,7 @@ import {
 } from "@/lib/savedNames";
 
 const CARD =
-  "rounded-xl border border-black/[.08] bg-white p-6 dark:border-white/[.145] dark:bg-zinc-950";
+  "rounded-xl border border-black/[.08] bg-white p-4 sm:p-6 dark:border-white/[.145] dark:bg-zinc-950";
 // Кнопки 44 на 44: меньше на телефоне пальцем не попасть.
 const ICON_BUTTON =
   "flex size-11 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-black/[.05] dark:text-zinc-400 dark:hover:bg-white/[.08]";
@@ -21,7 +21,13 @@ const NAME_BUTTON =
 const MESSAGE_MS = 2000;
 
 /** Выданные и сохранённые имена. Касание имени в любом из списков копирует. */
-export function NameLists({ names }: { names: string[] }) {
+export function NameLists({
+  names,
+  onMore,
+}: {
+  names: string[];
+  onMore: () => void;
+}) {
   const { items, removed, persisted } = useSavedNames();
   const [message, setMessage] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -75,7 +81,22 @@ export function NameLists({ names }: { names: string[] }) {
               );
             })}
           </ul>
+          {/* На телефоне форма осталась выше: за новыми именами не листать. */}
+          <button
+            type="button"
+            className="mt-3 min-h-11 w-full rounded-full border border-black/20 px-5 font-medium text-black transition-colors hover:bg-black/[.05] lg:hidden dark:border-white/30 dark:text-zinc-50 dark:hover:bg-white/[.08]"
+            onClick={onMore}
+          >
+            New names
+          </button>
         </section>
+      )}
+
+      {names.length === 0 && (
+        // Только на широком экране: там справа от формы иначе пустое место.
+        <p className="hidden rounded-xl border border-dashed border-black/20 p-6 text-sm text-zinc-500 lg:block dark:border-white/20 dark:text-zinc-400">
+          Names will appear here.
+        </p>
       )}
 
       {(items.length > 0 || removed) && (
