@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  /* Полоса прокрутки и системные контролы идут за темой, а не остаются белыми. */
+  color-scheme: light dark;
   --background: #ffffff;
   --foreground: #171717;
 }

@@ -92,8 +92,9 @@ const COUNTS = Array.from({ length: 10 }, (_, index) => index + 1);
 const FIELD =
   "flex min-w-0 flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300";
 // 44 пикселя в высоту, как у кнопок имён: меньше на телефоне пальцем не попасть.
+// Рамка не бледнее 3:1 к фону (WCAG 1.4.11).
 const SELECT =
-  "min-h-11 w-full rounded-md border border-black/[.08] bg-white px-2 text-base text-black dark:border-white/[.145] dark:bg-black dark:text-zinc-50";
+  "min-h-11 w-full rounded-md border border-black/45 bg-white px-2 text-base text-black dark:border-white/40 dark:bg-black dark:text-zinc-50";
 const CHECK =
   "flex min-h-11 items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300";
 
@@ -193,11 +194,23 @@ export default function Home() {
     list.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
   }, [presses]);
 
+  const regions = REGIONS.map((option) => ({
+    ...option,
+    disabled: !hasRealisticPeriod(option.value || undefined, century || undefined, gender),
+  }));
+  const centuries = CENTURIES.map((option) => ({
+    ...option,
+    disabled: !hasRealisticPeriod(region || undefined, option.value || undefined, gender),
+  }));
+  const hintId = [...regions, ...centuries].some((option) => option.disabled)
+    ? "greyed-out-hint"
+    : undefined;
+
   return (
     <div className="flex min-h-screen flex-col items-center bg-zinc-50 px-4 py-6 font-sans sm:px-6 lg:py-16 dark:bg-black">
       <main className="grid w-full max-w-xl items-start gap-4 lg:max-w-5xl lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-8">
         <h1 className="text-2xl font-semibold text-black lg:col-span-2 dark:text-zinc-50">
-          Name Generator by Setting
+          Name Generator
         </h1>
 
         <div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-xl border border-black/[.08] bg-white p-4 sm:p-6 dark:border-white/[.145] dark:bg-zinc-950">
@@ -243,7 +256,7 @@ export default function Home() {
 
           {setting === "fantasy" && offeredFantasyCultures.length > 0 && (
             <label className={`${FIELD} col-span-2`}>
-              Register
+              Race
               <select
                 className={SELECT}
                 value={culture}
@@ -267,23 +280,14 @@ export default function Home() {
                 Region
                 <select
                   className={SELECT}
+                  aria-describedby={hintId}
                   value={region}
                   onChange={(event) =>
                     change({ region: event.target.value as RealisticRegion | "" })
                   }
                 >
-                  {REGIONS.map((option) => (
-                    <option
-                      key={option.value}
-                      value={option.value}
-                      disabled={
-                        !hasRealisticPeriod(
-                          option.value || undefined,
-                          century || undefined,
-                          gender
-                        )
-                      }
-                    >
+                  {regions.map((option) => (
+                    <option key={option.value} value={option.value} disabled={option.disabled}>
                       {option.label}
                     </option>
                   ))}
@@ -294,23 +298,14 @@ export default function Home() {
                 Century
                 <select
                   className={SELECT}
+                  aria-describedby={hintId}
                   value={century}
                   onChange={(event) =>
                     change({ century: event.target.value as RealisticCentury | "" })
                   }
                 >
-                  {CENTURIES.map((option) => (
-                    <option
-                      key={option.value}
-                      value={option.value}
-                      disabled={
-                        !hasRealisticPeriod(
-                          region || undefined,
-                          option.value || undefined,
-                          gender
-                        )
-                      }
-                    >
+                  {centuries.map((option) => (
+                    <option key={option.value} value={option.value} disabled={option.disabled}>
                       {option.label}
                     </option>
                   ))}
@@ -350,6 +345,12 @@ export default function Home() {
               ))}
             </select>
           </label>
+
+          {setting === "realistic" && hintId && (
+            <p id={hintId} className="col-span-2 text-sm text-zinc-500 dark:text-zinc-400">
+              Greyed-out options have no names for this combination.
+            </p>
+          )}
 
           <div className="col-span-2 flex flex-wrap gap-x-4">
             <label className={CHECK}>

@@ -382,7 +382,7 @@ describe("Home (name generator screen)", () => {
     render(<Home />);
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
-    const register = screen.getByLabelText("Register");
+    const register = screen.getByLabelText("Race");
     const options = Array.from(
       register.querySelectorAll("option"),
       (option) => option.value
@@ -398,7 +398,7 @@ describe("Home (name generator screen)", () => {
     render(<Home />);
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
-    fireEvent.change(screen.getByLabelText("Register"), {
+    fireEvent.change(screen.getByLabelText("Race"), {
       target: { value: "human_north" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Generate" }));
