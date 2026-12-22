@@ -36,7 +36,7 @@
 
 Одно имя («Vogon» — отсылка к «Автостопом по галактике») убрано из исходного списка как узнаваемая копирайтная отсылка; остальное — оригинальные выдуманные имена без привязки к конкретным вселенным.
 
-Оттуда же — эпитеты и титулы для чекбоксов «Include title»/«Include nickname» ([fantasyTitlesAndEpithets.ts](../datasets/fantasyTitlesAndEpithets.ts)); часть неудачных/опечаточных пунктов из исходного списка эпитетов (например, «the Fat», «the Ugly», «the Sadist») отфильтрована вручную. Аналоги для Realistic ([realisticTitlesAndEpithets.ts](../datasets/realisticTitlesAndEpithets.ts)) — не из датасета, подобраны вручную (реальные профессиональные титулы + историческая традиция прозвищ).
+Оттуда же — эпитеты и титулы для чекбоксов «Include title»/«Include nickname» ([fantasyTitlesAndEpithets.ts](../datasets/fantasyTitlesAndEpithets.ts)); часть неудачных/опечаточных пунктов из исходного списка эпитетов (например, «the Fat», «the Ugly», «the Sadist») отфильтрована вручную. С v0.36.0 это только начальный набор: списки расширены вручную, а у шести регистров есть свои ([fantasyRegisterBynames.ts](../datasets/fantasyRegisterBynames.ts)). Аналоги для Realistic ([realisticTitlesAndEpithets.ts](../datasets/realisticTitlesAndEpithets.ts)) — не из датасета, подобраны вручную (реальные профессиональные титулы + историческая традиция прозвищ).
 
 ## Что осталось не из датасета
 
