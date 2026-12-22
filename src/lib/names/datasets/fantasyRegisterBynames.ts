@@ -123,15 +123,15 @@ export const fantasyRegisterBynames: Record<
     },
   },
   /**
-   * Сила и увечье, коротко. Титулы описательные английские: степные `Khan` и
-   * `Batyr` не взяты нарочно, это должности настоящих народов. Прозвище — часть
-   * тела или оружие плюс то, что с ним сделали.
+   * Сила и увечье, коротко. Титулы описательные английские плюс степные
+   * `Khan` и `Batyr`. Прозвище — часть тела или оружие плюс
+   * то, что с ним сделали.
    */
   orcish: {
     titles: [
-      m("Warfather"), m("Pit Lord"), m("Horde Lord"), m("Beast Lord"),
+      m("Khan"), m("Warfather"), m("Pit Lord"), m("Horde Lord"), m("Beast Lord"),
       f("Warmother"), f("Pit Queen"), f("Horde Queen"), f("Brood Mother"),
-      any("Warchief"), any("Warlord"), any("Warleader"), any("Warcaller"),
+      any("Batyr"), any("Warchief"), any("Warlord"), any("Warleader"), any("Warcaller"),
       any("Warboss"), any("Chieftain"), any("Overseer"), any("Slaver"),
       any("Raider"), any("Reaver"), any("Berserker"), any("Skullkeeper"),
       any("Bonesetter"), any("Bonereader"), any("Bloodspeaker"),
