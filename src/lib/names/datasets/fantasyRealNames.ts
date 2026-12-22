@@ -1,6 +1,9 @@
 import { dwarvishWrittenNames } from "./fantasyDwarvish";
 import { elvishWrittenNames } from "./fantasyElvish";
+import { draconicWrittenNames } from "./fantasyDraconic";
 import { halflingWrittenNames } from "./fantasyHalfling";
+import { infernalWrittenNames } from "./fantasyInfernal";
+import { orcishWrittenNames } from "./fantasyOrcish";
 import type { FantasyCulture, Gender } from "../types";
 
 // First names from little-namegenerator (michael-aloys/little-namegenerator),
@@ -194,12 +197,18 @@ export const fantasyRealNames: Record<Gender, string[]> = {
     ...dwarvishWrittenNames.male,
     ...elvishWrittenNames.male,
     ...halflingWrittenNames.male,
+    ...orcishWrittenNames.male,
+    ...infernalWrittenNames.male,
+    ...draconicWrittenNames.male,
   ],
   female: [
     ...imported.female,
     ...dwarvishWrittenNames.female,
     ...elvishWrittenNames.female,
     ...halflingWrittenNames.female,
+    ...orcishWrittenNames.female,
+    ...infernalWrittenNames.female,
+    ...draconicWrittenNames.female,
   ],
   // Третий набор фаза 3 не пополняет и не вычищает: шесть полуросличьих имён
   // остаются здесь как эпиценные английские, доступные запросу «любой», а
@@ -224,19 +233,18 @@ export const fantasyRealNames: Record<Gender, string[]> = {
  *
  * | регистр | male | female | neutral |
  * |---|---|---|---|
- * | elvish | 2 | 7 | 0 |
+ * | elvish | 2 → **30** | 7 → **30** | 0 |
  * | dwarvish | 6 → **30** | 0 → **30** | 0 |
- * | orcish | 7 | 2 | 0 |
- * | halfling | 0 → **30** | 0 → **30** | 6 → **0** |
- * | draconic | **0** | **0** | **0** |
- * | infernal | 6 | 0 | 0 |
+ * | orcish | 7 → **30** | 2 → **30** | 0 |
+ * | halfling | 0 → **28** | 0 → **32** | 6 → **0** |
+ * | draconic | 0 → **30** | 0 → **30** | 0 |
+ * | infernal | 6 → **30** | 0 → **30** | 0 |
  *
- * Стрелки в гномьей строке — фаза 3 (v0.32.0): это уже не разметка
- * импортированного, а написанные слова, и лежат они отдельным файлом
- * ([fantasyDwarvish.ts](./fantasyDwarvish.ts)) вместе с расчётом объёма.
- * Остальные пять строк — по-прежнему замер фазы 2.
+ * Слева от стрелок — замер фазы 2, справа — состояние после фазы 3: это уже
+ * не разметка импортированного, а написанные слова, и лежат они отдельным
+ * файлом на регистр (`fantasyDwarvish.ts` и соседи) вместе с расчётом объёма.
  *
- * Итого 36 имён из 155, то есть **меньше четверти фонда имеет регистр**.
+ * По замеру фазы 2 — 36 имён из 155, то есть **меньше четверти фонда имеет регистр**.
  * Не ложится никуда 108; ещё 14 — дефисные (`Hu-Ku-Mar`, `Cheng-Chi`),
  * которые читаются как псевдоазиатские настоящие, а не как регистр, и
  * исключены из счёта до правил.
@@ -311,9 +319,18 @@ export const fantasyRealNamesByCulture: Partial<
     female: [...dwarvishWrittenNames.female],
   },
   orcish: {
-    male: ["Drung", "Frk", "Gmorg", "Krataar", "Norg", "Rogok", "Xogrok"],
+    male: [
+      "Drung",
+      "Frk",
+      "Gmorg",
+      "Krataar",
+      "Norg",
+      "Rogok",
+      "Xogrok",
+      ...orcishWrittenNames.male,
+    ],
     // Гортанный конец женскому орочьему не противопоказан — см. выше.
-    female: ["Otgaegh", "Vaegh"],
+    female: ["Otgaegh", "Vaegh", ...orcishWrittenNames.female],
   },
   // Третий регистр, прошедший фазу 3 (v0.34.0). Шесть размеченных имён лежали
   // в третьем наборе, которого селектор пола не спрашивает с v0.26.0, то есть
@@ -333,10 +350,13 @@ export const fantasyRealNamesByCulture: Partial<
     male: ["Robin", "Rowan", "Ashwyn", "Sage", ...halflingWrittenNames.male],
     female: ["Wren", "Briar", ...halflingWrittenNames.female],
   },
-  // Ни одного, и само правило тоже оказалось неверным: `-ax` / `-ith` в
-  // каноне драконьего нет, там придыхательные стечения и `-ash` / `-esh`
-  // (docs/FANTASY-NAMING.md). Весь регистр пишет фаза 3 с нуля.
-  draconic: {},
+  // Разметка фазы 2 не нашла ни одного, и само её правило оказалось неверным:
+  // `-ax` / `-ith` в каноне драконьего нет, там придыхательные стечения и
+  // `-ash` / `-esh` (docs/FANTASY-NAMING.md). Все шестьдесят написала фаза 3.
+  draconic: {
+    male: [...draconicWrittenNames.male],
+    female: [...draconicWrittenNames.female],
+  },
   infernal: {
     male: [
       "Aloysius",
@@ -345,6 +365,8 @@ export const fantasyRealNamesByCulture: Partial<
       "Quintinivius",
       "Serpentus",
       "Zaratus",
+      ...infernalWrittenNames.male,
     ],
+    female: [...infernalWrittenNames.female],
   },
 };

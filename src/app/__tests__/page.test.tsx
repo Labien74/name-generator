@@ -377,10 +377,8 @@ describe("Home (name generator screen)", () => {
   it("показывает селектор регистра и только прошедшие порог регистры", () => {
     // Фаза 5 открыла селектор двумя человеческими регистрами: у них за спиной
     // посчитанные реалистичные ячейки, 341 и 279 различных имён. Фаза 3
-    // добавила к ним гнома (v0.32.0) и эльфа (v0.33.0), не тронув этот экран:
-    // список он берёт из данных. Оставшиеся четыре выдуманных в нём не стоят —
-    // у каждого 30 фамилий, то есть 41,4% однофамильцев в группе из шести, и
-    // регистр с горстки слов в списке хуже, чем его отсутствие.
+    // добавила к ним все шесть выдуманных (v0.32.0 – v0.35.0), не тронув этот
+    // экран: список он берёт из данных.
     render(<Home />);
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
@@ -392,7 +390,8 @@ describe("Home (name generator screen)", () => {
     expect(options).toEqual(["", ...offeredFantasyCultures]);
     expect(options).toContain("human_north");
     expect(options).toContain("elvish");
-    expect(options).not.toContain("orcish");
+    expect(options).toContain("orcish");
+    expect(options).toHaveLength(9);
   });
 
   it("генерирует по выбранному регистру", () => {

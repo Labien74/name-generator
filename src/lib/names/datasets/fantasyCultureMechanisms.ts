@@ -1,4 +1,9 @@
 import {
+  DRACONIC_CURATED_SURNAME_CHANCE,
+  draconicCompoundSurname,
+  draconicSyllables,
+} from "./fantasyDraconic";
+import {
   DWARVISH_CURATED_SURNAME_CHANCE,
   dwarvishCompoundSurname,
   dwarvishSyllables,
@@ -13,6 +18,16 @@ import {
   halflingCompoundSurname,
   halflingSyllables,
 } from "./fantasyHalfling";
+import {
+  INFERNAL_CURATED_SURNAME_CHANCE,
+  infernalCompoundSurname,
+  infernalSyllables,
+} from "./fantasyInfernal";
+import {
+  ORCISH_CURATED_SURNAME_CHANCE,
+  orcishCompoundSurname,
+  orcishSyllables,
+} from "./fantasyOrcish";
 import type { CompoundByname, FantasyCulture, Gender, SyllablePool } from "../types";
 
 /**
@@ -93,5 +108,22 @@ export const fantasyCultureMechanisms: Partial<
     // замеру: из топонимических получается настоящая английская фамилия.
     compoundSurnames: halflingCompoundSurname,
     curatedSurnameChance: HALFLING_CURATED_SURNAME_CHANCE,
+  },
+  // Три выдуманных регистра (v0.35.0). Решётки у всех свои на оба пола: ни
+  // орочьей, ни драконьей, ни инфернальной среди общих наборов нет.
+  orcish: {
+    syllables: orcishSyllables,
+    compoundSurnames: orcishCompoundSurname,
+    curatedSurnameChance: ORCISH_CURATED_SURNAME_CHANCE,
+  },
+  draconic: {
+    syllables: draconicSyllables,
+    compoundSurnames: draconicCompoundSurname,
+    curatedSurnameChance: DRACONIC_CURATED_SURNAME_CHANCE,
+  },
+  infernal: {
+    syllables: infernalSyllables,
+    compoundSurnames: infernalCompoundSurname,
+    curatedSurnameChance: INFERNAL_CURATED_SURNAME_CHANCE,
   },
 };

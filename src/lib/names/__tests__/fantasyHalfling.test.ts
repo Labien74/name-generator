@@ -262,22 +262,9 @@ describe("объём полуросличьего регистра", () => {
   });
 });
 
-describe("порог: полуросличий регистр его берёт, остальные три — нет", () => {
+describe("порог: полуросличий регистр его берёт", () => {
   it("попадает в селектор", () => {
     expect(offeredFantasyCultures).toContain("halfling");
-  });
-
-  it("остальные три выдуманных регистра по-прежнему закрыты", () => {
-    for (const culture of ["orcish", "draconic", "infernal"] as const) {
-      expect(offeredFantasyCultures, culture).not.toContain(culture);
-    }
-    expect(offeredFantasyCultures).toEqual([
-      "elvish",
-      "dwarvish",
-      "halfling",
-      "human_north",
-      "human_south",
-    ]);
   });
 
   it("держится ниже планки с запасом, а не впритык", () => {
