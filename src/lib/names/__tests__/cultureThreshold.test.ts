@@ -30,39 +30,37 @@ const uniform = (variants: number) => curatedList(variants);
  * гному 158 слов (v0.32.0) и эльфу 115 (v0.33.0), и порог пропустил обоих.
  * Поэтому проверяется теперь не «список тот же», а «изменился ровно на те
  * регистры, которым написали слова» — остальные стоят там же, где стояли, с
- * теми же числами. В v0.34.0 к ним прибавился полурослик (158 слов), и
- * ненабитых осталось три.
+ * теми же числами. В v0.34.0 к ним прибавился полурослик (158 слов), в
+ * v0.35.0 — орк, инферно и дракон, и ненабитых не осталось.
  */
 describe("инвариант: порог отвечает на данные, а не на правки расчёта", () => {
-  it("в селекторе два человеческих регистра и три набитых фазой 3", () => {
+  it("в селекторе все восемь регистров: два человеческих и шесть набитых фазой 3", () => {
     expect(offeredFantasyCultures).toEqual([
       "elvish",
       "dwarvish",
+      "orcish",
       "halfling",
+      "draconic",
+      "infernal",
       "human_north",
       "human_south",
     ]);
   });
 
-  it("каждый ненабитый регистр отклонён по обеим половинам, с теми же числами", () => {
-    for (const culture of ["orcish", "draconic", "infernal"] as const) {
-      const rates = fantasyCultureRepeatRates(fantasyCultureDepth(culture));
-      // 30 фамилий под регистром — это 41,4% однофамильцев в группе из шести,
-      // ровно то число, которым фаза 2 закрыла селектор.
-      expect(rates.surnames.male, culture).toBeCloseTo(0.4136, 4);
-      expect(rates.surnames.female, culture).toBeCloseTo(0.4136, 4);
-      // Имён под регистром не больше семи, а у дракона нет вовсе: любая из
-      // этих половин повторяется чаще порога.
-      expect(rates.firstNames.male, culture).toBeGreaterThan(
-        FANTASY_CULTURE_MAX_REPEAT
-      );
-      expect(rates.firstNames.female, culture).toBeGreaterThan(
-        FANTASY_CULTURE_MAX_REPEAT
-      );
-      expect(fantasyCultureIsOffered(fantasyCultureDepth(culture)), culture).toBe(
-        false
-      );
-    }
+  it("ненабитый регистр по-прежнему отклонён: тридцати слов порогу мало", () => {
+    // Живых ненабитых регистров после v0.35.0 не осталось, поэтому состояние
+    // фазы 2 собрано руками: 30 фамилий и 7 имён, как лежало у орка. Без этой
+    // проверки «открыты все» не отличалось бы от сломанного порога.
+    const thirty = curatedList(30);
+    const seven = curatedList(7);
+    const phaseTwo = {
+      surnames: { male: thirty, female: thirty },
+      firstNames: { male: seven, female: seven },
+    };
+    const rates = fantasyCultureRepeatRates(phaseTwo);
+    expect(rates.surnames.male).toBeCloseTo(0.4136, 4);
+    expect(rates.firstNames.male).toBeGreaterThan(FANTASY_CULTURE_MAX_REPEAT);
+    expect(fantasyCultureIsOffered(phaseTwo)).toBe(false);
   });
 
   it("человеческие регистры проходят с теми же долями, что записаны в фазе 5", () => {
