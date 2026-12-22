@@ -42,7 +42,7 @@ describe("селектор регистра, когда порог кем-то �
     render(<Home />);
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
 
-    const select = screen.getByLabelText("Register") as HTMLSelectElement;
+    const select = screen.getByLabelText("Race") as HTMLSelectElement;
     expect(Array.from(select.options).map((option) => option.value)).toEqual([
       "",
       ...ALL_CULTURES,
@@ -61,19 +61,19 @@ describe("селектор регистра, когда порог кем-то �
 
   it("не показывает регистр на реалистичной стороне", () => {
     render(<Home />);
-    expect(screen.queryByLabelText("Register")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Race")).not.toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
-    expect(screen.getByLabelText("Register")).toBeInTheDocument();
+    expect(screen.getByLabelText("Race")).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "realistic" } });
-    expect(screen.queryByLabelText("Register")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Race")).not.toBeInTheDocument();
   });
 
   it("передаёт выбранный регистр в движок", () => {
     render(<Home />);
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
-    fireEvent.change(screen.getByLabelText("Register"), { target: { value: "dwarvish" } });
+    fireEvent.change(screen.getByLabelText("Race"), { target: { value: "dwarvish" } });
     fireEvent.click(screen.getByRole("button", { name: "Generate" }));
 
     expect(generateNames).toHaveBeenCalledWith(
@@ -96,11 +96,11 @@ describe("селектор регистра, когда порог кем-то �
     // сторону и вернётся вместе с ней.
     render(<Home />);
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
-    fireEvent.change(screen.getByLabelText("Register"), { target: { value: "elvish" } });
+    fireEvent.change(screen.getByLabelText("Race"), { target: { value: "elvish" } });
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "realistic" } });
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
 
-    expect((screen.getByLabelText("Register") as HTMLSelectElement).value).toBe("");
+    expect((screen.getByLabelText("Race") as HTMLSelectElement).value).toBe("");
   });
 
 });
