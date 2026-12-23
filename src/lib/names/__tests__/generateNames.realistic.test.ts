@@ -1319,8 +1319,9 @@ describe("sourced name pools", () => {
 
 describe("sourced surname pools", () => {
   it("gives Japan a surname pool worth drawing from", () => {
-    // 112 from the CC0 import, plus the 250 most common from the MIT dataset.
-    expect(realisticSurnames.japan.length).toBeGreaterThanOrEqual(300);
+    // 112 from the CC0 import, plus the 250 most common from the MIT dataset:
+    // 261 words, a hundred and one of them in both and counted once since v0.42.0.
+    expect(realisticSurnames.japan.length).toBeGreaterThanOrEqual(260);
     expect(realisticSurnamesByCulture.japan.JP.length).toBe(
       realisticSurnames.japan.length
     );
@@ -1430,7 +1431,8 @@ describe("surname coverage after the Wikidata pass", () => {
     expect(realisticSurnames.eastern_europe.length).toBeGreaterThanOrEqual(1300);
     expect(realisticSurnames.latin_america.length).toBeGreaterThanOrEqual(1000);
     expect(realisticSurnames.india.length).toBeGreaterThanOrEqual(250);
-    expect(realisticSurnames.china.length).toBeGreaterThanOrEqual(200);
+    // 242 records until v0.42.0, fifty of them repeats.
+    expect(realisticSurnames.china.length).toBeGreaterThanOrEqual(190);
     // Counted off Wikidata for all 21 countries; the CC0 import covers none.
     expect(realisticSurnames.mena.length).toBeGreaterThanOrEqual(1000);
   });
@@ -1560,7 +1562,7 @@ describe("gender agreement", () => {
     // Rules are scoped per culture: a Spanish or Greek name ending in -a is
     // not a Slavic feminine.
     expect(surnameGender("ES", "Ojeda")).toBeUndefined();
-    expect(surnameGender("GR", "Samaras")).toBeUndefined();
+    expect(surnameGender("GR", "Savva")).toBeUndefined();
     expect(surnameGender(undefined, "Hristova")).toBeUndefined();
   });
 

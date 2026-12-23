@@ -29,16 +29,16 @@ const GRID: Record<string, [number, number, number, number]> = {
   "eastern_europe_1100_1300":          [99, 57, 116, 105],
   "western_europe_1300_1550":          [64, 50, 52, 45],
   "eastern_europe_1300_1550":          [101, 54, 145, 123],
-  "western_europe_1550_1800":          [96, 82, 2727, 2673],
-  "eastern_europe_1550_1800":          [84, 54, 836, 776],
-  "western_europe_20th_century":       [3060, 2364, 2727, 2673],
-  "northern_europe_20th_century":      [47, 40, 271, 275],
-  "eastern_europe_20th_century":       [802, 757, 836, 776],
+  "western_europe_1550_1800":          [96, 82, 2727, 2674],
+  "eastern_europe_1550_1800":          [84, 54, 990, 845],
+  "western_europe_20th_century":       [3060, 2364, 2727, 2674],
+  "northern_europe_20th_century":      [300, 300, 601, 599],
+  "eastern_europe_20th_century":       [902, 840, 990, 845],
   "north_america_20th_century":        [564, 568, 503, 485],
   "latin_america_20th_century":        [900, 882, 915, 911],
-  "western_europe_21st_century":       [3003, 2385, 2727, 2673],
-  "northern_europe_21st_century":      [65, 69, 271, 275],
-  "eastern_europe_21st_century":       [856, 849, 836, 776],
+  "western_europe_21st_century":       [3003, 2385, 2727, 2674],
+  "northern_europe_21st_century":      [347, 347, 601, 599],
+  "eastern_europe_21st_century":       [955, 951, 990, 845],
   "north_america_21st_century":        [547, 552, 503, 485],
   "latin_america_21st_century":        [970, 940, 915, 911],
   "central_asia_21st_century":         [605, 392, 615, 668],
@@ -74,9 +74,9 @@ const GRID: Record<string, [number, number, number, number]> = {
   "china_1550_1800":                   [130, 200, 178, 177],
   "china_20th_century":                [130, 130, 137, 137],
   "western_europe_1800_1900":          [1455, 1090, 1583, 1518],
-  "eastern_europe_1800_1900":          [1623, 1141, 1640, 1593],
-  "northern_europe_1800_1900":         [611, 460, 611, 603],
-  "north_america_1550_1800":           [275, 163, 292, 289],
+  "eastern_europe_1800_1900":          [1623, 1141, 1640, 1514],
+  "northern_europe_1800_1900":         [611, 460, 611, 604],
+  "north_america_1550_1800":           [275, 163, 292, 290],
   "north_america_1800_1900":           [597, 573, 447, 442],
   "latin_america_1300_1550":           [95, 36, 55, 55],
   "latin_america_1550_1800":           [330, 101, 370, 369],
@@ -129,11 +129,11 @@ describe("перепись пулов — одна конвенция на вс�
 
   it("не считает фамильный пул там, где движок до него не доходит", () => {
     // У всех культур Западной Европы 600-1100 есть правила байнейма, так что
-    // региональные 4245 фамилий в этой ячейке недостижимы — и в счёт не идут.
+    // региональные 3245 фамилий в этой ячейке недостижимы — и в счёт не идут.
     expect(wideSurnameEntries("western_europe_600_1100", "male")).toBe(0);
     expect(secondElementCensus("western_europe_600_1100", "male").words.size).toBe(86);
     // А в ячейке со списком фамилий — доходит, и записей там больше, чем слов.
-    expect(wideSurnameEntries("western_europe_20th_century", "male")).toBe(4245);
+    expect(wideSurnameEntries("western_europe_20th_century", "male")).toBe(3245);
     expect(
       secondElementCensus("western_europe_20th_century", "male").words.size
     ).toBe(2727);
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(56357);
-    expect(names.size).toBe(17255);
-    expect(seconds.size).toBe(19775);
+    expect(entries).toBe(57814);
+    expect(names.size).toBe(17566);
+    expect(seconds.size).toBe(20299);
   });
 });
