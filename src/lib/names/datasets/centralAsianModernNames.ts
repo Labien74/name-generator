@@ -28,6 +28,10 @@ import centralAsianModernData from "../data-import/central-asian-modern-names.js
  * would have made the cell less Kazakh than it already was. Both go in,
  * de-duplicated per culture — the pass the American pool needed in v0.18.0.
  *
+ * **Superseded in part in v0.44.0**: the Russian names stay, but together with
+ * every other community they are capped at 30% of a country, by Labien's
+ * decision — see communities.ts. The paragraph below is the older reasoning.
+ *
  * Those Russian names are not a defect and are not filtered. There are
  * millions of Russians in Kazakhstan and Kyrgyzstan and a Kazakhstani Sergey
  * is a Kazakhstani; this is the Boer finding of v0.20.0 in another country,

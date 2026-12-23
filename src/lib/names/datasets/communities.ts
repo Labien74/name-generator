@@ -1,6 +1,6 @@
 /**
- * Чужие общины внутри страны: венгры в Словакии, поляки в Литве, немцы в
- * Чехии — и потолок на их долю. Решение Лабиэна, v0.43.0: **все пришлые
+ * Чужие общины внутри страны: венгры в Словакии, поляки в Литве, русские в
+ * Казахстане — и потолок на их долю. Решение Лабиэна, v0.43.0: **все пришлые
  * общины вместе — не больше 30% имён и фамилий страны**, остальное местное.
  *
  * Зачем правило, если общины там правда жили. Подсчёт по месту рождения
@@ -356,8 +356,90 @@ const FOREIGN_ENDINGS: Record<string, RegExp> = {
 };
 const GERMAN_ENDING = /(stein|mann|baum|sohn)$/;
 
+/**
+ * Средняя Азия, v0.44.0. Русские, украинские, немецкие, корейские и случайные
+ * западные имена — один список на пять республик: своими они не бывают ни в
+ * одной. `Ruslan`, `Timur`, `Elvira` и другие общие для мусульман бывшего
+ * СССР имена считаются местными. Списки составлены чтением всех пулов.
+ */
+const CENTRAL_ASIA = new Set(["KG", "KZ", "TJ", "TM", "UZ"]);
+
+const CENTRAL_ASIAN_FOREIGN_GIVEN = words(`
+  Alexander Witalij Denis Andrej Alexandr Nikolay Aleksey Vladimir Aleksandr
+  Sergey Valery Yevgeny Vladislav Dmitry Dmitriy Anton Pavel Roman Andrey
+  Artyom Viktor Kirill Ivan Joel Georgi Igor Ilia Iuri Elijah Konstantin
+  Mikhail Nikolai Oleg Danil Claude Robert Siergiej Vadim Anatoly Vitaly
+  Vitus Vyacheslav Feliks Maksim David Davit Dawid Daniel Rafael Artur
+  Albert Tamaz Rolan Ilya Nikita Stanislav Yury Daniil Gleb Leonid Yegor
+  Gennady Georgy Vasily Eduard Eugen Pyotr Semyon Danila Bogdan Stepan
+  Michail Matvey Fyodor Martin Mark Arkady Valentin Jan Ihor Iosif Ihar
+  Iakov Jerry Henrik Kevin Heinrich Haruki Leonardo Grigory Lev Natan Nenad
+  Nicolas Dustin Oskar Dmytro Petro Predrag Dimitry Demyan Darren Danylo
+  Rostislav Rudolf Branko Brandon Boris Serhii Sviatoslav Arseny Anthony
+  Andrew Vsevolod Aliaksandr Wilhelm Yaroslav Yawhen Aldin Yevhen Yura
+  Zakhar Molik Gerasim Roger Arutyunyan Solomon Soslan Spartak Uladzislau
+  Aliaksiej Aleksandre Waldemar Yannis Ignaty hope Adam Anastasiya Ekaterina
+  Galina Karina Katerina Kristina Polina Sabine Vladislava Elena Olga Anna
+  Arina Tatyana Jana Dariia Diana Angelique Angelina Evgenia Evgeniya
+  Katharina Lyudmila Maria Nataliia Oksana Svetlana Valentina Veronika
+  Viktoriya Xenia Yuliya Zita Alexandra Marina Yelena Irina Darya Aleksandra
+  Nataliya Mariya Nadezhda Inna Yana Margarita Tamara Zhanna Antonina Alyona
+  Yelizaveta Elizaveta Catherine Elizabeth Olesya Sofya Sofia Valeria
+  Valeriya Valerie Varvara Lyubov Larissa Larisa Violetta Ida Ilyana Inessa
+  Inga Faina Katarina Kateryna Korinna Adelaida Emma Elsa Lena Linda Ludmila
+  Elianora Marian Dogmara Daniela Milana Mireia Daisy Christine Christina
+  Camila Norah Olha Radmila Regina Romualda Roxanne Roksana Snezhana Anita
+  Uliana Anabella Alla Alisa Vasilisa Victoria Vlada Vladlena Volha
+  Yaroslava Yeva Agata Adelina Zoya Helena Lidia Hanna Jessica Lianna
+  Fernanda Evelina Elina Marta Paola Renata Rita Yanina Ashley Anait Luisa
+  Liliya Jelena Amalia
+`);
+
+const CENTRAL_ASIAN_FOREIGN_SURNAMES = words(`
+  Kim Ivanov Kuznetsov Popov Li Tsoi Bondarenko Shevchenko Yakovlev Pavlov
+  Vasilyev Litvinenko Medvedev Tarasov Rudenko Khokhlov Shchukin Sawitzki
+  Savchenko Bogdanova Rypakov Alexandrov Sorokin Rublev Romanov Spiridonov
+  Stepanenko Pushkaryov Petrov Novikov Nesterenko Morozov Miroshnychenko
+  Mikheyev Mamonov Malyshev Lebedeva Lapina Vinokurov Kuzmin Kulakova Kozlov
+  Babenko Koshkin Korolyov Kondratyev Kireyev Vorontsov Khromov Bogdanov
+  Kharchenko Kazantsev Karpenko Yemelyanov Isachenko Ilyin Yevseyev
+  Grigoryev Golubev Gavrilova Gavrilov Fyodorov Filimonov Li-Zhe-Yu Borowski
+  Braun Bushaeva Bystrov Cheblakova Chernova Chorny Clemmons Danilina
+  Dayneko Didic Dmitriyev Drobyshevsky Bogachyova Efremov Bochenski Fisher
+  Fomichyov Gabyshev Blokhin Genin Germanovich Bezruchko Gorman Grigorenko
+  Gruzdev Hammer Beresneva Ignatova Belkin Ivanchenko Izotov Jurado
+  Kashechkin Balandin Bakanov Klemets Knecht Kolesnik Kolmakov Korshunov
+  Kostenko Kozhanov Kruglik Kuchma Azarova Kupriyanova Le Levin Lipin
+  Litvinov Loria Lutsenko Malgin Markin Matveyeva Ardalionova Moiseenko
+  Muravyov Andreyeva Nedbaylo Nesterov Nikolayenko Novikova Obukhov Orlova
+  Panarin Pepeljajew Petukhov Polovnikov Ponkratyev Postnikov Prokopenko
+  Remkhe Rodichkin Romanova Rybakova Sarana Sedov Semenov Shaidorov Akolzin
+  Sheyko Zuyev Shvedov Sinkowski Smolyakova Sokolov Sorokina Strelnikov
+  Svedberg Tikhonova Tolochko Troitskaya Tydzytae Ustinovich Vitman Volodin
+  Wiszniewska Yakovleva Yermolenko Zaharova Zemlyakov Zheleznyak Zhukov
+  Zinovyev Tagoe Lazarev Maslova Jordan Wacker Bechterew Messmer Nagorny
+  Mashkevitch Merk Agapov Berezovsky Bestawtae Bodrov Bondarets Borisov
+  Borisova Bucher Bulgakov Chertkov Egen Fedoseev Glickman Gordeyev
+  Artamonova Ari Kalman Kojo Kornilov Krupnyakov Lux Maier Pan Panov
+  Petrashov Shcherban Shumeyko Sidorenko Sidorov Sirotkin Solomatina Tetteh
+  Titov Tjapkin Usanov Veryovkin Vlasichev Volkov Zakharov Sukharev Taskin
+  Matveyev Frank Ivanova Panfilov Levchenko Ovcharenko Gerasimenko Sysoyev
+  Manasyan Knitel Andreyev Nikolayev Abramov Kovalenko Zoteev Chumakov
+  Demyanenko Denisenko Dronin Duenas Dyatlov Boev Bocharov Filippov Fitz
+  Folts Gokay Herrera Badalyan Istomin Jdanov Kalisher Avdeyev Kapadze
+  Artemyev Khurshudyan Kiselyova Klishin Knyazev Kondratyuk Kopke Korneychuk
+  Korobkov Kosmynin Kovalyov Kovalyova Kozak Kozlyuk Krushelnitskiy
+  Kudryashov Kuskova Kutsenko Kuzin Kuznetsova Lobanov Makarov Markov Anton
+  Borzov Mikhaylov Milano Modzmanashvili Mozgovoy Mushtakova Nazaryan Ni
+  Pakina Park Pliego Ponomaryov Aleksin Safonov Savatyugin Afonin Serdyukov
+  Sergeyev Shadrin Shchukina Aelbortae Silnova Skornyakov Smirnov Solomin
+  Telegin Timofeeva Trofimova Vitt Volk Voronov Yurtseven Zaytsev Zhdanov
+  Zhuravlyov Nazarenko Yassinskaya Gevorkyan Gorbunov Gouriev Gusev Schlegel Semyonova
+`);
+
 /** Чужое ли имя для страны. */
 export function isCommunityName(country: string, name: string): boolean {
+  if (CENTRAL_ASIA.has(country)) return CENTRAL_ASIAN_FOREIGN_GIVEN.has(name);
   const own = LANGUAGE[country];
   if (!own || LOCAL_GIVEN[country]?.has(name) || GIVEN[own]?.has(name)) return false;
   return Object.entries(GIVEN).some(([language, names]) => {
@@ -371,6 +453,7 @@ export function isCommunityName(country: string, name: string): boolean {
 
 /** Чужая ли фамилия для страны. */
 export function isCommunitySurname(country: string, surname: string): boolean {
+  if (CENTRAL_ASIA.has(country)) return CENTRAL_ASIAN_FOREIGN_SURNAMES.has(surname);
   if (!(country in LANGUAGE) && country !== "RS") return false;
   if (LOCAL_SURNAMES[country]?.has(surname)) return false;
   return (
@@ -452,3 +535,18 @@ export const cappedPeriodSurnames = (byCountry: ByCountry, modern: ByCountry) =>
           );
     return capCommunitySurnames(country, [...names, ...added]);
   });
+
+/** То же для готовой ячейки, где страны идут вперемешку. */
+export function cappedEntries<T extends { name: string; culture?: string }>(
+  entries: T[]
+): T[] {
+  const byCountry: ByCountry = {};
+  for (const { culture, name } of entries) (byCountry[culture ?? ""] ??= []).push(name);
+  const kept = new Map(
+    Object.entries(cappedNames(byCountry)).map(([country, names]) => [
+      country,
+      new Set(names),
+    ])
+  );
+  return entries.filter(({ culture, name }) => kept.get(culture ?? "")!.has(name));
+}
