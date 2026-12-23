@@ -13,6 +13,8 @@ import {
 } from "./menaNames";
 import { c19 } from "./nineteenthCenturyNames";
 import { cappedPeriodSurnames } from "./communities";
+import { withLabelNames } from "./africanLabelNames";
+import { menaLabelNames } from "./menaLabelNames";
 import { realisticSurnamesByCulture } from "./realisticSurnames";
 import { africanNineteenthCentury } from "./africanNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
@@ -504,7 +506,24 @@ export const realisticPeriodSurnames: Partial<
   // why the share alone was not the argument.
   latin_america_1550_1800: { ...latinAmericanColonialSurnames },
   latin_america_1800_1900: copy(c19.latin_america.surnames),
-  mena_1800_1900: copy(c19.mena.surnames),
+  // Libya, Algeria, Morocco, Tunisia and Palestine are capped at 30% for the
+  // foreign communities; the other countries stay as counted. See
+  // menaLabelNames.ts and communities.ts.
+  mena_1800_1900: {
+    ...copy(c19.mena.surnames),
+    ...cappedPeriodSurnames(
+      withLabelNames(
+        Object.fromEntries(
+          Object.keys(menaLabelNames.surnames_19th_century).map((country) => [
+            country,
+            c19.mena.surnames[country] ?? [],
+          ])
+        ),
+        menaLabelNames.surnames_19th_century
+      ),
+      realisticSurnamesByCulture.mena
+    ),
+  },
   // Africa south of the Sahara in the 19th century. Its own counted pool, not
   // a slice of c19-names.json: that file has no African key and import files
   // are not edited. Nigeria, Ghana, Senegal and Ethiopia — 89 surnames, with

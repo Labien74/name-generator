@@ -48,6 +48,7 @@ import {
 } from "./latinAmericanPremodernNames";
 import { cappedAfricanNames, cappedEntries, cappedNames } from "./communities";
 import { africanLabelNames, withLabelNames } from "./africanLabelNames";
+import { menaLabelNames } from "./menaLabelNames";
 import { centralAsianLabelNames, realCentralAsianNames } from "./centralAsianLabelNames";
 import { easternEuropePremodernNames } from "./easternEuropePremodernNames";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
@@ -1372,13 +1373,21 @@ export const realisticDataset: RealisticDataset = {
   // statistics and the records here are numerous enough to carry a birth
   // cohort. See menaNames.ts.
   mena_20th_century: {
-    male: countryNames(menaModern["20th_century"].male),
-    female: countryNames(menaModern["20th_century"].female),
+    male: countryNames(
+      withLabelNames(menaModern["20th_century"].male, menaLabelNames["20th_century"].male)
+    ),
+    female: countryNames(
+      withLabelNames(menaModern["20th_century"].female, menaLabelNames["20th_century"].female)
+    ),
     neutral: menaModern["20th_century"].neutral,
   },
   mena_21st_century: {
-    male: countryNames(menaModern["21st_century"].male),
-    female: countryNames(menaModern["21st_century"].female),
+    male: countryNames(
+      withLabelNames(menaModern["21st_century"].male, menaLabelNames["21st_century"].male)
+    ),
+    female: countryNames(
+      withLabelNames(menaModern["21st_century"].female, menaLabelNames["21st_century"].female)
+    ),
     neutral: menaModern["21st_century"].neutral,
   },
   // Africa south of the Sahara, the same way: eleven countries, the country as
@@ -1641,9 +1650,16 @@ export const realisticDataset: RealisticDataset = {
   // carry a nasab and 1,870 an article, against 21,609 that are a given name
   // plus a plain family name. The article rides inside the counted pool
   // instead — al-Atassi, al-Alusi, El Fassi.
+  //
+  // Libya, Algeria, Morocco, Tunisia and Palestine carry local names added from
+  // labels, with the foreign ones capped at 30%. See menaLabelNames.ts.
   mena_1800_1900: {
-    male: countryNames(c19.mena.male),
-    female: countryNames(c19.mena.female),
+    male: countryNames(
+      cappedNames(withLabelNames(c19.mena.male, menaLabelNames["19th_century"].male))
+    ),
+    female: countryNames(
+      cappedNames(withLabelNames(c19.mena.female, menaLabelNames["19th_century"].female))
+    ),
     neutral: [],
   },
   // Africa south of the Sahara in the century of the caravan routes and the

@@ -28,14 +28,17 @@ type Cell = {
   female: Record<string, string[]>;
 };
 
-/** Подсчитанный список страны, за ним добор, без повторов. */
+/**
+ * Подсчитанный список страны, за ним добор, без повторов. Страна, которой в
+ * подсчёте не было вовсе (женщины Ливии), получает один добор.
+ */
 export const withLabelNames = (
   counted: Record<string, string[]>,
   added: Record<string, string[]>
 ): Record<string, string[]> =>
   Object.fromEntries(
-    Object.entries(counted).map(([country, names]) => [
+    [...new Set([...Object.keys(counted), ...Object.keys(added)])].map((country) => [
       country,
-      [...new Set([...names, ...(added[country] ?? [])])],
+      [...new Set([...(counted[country] ?? []), ...(added[country] ?? [])])],
     ])
   );
