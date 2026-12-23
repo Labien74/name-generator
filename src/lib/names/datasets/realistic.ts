@@ -46,6 +46,8 @@ import {
   latinAmericanPreColumbianNames,
   latinAmericanColonialNames,
 } from "./latinAmericanPremodernNames";
+import { cappedNames } from "./communities";
+import { easternEuropePremodernNames } from "./easternEuropePremodernNames";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
 import { greekModernNames, nordicModernNames } from "./nordicGreekModernNames";
 import {
@@ -1020,22 +1022,7 @@ export const realisticDataset: RealisticDataset = {
 
   eastern_europe_1550_1800: {
     male: [
-      ...tag("PL", [
-        "Jan", "Stanislaw", "Wojciech", "Kazimierz", "Franciszek", "Jozef",
-        "Michal", "Marcin", "Tomasz", "Szymon", "Walenty", "Ignacy",
-      ]),
-      ...tag("RU", [
-        "Ivan", "Pyotr", "Vasily", "Fyodor", "Grigory", "Afanasy", "Kuzma",
-        "Timofey", "Nikifor", "Yakov", "Prokhor", "Sidor",
-      ]),
-      ...tag("CZ", [
-        "Vaclav", "Jiri", "Matej", "Pavel", "Jakub", "Frantisek", "Vojtech",
-        "Simon", "Havel", "Tobias",
-      ]),
-      ...tag("HU", [
-        "Istvan", "Janos", "Ferenc", "Mihaly", "Andras", "Gyorgy", "Peter",
-        "Pal", "Balazs", "Gergely",
-      ]),
+      ...countryNames(cappedNames(easternEuropePremodernNames.male)),
       // Ottoman Serbia: the patriarchs of Pec, the hajduks of the songs and
       // the generation of the Great Migration of 1690. Arsenije is the
       // patriarch who led it; Novak and Grujica are the outlaws of the epic.
@@ -1056,22 +1043,7 @@ export const realisticDataset: RealisticDataset = {
       ]),
     ],
     female: [
-      ...tag("PL", [
-        "Marianna", "Katarzyna", "Agnieszka", "Zofia", "Jadwiga",
-        "Franciszka", "Salomea", "Rozalia", "Petronela", "Teresa",
-      ]),
-      ...tag("RU", [
-        "Avdotya", "Praskovya", "Matryona", "Agafya", "Marfa", "Ustinya",
-        "Glikeria", "Fedosya", "Akulina", "Pelageya",
-      ]),
-      ...tag("CZ", [
-        "Dorota", "Katerina", "Veronika", "Magdalena", "Ludmila", "Rozina",
-        "Apolena", "Terezie",
-      ]),
-      ...tag("HU", [
-        "Erzsebet", "Katalin", "Judit", "Zsuzsanna", "Borbala", "Ilona",
-        "Agota", "Orsolya",
-      ]),
+      ...countryNames(cappedNames(easternEuropePremodernNames.female)),
       // The women of this band are recorded worse than the men everywhere in
       // the project, and worst under Ottoman rule. The Serbian list is the
       // traditional fund the folk songs carry; the Albanian one is eight
@@ -1130,14 +1102,14 @@ export const realisticDataset: RealisticDataset = {
       // region answered with Serbs and Albanians, and four countries of it
       // were missing outright. Replaced rather than merged; see
       // easternEurope20thCenturyNames.ts for why, and for the cap.
-      ...countryNames(easternEuropeModernNames["20th_century"].male),
+      ...countryNames(cappedNames(easternEuropeModernNames["20th_century"].male)),
       // Greece and Cyprus, in the demotic form: Giorgos, not Georgios. See
       // nordicGreekModernNames.ts for that call and for the Turkish Cypriots.
       ...countryNames(greekModernNames["20th_century"].male),
       ...countryNames(balkanModernNames["20th_century"].male),
     ],
     female: [
-      ...countryNames(easternEuropeModernNames["20th_century"].female),
+      ...countryNames(cappedNames(easternEuropeModernNames["20th_century"].female)),
       ...countryNames(greekModernNames["20th_century"].female),
       ...countryNames(balkanModernNames["20th_century"].female),
     ],
@@ -1231,13 +1203,13 @@ export const realisticDataset: RealisticDataset = {
   eastern_europe_21st_century: {
     male: mergedCell(
       importedNames("eastern_europe", "M"),
-      countryNames(easternEuropeModernNames["21st_century"].male),
+      countryNames(cappedNames(easternEuropeModernNames["21st_century"].male)),
       countryNames(greekModernNames["21st_century"].male),
       countryNames(balkanModernNames["21st_century"].male)
     ),
     female: mergedCell(
       importedNames("eastern_europe", "F"),
-      countryNames(easternEuropeModernNames["21st_century"].female),
+      countryNames(cappedNames(easternEuropeModernNames["21st_century"].female)),
       countryNames(greekModernNames["21st_century"].female),
       countryNames(balkanModernNames["21st_century"].female)
     ),
@@ -1582,8 +1554,8 @@ export const realisticDataset: RealisticDataset = {
     neutral: c19Neutral.western_europe,
   },
   eastern_europe_1800_1900: {
-    male: countryNames(c19.eastern_europe.male),
-    female: countryNames(c19.eastern_europe.female),
+    male: countryNames(cappedNames(c19.eastern_europe.male)),
+    female: countryNames(cappedNames(c19.eastern_europe.female)),
     neutral: [],
   },
   // The Nordic five. Only Iceland builds a patronymic here, and the share of

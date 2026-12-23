@@ -1,0 +1,454 @@
+/**
+ * Чужие общины внутри страны: венгры в Словакии, поляки в Литве, немцы в
+ * Чехии — и потолок на их долю. Решение Лабиэна, v0.43.0: **все пришлые
+ * общины вместе — не больше 30% имён и фамилий страны**, остальное местное.
+ *
+ * Зачем правило, если общины там правда жили. Подсчёт по месту рождения
+ * берёт всех, кто родился на земле нынешней страны, а записывали чаще
+ * дворян и горожан. В Словакии XIX века венгерских и немецких форм выходило
+ * 63% имён и 85% фамилий, и на просьбу «словак» генератор отвечал венгром.
+ *
+ * Как считается. Имя чужое, если его **написание** принадлежит другому языку:
+ * `János` в Словакии чужой, `Ján` свой, `Anna` и `Martin` общие и считаются
+ * своими. Списки составлены чтением всех имён региона, поэтому слово, которого
+ * здесь нет, считается своим.
+ *
+ * Файлы импорта не меняются: лишнее отсекается при загрузке, с хвоста, так что
+ * остаются самые частые чужие имена.
+ *
+ * В словах пробел записан как `_`.
+ */
+import { feminineForms, surnameGender } from "./surnameGender";
+
+export const COMMUNITY_SHARE = 0.3;
+
+const words = (text: string) =>
+  new Set(text.trim().split(/\s+/).map((word) => word.replaceAll("_", " ")));
+
+/** Язык страны. Стран, которых здесь нет, потолок имён не касается. */
+const LANGUAGE: Record<string, string> = {
+  SK: "SK",
+  RO: "RO",
+  HR: "HR",
+  SI: "SI",
+  LT: "LT",
+  UA: "UA",
+  BG: "BG",
+  HU: "HU",
+  CZ: "CZ",
+  PL: "PL",
+  RU: "RU",
+  GR: "GR",
+  CY: "GR",
+};
+
+/**
+ * Написания имён по языкам. `W` — западные, `TR` — османские, `JE` — еврейские.
+ */
+const GIVEN: Record<string, Set<string>> = {
+  HU: words(`
+    Aladár Alajos Anasztázia Andor András Anikó Annamária Antal Antónia
+    Aranka Artúr Attila Balázs Benedek Benjámin Bernát Bertalan Boldizsár
+    Bonifác Borbála Boriska Bálint Béla Cecília Csaba Dezső Domokos Dániel
+    Dávid Dénes Ede Edit Egyed Elek Elemér Emese Emánuel Emília Endre Enikő
+    Ernő Erzsi Erzsébet Eszter Etel Etelka Fanni Farkas Ferdinánd Ferenc
+    Flóra Franciska Frigyes Fülöp Gabriella Gergely Gerzson Gizella Gusztáv
+    Gyula György Győző Gábor Gáspár Géza Henrik Hermin Ignác Ildikó Illés
+    Ilona Imre Ince Irma Irén István Izsák Jakab Janka Jenő Jolán Judit
+    Julianna János Jób József Júlia Kajetán Kata Katalin Keresztély Klára
+    Kornél Kornélia Kristóf Krisztina Kálmán Károly Kázmér Lajos Levente
+    Lilla Lipót Lujza László Lázár Lénárd Lőrinc Margit Mariska Menyhért
+    Mihály Miklós Miksa Mária Márk Márta Márton Mátyás Máté Mór Mózes Noémi
+    Nándor Orsolya Oszkár Ottó Panna Piroska Polixéna Pál Péter Rezső
+    Rozália Róza Rózsa Samu Sarolta Sebestyén Szaniszló Szidónia Sámuel
+    Sándor Sári Tamás Teréz Terézia Tibor Tivadar Tádé Tóbiás Tünde Vazul
+    Vilma Vilmos Vince Zoltán Zsigmond Zsolt Zsuzsa Zsuzsanna Zsófia Ábrahám
+    Ádám Ágnes Ágoston Ákos Ármin Árpád Éva Ödön
+  `),
+  DE: words(`
+    Adalbert Adele Adelheid Adolph Adolphe Agneta Albrecht Alma Alois
+    Aloysia Aloïse Amalie Anders Andreas Arthur August Auguste Balthasar
+    Bartholomäus Benedikt Bernhard Berta Bertha Berthold Betty Bruno Carl
+    Caroline Caspar Catharina Charlotta Charlotte Christian Christiane
+    Christina Christoph Clara Conrad Cäcilie Dorothea Edith Eleonore
+    Elfriede Elisabeth Elise Ella Elsa Elsbeth Else Emerich Emilie Erich
+    Erna Ernestine Ernst Eugen Eustach Fanny Franz Franz_Xaver Franziska
+    Frieda Friederike Friedrich Fritz Gabriele Georg Gerhard Gertrud Gisela
+    Gottfried Gottlieb Gottlob Grete Gustaf Gustav Hans Hedwig Heinrich
+    Helena Helene Henriette Herbert Hermann Hermine Hertha Hieronymus Hubert
+    Hugo Hulda Ignaz Isabella Isidor Jaan Jacob Jakob Jeanette Jenny
+    Jeremias Joachim Johan Johann Johann_Joseph Johanna Johanne Johannes
+    Josef Josefine Joseph Josepha Josephine Juliane Julie Julius Jānis Karl
+    Karoline Kaspar Katharina Klothilde Konrad Kurt Käthe Kārlis Lars
+    Leopold Leopoldine Lina Lorenz Louisa Louise Lucie Ludwig Luise Lukas
+    Magdalene Margarete Margarethe Marianne Marie Martha Mathias Mathilde
+    Matthias Matthäus Max Maximilian Mechthild Melanie Melchior Meta Michael
+    Minna Moritz Nathanael Nepomuk Nicolaus Nikolaus Ottilie Otto Paul Paula
+    Pauline Peter Philipp Philippine Philomena Regine Reinhold Rosa Rosalie
+    Rosina Sebastian Selma Sidonie Siegfried Sigismund Sigmund Sophie
+    Stephan Stephanie Susanna Susanne Theodor Therese Theresia Thomas Tobias
+    Vilhelm Vinzenz Walter Walther Wenzel Werner Wilhelm Wilhelmine Willy
+    Woldemar Wolf Wolfgang Xaver Zacharias
+  `),
+  PL: words(`
+    Agnieszka Aleksander Andrzej Aniela Antoni Bartłomiej Bazyli Benedykt
+    Bolesław Bronisław Bronisława Czesław Danuta Dorota Dymitr Edward
+    Elżbieta Eugeniusz Felicja Feliks Ferdynand Franciszek Franciszka
+    Fryderyk Grzegorz Halina Henryk Hieronim Ignacy Jadwiga Jakub Jan Janina
+    Janusz Jerzy Joanna Juliusz Józef Józefa Józefina Kacper Kajetan Karol
+    Kasper Katarzyna Kazimiera Kazimierz Klemens Klementyna Konstancja
+    Konstanty Krystyna Krzysztof Ksawera Kunegunda Ludwik Ludwika Maciej
+    Marcin Marcjanna Marek Marian Małgorzata Michał Mieczysław Mikołaj
+    Onufry Paweł Piotr Rozalia Róża Seweryn Stanisław Stanisława Stefania
+    Szymon Tadeusz Teodor Teresa Tomasz Urszula Wacław Walenty Waleria
+    Walerian Wanda Wiktor Wincenty Witold Wojciech Władysław Włodzimierz
+    Zbigniew Zdzisław Zofia Zygmunt
+  `),
+  IT: words(`
+    Agostino Andrea Angelo Antonio Bernardo Carlo Dario Demetrio Domenico
+    Francesca Francesco Gemma Gerolamo Giacomo Giorgio Giovanni
+    Giovanni_Battista Girolamo Giulio Giunio Giuseppe Guido Leonardo Luca
+    Ludovica Luigi Marco Maria_Francesca Marietta Marino Mario Matteo Paola
+    Paolo Pierina Pietro Raineria Riccardo Roberto Sebastiano Serafino
+    Simeone Simone Spiridione Stefano Tommaso Vincenzo Vittorio
+  `),
+  RU: words(`
+    Afanasy Aleksandr Aleksandra Aleksey Anastasiya Anatoly Andrey Arkady
+    Artyom Boris Darya Dmitry Ekaterina Elena Evgenia Fyodor Galina Gavriil
+    Gennady Georgy Grigory Ignaty Igor Ilya Iosif Irina Khristofor Kirill
+    Konstantin Larisa Leonid Lev Lidiya Lyubov Lyudmila Maksim Mariya
+    Mikhail Nadezhda Nataliya Nikolaj Nikolay Oleg Pavel Pyotr Raisa Semyon
+    Sergey Svetlana Tatyana Valentin Valery Varvara Vasily Vitaly Vladimir
+    Vladislav Vsevolod Vyacheslav Xenia Yakov Yelena Yelizaveta Yevdokiya
+    Yevgeny Yulian Yuliya Yury Zinaida Zoya
+  `),
+  CZ: words(`
+    Alois Alžběta Antonín Bedřich Bedřiška Eliška Jiří Josef Karel Pavlína
+    Růžena Terezie Vojtěch Václav Věra Zdeněk Čihák Žofie
+  `),
+  W: words(`
+    Adelaide Alexander Alexandre Alice Anthony Antonius Arthur Caroline
+    Catherine Charles Christopher Cyrille Céline Elizabeth Ellie Ernest
+    Eugénie Flore Frank François George Georges Georgius Helen Henry Hélène
+    Irene Jacques Jean Joannes John Joseph Julie Lilian Lily Lora Louis
+    Louise Majella Marcus Margaret Marguerite Mary Michel Nathalie Nerea
+    Nicholas Nicolas Olívia Pauline Petrus Pierre Renée Richard Rose Sarah
+    Théodore Victoria William Yonne nerea
+  `),
+  TR: words(`
+    Ahmed Ahmet Ali Ayşe Aḥmad Emin Emine Enver Esat Esme Fatin Fikriye
+    Hafız Hamit Hasan Hatice Hilmi Hüseyin Ibrahim Ismail Kamil Mahmud
+    Makbule Mehmed Mehmet Muhammad Mustafa Muḥammad Necmi Rıza Sabiha Yusuf
+    Zehra Zübeyde İsmail Şevket Şükrü
+  `),
+  JE: words(`
+    Aaron Abraham Abram Chaim Chana Chava Eliezer Elijah Ester Esther Fradel
+    Gittel Golda Herman Isaac Isaak Israel Jacob Joshua Lea Leah Leib Malka
+    Mariam Miriam Mordecai Moses Moshe Nachman Nissim Perl Pessel Pinchas
+    Rachel Rahel Rebecca Rebekka Rifka Salomon Samson Sara Sarah Shlomo
+    Shmuel Solomon Taube Yitzhak Zvi
+  `),
+  SK: words(`
+    Jozef Jozefa Juraj Ján Michal Mikuláš Pavol Ľudovít Štefan
+  `),
+  UA: words(`
+    Hanna Mariia Mykhailo Mykhaylo Mykola Nataliia Oleksandr Olena Vira
+    Volodymyr Yaroslav
+  `),
+  BG: words(`
+    Anastas Atanas Dimitar Filip Georgi Hristo Ivan Konstantin Manol Nikola
+    Petar Stefan Todorka Vangeliya Vasil Zlata
+  `),
+  HR: words(`
+    Franjo Ivo Josip Jovan Pavle Stevan Stojan Đuro
+  `),
+};
+
+/** Написания, которые в стране свои, хотя стоят и в списке другого языка. */
+const LOCAL_GIVEN: Record<string, Set<string>> = {
+  SK: words(`
+    Leopold Peter Pavel Karol Alexander Teodor Sebastian Joachim Tomáš
+    Johanna Helena Paula Emília Klára Mária Antónia Terézia Cecília Regina
+    Marína Gizela Edita Judita Oliver Dávid Benedikt Jakub Barbora Hugo
+    Dorota Boris Igor Oleg Vladislav Eliška Miriam Ivan Filip Štefan
+    Konstantin Xenia Kristína Valentin Marek Irena Tatiana Róza Pavlína Sára
+  `),
+  RO: words(`
+    Theodor Paula George Marian Dan Elena Laura Lucia Irina Leopold
+    Sebastian Albert Sara Miriam Mario Valentin Maria Ana Paul Victor
+    Constantin Emilia Natalia Ecaterina Eugenia Teodor Sorin Stefan Anastas
+    Filip Luca Sofia David Denis Alexandra Barbara
+  `),
+  HR: words(`
+    Vladimir Igor Boris Karlo Pavao Valentin Leopold Hugo Bruno Paula Mario
+    Dario Ivan Petar Nikola Marija Helena Konstantin August Klara Ella Laura
+    Lea Josip Filip Anastas Klementina Ema Berta Sara Marta Oleg Stefan
+    Franjo Đuro Ivo Stevan Jovan Pavle Stojan Zlata Magda Teodor Marino
+    Joakim Roko Luka Karla Lucija Barbara Danijel Patricia Marina Elena
+    Sebastijan Marian Andrea Antonio Gabrijel Vjera Zofija Benedikt Emil
+  `),
+  SI: words(`
+    Karel Peter Vladimir Boris Igor Pavel Leopold Maks Hugo Bruno Paula
+    Helena Robert Franjo Josip Ivo Filip Ivan Štefan Benedikt Valentin
+    Avgust Marko Sara Maksimilijan Berta Hilda Elena Marija Marina Lea
+    Barbara Aleksandra Sebastjan Jan Lina Nikola Mario Roza Laura Dorotea
+    Meta Joachim Miriam Alojz Konrad Ludvik Dora
+  `),
+  LT: words(`
+    Julius Paula Laura Helena Regina Marija Elena Sofija Paulina Benediktas
+    Vladas Irena Aleksandra Tomas Johana Feliksas Evelina Sandra Valentinas
+    Lina Erika Lidija Julija
+  `),
+  UA: words(`
+    Boris Ivan Anton Roman Valentin Konstantin Marian Teodor Maksim Leonid
+    Lev Marko Yaroslav Mykola Mykhailo Volodymyr Oleksandr Olena Nataliia
+    Mariia Vira Hanna Stefan Filip Varvara Paulina Anastasiya Danilo Raisa
+    Vadim Stanislav Artem Kateryna Zoya Zinayida Stefania Marina Xenia
+    Aliona Boris
+  `),
+  BG: words(`
+    Mikhail Vladimir Boris Konstantin Pavel Andrey Nikolay Georgy Kirill
+    Valentin Vladislav Yordan Leonid Ivan Hristo Dimitar Georgi Vasil Atanas
+    Petar Nikola Stefan Filip Manol Anastas Mariya Ekaterina Nadezhda
+    Lyudmila Tatyana Lidiya Anastasiya Irina Galina Svetlana Yuliya Zoya
+    Elena Evgenia Darya Sara Maria Todorka Vangeliya Zlata Paulina Emil
+    Julian Lora Teodor Marian Mario Antonio Denis Aleksandra Bogdan Anton
+    David Miriam Sofia Lazar Damyan Viktoriya Petra Laura Barbara Stojan
+    Rumen
+  `),
+  HU: words(`
+    Helena Paula Laura Albert Emma Johanna Edith Erik Barbara Andrea
+    Alexandra Martin Patrik Roland Norbert Noel Krisztián Iván Hugó Bella
+    Stefánia Magda Izabella Hanna Laura
+  `),
+  CZ: words(`
+    Hugo Otto Walter Bruno Gustav Julius Theodor August Leopold Hubert Jan
+    Jakub Pavel Bohuslav Sebastian Benedikt Marie Julie Emilie Helena Berta
+    Paula Laura Ella Elsa Vladimír Marek Michal Ivan Filip Konstantin Marian
+    Karolína Ondřej Regina Barbora Dorota Josefina Tobiáš Igor Vladislav
+    Joachim Alice Marian Norbert Melchior Valentin Prokop Kamil Ludmila
+    Rozina Michael Sára Mikuláš Marta Lucie Silvie Edita
+  `),
+  PL: words(`
+    Hugo Bruno Albert Leopold Paula Helena Regina Maria Laura Barbara
+    Joachim Melchior Walerian Konrad Jan Jakub Marian Hubert Sebastian
+    Edward Dorota Berta Joanna Kasper Karolina Marta Emilia Eugenia Roman
+    Stefan Hanna Natalia Anna Filip Antonina Sandra Marek Klementyna Irena
+    Dawid Aleksandra Lidia Alicja Wanda Rozalia Pola Daria Olga Kamila
+    Teresa Izabela Apolonia Tekla Salomea Beata Ewa Gustaw Oskar Robert Igor
+  `),
+  RU: words(`
+    Konstantin Elena Maria Anna Ivan Filipp Anton Roman Mark Mariya Yaroslav
+    Raisa Marina Zinaida Aleksandra Xenia Alexander Valentin German Iosif
+    Nikolaj Lidia Natalia Ruslan Stanislav Bogdan Vladislav Vadim Danila
+    Emilia Alexandra Regina Polina Mark Alexey Robert Albert Eduard
+    Elizaveta Elizabeth
+  `),
+  GR: words(`
+    Elena Alexander Sophia Irene Maria Eliza Andreas Michael Eugenia
+    Alexandra Marina Marianna Natalia Theodora Sofia Eva Anna Leon Mary
+    Loukas Victoria Stefanos Thomas Danae Margarita Filippos Barbara Lydia
+    Xenia
+  `),
+  CY: words(`
+    Elena Alexander Sophia Irene Maria Eliza Andreas Michael Eugenia
+    Alexandra Marina Marianna Natalia Theodora Sofia Eva Anna Leon Mary
+    Loukas Victoria Stefanos Thomas Danae Margarita Filippos Barbara Lydia
+    Xenia Melanie Paola Andrea Emily Stephanie Christina Sophia
+  `),
+};
+
+/** Фамилии. `DE` держит немецкие и еврейские вместе, `O` — случайные. */
+const SURNAMES: Record<string, Set<string>> = {
+  HU: words(`
+    Adorján Andrassy Andrássy Antal Apponyi Balla Balog Balogh Balázs
+    Barabás Baranyai Barkóczy Baross Bartha Belházy Beniczky Benyovszky
+    Berde Bethlen Bihari Bodnár Bodor Bornemisza Boros Borovszky Bálint
+    Bánffy Bíró Csajághy Csiky Csáky Czobor Daday Dessewffy Deák Dombay
+    Draskovich Dávid Dérer Déri Elekes Erdélyi Erdődy Esterházy Faragó
+    Farkas Fekete Ferenczi Ferenczy Feszty Fodor Forgách Fábry Fáy Földes
+    Garay Gaál Greguss György Győrffy Gábor Gál Gáspár Görgey Hadik Hollósy
+    Horváth Huszár Incze Jakab Jancsó Jekelfalussy Jeszenszky Juhász Justh
+    Jókay Katona Kemény Kertész Kiss Konkoly-Thege Kornis Kovács Kozma
+    Kubinyi Károlyi Kühár Lengyel Lovászy Lukács Lányi László Lázár Magyar
+    Mednyánszky Mihalovich Mikes Mikó Molnár Máriássy Nagy Nedeczky Nemes
+    Neméth Nyáry Nécsey Németh Ocskay Oláh Orbán Pap Papp Pataky Paál
+    Pejácsevich Pongrácz Pálffy Rakovszky Reviczky Ruttkay Révész Sebestyén
+    Semsey Simó Sipos Szabo Szabó Szapáry Szemere Szentiványi Szilágyi
+    Szirmay Szmrecsányi Szontagh Sztáray Szántó Szász Székely Szőke Sándor
+    Teleki Thuróczy Tóth Török Ugron Vajda Vajna Varga Veress Vermes Várady
+    Wass Wesselényi Zeyk Zichy Ács
+  `),
+  DE: words(`
+    Abbott Abraham Abramowitz Adler Aker Alexander Altmann Ancker Arndt Asch
+    Auer Auerbach Bacher Baer Baron Bartsch Bauer Bayer Beck Becker Berg
+    Berger Bergmann Berkman Bernstein Beskin Bitner Bloch Blumenthal Bondy
+    Boor Borchardt Brandt Braun Bruck Buchholz Burhardt Böhm Cahan Carasso
+    Cassirer Chajes Coburg Cohen Cohn Cui Daiches Dantzig Danziger Davidsohn
+    Deutsch Doleschall Dubinsky Ehrlich Eisler Eisner Engel Engelhardt
+    Epstein Eyb Falk Faller Fanta Feinberg Feldman Feldmann Fink Finn
+    Fischer Fishbein Flegel Fleischer Florschütz Fraenkel Frank Frankfurter
+    Freudenreich Freund Fried Friedländer Friedman Friedmann Friedrich
+    Fränkel Fuchs Gabel Gerster Gessen Ginzberg Glaser Goldberg Goldberger
+    Goldmann Goldschmidt Goldstein Golomb Gordon Gotha Gottlieb Graf Gresz
+    Gross Grossmann Grünfeld Grünhut Gurevich Guttmann Haas Habsburg
+    Habsburg-Lothringen Hafner Hager Hahn Haller Halperin Halpern Hamburger
+    Hartmann Hecht Heller Herman Hermann Herrmann Hertz Heymann Hirsch
+    Hirschberg Hirschfeld Hoffmann Hohenberg Holesch Homa Hoyos Hurwitz
+    Hörschelmann Ibler Idelson Israel Jacobi Jacobsohn Jacoby Jaffe Jonas
+    Joseph Kahn Kantorowicz Kaplan Katz Khuen Klausner Klein Koch Kogan Kohn
+    Koller Kovner Kramberger Kramer Kraus Krause Krauss Krüger Kühn Lachmann
+    Lampel Landau Lang Lange Langer Lederer Lehmann Lesser Levin Levinson
+    Levitan Levy Lewin Lewy Lichtenstein Lipkin Lustig Luther Lux Láng Löbl
+    Löwy Mahler Mandelshtam Marcus Margaliot Margolies Margolis Markus Matz
+    Mayer Melamed Mendelsohn Merlin Meyer Michaelis Milleker Mindler
+    Minkowski Moses Müller Neumann Petersen Pfeifer Pfeiffer Pick Pijade
+    Pinkus Plater Pohl Pollak Popper Press Pumpyansky Rabinovich Rabinowitz
+    Rappaport Rauch Reich Reimann Reiss Richter Riesenfeld Robinson Rosen
+    Rosenbaum Rosenberg Rosenthal Roth Rubin Rubinstein Römer Sachs Sachsen
+    Salem Salis Salomon Schach Schindler Schlesinger Schmid Schmidt
+    Schneersohn Schneider Scholtz Schorr Schottländer Schreiber Schuller
+    Schullerus Schultz Schulz Schuster Schwartz Schwarz Shapira Shapiro
+    Silber Silberstein Silman Simon Singer Sofer Spitzer Stark Stein
+    Steinberg Steiner Stern Sternberg Stock Struve Suppantschitsch Taussig
+    Tur Wagner Walter Wassilko Weber Weil Weiss Weisz Wenckheim Werner
+    Wiener Winter Wolf Wolff Wolpert Zelliger Ziegler Zimmermann von_Kothen
+    von_Richthofen von_Waldstätten
+  `),
+  IT: words(`
+    Albini Bartoli Caric Carli Carrara De_Franceschi Ferri Filippi Francisco
+    Gigante Mazzoleni Mercina Miani Morpurgo Odescalchi Ossoinack Pavissich
+    Peruzzi Pini-Corsi Politeo Rizzi Romano Smareglia Solitro Tacconi
+    Tartaglia Tivaroni
+  `),
+  TR: words(`
+    Aslan Aziz Bey Dervis Esmer Levent Pehlivan Sismanoglu Çami İnce
+  `),
+  O: words(`
+    Chuchulain Dumblakov Tranka Škorpil
+  `),
+  CZ: words(`
+    Nováček Čihák Škorpil
+  `),
+};
+
+const LOCAL_SURNAMES: Record<string, Set<string>> = {
+  HU: words(`
+    Simon
+  `),
+  RO: words(`
+    Roman Simon Dan
+  `),
+  CZ: words(`
+    Fiala
+  `),
+  SI: words(`
+    Simon
+  `),
+};
+
+/** Фамилии, которые выдаёт окончание, а не список. */
+const FOREIGN_ENDINGS: Record<string, RegExp> = {
+  LT: /((ski|cki|wicz|ński|ska|cka)|(sky|ov|ich|vić|vič))$/,
+  UA: /((ski|cki|wicz|ński|ska|cka)|(ov|ev|in|sky|ova|eva|ina))$/,
+  GR: /(ov|ev)$/,
+  CY: /(ov|ev)$/,
+};
+const GERMAN_ENDING = /(stein|mann|baum|sohn)$/;
+
+/** Чужое ли имя для страны. */
+export function isCommunityName(country: string, name: string): boolean {
+  const own = LANGUAGE[country];
+  if (!own || LOCAL_GIVEN[country]?.has(name) || GIVEN[own]?.has(name)) return false;
+  return Object.entries(GIVEN).some(([language, names]) => {
+    // Болгарские и хорватские формы — чужие только там, где их не спутать
+    // со своими: `Ivan` и `Stefan` есть почти у всех славян.
+    if (language === "BG" && country !== "GR" && country !== "CY") return false;
+    if (language === "HR" && ["SI", "BG", "RO"].includes(country)) return false;
+    return names.has(name);
+  });
+}
+
+/** Чужая ли фамилия для страны. */
+export function isCommunitySurname(country: string, surname: string): boolean {
+  if (!(country in LANGUAGE) && country !== "RS") return false;
+  if (LOCAL_SURNAMES[country]?.has(surname)) return false;
+  return (
+    Object.entries(SURNAMES).some(
+      ([language, names]) => language !== country && names.has(surname)
+    ) ||
+    (FOREIGN_ENDINGS[country]?.test(surname) ?? false) ||
+    (country !== "HU" && GERMAN_ENDING.test(surname))
+  );
+}
+
+function cap(
+  names: string[],
+  foreign: (name: string) => boolean,
+  size: (local: string[]) => number = (local) => local.length
+): string[] {
+  const local = size(names.filter((name) => !foreign(name)));
+  // Чужих столько, чтобы они были 30% от итога, а не от местных.
+  let room = Math.floor((local * COMMUNITY_SHARE) / (1 - COMMUNITY_SHARE) + 1e-9);
+  return names.filter((name) => !foreign(name) || room-- > 0);
+}
+
+export const capCommunityNames = (country: string, names: string[]) =>
+  cap(names, (name) => isCommunityName(country, name));
+
+export const capCommunitySurnames = (country: string, names: string[]) =>
+  cap(
+    names,
+    (name) => isCommunitySurname(country, name),
+    // Считается пол, которому местных досталось меньше: греческие Samaras и
+    // Zervos женской формы не дают, и по общему счёту у гречанок чужих
+    // выходило 38%. `Novotná` рядом с `Novotný` — та же фамилия, не вторая.
+    (local) => {
+      const base = local.filter((name) => surnameGender(country, name) !== "female");
+      const forWomen = base.filter(
+        (name) =>
+          surnameGender(country, name) !== "male" ||
+          feminineForms(country, name).length > 0
+      );
+      return Math.min(base.length, forWomen.length);
+    }
+  );
+
+type ByCountry = Record<string, string[]>;
+
+const mapCountries = (
+  byCountry: ByCountry,
+  change: (country: string, names: string[]) => string[]
+): ByCountry =>
+  Object.fromEntries(
+    Object.entries(byCountry).map(([country, names]) => [
+      country,
+      change(country, names),
+    ])
+  );
+
+export const cappedNames = (byCountry: ByCountry) =>
+  mapCountries(byCountry, capCommunityNames);
+
+/** Столько местных фамилий должно быть у страны, чтобы добор не понадобился. */
+const ENOUGH_LOCAL_SURNAMES = 60;
+
+/**
+ * Фамилии XIX века под потолком. Местных там местами мало — у Словакии 23, —
+ * и без добора потолок оставил бы тридцать фамилий на страну. Поэтому к ним
+ * добавляются местные фамилии современного списка: фамилии наследуются.
+ */
+export const cappedPeriodSurnames = (byCountry: ByCountry, modern: ByCountry) =>
+  mapCountries(byCountry, (country, names) => {
+    const local = names.filter((name) => !isCommunitySurname(country, name));
+    const added =
+      local.length >= ENOUGH_LOCAL_SURNAMES
+        ? []
+        : (modern[country] ?? []).filter(
+            (name) =>
+              !names.includes(name) &&
+              !isCommunitySurname(country, name) &&
+              surnameGender(country, name) !== "female"
+          );
+    return capCommunitySurnames(country, [...names, ...added]);
+  });
