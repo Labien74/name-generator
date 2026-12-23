@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import type { NameOrigin } from "./names/types";
 
 /**
  * Сохранённые имена: звёздочка на экране, пометка «кому досталось».
@@ -15,6 +16,8 @@ export const SAVED_NAMES_KEY = "name-generator:saved-names";
 export interface SavedName {
   name: string;
   note: string;
+  /** Нет у сохранённых до v0.40.0. Из хранилища приходит без проверки. */
+  origin?: NameOrigin;
 }
 
 interface SavedNamesState {
@@ -39,6 +42,7 @@ function read(): SavedName[] {
       .map((item) => ({
         name: item.name,
         note: typeof item.note === "string" ? item.note : "",
+        origin: item.origin,
       }));
   } catch {
     return [];
@@ -80,9 +84,9 @@ export function useSavedNames(): SavedNamesState {
   return useSyncExternalStore(subscribe, () => state, () => EMPTY);
 }
 
-export function saveName(name: string) {
+export function saveName(name: string, origin?: NameOrigin) {
   if (state.items.some((item) => item.name === name)) return;
-  commit([...state.items, { name, note: "" }]);
+  commit([...state.items, { name, note: "", origin }]);
 }
 
 export function removeName(name: string) {

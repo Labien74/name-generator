@@ -67,7 +67,8 @@ describe("human fantasy registers", () => {
       });
       expect(names).toHaveLength(40);
       for (const name of names) {
-        expect(allowed.has(name.split(" ")[0])).toBe(true);
+        // Не первое слово: личное имя бывает и из двух.
+        expect([...allowed].some((first) => name.startsWith(`${first} `)), name).toBe(true);
       }
     }
   });

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { copyText } from "@/lib/copyText";
+import type { GeneratedName, NameOrigin } from "@/lib/names/types";
 import {
   removeName,
   saveName,
@@ -9,23 +10,59 @@ import {
   undoRemove,
   useSavedNames,
 } from "@/lib/savedNames";
+import { originLabel } from "./labels";
 
 const CARD =
   "rounded-xl border border-black/[.08] bg-white p-4 sm:p-6 dark:border-white/[.145] dark:bg-zinc-950";
 // Кнопки 44 на 44: меньше на телефоне пальцем не попасть.
 const ICON_BUTTON =
   "flex size-11 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-black/[.05] dark:text-zinc-400 dark:hover:bg-white/[.08]";
+// `peek` — широкий экран с мышью, см. globals.css: подпись там справа и видна
+// по наведению на строку. Прозрачная, а не убранная: место занято, строка не
+// прыгает, а диктор её читает.
 const NAME_BUTTON =
-  "min-h-11 min-w-0 flex-1 cursor-copy rounded-md text-left text-lg break-words text-black dark:text-zinc-50";
+  "flex min-h-11 min-w-0 flex-1 cursor-copy flex-col justify-center rounded-md text-left text-lg text-black peek:flex-row peek:items-center peek:justify-between peek:gap-4 dark:text-zinc-50";
+const ORIGIN =
+  "text-sm text-zinc-500 transition-opacity peek:shrink-0 peek:opacity-0 peek:group-hover:opacity-100 peek:group-has-focus-visible:opacity-100 dark:text-zinc-400";
 
 const MESSAGE_MS = 2000;
+
+/** Имя, касание которого его копирует, и подпись, откуда оно. */
+function NameButton({
+  name,
+  origin,
+  onCopy,
+}: {
+  name: string;
+  origin?: NameOrigin;
+  onCopy: (name: string) => void;
+}) {
+  const id = useId();
+  const label = originLabel(origin);
+  return (
+    <button
+      type="button"
+      aria-label={`Copy ${name}`}
+      aria-describedby={label && id}
+      className={NAME_BUTTON}
+      onClick={() => onCopy(name)}
+    >
+      <span className="max-w-full min-w-0 break-words">{name}</span>
+      {label && (
+        <span id={id} className={ORIGIN}>
+          {label}
+        </span>
+      )}
+    </button>
+  );
+}
 
 /** Выданные и сохранённые имена. Касание имени в любом из списков копирует. */
 export function NameLists({
   names,
   onMore,
 }: {
-  names: string[];
+  names: GeneratedName[];
   onMore: () => void;
 }) {
   const { items, removed, persisted } = useSavedNames();
@@ -68,23 +105,16 @@ export function NameLists({
             Tap a name to copy it, the star to keep it.
           </p>
           <ul aria-label="Generated names" className="flex flex-col divide-y divide-black/[.06] dark:divide-white/[.1]">
-            {names.map((name, index) => {
+            {names.map(({ name, origin }, index) => {
               const isSaved = items.some((item) => item.name === name);
               return (
-                <li key={`${name}-${index}`} className="flex items-center gap-2 py-1">
-                  <button
-                    type="button"
-                    aria-label={`Copy ${name}`}
-                    className={NAME_BUTTON}
-                    onClick={() => copy(name)}
-                  >
-                    {name}
-                  </button>
+                <li key={`${name}-${index}`} className="group flex items-center gap-2 py-1">
+                  <NameButton name={name} origin={origin} onCopy={copy} />
                   <button
                     type="button"
                     aria-label={`${isSaved ? "Unsave" : "Save"} ${name}`}
                     className={ICON_BUTTON}
-                    onClick={() => (isSaved ? removeName(name) : saveName(name))}
+                    onClick={() => (isSaved ? removeName(name) : saveName(name, origin))}
                   >
                     <svg
                       aria-hidden
@@ -130,17 +160,10 @@ export function NameLists({
           </p>
           {items.length > 0 && (
             <ul className="flex flex-col gap-3">
-              {items.map(({ name, note }) => (
+              {items.map(({ name, note, origin }) => (
                 <li key={name} className="flex flex-col gap-1">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      aria-label={`Copy ${name}`}
-                      className={NAME_BUTTON}
-                      onClick={() => copy(name)}
-                    >
-                      {name}
-                    </button>
+                  <div className="group flex items-center gap-2">
+                    <NameButton name={name} origin={origin} onCopy={copy} />
                     <button
                       type="button"
                       data-remove={name}
@@ -198,7 +221,7 @@ export function NameLists({
 
       {/* Имена целиком, а не только число: одинаковую фразу диктор второй раз не читает. */}
       <div aria-live="polite" data-testid="names-announcement" className="sr-only">
-        {names.length > 0 && `${names.length} ${names.length === 1 ? "name" : "names"}: ${names.join(", ")}`}
+        {names.length > 0 && `${names.length} ${names.length === 1 ? "name" : "names"}: ${names.map(({ name }) => name).join(", ")}`}
       </div>
 
       <div

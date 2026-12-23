@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import Home from "../page";
+import { nameIn } from "./nameIn";
 import { realisticDataset } from "@/lib/names/datasets/realistic";
 import { fantasyDataset } from "@/lib/names/datasets/fantasy";
 import { fantasyRealNames } from "@/lib/names/datasets/fantasyRealNames";
@@ -104,12 +105,12 @@ describe("Home (name generator screen)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Generate" }));
     const firstBatch = within(screen.getByRole("list"))
       .getAllByRole("listitem")
-      .map((item) => item.textContent);
+      .map(nameIn);
 
     fireEvent.click(screen.getAllByRole("button", { name: "New names" })[0]);
     const secondBatch = within(screen.getByRole("list"))
       .getAllByRole("listitem")
-      .map((item) => item.textContent);
+      .map(nameIn);
 
     expect(settingSelect.value).toBe("realistic");
     expect(secondBatch).not.toEqual(firstBatch);
@@ -124,7 +125,7 @@ describe("Home (name generator screen)", () => {
 
     const names = within(screen.getByRole("list"))
       .getAllByRole("listitem")
-      .map((item) => item.textContent);
+      .map(nameIn);
 
     // Checked against the female pools themselves rather than a list of
     // "male-only prefixes": that list claimed "Ar" was male, but the curated
@@ -171,7 +172,7 @@ describe("Home (name generator screen)", () => {
 
     const names = within(screen.getByRole("list"))
       .getAllByRole("listitem")
-      .map((item) => item.textContent);
+      .map(nameIn);
 
     // Taken from the dataset rather than copied: an inline literal here went
     // stale the moment the pool grew.
@@ -216,7 +217,7 @@ describe("Home (name generator screen)", () => {
 
     const names = within(screen.getByRole("list"))
       .getAllByRole("listitem")
-      .map((item) => item.textContent ?? "");
+      .map(nameIn);
 
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) {
