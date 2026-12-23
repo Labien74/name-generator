@@ -88,7 +88,8 @@ describe("the Any gender", () => {
   });
 
   it("never reaches the neutral pool", () => {
-    // Four hand-written words that exist in no other pool of the cell. They
+    // Two hand-written words that exist in no other pool of the cell (four
+    // until v0.41.0: the count put Guadalupe and Ángel in theirs). They
     // become unreachable, and that is the checkable part of the idea rather
     // than a side effect of it: "any" lifts the filter, it does not open a
     // third fund.
@@ -98,7 +99,7 @@ describe("the Any gender", () => {
     const neutralOnly = [...poolNames(period, "neutral")].filter(
       (name) => !male.has(name) && !female.has(name)
     );
-    expect(neutralOnly).toEqual(["Guadalupe", "Trinidad", "Cruz", "Ángel"]);
+    expect(neutralOnly).toEqual(["Trinidad", "Cruz"]);
 
     const seen = new Set<string>();
     for (let batch = 0; batch < 200; batch++) {
