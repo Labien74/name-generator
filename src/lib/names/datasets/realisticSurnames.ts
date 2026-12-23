@@ -6,6 +6,7 @@ import { derivedFeminineSurnames } from "./surnameGender";
 import { swedishSurnames } from "./nordic";
 import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
+import { latinAmericaModernSurnames } from "./latinAmericaModernNames";
 import { africanModernSurnames } from "./africanNames";
 import { westernEurope20thSurnames } from "./westernEurope20thCenturyNames";
 import { centralAsianModernSurnames } from "./centralAsianModernNames";
@@ -56,6 +57,15 @@ const extraSurnamesByCulture: Partial<
       ])
     ),
   },
+  // Fifteen countries, a hundred and fifty words each, on top of the import and
+  // the earlier Wikidata pools. Costa Rica, Cuba, the Dominican Republic and
+  // Puerto Rico had no surname at all. See latinAmericaModernNames.ts.
+  latin_america: Object.fromEntries(
+    Object.entries(latinAmericaModernSurnames).map(([country, counted]) => [
+      country,
+      [...(wikidataSurnames.latin_america?.[country] ?? []), ...counted],
+    ])
+  ),
   northern_europe: { SE: swedishSurnames },
   // The whole Middle Eastern and North African pool is an addition: the CC0
   // import covers none of the 21 countries. Counted off the same records the
@@ -193,6 +203,29 @@ for (const region of ALL_REGIONS) {
       surnamesByCultureRaw[region][country]
     );
   }
+}
+
+// Three sources overlap in Latin America, and a word in two of them would come
+// out twice as often as its neighbours. The import also drops accents (Perez
+// beside Pérez), so the key ignores them, except in ñ, which is its own letter.
+// The counted list is pushed last and Map keeps the last value: its spelling
+// wins. Other regions still carry such repeats; see ROADMAP, known holes.
+const accentless = (word: string) =>
+  word
+    .replace(/ñ/g, "\u0001")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+// "Neto" and "Filho" are the Brazilian "grandson" and "Jr.", not surnames.
+const GENERATION_SUFFIXES = new Set(["Neto", "Filho", "Júnior"]);
+for (const [country, names] of Object.entries(surnamesByCultureRaw.latin_america)) {
+  surnamesByCultureRaw.latin_america[country] = [
+    ...new Map(
+      names
+        .filter((name) => !GENERATION_SUFFIXES.has(name))
+        .map((name) => [accentless(name), name])
+    ).values(),
+  ];
 }
 
 // Tajikistan has been leaving the Russian endings since 2007, and the

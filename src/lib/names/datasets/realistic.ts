@@ -46,6 +46,7 @@ import {
   latinAmericanPreColumbianNames,
   latinAmericanColonialNames,
 } from "./latinAmericanPremodernNames";
+import { latinAmericaModernNames } from "./latinAmericaModernNames";
 import {
   menaMaleByPeriod,
   menaOttomanMaleByPeriod,
@@ -132,10 +133,43 @@ function importedNames(region: string, genderKey: "F" | "M"): CulturedName[] {
   return importedByRegion[region]?.[genderKey] ?? [];
 }
 
+// Five Latin American names the import spells wrong. Three lost their "na" on
+// the way in (every imported file was checked, there are no others); two lack
+// the accent the counted spelling has. The import files themselves stay as
+// they came.
+const RESPELLED: Record<string, string> = {
+  "BO/Ferndo": "Fernando",
+  "BR/Berrdo": "Bernardo",
+  "MX/Leordo": "Leonardo",
+  "BR/Marcia": "Márcia",
+  "UY/Maria": "María",
+};
+
+function respelled(names: CulturedName[]): CulturedName[] {
+  return names.map((entry) => ({
+    ...entry,
+    name: RESPELLED[`${entry.culture}/${entry.name}`] ?? entry.name,
+  }));
+}
+
 // Tags a block of hand-written names with one culture.
 function tag(culture: string, names: string[]): CulturedName[] {
   return names.map((name) => ({ name, culture }));
 }
+
+// One German fund for two rows of the 1550-1800 cell: Austria and Germany
+// were one empire then, and the forms are the same in both.
+const earlyModernGerman = {
+  male: [
+    "Johann", "Georg", "Christoph", "Friedrich", "Wilhelm", "Gottlieb",
+    "Christian", "Andreas", "Jacob", "Martin", "Caspar", "Balthasar",
+    "Ehrenfried", "Traugott",
+  ],
+  female: [
+    "Dorothea", "Sophie", "Margaretha", "Catharina", "Elisabeth", "Barbara",
+    "Regina", "Magdalena", "Christiane", "Juliane", "Eleonore", "Sybilla",
+  ],
+};
 
 // Names counted per country, each tagged with the country it was counted in,
 // so the surname can be drawn from the same fund.
@@ -940,11 +974,8 @@ export const realisticDataset: RealisticDataset = {
         "Nicolas", "Jacques", "Claude", "Michel", "Étienne", "Gabriel",
         "Honoré", "Barthélemy",
       ]),
-      ...tag("DE", [
-        "Johann", "Georg", "Christoph", "Friedrich", "Wilhelm", "Gottlieb",
-        "Christian", "Andreas", "Jacob", "Martin", "Caspar", "Balthasar",
-        "Ehrenfried", "Traugott",
-      ]),
+      ...tag("DE", earlyModernGerman.male),
+      ...tag("AT", earlyModernGerman.male),
       ...tag("IT", [
         "Giuseppe", "Francesco", "Antonio", "Domenico", "Giovanni", "Pietro",
         "Vincenzo", "Carlo", "Luigi", "Angelo", "Pasquale", "Gaetano",
@@ -968,11 +999,8 @@ export const realisticDataset: RealisticDataset = {
         "Marie", "Jeanne", "Anne", "Catherine", "Marguerite", "Françoise",
         "Madeleine", "Geneviève", "Louise", "Perrine", "Renée", "Suzanne",
       ]),
-      ...tag("DE", [
-        "Dorothea", "Sophie", "Margaretha", "Catharina", "Elisabeth",
-        "Barbara", "Regina", "Magdalena", "Christiane", "Juliane", "Eleonore",
-        "Sybilla",
-      ]),
+      ...tag("DE", earlyModernGerman.female),
+      ...tag("AT", earlyModernGerman.female),
       ...tag("IT", [
         "Rosa", "Angela", "Teresa", "Caterina", "Lucia", "Domenica",
         "Carmela", "Grazia", "Agnese", "Veronica",
@@ -1205,33 +1233,12 @@ export const realisticDataset: RealisticDataset = {
     ])),
     neutral: untagged(["Francis", "Marion", "Leslie", "Jordan"]),
   },
-  // Deliberately untagged: these are pan-Hispanic given names used across the
-  // whole region, so pinning each one to a single country would be invention.
-  // They keep using the region-wide surname pool.
+  // Fifteen countries counted off Wikidata. Until v0.41.0 this was one
+  // untagged pan-Hispanic list of sixty, so no country could be chosen here.
+  // See latinAmericaModernNames.ts.
   latin_america_20th_century: {
-    male: untagged([
-      "Carlos", "Miguel", "Rafael", "Eduardo", "Fernando", "Ricardo", "Diego",
-      "Alejandro", "Jorge", "Luis", "Javier", "Roberto", "Sergio", "Oscar",
-      "Héctor", "Ramón", "Alberto", "Gustavo", "Arturo", "Ernesto",
-      "Mauricio", "Julio", "Hernán", "Octavio", "Rodolfo", "Salvador",
-      "Emilio", "Ignacio", "Rogelio", "Efraín", "Armando", "Raúl",
-      "Guillermo", "Enrique", "Mario", "Antonio", "Francisco", "Pedro",
-      "Juan", "José", "Manuel", "Vicente", "Agustín", "Marcelo", "Aníbal",
-      "Horacio", "Leonardo", "Ramiro", "Rubén", "Tomás", "Andrés", "Felipe",
-      "Lucio", "Nicolás", "Pablo", "Santiago", "Adolfo", "Benito", "César",
-      "Darío",
-    ]),
-    female: untagged([
-      "María", "Carmen", "Isabel", "Lucía", "Gabriela", "Rosa", "Adriana",
-      "Valentina", "Teresa", "Beatriz", "Mercedes", "Elena", "Patricia",
-      "Alicia", "Silvia", "Marisol", "Dolores", "Esperanza", "Consuelo",
-      "Lourdes", "Graciela", "Norma", "Blanca", "Yolanda", "Soledad", "Pilar",
-      "Amparo", "Rocío", "Estela", "Mariela", "Ana", "Josefina", "Martha",
-      "Cecilia", "Irene", "Laura", "Lorena", "Marta", "Olga", "Raquel",
-      "Sonia", "Susana", "Verónica", "Clara", "Delia", "Emilia", "Eugenia",
-      "Felisa", "Hilda", "Inés", "Juana", "Leticia", "Magdalena", "Nélida",
-      "Ofelia", "Perla", "Ramona", "Sara", "Victoria", "Zulema",
-    ]),
+    male: countryNames(latinAmericaModernNames["20th_century"].male),
+    female: countryNames(latinAmericaModernNames["20th_century"].female),
     neutral: untagged(["Guadalupe", "Trinidad", "Cruz", "Ángel"]),
   },
 
@@ -1313,8 +1320,14 @@ export const realisticDataset: RealisticDataset = {
     neutral: untagged(["Jordan", "Riley", "Avery", "Rowan"]),
   },
   latin_america_21st_century: {
-    male: importedNames("latin_america", "M"),
-    female: importedNames("latin_america", "F"),
+    male: mergedCell(
+      countryNames(latinAmericaModernNames["21st_century"].male),
+      respelled(importedNames("latin_america", "M"))
+    ),
+    female: mergedCell(
+      countryNames(latinAmericaModernNames["21st_century"].female),
+      respelled(importedNames("latin_america", "F"))
+    ),
     neutral: untagged(["Ángel", "Cruz", "Guadalupe", "Trinidad"]),
   },
   // The five republics, people born 1975-2010, counted off Wikidata and added
