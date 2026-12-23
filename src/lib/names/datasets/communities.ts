@@ -535,6 +535,76 @@ const AFRICAN_FOREIGN_SURNAMES: Record<string, Set<string>> = {
 };
 
 /**
+ * Северная Африка и Палестина, v0.46.0. Перечислены чужие: их меньше, чем
+ * местных. Чужими считаются
+ * - европейцы: французы, итальянцы, мальтийцы, испанцы, немцы;
+ * - турецкое написание османских чиновников (`Recep`, `Koloğlu`). Арабское
+ *   написание тех же имён местное, как и осевшие роды: `Karamanli`, `Bayram`;
+ * - еврейские общины. Они жили здесь веками, но их имена — отдельный фонд,
+ *   и в Восточной Европе еврейские имена тоже входят в эти 30%.
+ *
+ * Берберские имена и имена арабов-христиан (`Boutros`, `Canaan`) местные.
+ * Слово, которое носили и мусульмане, и евреи (`Moussa`, `Haddad`,
+ * `Allouche`), считается местным.
+ */
+const NORTH_AFRICAN_FOREIGN_GIVEN: Record<string, Set<string>> = {
+  LY: words(`
+    Ferit Zion Emrullah Muhittin Muzaffer Rasim Recep Sadettin Sadullah
+    Suat Cenap
+  `),
+  DZ: words(`
+    Auguste-Jules Roméo Théogène Christian Ezer Fraïm Elissa
+  `),
+  MA: words(`
+    Amram Mosheh Refa'el
+  `),
+  TN: words(`
+    Shion Zion Moshé Nessim Soso Vita Yacob Sophie
+  `),
+  PS: words(`
+    Yoel Ariel Amram Jussuf Matityahu Menashe Rahamim Shemtob Yedidia
+    İzzet Melih Hanania Tamar Myriam Vera
+  `),
+};
+
+const NORTH_AFRICAN_FOREIGN_SURNAMES: Record<string, Set<string>> = {
+  LY: words(`
+    Talay Barkan Bitan Cammeo Koloğlu Kozanoğlu Lavi Tuğsavul Ürgüplü
+  `),
+  DZ: words(`
+    Aboulker Ricoux Getten Fawtier Uhry Charbit Forzinetti Abbo Alberola
+    Aucourt Aumeran Azoulay Badina Barbreau Béguet Belmondo Benayoun
+    Binetti Blanchenay Bloc Boirac Bondis Bonello Borgeaud Borra Bouzat
+    Boyau Broussouloux Bührer Capdepont Capot Carde Chelouche Cluny Coggia
+    Colombani Cornuz Courtin Cribeillet Cuendet Cuttoli Dabat Danan
+    Del_Santo Derrieu d'Espèrey Despierres Destenay Destremau Détrie
+    Divisia Dorsenne Doyon Dufieux du_Pac Duranthon Elbaz Fenech Follacci
+    Fourn Fourrier Fourtier Galy Gaudard Gazin Gensoli Gerbaud Grech Gregh
+    Guelpa Guerrin Halimi Hauet Herfray Hontebeyrie Jahier Larras Liminana
+    Machuel Maisonnet Male Mandeville Mandon Marguet Mazo Mesguich Monbrun
+    Montader Morali Moreigne Morinaud Zoeller Nayrac Népoty Nouvion Œttly
+    Ortuño Pallary Pérès Pignon Point Pozo Prevot Provençal Rattier
+    Renucci Richepin Saint-Germain Salom Sardet Ségura Serda Sidos Smadja
+    Steck Ténot
+  `),
+  MA: words(`
+    Abuhatzeira Elbaz Benarroch Benchimol Ben_Harush Biton Cazès Abbou
+    Elmaleh Ouaknine Zaguri Tietjen Benoliel Chimenti Diop
+  `),
+  TN: words(`
+    Hacohen Fitoussi Chemla Brami Bismuth Bellaiche Bessis Bitan Boccara
+    Borgel Boucherle Bouthoul Braïtou Catalanotti Danon Ghez Guez Hagège
+    Haïk Houri Ledoulx Mascia Mazuz Nataf Saumagne Scalesi Scemama Samama
+    Sfez Smadja Sitbon
+  `),
+  PS: words(`
+    Hasson Navon Kaspi Amar Azoulay Bardaki Bassan Brisk Abbo Charlap
+    Derviş Devrim Gohl Khakhmishvili Kimhi Mani Mattmüller Nadav Nathanson
+    Rivlin Rohold Weissfisch Yelin Yellin Burla Adlerblum Knobel Avi
+  `),
+};
+
+/**
  * Чужое ли имя для страны Африки. Век важен: крещёных африканцев XIX века в
  * подсчёте десятки, и `John` там чаще служащий колонии, чем местный житель.
  */
@@ -552,6 +622,8 @@ export function isAfricanCommunityName(
 /** Чужое ли имя для страны. */
 export function isCommunityName(country: string, name: string): boolean {
   if (CENTRAL_ASIA.has(country)) return CENTRAL_ASIAN_FOREIGN_GIVEN.has(name);
+  if (country in NORTH_AFRICAN_FOREIGN_GIVEN)
+    return NORTH_AFRICAN_FOREIGN_GIVEN[country].has(name);
   const own = LANGUAGE[country];
   if (!own || LOCAL_GIVEN[country]?.has(name) || GIVEN[own]?.has(name)) return false;
   return Object.entries(GIVEN).some(([language, names]) => {
@@ -570,6 +642,8 @@ export function isCommunitySurname(country: string, surname: string): boolean {
     return !AFRICAN_LOCAL_SURNAMES[country].has(surname);
   if (country in AFRICAN_FOREIGN_SURNAMES)
     return AFRICAN_FOREIGN_SURNAMES[country].has(surname);
+  if (country in NORTH_AFRICAN_FOREIGN_SURNAMES)
+    return NORTH_AFRICAN_FOREIGN_SURNAMES[country].has(surname);
   if (!(country in LANGUAGE) && country !== "RS") return false;
   if (LOCAL_SURNAMES[country]?.has(surname)) return false;
   return (

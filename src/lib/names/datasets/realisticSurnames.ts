@@ -9,6 +9,7 @@ import { centralAsianLabelNames } from "./centralAsianLabelNames";
 import { africanLabelNames, withLabelNames } from "./africanLabelNames";
 import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
+import { menaLabelNames, withoutMisreadSurnames } from "./menaLabelNames";
 import { latinAmericaModernSurnames } from "./latinAmericaModernNames";
 import { greekModernSurnames, nordicModernSurnames } from "./nordicGreekModernNames";
 import { africanModernSurnames } from "./africanNames";
@@ -82,7 +83,10 @@ const extraSurnamesByCulture: Partial<
   // Cohen Israeli. Both modern cells share it — a surname does not turn over
   // between two adjacent cohorts the way a given name does, and the two halves
   // of the count share 47% as it is.
-  mena: menaModernSurnames,
+  mena: withLabelNames(
+    withoutMisreadSurnames(menaModernSurnames),
+    menaLabelNames.surnames
+  ),
   // The whole sub-Saharan African pool is an addition too, for the same
   // reason: the CC0 import covers none of the eleven countries. Counted on the
   // same records as the given names and filed by country, so Ndiaye stays
