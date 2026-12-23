@@ -7,6 +7,7 @@ import { swedishSurnames } from "./nordic";
 import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
 import { latinAmericaModernSurnames } from "./latinAmericaModernNames";
+import { greekModernSurnames, nordicModernSurnames } from "./nordicGreekModernNames";
 import { africanModernSurnames } from "./africanNames";
 import { westernEurope20thSurnames } from "./westernEurope20thCenturyNames";
 import { centralAsianModernSurnames } from "./centralAsianModernNames";
@@ -66,7 +67,12 @@ const extraSurnamesByCulture: Partial<
       [...(wikidataSurnames.latin_america?.[country] ?? []), ...counted],
     ])
   ),
-  northern_europe: { SE: swedishSurnames },
+  // Greece and Cyprus, counted deeper. The import files them under western
+  // Europe, this project under eastern; see importRegions.ts.
+  eastern_europe: { ...wikidataSurnames.eastern_europe, ...greekModernSurnames },
+  // Four Nordic countries counted off Wikidata, Sweden from its statistics
+  // office. Denmark had the twenty words of the import and nothing else.
+  northern_europe: { ...nordicModernSurnames, SE: swedishSurnames },
   // The whole Middle Eastern and North African pool is an addition: the CC0
   // import covers none of the 21 countries. Counted off the same records the
   // given names came from, and filed by country, so Yilmaz stays Turkish and
@@ -205,11 +211,9 @@ for (const region of ALL_REGIONS) {
   }
 }
 
-// Three sources overlap in Latin America, and a word in two of them would come
-// out twice as often as its neighbours. The import also drops accents (Perez
-// beside Pérez), so the key ignores them, except in ñ, which is its own letter.
-// The counted list is pushed last and Map keeps the last value: its spelling
-// wins. Other regions still carry such repeats; see ROADMAP, known holes.
+// In Latin America the import also drops accents (Perez beside Pérez), so the
+// key ignores them, except in ñ, which is its own letter. The counted list is
+// pushed last and Map keeps the last value: its spelling wins.
 const accentless = (word: string) =>
   word
     .replace(/ñ/g, "\u0001")
@@ -226,6 +230,18 @@ for (const [country, names] of Object.entries(surnamesByCultureRaw.latin_america
         .map((name) => [accentless(name), name])
     ).values(),
   ];
+}
+
+// Sources that count the same people overlap, and a surname in two of them came
+// out twice as often as its neighbours: until v0.42.0 a thousand of western
+// Europe's 4245 records were such repeats.
+//
+// After the Latin American fold and not before it: a Set keeps the first
+// occurrence, and that fold relies on the counted spelling coming last.
+for (const byCountry of Object.values(surnamesByCultureRaw)) {
+  for (const country of Object.keys(byCountry)) {
+    byCountry[country] = [...new Set(byCountry[country])];
+  }
 }
 
 // Tajikistan has been leaving the Russian endings since 2007, and the

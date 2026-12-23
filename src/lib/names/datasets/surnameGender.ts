@@ -63,7 +63,27 @@ const ARABIC_NISBA: GenderRule = {
   male: /^al-.*i$/i,
 };
 
+/**
+ * Modern Greek: a woman carries the surname in the genitive, so Papadopoulos
+ * has a daughter Papadopoulou, Georgiadis a Georgiadou, Papadakis a Papadaki.
+ *
+ * Only those three endings are recognised as feminine, because the others are
+ * ambiguous. Georgiou and Papanikolaou are genitives already and fit both, and
+ * so are the Cypriot Savva, Louka and Elia: calling every -a or -ou feminine
+ * would take them from the men who bear them. The remaining masculine names
+ * (Samaras, Makris, Zervos) are kept from women and derive nothing.
+ *
+ * Not to be confused with `byzantium` below, which inflects the older way.
+ */
+const MODERN_GREEK: GenderRule = {
+  female: /(opoulou|[ia]dou|aki)$/i,
+  male: /(os|is|as|es)$/i,
+};
+
 const RULES: Record<string, GenderRule> = {
+  GR: MODERN_GREEK,
+  CY: MODERN_GREEK,
+
   arabic: ARABIC_NISBA,
 
   // Icelandic patronymics: X-sson for a son, X-sdóttir for a daughter. Still
@@ -150,7 +170,13 @@ const SOVIET_CENTRAL_ASIA_FEMININE: Array<[RegExp, string]> = [
   [/ov$/i, "ova"], [/ev$/i, "eva"], [/ow$/i, "owa"], [/ew$/i, "ewa"], [/in$/i, "ina"],
 ];
 
+const MODERN_GREEK_FEMININE: Array<[RegExp, string]> = [
+  [/opoulos$/i, "opoulou"], [/([ia]d)[ie]s$/i, "$1ou"], [/akis$/i, "aki"],
+];
+
 const FEMININE: Record<string, Array<[RegExp, string]>> = {
+  GR: MODERN_GREEK_FEMININE,
+  CY: MODERN_GREEK_FEMININE,
   IS: [[/sson$/i, "sdóttir"], [/son$/i, "sdóttir"]],
   RU: [
     [/skiy$/i, "skaya"], [/sky$/i, "skaya"], [/tsky$/i, "tskaya"],

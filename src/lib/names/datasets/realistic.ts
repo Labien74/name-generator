@@ -47,6 +47,7 @@ import {
   latinAmericanColonialNames,
 } from "./latinAmericanPremodernNames";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
+import { greekModernNames, nordicModernNames } from "./nordicGreekModernNames";
 import {
   menaMaleByPeriod,
   menaOttomanMaleByPeriod,
@@ -1110,50 +1111,12 @@ export const realisticDataset: RealisticDataset = {
   // barely overlap with the 21st-century ones — Gösta, Bengt and Kerstin
   // against Liam and Saga — which is the whole reason the two centuries are
   // kept apart.
+  //
+  // Counted since v0.42.0; the hand lists held six to eleven words a country.
+  // See nordicGreekModernNames.ts.
   northern_europe_20th_century: {
-    male: [
-      ...tag("NO", [
-        "Olav", "Per", "Arne", "Knut", "Odd", "Bjørn", "Svein", "Kjell",
-        "Rolf", "Terje",
-      ]),
-      ...tag("SE", [
-        "Karl", "Lars", "Sven", "Gustav", "Nils", "Bengt", "Gösta", "Åke",
-        "Stig", "Lennart", "Bertil",
-      ]),
-      ...tag("DK", [
-        "Jens", "Poul", "Niels", "Jørgen", "Erik", "Svend", "Henning", "Bent",
-        "Flemming",
-      ]),
-      ...tag("FI", [
-        "Juhani", "Matti", "Pentti", "Veikko", "Eino", "Toivo", "Kalevi",
-        "Tapio", "Lauri",
-      ]),
-      ...tag("IS", [
-        "Jón", "Guðmundur", "Sigurður", "Gunnar", "Ólafur", "Magnús",
-        "Kristján", "Einar",
-      ]),
-    ],
-    female: [
-      ...tag("NO", [
-        "Ingrid", "Solveig", "Astrid", "Liv", "Kari", "Randi", "Bjørg",
-        "Gerd", "Turid",
-      ]),
-      ...tag("SE", [
-        "Margareta", "Birgitta", "Kerstin", "Ingegerd", "Elsa", "Gunnel",
-        "Märta", "Britt", "Ulla",
-      ]),
-      ...tag("DK", [
-        "Kirsten", "Inger", "Bodil", "Hanne", "Grethe", "Karen", "Lis",
-        "Jytte",
-      ]),
-      ...tag("FI", [
-        "Aino", "Helmi", "Tyyne", "Aili", "Marjatta", "Sirkka", "Pirkko",
-        "Raili",
-      ]),
-      ...tag("IS", [
-        "Guðrún", "Sigríður", "Kristín", "Margrét", "Helga", "Ragnheiður",
-      ]),
-    ],
+    male: countryNames(nordicModernNames["20th_century"].male),
+    female: countryNames(nordicModernNames["20th_century"].female),
     // Kim went to boys and girls alike in Denmark and Finland through the
     // second half of the century, Robin the same in Sweden. Two names, not an
     // invented list to make up the numbers.
@@ -1168,45 +1131,14 @@ export const realisticDataset: RealisticDataset = {
       // were missing outright. Replaced rather than merged; see
       // easternEurope20thCenturyNames.ts for why, and for the cap.
       ...countryNames(easternEuropeModernNames["20th_century"].male),
-      // Greece and Cyprus arrive with the move of v0.15.0, and this cell is
-      // the one place the move could not just re-file them: it is written by
-      // hand, country by country, and neither country was ever in it — not
-      // here and not in the western cell they came from. So the names are
-      // counted, like the modern Middle Eastern and Serbian pools, off people
-      // born 1900-1970 with Greek or Cypriot citizenship or birthplace.
-      //
-      // The demotic form is kept and the formal twin dropped — Giorgos, not
-      // Georgios; Giannis, not Ioannis; Kostas, not Konstantinos. The count
-      // writes both for the same men (884 against 428, 469 against 256), and
-      // the short form is what a Greek of this century was called.
-      ...tag("GR", [
-        "Giorgos", "Dimitris", "Nikos", "Giannis", "Kostas", "Vasilis",
-        "Christos", "Andreas", "Panagiotis", "Antonis", "Spiros",
-        "Alexandros",
-      ]),
-      // Cyprus shares the fund and keeps its own weighting: Andreas leads it
-      // by a wide margin, and Kyriakos, Panicos and Marios are far more
-      // Cypriot than mainland. Mehmet is in the count and is not here: the
-      // Turkish Cypriot fund is Turkish, and tagged CY it would draw a Greek
-      // surname. Same call as the Hungarian names of 19th-century Vojvodina.
-      ...tag("CY", [
-        "Andreas", "Kyriakos", "Panicos", "Marios", "Michalis", "Stelios",
-        "Pavlos", "Stavros",
-      ]),
+      // Greece and Cyprus, in the demotic form: Giorgos, not Georgios. See
+      // nordicGreekModernNames.ts for that call and for the Turkish Cypriots.
+      ...countryNames(greekModernNames["20th_century"].male),
       ...countryNames(balkanModernNames["20th_century"].male),
     ],
     female: [
       ...countryNames(easternEuropeModernNames["20th_century"].female),
-      ...tag("GR", [
-        "Maria", "Eleni", "Anna", "Katerina", "Sofia", "Angeliki",
-        "Christina", "Ioanna", "Alexandra",
-      ]),
-      // Three names, and that is the whole count: Cyprus is small and its
-      // women of this cohort are recorded worse than its men — 18 records
-      // against 161 for Andreas alone. Elena is folded into Eleni, the same
-      // name in two spellings. Listed as thin in ROADMAP rather than padded
-      // by hand.
-      ...tag("CY", ["Maria", "Eleni", "Stella"]),
+      ...countryNames(greekModernNames["20th_century"].female),
       ...countryNames(balkanModernNames["20th_century"].female),
     ],
     // Jovan, Nikola and Dragan used to sit here. They are not neutral names
@@ -1278,8 +1210,16 @@ export const realisticDataset: RealisticDataset = {
   // moved here; Sweden, which the import does not have, from SCB — see
   // nordic.ts.
   northern_europe_21st_century: {
-    male: [...importedNames("northern_europe", "M"), ...tag("SE", swedishMale2010s)],
-    female: [...importedNames("northern_europe", "F"), ...tag("SE", swedishFemale2010s)],
+    male: mergedCell(
+      importedNames("northern_europe", "M"),
+      tag("SE", swedishMale2010s),
+      countryNames(nordicModernNames["21st_century"].male)
+    ),
+    female: mergedCell(
+      importedNames("northern_europe", "F"),
+      tag("SE", swedishFemale2010s),
+      countryNames(nordicModernNames["21st_century"].female)
+    ),
     neutral: untagged(["Kim", "Robin", "Alex", "Charlie"]),
   },
   // Eleven countries counted on the 1975-2010 cohort in v0.25.0 and merged
@@ -1292,11 +1232,13 @@ export const realisticDataset: RealisticDataset = {
     male: mergedCell(
       importedNames("eastern_europe", "M"),
       countryNames(easternEuropeModernNames["21st_century"].male),
+      countryNames(greekModernNames["21st_century"].male),
       countryNames(balkanModernNames["21st_century"].male)
     ),
     female: mergedCell(
       importedNames("eastern_europe", "F"),
       countryNames(easternEuropeModernNames["21st_century"].female),
+      countryNames(greekModernNames["21st_century"].female),
       countryNames(balkanModernNames["21st_century"].female)
     ),
     neutral: untagged(["Sasha", "Vanya", "Zlata", "Miron"]),

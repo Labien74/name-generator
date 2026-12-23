@@ -46,10 +46,9 @@
  * in the 20th century, 79 and 70 in the 21st. A cap of 250 would have fixed
  * the arithmetic by inverting it, leaving Serbia the thin country instead.
  *
- * **Greece and Cyprus keep their twelve and three.** Their pools are short
- * demotic forms on purpose (`Giorgos`, not `Georgios`) and Cyprus is thin by
- * measurement — 18 records against 161 for Andreas alone. Padding them to
- * sixty would mean inventing, and the thinness is already in ROADMAP.
+ * **Greece and Cyprus were left at twelve and three here**, and counted to
+ * the same cap in v0.42.0, still in the demotic form (`Giorgos`, not
+ * `Georgios`). See nordicGreekModernNames.ts.
  *
  * **Spellings folded mechanically, every merge read by eye.** `P735` points
  * at a name object in one language, so one name arrives several times:
@@ -90,7 +89,7 @@ import easternEuropeModernData from "../data-import/eastern-europe-modern-names.
  * The eleven counted here.
  *
  * Greece, Cyprus, Serbia and Albania are not in this list and not in this
- * file: they were counted earlier and this pass does not touch them.
+ * file: Serbia and Albania were counted earlier, Greece and Cyprus later.
  */
 export const EASTERN_EUROPE_MODERN_COUNTRIES = [
   "RU",
