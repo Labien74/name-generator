@@ -51,16 +51,16 @@ const GRID: Record<string, [number, number, number, number]> = {
   "mena_1100_1300":                    [218, 136, 311, 311],
   "mena_1300_1550":                    [219, 345, 474, 474],
   "mena_1550_1800":                    [262, 345, 385, 385],
-  "mena_20th_century":                 [855, 572, 1526, 1511],
-  "mena_21st_century":                 [984, 656, 1526, 1511],
+  "mena_20th_century":                 [855, 572, 1525, 1510],
+  "mena_21st_century":                 [983, 656, 1525, 1510],
   "subsaharan_africa_20th_century":    [1731, 1144, 1840, 1837],
   "subsaharan_africa_21st_century":    [2015, 1251, 1840, 1837],
-  "india_21st_century":                [240, 234, 217, 217],
+  "india_21st_century":                [293, 285, 259, 259],
   "india_600_1100":                    [103, 140, 40, 40],
   "india_1100_1300":                   [84, 200, 66, 66],
   "india_1300_1550":                   [205, 200, 137, 137],
   "india_1550_1800":                   [392, 200, 385, 385],
-  "india_20th_century":                [399, 399, 400, 399],
+  "india_20th_century":                [464, 459, 468, 467],
   "japan_21st_century":                [169, 165, 261, 261],
   "japan_600_1100":                    [373, 214, 35, 35],
   "japan_1100_1300":                   [399, 214, 46, 46],
@@ -73,17 +73,17 @@ const GRID: Record<string, [number, number, number, number]> = {
   "china_1300_1550":                   [130, 200, 178, 178],
   "china_1550_1800":                   [130, 200, 178, 178],
   "china_20th_century":                [130, 130, 137, 137],
-  "western_europe_1800_1900":          [1455, 1090, 1583, 1541],
+  "western_europe_1800_1900":          [1469, 1127, 1609, 1567],
   "eastern_europe_1800_1900":          [1343, 940, 1636, 1589],
-  "northern_europe_1800_1900":         [611, 460, 611, 607],
+  "northern_europe_1800_1900":         [652, 486, 633, 629],
   "north_america_1550_1800":           [275, 163, 292, 290],
   "north_america_1800_1900":           [597, 573, 447, 442],
   "latin_america_1300_1550":           [95, 36, 55, 55],
   "latin_america_1550_1800":           [330, 101, 370, 369],
-  "latin_america_1800_1900":           [1620, 753, 1224, 1217],
-  "mena_1800_1900":                    [1246, 470, 1417, 1412],
+  "latin_america_1800_1900":           [1619, 793, 1267, 1260],
+  "mena_1800_1900":                    [1270, 517, 1444, 1438],
   "subsaharan_africa_1800_1900":       [764, 394, 1173, 1170],
-  "india_1800_1900":                   [203, 41, 141, 140],
+  "india_1800_1900":                   [237, 84, 206, 205],
   "japan_1800_1900":                   [120, 85, 150, 150],
   "china_1800_1900":                   [150, 222, 165, 165],
   "central_asia_1800_1900":            [210, 125, 231, 231],};
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(60877);
-    expect(names.size).toBe(18906);
-    expect(seconds.size).toBe(20286);
+    expect(entries).toBe(61410);
+    expect(names.size).toBe(19112);
+    expect(seconds.size).toBe(20398);
   });
 });

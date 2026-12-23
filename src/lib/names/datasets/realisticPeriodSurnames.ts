@@ -12,8 +12,8 @@ import {
   menaOttomanNisbasByPeriod,
 } from "./menaNames";
 import { c19 } from "./nineteenthCenturyNames";
-import { cappedPeriodSurnames } from "./communities";
-import { withLabelNames } from "./africanLabelNames";
+import { cappedPeriodSurnames, withCappedPeriodSurnames } from "./communities";
+import { lastSixSurnames19th, withoutMisread } from "./lastSixLabelNames";
 import { menaLabelNames } from "./menaLabelNames";
 import { realisticSurnamesByCulture } from "./realisticSurnames";
 import { africanNineteenthCentury } from "./africanNames";
@@ -424,7 +424,11 @@ export const realisticPeriodSurnames: Partial<
   india_1100_1300: { india: indianClansByPeriod["1100_1300"] },
   india_1300_1550: { india: indianClansByPeriod["1300_1550"] },
   india_1550_1800: { india: indianClansByPeriod["1550_1800"] },
-  india_20th_century: { IN: indianSurnames20thCentury },
+  // Pakistan shares its modern surnames with the 21st-century cell.
+  india_20th_century: {
+    IN: indianSurnames20thCentury,
+    PK: [...realisticSurnamesByCulture.india.PK],
+  },
 
   // The Middle East and North Africa: nisbas, a pool per band — neighbours
   // share 16%, 20% and 24%. They are not surnames; realisticBynames.ts draws
@@ -472,13 +476,24 @@ export const realisticPeriodSurnames: Partial<
   // Every region has one except Central Asia, which has no 19th-century
   // records worth counting and takes the nisbas of the band before it —
   // see nineteenthCenturyNames.ts.
-  western_europe_1800_1900: copy(c19.western_europe.surnames),
+  //
+  // Malta, Finland, Uruguay, Paraguay, Pakistan and Egypt are topped up with
+  // local surnames and capped at 30%; see lastSixLabelNames.ts.
+  western_europe_1800_1900: withCappedPeriodSurnames(
+    copy(c19.western_europe.surnames),
+    lastSixSurnames19th("western_europe"),
+    realisticSurnamesByCulture.western_europe
+  ),
   // Capped at 30% for the communities; see communities.ts.
   eastern_europe_1800_1900: cappedPeriodSurnames(
     c19.eastern_europe.surnames,
     realisticSurnamesByCulture.eastern_europe
   ),
-  northern_europe_1800_1900: copy(c19.northern_europe.surnames),
+  northern_europe_1800_1900: withCappedPeriodSurnames(
+    copy(c19.northern_europe.surnames),
+    lastSixSurnames19th("northern_europe"),
+    realisticSurnamesByCulture.northern_europe
+  ),
   // The two colonial funds of the 1550-1800 band. The Algonquian and
   // Iroquoian cultures of the same cell are not here: their second element is
   // a byname, see realisticBynames. Mixed cell, exactly like
@@ -505,25 +520,19 @@ export const realisticPeriodSurnames: Partial<
   // is measured — see latinAmericanPremodernNames.ts for the share and for
   // why the share alone was not the argument.
   latin_america_1550_1800: { ...latinAmericanColonialSurnames },
-  latin_america_1800_1900: copy(c19.latin_america.surnames),
-  // Libya, Algeria, Morocco, Tunisia and Palestine are capped at 30% for the
-  // foreign communities; the other countries stay as counted. See
-  // menaLabelNames.ts and communities.ts.
-  mena_1800_1900: {
-    ...copy(c19.mena.surnames),
-    ...cappedPeriodSurnames(
-      withLabelNames(
-        Object.fromEntries(
-          Object.keys(menaLabelNames.surnames_19th_century).map((country) => [
-            country,
-            c19.mena.surnames[country] ?? [],
-          ])
-        ),
-        menaLabelNames.surnames_19th_century
-      ),
-      realisticSurnamesByCulture.mena
-    ),
-  },
+  latin_america_1800_1900: withCappedPeriodSurnames(
+    copy(c19.latin_america.surnames),
+    lastSixSurnames19th("latin_america"),
+    realisticSurnamesByCulture.latin_america
+  ),
+  // Libya, Algeria, Morocco, Tunisia, Palestine and Egypt are capped at 30%
+  // for the foreign communities; the other countries stay as counted. See
+  // menaLabelNames.ts, lastSixLabelNames.ts and communities.ts.
+  mena_1800_1900: withCappedPeriodSurnames(
+    withoutMisread(c19.mena.surnames),
+    { ...menaLabelNames.surnames_19th_century, ...lastSixSurnames19th("mena") },
+    realisticSurnamesByCulture.mena
+  ),
   // Africa south of the Sahara in the 19th century. Its own counted pool, not
   // a slice of c19-names.json: that file has no African key and import files
   // are not edited. Nigeria, Ghana, Senegal and Ethiopia — 89 surnames, with
@@ -536,7 +545,11 @@ export const realisticPeriodSurnames: Partial<
     africanNineteenthCentury.surnames,
     realisticSurnamesByCulture.subsaharan_africa
   ),
-  india_1800_1900: copy(c19.india.surnames),
+  india_1800_1900: withCappedPeriodSurnames(
+    copy(c19.india.surnames),
+    lastSixSurnames19th("india"),
+    realisticSurnamesByCulture.india
+  ),
   japan_1800_1900: copy(c19.japan.surnames),
   china_1800_1900: copy(c19.china.surnames),
   central_asia_1800_1900: {

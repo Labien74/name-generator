@@ -18,7 +18,7 @@
  *
  * В словах пробел записан как `_`.
  */
-import { africanLabelNames } from "./africanLabelNames";
+import { africanLabelNames, withLabelNames } from "./africanLabelNames";
 import { africanModern } from "./africanNames";
 import { feminineForms, surnameGender } from "./surnameGender";
 
@@ -605,6 +605,131 @@ const NORTH_AFRICAN_FOREIGN_SURNAMES: Record<string, Set<string>> = {
 };
 
 /**
+ * Последние шесть стран правила, v0.47.0. Перечислены чужие. Чужими считаются
+ * - в Финляндии шведские, немецкие и русские написания: `Gustaf`, `Lindberg`,
+ *   `von Essen`. Их носили и шведоязычные финны, и сами финны до смены фамилий
+ *   в 1906 году, но потолок считает язык слова. Имена, общие для обоих языков
+ *   (`Emil`, `Oskar`, `Maria`), местные;
+ * - на Мальте английские, немецкие и польские. Итальянские и сицилийские
+ *   местные: `Camilleri` и `Giuseppe` здесь старше английского языка;
+ * - в Уругвае и Парагвае итальянские, французские, немецкие, английские,
+ *   португальские и славянские. Испанские, баскские, каталонские и галисийские
+ *   местные, как и фамилии гуарани;
+ * - в Пакистане индусские, сикхские, парсские и бенгальские. Мусульмане любого
+ *   языка местные: пенджабцы, синдхи, пуштуны, белуджи, мухаджиры;
+ * - в Египте европейцы, греки, армяне, евреи и турецкое написание (`Şerif`).
+ *   Копты местные, осевшие сирийцы (`Khoury`, `Sabbagh`) тоже.
+ */
+const LAST_SIX_FOREIGN_GIVEN: Record<string, Set<string>> = {
+  FI: words(`
+    Johan Karl Gustaf Fredrik Wilhelm Axel Alexander Ernst Erik Anders Georg
+    John Gunnar Arthur Gustav Theodor Nils Torsten Werner Walter Ivar Harald
+    Ragnar Lars Leonard Reinhold Waldemar William Magnus Ludvig Berndt Albin
+    Gösta Bernhard Oscar Victor Konrad Carl Hjalmar Vilhelm Knut Henrik Paul
+    Fanny Augusta Sigrid Elin Elisabeth Charlotta Wilhelmina Signe Karin
+    Mathilda Fredrika Alexandra Hedvig Ellen Louise Greta Hildur Gustava
+    Lovisa Margareta Jenny Gerda Dagmar Ingeborg Edith Margit Josefina
+    Vilhelmina Annie Constance Mary Ingrid Cecilia Emilie Emelie Elna
+    Antoinette Rosina
+  `),
+  MT: words(`
+    Percy Gerald Buchan Berkeley Cecil Edwyn Auguste Enrique Francisco Gustavo
+    Franklyn Hannibal Horatio Ignác Ignacy Justin Lane Lauderdale Laurent
+    Marmaduke Mikhail Nevill Otway Palmer Pierre Ramiro Achille Alfons
+    Beatrix Blanche Juliet Eileen Hazel Joan Cynthia Joyce Lou Susan Ben
+    Steven Noah Hannah Tracy
+  `),
+  UY: words(`
+    Walter Washington Nelson Cläre Marcelle Marguerite Margarida Michella
+    Alice Elizabeth Renée Fanny Mary Nelly Gladys Jonathan Brian Christian
+    Enzo Stephanie Nicole Natalie Giovanna Antonella
+  `),
+  PY: words(`
+    Karl Otto Wilhelm Walter William Emil Béla George Ivan János Johann
+    Ampeliusz Alfred Léon Mark Mosè Nicolino Sampson António Fulgenzio Alice
+    Renée Nathalie Joanna Eliza Nelly Marlene Richard Jessica Karen Nicole
+    Pamela Erika Fiorella Antonella Elizabeth Christian
+  `),
+  PK: words(`
+    Ram Sunder Amolak Mangharam Sadhu Shanti Tara Teja Nazlı
+  `),
+  EG: words(`
+    Hafız Boghos Egizio Fotios Harutyun Iannis Koço Maximos Nubar Sabatino
+    Şerif Siddons Troughton Jussuf Zeynep Tevhide Nazlı
+  `),
+};
+
+/**
+ * Английские формы на Мальте XIX века: язык гарнизона и чиновников. В XX веке
+ * английский — второй государственный, и `Joseph` или `Mary` носят сами
+ * мальтийцы: из 343 записей современных списков у людей с мальтийской
+ * фамилией не встретилась лишь 31.
+ */
+const MALTA_ENGLISH_GIVEN = words(`
+  George Joseph John William Henry Robert Paul Francis Alexander Charles
+  Benjamin Augustus Cornelius Daniel Dominic Eddie Edmond Edmund Edward Andrew
+  Francis_Xavier Frank Frederick Alfred Ignatius Albert Adrian Louis Michael
+  Nicholas Patrick Peter Philip Roger Emmanuel Madeleine May Mabel Charlotte
+`);
+
+const LAST_SIX_FOREIGN_SURNAMES: Record<string, Set<string>> = {
+  FI: words(`
+    Snellman Johansson Forsman Lindberg Nyström Wrede Roos Wasastjerna
+    Schauman Castrén Borg Järnefelt Heikel Nyberg Gripenberg Aminoff Ekman
+    Lagus Blomqvist Jansson Hjelt Hildén Nylander Nordström Collan Lindfors
+    Andersson Holmberg Lilius Thesleff Alfthan Reuter Donner Relander
+    Furuhjelm Ehrnrooth Wegelius Gummerus Eklund Kyander Palmén Malm Runeberg
+    Tigerstedt Sjöström Lindström Helenius Granfelt Bergroth Hellman
+    Mannerheim Holmström Dahlström Tanner Sarlin Wallenius Pettersson
+    Lindqvist Nordlund Zilliacus Ingman Stenbäck Neovius Fabritius Grotenfelt
+    Stenberg Lindroos Elfving Bremer Ramsay Björkstén Björkenheim Westerlund
+    Nordman Åström Brander Backman Krohn Ståhlberg Pipping Tawaststjerna
+    Malmberg Karsten Nylund Palander Enckell Hackman Brofeldt Procopé
+    Lindholm Warén von_Essen von_Bonsdorff Cajander Linder Krook von_Haartman
+    Stjernvall Lavonius Holm Öhman Karlsson Eriksson Gustafsson Nyman Sirén
+    Flink
+  `),
+  MT: words(`
+    Whitmore Bland Strickland Renault Brenan Calvert Bary Chichester Cotter
+    Davidson Defly Dieudé Dwane Finnerty Foster Fox-Pitt Hamilton Harding
+    Hogan Howard Lane-Fox Lushington MacMahon Marks Matthews Mercer Miller
+    Moynihan Ashe Nixon Alexander Adams Smith Telfer Tufnell Van_Straubenzee
+    Williams Wolff Rappard Sachsen Mullen Gotha Butcher ffrench-Mullen Fawkes
+    Coburg Holland Nicholl Collinson McGillivray Jackson Harper Dougall
+    Sawyer
+  `),
+  UY: words(`
+    Podestá Rossi Capurro Scarone Luisi Monteverde Barbieri Figari Piaggio
+    Bayley Berta Varzi Ricaldoni Brown Armand_Ugón Bottaro Nebel Mondino
+    Minelli Mezzera May Oxilia Panizza Peluffo Lombardi Larghero Penco
+    Lamberti Piquet Lafone Laborde Abadie Jude Pittaluga Hamilton Giuria
+    Giuffra Giot Giorgi Risso Gaminara Gaggero Aubriot Rubino Felde Fabini
+    Barbagelata Barbot Baroffio Dupont Canessa Bianchi Ferrari Sanguinetti
+    Solari Gallo Bruno Lombardo Campodónico da_Silva de_Mello dos_Santos
+    Ribeiro Silveira Alves Freitas Vaz Abdala
+  `),
+  PY: words(`
+    Bertoni Lynch Winther Barrett Belyayev Bozzano Bray Cadogan Da_Ponte
+    Denis Friedmann Ageyev Gill Guggiari Harrison Hassler Kriege Milesi
+    O'Leary Parodi Pellegrini Pfannl Ruffinelli Saguier Schaerer Spindler
+    Stefanich Teleki Thompson Vischer Bruel Lloyd Codas Klassen Battaglia
+    Chilavert
+  `),
+  PK: words(`
+    Singh Advani Bahl Chatrik Gandhi Malkani Mehta Sahni Vaswani Bhatnagar
+    Nehru Kaur Hossain Huq Shahidullah Chowdhury Choudhury Roy Sidhwa Kaiser
+  `),
+  EG: words(`
+    Adès Gatteschi Bayles Abbo Appuhn Azaria Bacri Belimbau Cicurel
+    Crookshank Delaquis Derché Deschizeaux Edrei Engros Favodon Formilli
+    Frassinelli Frontali Giffen Graeber Hünersdorff Karaosmanoğlu Kasdaglis
+    Kavafis Kliewer Massini Megglé Mosseri Özdemir Panayiotou Périchon Polat
+    Pollonera Rumeau Schinazi Sinadino Sonnino Suarès Tashko Ungaretti
+    Vernoni
+  `),
+};
+
+/**
  * Чужое ли имя для страны Африки. Век важен: крещёных африканцев XIX века в
  * подсчёте десятки, и `John` там чаще служащий колонии, чем местный житель.
  */
@@ -619,11 +744,20 @@ export function isAfricanCommunityName(
   return (country === "ZA" || country === "ZW") && !AFRICAN_COMMON_GIVEN.has(name);
 }
 
-/** Чужое ли имя для страны. */
-export function isCommunityName(country: string, name: string): boolean {
+/** Чужое ли имя для страны. Век важен только Мальте, см. MALTA_ENGLISH_GIVEN. */
+export function isCommunityName(
+  country: string,
+  name: string,
+  { nineteenth = false }: { nineteenth?: boolean } = {}
+): boolean {
   if (CENTRAL_ASIA.has(country)) return CENTRAL_ASIAN_FOREIGN_GIVEN.has(name);
   if (country in NORTH_AFRICAN_FOREIGN_GIVEN)
     return NORTH_AFRICAN_FOREIGN_GIVEN[country].has(name);
+  if (country in LAST_SIX_FOREIGN_GIVEN)
+    return (
+      LAST_SIX_FOREIGN_GIVEN[country].has(name) ||
+      (nineteenth && country === "MT" && MALTA_ENGLISH_GIVEN.has(name))
+    );
   const own = LANGUAGE[country];
   if (!own || LOCAL_GIVEN[country]?.has(name) || GIVEN[own]?.has(name)) return false;
   return Object.entries(GIVEN).some(([language, names]) => {
@@ -644,6 +778,8 @@ export function isCommunitySurname(country: string, surname: string): boolean {
     return AFRICAN_FOREIGN_SURNAMES[country].has(surname);
   if (country in NORTH_AFRICAN_FOREIGN_SURNAMES)
     return NORTH_AFRICAN_FOREIGN_SURNAMES[country].has(surname);
+  if (country in LAST_SIX_FOREIGN_SURNAMES)
+    return LAST_SIX_FOREIGN_SURNAMES[country].has(surname);
   if (!(country in LANGUAGE) && country !== "RS") return false;
   if (LOCAL_SURNAMES[country]?.has(surname)) return false;
   return (
@@ -700,8 +836,13 @@ const mapCountries = (
     ])
   );
 
-export const cappedNames = (byCountry: ByCountry) =>
-  mapCountries(byCountry, capCommunityNames);
+export const cappedNames = (
+  byCountry: ByCountry,
+  century: { nineteenth?: boolean } = {}
+) =>
+  mapCountries(byCountry, (country, names) =>
+    cap(names, (name) => isCommunityName(country, name, century))
+  );
 
 export const cappedAfricanNames = (
   byCountry: ByCountry,
@@ -733,6 +874,27 @@ export const cappedPeriodSurnames = (byCountry: ByCountry, modern: ByCountry) =>
           );
     return capCommunitySurnames(country, [...names, ...added]);
   });
+
+/**
+ * Регион, где под потолок и добор попадают не все страны, а только перечисленные
+ * в `added`; остальные остаются как посчитаны.
+ */
+export const withCappedPeriodSurnames = (
+  counted: ByCountry,
+  added: ByCountry,
+  modern: ByCountry
+): ByCountry => ({
+  ...counted,
+  ...cappedPeriodSurnames(
+    withLabelNames(
+      Object.fromEntries(
+        Object.keys(added).map((country) => [country, counted[country] ?? []])
+      ),
+      added
+    ),
+    modern
+  ),
+});
 
 /** То же для готовой ячейки, где страны идут вперемешку. */
 export function cappedEntries<T extends { name: string; culture?: string }>(

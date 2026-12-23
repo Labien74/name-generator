@@ -10,6 +10,7 @@ import { africanLabelNames, withLabelNames } from "./africanLabelNames";
 import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
 import { menaLabelNames, withoutMisreadSurnames } from "./menaLabelNames";
+import { withLastSixSurnames, withoutMisread } from "./lastSixLabelNames";
 import { latinAmericaModernSurnames } from "./latinAmericaModernNames";
 import { greekModernSurnames, nordicModernSurnames } from "./nordicGreekModernNames";
 import { africanModernSurnames } from "./africanNames";
@@ -34,6 +35,8 @@ const extraSurnamesByCulture: Partial<
 > = {
   japan: { JP: japaneseSurnames },
   ...wikidataSurnames,
+  // Pakistan, topped up with local surnames; see lastSixLabelNames.ts.
+  india: withLastSixSurnames("india", wikidataSurnames.india ?? {}),
   // Western Europe keeps everything the import and the earlier Wikidata pass
   // gave it and adds the 20th-century count on top, per country. The fault
   // this fixes is per culture, not per region: the engine takes the surname
@@ -84,7 +87,7 @@ const extraSurnamesByCulture: Partial<
   // between two adjacent cohorts the way a given name does, and the two halves
   // of the count share 47% as it is.
   mena: withLabelNames(
-    withoutMisreadSurnames(menaModernSurnames),
+    withoutMisread(withoutMisreadSurnames(menaModernSurnames)),
     menaLabelNames.surnames
   ),
   // The whole sub-Saharan African pool is an addition too, for the same
