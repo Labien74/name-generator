@@ -13,6 +13,7 @@ import {
   FANTASY_OWN_TITLE_CHANCE,
   fantasyRegisterBynames,
 } from "./datasets/fantasyRegisterBynames";
+import { countriesByRegion } from "./datasets/countries";
 import { realisticDataset, realisticPeriodMeta } from "./datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "./datasets/realisticSurnames";
 import {
@@ -71,6 +72,8 @@ export interface GenerateNamesOptions {
   count: number;
   region?: RealisticRegion;
   century?: RealisticCentury;
+  /** Строка из `countriesByRegion[region]`; без региона не значит ничего. */
+  country?: string;
   /**
    * Фонетический регистр фэнтезийного имени. Не указан или `"any"` — фильтр
    * снят, и достаётся весь фонд ровно как до фазы 2, импортированные слова
@@ -112,58 +115,80 @@ export function periodSupportsGender(
   return realisticDataset[period][gender].length > 0;
 }
 
-/**
- * Whether a period can serve what was asked for. "Any" is served by either
- * pool, so it is dark only where the cell holds no names at all — the nine
- * pre-modern cells of North America, Latin America and sub-Saharan Africa.
- * The neutral pool is not consulted: lifting the filter opens the two funds
- * the data is filed under, not a third one.
- */
-export function periodSupportsRequest(
-  period: RealisticPeriod,
-  gender: GenderRequest
-): boolean {
-  if (gender === "any") {
-    return (
-      periodSupportsGender(period, "male") ||
-      periodSupportsGender(period, "female")
-    );
-  }
-  return periodSupportsGender(period, gender);
+/** Что задал экран на реалистичной стороне, кроме пола. */
+interface RealisticFilter {
+  region?: RealisticRegion;
+  century?: RealisticCentury;
+  country?: string;
 }
 
-function periodMatches(
+function culturesOf({ region, country }: RealisticFilter): string[] | undefined {
+  if (!region || !country) return undefined;
+  return countriesByRegion[region].find(({ id }) => id === country)?.cultures;
+}
+
+/** Имена ячейки, а при выбранной стране — только её. */
+function namesIn(
   period: RealisticPeriod,
-  region: RealisticRegion | undefined,
-  century: RealisticCentury | undefined,
-  gender: GenderRequest | undefined
-): boolean {
-  const meta = realisticPeriodMeta[period];
-  return (
-    (!region || meta.region === region) &&
-    (!century || meta.century === century) &&
-    (!gender || periodSupportsRequest(period, gender))
-  );
+  gender: Gender,
+  cultures: string[] | undefined
+): CulturedName[] {
+  const pool = realisticDataset[period][gender];
+  return cultures
+    ? pool.filter(({ culture }) => culture !== undefined && cultures.includes(culture))
+    : pool;
+}
+
+function periodsFor(filter: RealisticFilter, gender: Gender): RealisticPeriod[] {
+  const cultures = culturesOf(filter);
+  return allRealisticPeriods.filter((period) => {
+    const meta = realisticPeriodMeta[period];
+    return (
+      (!filter.region || meta.region === filter.region) &&
+      (!filter.century || meta.century === filter.century) &&
+      namesIn(period, gender, cultures).length > 0
+    );
+  });
 }
 
 // Whether any realistic period has data for this region+century+gender
-// combination. Used by the UI to disable filter combinations that would
-// otherwise fall back to the full mix.
+// combination, and for the country when one is chosen. Used by the UI to
+// disable filter combinations that would otherwise fall back.
 export function hasRealisticPeriod(
   region: RealisticRegion | undefined,
   century: RealisticCentury | undefined,
-  gender?: GenderRequest
+  gender: GenderRequest = "any",
+  country?: string
 ): boolean {
-  return allRealisticPeriods.some((period) =>
-    periodMatches(period, region, century, gender)
+  const genders = gender === "any" ? REALISTIC_ANY : [gender];
+  return genders.some(
+    (one) => periodsFor({ region, century, country }, one).length > 0
   );
 }
 
-function resolveRealisticPeriods(
+/** Сколько разных имён стоит за сочетанием: экран помечает тонкие. */
+export function realisticNameCount(
   region: RealisticRegion | undefined,
   century: RealisticCentury | undefined,
+  gender: GenderRequest,
+  country?: string
+): number {
+  const filter = { region, century, country };
+  const cultures = culturesOf(filter);
+  const genders = gender === "any" ? REALISTIC_ANY : [gender];
+  return new Set(
+    genders.flatMap((one) =>
+      periodsFor(filter, one).flatMap((period) =>
+        namesIn(period, one, cultures).map(({ name }) => name)
+      )
+    )
+  ).size;
+}
+
+function resolveRealisticPeriods(
+  filter: RealisticFilter,
   gender: Gender
-): RealisticPeriod[] {
+): { periods: RealisticPeriod[]; cultures: string[] | undefined } {
   // "any" is resolved into a real gender one level up, in buildName, so that
   // the coin lands once per name. Should it ever get this far it would be
   // read as a pool name and match nothing, so say which assumption broke
@@ -174,33 +199,18 @@ function resolveRealisticPeriods(
     );
   }
 
-  const withGender = allRealisticPeriods.filter((period) =>
-    periodSupportsGender(period, gender)
-  );
-
-  // Everything below assumes at least one period can serve the gender. If a
-  // pool is ever emptied and that stops being true, fail with a readable
-  // message instead of letting pickRandom hand back undefined and blowing up
-  // one line later on realisticDataset[undefined].
-  if (withGender.length === 0) {
-    throw new Error(`No realistic period has names for gender "${gender}"`);
+  // Пустое сочетание отпускает фильтры от слабого к сильному: сперва век,
+  // потом страну, и только потом регион. Регион — самое сильное из того, что
+  // задал мастер; раньше выбрасывали сразу его, и Северная Америка 600–1100
+  // выдавала китайцев. Экран такие сочетания гасит.
+  const { region, country } = filter;
+  for (const attempt of [filter, { region, country }, { region }, {}]) {
+    const periods = periodsFor(attempt, gender);
+    if (periods.length > 0) {
+      return { periods, cultures: culturesOf(attempt) };
+    }
   }
-
-  if (!region && !century) {
-    return withGender;
-  }
-
-  const matching = withGender.filter((period) =>
-    periodMatches(period, region, century, gender)
-  );
-
-  // No period matches this combination (sparse data: the nine pre-modern
-  // cells of North America, Latin America and sub-Saharan Africa hold no
-  // names at all) — fall back to the full mix for that gender rather than
-  // returning nothing. That fallback releases the region instead of the
-  // century, which is the interface defect on the ROADMAP; the screen keeps
-  // those combinations disabled so it is not normally reachable.
-  return matching.length > 0 ? matching : withGender;
+  throw new Error(`No realistic period has names for gender "${gender}"`);
 }
 
 // How often the surname is drawn from the given name's own culture rather
@@ -229,13 +239,13 @@ function surnamePoolFor(
 ): string[] {
   const periodPools = realisticPeriodSurnames[period];
   const region = realisticPeriodMeta[period].region;
-  const widePool = onlyCultures
-    ? onlyCultures.flatMap(
-        (own) =>
-          (periodPools
-            ? periodPools[own]
-            : realisticSurnamesByCulture[region][own]) ?? []
-      )
+  const ownPools = onlyCultures?.flatMap(
+    (own) =>
+      (periodPools ? periodPools[own] : realisticSurnamesByCulture[region][own]) ?? []
+  );
+  // Своих фамилий может не быть вовсе (Пуэрто-Рико): тогда пул региона.
+  const widePool = ownPools?.length
+    ? ownPools
     : periodPools
       ? Object.values(periodPools).flat()
       : realisticSurnames[region];
@@ -461,19 +471,19 @@ function pickTitle(
 
 function buildRealisticName(
   gender: Gender,
-  region: RealisticRegion | undefined,
-  century: RealisticCentury | undefined,
+  filter: RealisticFilter,
   includeTitle: boolean,
   includeNickname: boolean
 ): string {
-  const periods = resolveRealisticPeriods(region, century, gender);
+  const { periods, cultures } = resolveRealisticPeriods(filter, gender);
   const period = pickRandom(periods);
   return composeRealisticName(
     period,
-    pickRandom(realisticDataset[period][gender]),
+    pickRandom(namesIn(period, gender, cultures)),
     gender,
     includeTitle,
-    includeNickname
+    includeNickname,
+    cultures
   );
 }
 
@@ -787,19 +797,23 @@ const FANTASY_ANY: Gender[] = ["male", "female", "neutral"];
 function resolveGender(
   setting: Setting,
   gender: GenderRequest,
+  filter: RealisticFilter,
   culture: FantasyCultureRequest
 ): Gender {
   if (gender !== "any") {
     return gender;
   }
+  // У страны бывает записан один пол: Катар XX века — двадцать мужских имён и
+  // ни одного женского. Монета, упавшая на пустой, отпустила бы век.
+  if (setting === "realistic") {
+    const served = REALISTIC_ANY.filter((one) => periodsFor(filter, one).length > 0);
+    return pickRandom(served.length > 0 ? served : REALISTIC_ANY);
+  }
   // Человеческий регистр живёт на реалистичных данных, а они филированы двумя
   // полями: третий набор там пуст, и монета на три стороны выдавала бы треть
   // запросов в пустоту. Монетой решается именно это, а не вкус: третий набор
   // у фэнтези — третья звуковая палитра, у человеческого регистра её нет.
-  const twoPools =
-    setting === "realistic" ||
-    (culture !== "any" && isFantasyHumanCulture(culture));
-  if (twoPools) {
+  if (culture !== "any" && isFantasyHumanCulture(culture)) {
     return pickRandom(REALISTIC_ANY);
   }
   // Выдуманный регистр — то же самое соображение, только поля у каждого свои:
@@ -815,15 +829,14 @@ function resolveGender(
 function buildName(
   setting: Setting,
   requested: GenderRequest,
-  region: RealisticRegion | undefined,
-  century: RealisticCentury | undefined,
+  filter: RealisticFilter,
   culture: FantasyCultureRequest,
   includeTitle: boolean,
   includeNickname: boolean
 ): string {
-  const gender = resolveGender(setting, requested, culture);
+  const gender = resolveGender(setting, requested, filter, culture);
   if (setting === "realistic") {
-    return buildRealisticName(gender, region, century, includeTitle, includeNickname);
+    return buildRealisticName(gender, filter, includeTitle, includeNickname);
   }
   return buildFantasyName(gender, culture, includeTitle, includeNickname);
 }
@@ -834,6 +847,7 @@ export function generateNames({
   count,
   region,
   century,
+  country,
   culture = "any",
   includeTitle = false,
   includeNickname = false,
@@ -844,7 +858,14 @@ export function generateNames({
   let attempts = 0;
   while (names.size < count && attempts < maxAttempts) {
     names.add(
-      buildName(setting, gender, region, century, culture, includeTitle, includeNickname)
+      buildName(
+        setting,
+        gender,
+        { region, century, country },
+        culture,
+        includeTitle,
+        includeNickname
+      )
     );
     attempts++;
   }
