@@ -5,6 +5,7 @@ import { wikidataSurnames } from "./wikidataSurnames";
 import { derivedFeminineSurnames } from "./surnameGender";
 import { swedishSurnames } from "./nordic";
 import { capCommunitySurnames } from "./communities";
+import { centralAsianLabelNames } from "./centralAsianLabelNames";
 import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
 import { latinAmericaModernSurnames } from "./latinAmericaModernNames";
@@ -248,8 +249,17 @@ for (const byCountry of Object.values(surnamesByCultureRaw)) {
 // Not more than 30% of a country's surnames may belong to the communities
 // that lived there. Before the feminine forms below, so both genders are
 // capped by the same list. See communities.ts.
-for (const [country, names] of Object.entries(surnamesByCultureRaw.eastern_europe)) {
-  surnamesByCultureRaw.eastern_europe[country] = capCommunitySurnames(country, names);
+surnamesByCultureRaw.central_asia.TM = [
+  ...new Set([
+    ...surnamesByCultureRaw.central_asia.TM,
+    ...centralAsianLabelNames.surnames.TM,
+  ]),
+];
+for (const region of ["eastern_europe", "central_asia"] as const) {
+  const byCountry = surnamesByCultureRaw[region];
+  for (const country of Object.keys(byCountry)) {
+    byCountry[country] = capCommunitySurnames(country, byCountry[country]);
+  }
 }
 
 // Tajikistan has been leaving the Russian endings since 2007, and the

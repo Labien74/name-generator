@@ -611,7 +611,7 @@ export const wikidataSurnames: Partial<
       "Karimov", "Aytmatov", "Kadyrov", "Sorokin", "Andreyeva", "Vasilyev",
       "Bogachyova", "Ismailov", "Omuraliev", "Bekbolotov", "Sultanbekov",
       "Temirbaev", "Tagaev", "Ibraev", "Kozubayev", "Maslova",
-      "Kasymaliev", "Karabaēv", "Akmataliyev", "Yusupov", "Jordan",
+      "Kasymaliev", "Karabaev", "Akmataliyev", "Yusupov", "Jordan",
       "Wacker", "Mamedov", "Abdraimov", "Bechterew", "Messmer", "Kulov",
       "Nazarov", "Nagorny", "Mashkevitch", "Begalijew", "Babanov",
       "Kazakbayev", "Sukharev",

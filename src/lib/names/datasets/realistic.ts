@@ -46,7 +46,8 @@ import {
   latinAmericanPreColumbianNames,
   latinAmericanColonialNames,
 } from "./latinAmericanPremodernNames";
-import { cappedNames } from "./communities";
+import { cappedEntries, cappedNames } from "./communities";
+import { centralAsianLabelNames, realCentralAsianNames } from "./centralAsianLabelNames";
 import { easternEuropePremodernNames } from "./easternEuropePremodernNames";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
 import { greekModernNames, nordicModernNames } from "./nordicGreekModernNames";
@@ -1250,18 +1251,21 @@ export const realisticDataset: RealisticDataset = {
   // Kazakh and Kyrgyz names are; the count is the record of notable people,
   // where more than half the words are Russian — so substituting one for the
   // other would have made the cell less Kazakh than its 24 names were. See
+  // communities.ts for the cap that keeps the Russian half at 30%, and
   // centralAsianModernNames.ts for the cohort sizes, for why the threshold is
   // one occurrence and not the project's usual two, and for why there is no
   // neutral pool.
   central_asia_21st_century: {
-    male: mergedCell(
+    male: cappedEntries(mergedCell(
       importedNames("central_asia", "M"),
-      countryNames(centralAsianModern.male)
-    ),
-    female: mergedCell(
+      countryNames(centralAsianModern.male),
+      countryNames(centralAsianLabelNames.male)
+    ).filter(realCentralAsianNames("male"))),
+    female: cappedEntries(mergedCell(
       importedNames("central_asia", "F"),
-      countryNames(centralAsianModern.female)
-    ),
+      countryNames(centralAsianModern.female),
+      countryNames(centralAsianLabelNames.female)
+    ).filter(realCentralAsianNames("female"))),
     neutral: [],
   },
   // Central Asia before the present day, counted off Wikidata — see
