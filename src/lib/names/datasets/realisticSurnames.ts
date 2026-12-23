@@ -6,6 +6,7 @@ import { derivedFeminineSurnames } from "./surnameGender";
 import { swedishSurnames } from "./nordic";
 import { capCommunitySurnames } from "./communities";
 import { centralAsianLabelNames } from "./centralAsianLabelNames";
+import { africanLabelNames, withLabelNames } from "./africanLabelNames";
 import { importRegionKey, regionHere } from "./importRegions";
 import { menaModernSurnames } from "./menaNames";
 import { latinAmericaModernSurnames } from "./latinAmericaModernNames";
@@ -88,7 +89,10 @@ const extraSurnamesByCulture: Partial<
   // Senegalese and Mensah Ghanaian, and shared by both modern cells — see
   // africanNames.ts for why sharing is what keeps three of them above the
   // fifty-surname floor.
-  subsaharan_africa: africanModernSurnames,
+  subsaharan_africa: withLabelNames(
+    africanModernSurnames,
+    africanLabelNames.surnames
+  ),
   // Canada, in its two funds. The whole of it is an addition too: the import
   // files one country under this region, the United States, so until v0.16.0
   // the region had no Canadian surname at all. Counted on the same cohort as
@@ -255,7 +259,11 @@ surnamesByCultureRaw.central_asia.TM = [
     ...centralAsianLabelNames.surnames.TM,
   ]),
 ];
-for (const region of ["eastern_europe", "central_asia"] as const) {
+for (const region of [
+  "eastern_europe",
+  "central_asia",
+  "subsaharan_africa",
+] as const) {
   const byCountry = surnamesByCultureRaw[region];
   for (const country of Object.keys(byCountry)) {
     byCountry[country] = capCommunitySurnames(country, byCountry[country]);

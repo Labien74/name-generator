@@ -18,6 +18,8 @@
  *
  * В словах пробел записан как `_`.
  */
+import { africanLabelNames } from "./africanLabelNames";
+import { africanModern } from "./africanNames";
 import { feminineForms, surnameGender } from "./surnameGender";
 
 export const COMMUNITY_SHARE = 0.3;
@@ -437,6 +439,116 @@ const CENTRAL_ASIAN_FOREIGN_SURNAMES = words(`
   Zhuravlyov Nazarenko Yassinskaya Gevorkyan Gorbunov Gouriev Gusev Schlegel Semyonova
 `);
 
+/**
+ * Африка размечена наоборот: перечислены **свои** слова прежних списков, а
+ * добор из africanLabelNames.ts свой целиком. Чужих здесь слишком много:
+ * английских, бурских, датских, немецких и французских имён в одном списке
+ * ЮАР за сотню.
+ */
+const AFRICAN_LOCAL_GIVEN: Record<string, Set<string>> = {
+  NG: words(`
+    Muhammad Ahmadou Aina Alhassan Ali Ibrahim Jibril Muhammadu Mustapha Nana
+    Olumide Olumuyiwa Yusuf Fatima Maryam Oyinkansola
+  `),
+  GH: words("Kofi Kwabena Kwaku Kwame Kwasi Kweku Nana Yusuf Afua Yaa"),
+  SN: words(`
+    Amadou Ibrahima Lamine Alpha Bakary Bouna Fode Issa Malik Mamadou Mame
+    Meissa Moussa Ngalandou Seydina
+  `),
+  ZA: words(""),
+  ZW: words(`
+    Tino Brighton Fikile Gugulethu Jekesai Makanaka Nomatter Kudakwashe
+    Tinashe Sipho Thando Ayanda
+  `),
+};
+
+for (const cell of ["19th_century", "20th_century", "21st_century"] as const)
+  for (const gender of ["male", "female"] as const)
+    for (const [country, names] of Object.entries(africanLabelNames[cell][gender]))
+      for (const name of names) AFRICAN_LOCAL_GIVEN[country].add(name);
+
+/**
+ * Общие христианские имена нынешней Африки: есть хотя бы у двух стран из
+ * Нигерии, Ганы, Кении и Уганды. `John` и `Grace` сегодня носят и зулу, и
+ * шона, поэтому в XX–XXI веках они не чужие; `Pieter` и `Gavin` — чужие.
+ */
+const AFRICAN_COMMON_GIVEN = new Set<string>();
+{
+  const countries = new Map<string, Set<string>>();
+  for (const cell of ["20th_century", "21st_century"] as const)
+    for (const gender of ["male", "female"] as const)
+      for (const country of ["NG", "GH", "KE", "UG"])
+        for (const name of africanModern[cell][gender][country] ?? [])
+          countries.set(name, (countries.get(name) ?? new Set()).add(country));
+  for (const [name, found] of countries)
+    if (found.size > 1) AFRICAN_COMMON_GIVEN.add(name);
+}
+
+/** У ЮАР и Зимбабве фамилии размечены по своим: чужих в списке большинство. */
+const AFRICAN_LOCAL_SURNAMES: Record<string, Set<string>> = {
+  ZA: words(`
+    Witbooi Khumalo Dlamini Bhengu Mofokeng Mokoena Nkosi Tshabalala Mandela
+    Ntuli Sithole Gwala Ndlovu Buthelezi Mahlangu Radebe Mthembu Vilakazi
+    Mkhari
+  `),
+  ZW: words(`
+    Moyo Ndlovu Ncube Mugabe Ngwenya Phiri Sibanda Dube Banda Matambanadzo
+    Chihota Chitepo Hondo Hove Mahere Makamba Maraire Matsanura Mnangagwa
+    Mpofu Ndiweni Nkomo Nyoni Mavunga
+  `),
+};
+for (const [country, names] of Object.entries(africanLabelNames.surnames))
+  for (const name of names) AFRICAN_LOCAL_SURNAMES[country].add(name);
+
+/**
+ * У Нигерии, Ганы и Сенегала — по чужим. Христианские имена отцов (`Samuel`,
+ * `Daniel`) и фамилии прибрежных семей европейского письма (`Johnson`,
+ * `Bartels`) здесь тоже чужие.
+ */
+const AFRICAN_FOREIGN_SURNAMES: Record<string, Set<string>> = {
+  NG: words(`
+    Johnson Davies Jackson Macaulay Williams Barber Barr Bill Bowyer Bradley
+    Browne Christopher Cole Coquard Crowther Doherty Ehrhardt Girouard Glover
+    Gollan Gowers Green Herrera Howe Jones Keating Lucas MacGregor Marshall
+    Martin Martins Maxwell McCallum McCrear Pagener Payne Pearse Philip
+    Phillips Randle Robertson Townsend Tugwell Veenstra de_Figueiredo John
+    Daniel George Joseph Peters Samuel Adams Benjamin Benson David James
+    Michael Solomon Paul Smith Taylor Thompson Brown Briggs Douglas Emmanuel
+    Gabriel Moses Adam Dickson Dennis Edwards Godwin Henry Joshua Patrick
+    Samson Vincent Antetokounmpo Braithwaite Coker Ezekiel Isaac Jonathan
+    Lawson Simon Daniels Francis Friday Sunday
+  `),
+  GH: words(`
+    Bartels Doyer Bamberg Barr Bradley Christaller Clerk Crabbe de_Leeuw
+    de_Veer Du_Bois Ellis Grant Hall Hermans Hesse Huydecoper Last Reindorf
+    Renner Ruhle Schroder Tak Thompson Tor Toupin Trip van_Dijk Vroom Wharton
+    Adam Adams Arthur Hammond Benson Williams Hagan Johnson Nelson Forson
+    Blankson Bossman Coleman Dadson Duncan Jackson Kingston Lawson Morgan
+    Rawlings Taylor Barnes Bright Brown Bruce Chinery Collins Doe Elliott
+    Erskine Foley Glover Hansen Hanson Hyde James Laing McCarthy Mends Mills
+    Morrison Polley Sawyerr
+  `),
+  SN: words(`
+    Molo Angoulvant Barr Berger Boilat Bradley Brueyre Dandy Dellorier Dodds
+    Le_Gros Maurel Millet Pina Racine Aimable Carvalho Dias Lopez Moreau
+  `),
+};
+
+/**
+ * Чужое ли имя для страны Африки. Век важен: крещёных африканцев XIX века в
+ * подсчёте десятки, и `John` там чаще служащий колонии, чем местный житель.
+ */
+export function isAfricanCommunityName(
+  country: string,
+  name: string,
+  nineteenth: boolean
+): boolean {
+  const local = AFRICAN_LOCAL_GIVEN[country];
+  if (!local || local.has(name)) return false;
+  if (nineteenth) return true;
+  return (country === "ZA" || country === "ZW") && !AFRICAN_COMMON_GIVEN.has(name);
+}
+
 /** Чужое ли имя для страны. */
 export function isCommunityName(country: string, name: string): boolean {
   if (CENTRAL_ASIA.has(country)) return CENTRAL_ASIAN_FOREIGN_GIVEN.has(name);
@@ -454,6 +566,10 @@ export function isCommunityName(country: string, name: string): boolean {
 /** Чужая ли фамилия для страны. */
 export function isCommunitySurname(country: string, surname: string): boolean {
   if (CENTRAL_ASIA.has(country)) return CENTRAL_ASIAN_FOREIGN_SURNAMES.has(surname);
+  if (country in AFRICAN_LOCAL_SURNAMES)
+    return !AFRICAN_LOCAL_SURNAMES[country].has(surname);
+  if (country in AFRICAN_FOREIGN_SURNAMES)
+    return AFRICAN_FOREIGN_SURNAMES[country].has(surname);
   if (!(country in LANGUAGE) && country !== "RS") return false;
   if (LOCAL_SURNAMES[country]?.has(surname)) return false;
   return (
@@ -512,6 +628,14 @@ const mapCountries = (
 
 export const cappedNames = (byCountry: ByCountry) =>
   mapCountries(byCountry, capCommunityNames);
+
+export const cappedAfricanNames = (
+  byCountry: ByCountry,
+  { nineteenth }: { nineteenth: boolean }
+) =>
+  mapCountries(byCountry, (country, names) =>
+    cap(names, (name) => isAfricanCommunityName(country, name, nineteenth))
+  );
 
 /** Столько местных фамилий должно быть у страны, чтобы добор не понадобился. */
 const ENOUGH_LOCAL_SURNAMES = 60;

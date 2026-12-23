@@ -510,7 +510,13 @@ export const realisticPeriodSurnames: Partial<
   // are not edited. Nigeria, Ghana, Senegal and Ethiopia — 89 surnames, with
   // Casely-Hayford and Ofori-Atta on the Gold Coast and Walda-Giyorgis and
   // Habte-Mikael in Ethiopia. See africanNames.ts.
-  subsaharan_africa_1800_1900: copy(africanNineteenthCentury.surnames),
+  //
+  // Capped at 30% for the settlers and the missions; the local surnames the
+  // century is short of come from the modern pool. See communities.ts.
+  subsaharan_africa_1800_1900: cappedPeriodSurnames(
+    africanNineteenthCentury.surnames,
+    realisticSurnamesByCulture.subsaharan_africa
+  ),
   india_1800_1900: copy(c19.india.surnames),
   japan_1800_1900: copy(c19.japan.surnames),
   china_1800_1900: copy(c19.china.surnames),
