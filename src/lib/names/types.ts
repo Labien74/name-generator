@@ -138,6 +138,19 @@ export interface CulturedName {
   culture?: string;
 }
 
+/**
+ * Откуда имя: ячейка и культура личного имени или раса у фэнтези. Ключи, а не
+ * готовый текст: они лежат в сохранённых именах, и язык экрана может смениться.
+ */
+export type NameOrigin =
+  | { period: RealisticPeriod; culture?: string }
+  | { race: FantasyCultureRequest };
+
+export interface GeneratedName {
+  name: string;
+  origin: NameOrigin;
+}
+
 export type RealisticDataset = Record<RealisticPeriod, Record<Gender, CulturedName[]>>;
 
 export type RealisticRegion =

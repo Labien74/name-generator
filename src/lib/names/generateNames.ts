@@ -50,6 +50,7 @@ import type {
   FantasyCultureRequest,
   Gender,
   GenderRequest,
+  GeneratedName,
   RealisticCentury,
   RealisticPeriod,
   RealisticRegion,
@@ -474,17 +475,19 @@ function buildRealisticName(
   filter: RealisticFilter,
   includeTitle: boolean,
   includeNickname: boolean
-): string {
+): GeneratedName {
   const { periods, cultures } = resolveRealisticPeriods(filter, gender);
   const period = pickRandom(periods);
-  return composeRealisticName(
+  const firstName = pickRandom(namesIn(period, gender, cultures));
+  const name = composeRealisticName(
     period,
-    pickRandom(namesIn(period, gender, cultures)),
+    firstName,
     gender,
     includeTitle,
     includeNickname,
     cultures
   );
+  return { name, origin: { period, culture: firstName.culture } };
 }
 
 /**
@@ -833,15 +836,18 @@ function buildName(
   culture: FantasyCultureRequest,
   includeTitle: boolean,
   includeNickname: boolean
-): string {
+): GeneratedName {
   const gender = resolveGender(setting, requested, filter, culture);
   if (setting === "realistic") {
     return buildRealisticName(gender, filter, includeTitle, includeNickname);
   }
-  return buildFantasyName(gender, culture, includeTitle, includeNickname);
+  return {
+    name: buildFantasyName(gender, culture, includeTitle, includeNickname),
+    origin: { race: culture },
+  };
 }
 
-export function generateNames({
+export function generateNamesWithOrigin({
   setting,
   gender,
   count,
@@ -851,24 +857,27 @@ export function generateNames({
   culture = "any",
   includeTitle = false,
   includeNickname = false,
-}: GenerateNamesOptions): string[] {
-  const names = new Set<string>();
+}: GenerateNamesOptions): GeneratedName[] {
+  const names = new Map<string, GeneratedName>();
   const maxAttempts = count * 50;
 
   let attempts = 0;
   while (names.size < count && attempts < maxAttempts) {
-    names.add(
-      buildName(
-        setting,
-        gender,
-        { region, century, country },
-        culture,
-        includeTitle,
-        includeNickname
-      )
+    const made = buildName(
+      setting,
+      gender,
+      { region, century, country },
+      culture,
+      includeTitle,
+      includeNickname
     );
+    if (!names.has(made.name)) names.set(made.name, made);
     attempts++;
   }
 
-  return Array.from(names);
+  return Array.from(names.values());
+}
+
+export function generateNames(options: GenerateNamesOptions): string[] {
+  return generateNamesWithOrigin(options).map(({ name }) => name);
 }

@@ -7,7 +7,9 @@ import { render, screen, fireEvent } from "@testing-library/react";
  * показан» на живых данных недостижима. Здесь она проверяется с подменённым
  * списком: фазе 3 останется дописать слова, а не чинить интерфейс.
  */
-const generateNames = vi.fn(() => ["Lathariel Aelorien"]);
+const generateNamesWithOrigin = vi.fn(() => [
+  { name: "Lathariel Aelorien", origin: { race: "elvish" } },
+]);
 
 // Все восемь регистров типа, чтобы ни один не оказался без названия в
 // списке, когда фаза 3 откроет порог кому-то из них.
@@ -26,7 +28,7 @@ vi.mock("@/lib/names/generateNames", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/names/generateNames")>();
   return {
     ...actual,
-    generateNames,
+    generateNamesWithOrigin,
     offeredFantasyCultures: ALL_CULTURES,
   };
 });
@@ -35,7 +37,7 @@ const Home = (await import("../page")).default;
 
 describe("селектор регистра, когда порог кем-то пройден", () => {
   beforeEach(() => {
-    generateNames.mockClear();
+    generateNamesWithOrigin.mockClear();
   });
 
   it("показывает прошедшие порог регистры, и «Any» первым", () => {
@@ -76,7 +78,7 @@ describe("селектор регистра, когда порог кем-то �
     fireEvent.change(screen.getByLabelText("Race"), { target: { value: "dwarvish" } });
     fireEvent.click(screen.getByRole("button", { name: "Generate" }));
 
-    expect(generateNames).toHaveBeenCalledWith(
+    expect(generateNamesWithOrigin).toHaveBeenCalledWith(
       expect.objectContaining({ setting: "fantasy", culture: "dwarvish" })
     );
   });
@@ -86,7 +88,7 @@ describe("селектор регистра, когда порог кем-то �
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
     fireEvent.click(screen.getByRole("button", { name: "Generate" }));
 
-    expect(generateNames).toHaveBeenCalledWith(
+    expect(generateNamesWithOrigin).toHaveBeenCalledWith(
       expect.objectContaining({ culture: "any" })
     );
   });

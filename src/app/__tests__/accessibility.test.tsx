@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import Home from "../page";
+import { nameIn } from "./nameIn";
 
 /** Мелочи аудита (docs/UI-AUDIT.md, п. 7–9 и 14–15). */
 beforeEach(() => localStorage.clear());
@@ -12,7 +13,7 @@ const select = (label: string, value: string) =>
 const names = () =>
   within(screen.getByRole("list", { name: "Generated names" }))
     .getAllByRole("listitem")
-    .map((item) => item.textContent ?? "");
+    .map(nameIn);
 
 const saved = () => within(screen.getByRole("region", { name: "Saved names" }));
 

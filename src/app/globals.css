@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Широкий экран с мышью: только там подпись имени прячется до наведения. */
+@custom-variant peek {
+  @media (hover: hover) and (min-width: 64rem) {
+    @slot;
+  }
+}
+
 :root {
   /* Полоса прокрутки и системные контролы идут за темой, а не остаются белыми. */
   color-scheme: light dark;

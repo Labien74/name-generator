@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CENTURIES, FANTASY_CULTURE_LABELS, REGIONS } from "./labels";
 import { NameLists } from "./name-lists";
 import {
-  generateNames,
+  generateNamesWithOrigin,
   hasRealisticPeriod,
   offeredFantasyCultures,
   realisticNameCount,
@@ -12,6 +13,7 @@ import { countriesByRegion, FEW_NAMES } from "@/lib/names/datasets/countries";
 import type {
   FantasyCulture,
   GenderRequest,
+  GeneratedName,
   RealisticCentury,
   RealisticRegion,
   Setting,
@@ -32,53 +34,6 @@ const GENDERS: { value: GenderRequest; label: string }[] = [
   { value: "any", label: "Any" },
   { value: "male", label: "Male" },
   { value: "female", label: "Female" },
-];
-
-// Фонетические регистры фэнтези. Названы все восемь, включая те, что порог
-// ещё не прошли и в список пока не попадают: фаза 3 открывает их, дописывая
-// слова, и название должно быть на месте заранее.
-//
-// Контрол показывается, только если порог прошёл хоть кто-то
-// (`offeredFantasyCultures`): список из одного «Any» — это контрол, который
-// ничего не выбирает, и он хуже, чем его отсутствие. В фазе 2 не прошёл
-// никто, в v0.30.0 его открыли два человеческих регистра, в v0.32.0
-// добавился гном — и каждый раз экран не правился, список считается из
-// данных.
-const FANTASY_CULTURE_LABELS: Record<FantasyCulture, string> = {
-  elvish: "Elvish",
-  dwarvish: "Dwarvish",
-  orcish: "Orcish",
-  halfling: "Halfling",
-  draconic: "Draconic",
-  infernal: "Infernal",
-  human_north: "Human (north)",
-  human_south: "Human (south)",
-};
-
-const REGIONS: { value: RealisticRegion | ""; label: string }[] = [
-  { value: "", label: "Any" },
-  { value: "western_europe", label: "Western Europe" },
-  { value: "eastern_europe", label: "Eastern Europe" },
-  { value: "northern_europe", label: "Northern Europe" },
-  { value: "north_america", label: "North America" },
-  { value: "latin_america", label: "Latin America" },
-  { value: "central_asia", label: "Central Asia" },
-  { value: "mena", label: "Middle East & North Africa" },
-  { value: "subsaharan_africa", label: "Sub-Saharan Africa" },
-  { value: "india", label: "India" },
-  { value: "japan", label: "Japan" },
-  { value: "china", label: "China" },
-];
-
-const CENTURIES: { value: RealisticCentury | ""; label: string }[] = [
-  { value: "", label: "Any" },
-  { value: "600_1100", label: "600–1100" },
-  { value: "1100_1300", label: "1100–1300" },
-  { value: "1300_1550", label: "1300–1550" },
-  { value: "1550_1800", label: "1550–1800" },
-  { value: "1800_1900", label: "1800–1900" },
-  { value: "20th_century", label: "20th century" },
-  { value: "21st_century", label: "21st century" },
 ];
 
 // How many names one press generates. A list rather than a number input: ten
@@ -130,8 +85,8 @@ const INITIAL: Settings = {
   includeNickname: false,
 };
 
-function namesFor({ region, country, century, culture, ...rest }: Settings): string[] {
-  return generateNames({
+function namesFor({ region, country, century, culture, ...rest }: Settings): GeneratedName[] {
+  return generateNamesWithOrigin({
     ...rest,
     region: region || undefined,
     country: country || undefined,
@@ -142,7 +97,7 @@ function namesFor({ region, country, century, culture, ...rest }: Settings): str
 
 export default function Home() {
   const [settings, setSettings] = useState(INITIAL);
-  const [names, setNames] = useState<string[]>([]);
+  const [names, setNames] = useState<GeneratedName[]>([]);
   // Сколько раз нажали кнопку: по нему, а не по списку, решается прокрутка.
   const [presses, setPresses] = useState(0);
   const results = useRef<HTMLDivElement>(null);
@@ -184,7 +139,7 @@ export default function Home() {
     if (names.length === 0) return;
     const fresh =
       nextCount > names.length
-        ? namesFor(next).filter((name) => !names.includes(name))
+        ? namesFor(next).filter(({ name }) => !names.some((shown) => shown.name === name))
         : [];
     setNames([...names, ...fresh].slice(0, nextCount));
   }

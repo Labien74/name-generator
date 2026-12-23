@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import Home from "../page";
+import { nameIn } from "./nameIn";
 import { realisticDataset } from "@/lib/names/datasets/realistic";
 import { SAVED_NAMES_KEY } from "@/lib/savedNames";
 
@@ -29,7 +30,7 @@ function generate() {
 const generatedNames = () =>
   within(screen.getByRole("list", { name: "Generated names" }))
     .getAllByRole("listitem")
-    .map((item) => item.textContent ?? "");
+    .map(nameIn);
 
 const saved = () => screen.getByRole("region", { name: "Saved names" });
 const stored = () => JSON.parse(localStorage.getItem(SAVED_NAMES_KEY) ?? "null");
@@ -79,7 +80,7 @@ describe("сохранённые имена", () => {
     fireEvent.change(within(saved()).getByLabelText(`Who is ${first}`), {
       target: { value: "blacksmith, lies" },
     });
-    expect(stored()).toEqual([{ name: first, note: "blacksmith, lies" }]);
+    expect(stored()).toMatchObject([{ name: first, note: "blacksmith, lies" }]);
 
     cleanup();
     render(<Home />);
@@ -121,7 +122,7 @@ describe("сохранённые имена", () => {
     fireEvent.click(within(saved()).getByRole("button", { name: `Remove ${first}` }));
     expect(stored()).toEqual([]);
     fireEvent.click(within(saved()).getByRole("button", { name: "Undo" }));
-    expect(stored()).toEqual([{ name: first, note: "innkeeper" }]);
+    expect(stored()).toMatchObject([{ name: first, note: "innkeeper" }]);
   });
 
   it("повреждённое хранилище не роняет экран", () => {

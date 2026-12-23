@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import Home from "../page";
+import { nameIn } from "./nameIn";
 
 /**
  * Раскладка по аудиту (docs/UI-AUDIT.md, п. 1–5): после нажатия имена должны
@@ -23,7 +24,7 @@ afterEach(() => {
 const names = () =>
   within(screen.getByRole("list", { name: "Generated names" }))
     .getAllByRole("listitem")
-    .map((item) => item.textContent);
+    .map(nameIn);
 
 const setCount = (value: string) =>
   fireEvent.change(screen.getByLabelText("Count"), { target: { value } });
