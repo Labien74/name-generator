@@ -226,6 +226,12 @@ export const africanModernSurnames: Record<string, string[]> =
  * names to 31, because `P19` of a 19th-century African is a historical polity
  * whose `P17` is the Sokoto Caliphate and not Nigeria.
  *
+ * **Since v0.45.0 the file is no longer the cell.** The owner's rule caps all
+ * the communities that came from outside at 30% of a country's names, so the
+ * settler and mission names below keep only their commonest, and local names
+ * are added from labels: africanLabelNames.ts and communities.ts. What follows
+ * describes the count itself, which has not changed.
+ *
  * So a name borne by a person born in the country or holding its citizenship
  * is a name of that country. Whose great-grandfather he was is not something
  * this count can see, and three attempts to guess it cost real names each time.

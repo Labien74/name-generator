@@ -46,7 +46,8 @@ import {
   latinAmericanPreColumbianNames,
   latinAmericanColonialNames,
 } from "./latinAmericanPremodernNames";
-import { cappedEntries, cappedNames } from "./communities";
+import { cappedAfricanNames, cappedEntries, cappedNames } from "./communities";
+import { africanLabelNames, withLabelNames } from "./africanLabelNames";
 import { centralAsianLabelNames, realCentralAsianNames } from "./centralAsianLabelNames";
 import { easternEuropePremodernNames } from "./easternEuropePremodernNames";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
@@ -1388,13 +1389,33 @@ export const realisticDataset: RealisticDataset = {
   // Damilola, Abiola. Most of them Yoruba, where a name says what happened at
   // the birth rather than which child it was. See africanNames.ts.
   subsaharan_africa_20th_century: {
-    male: countryNames(africanModern["20th_century"].male),
-    female: countryNames(africanModern["20th_century"].female),
+    male: countryNames(
+      cappedAfricanNames(
+        withLabelNames(africanModern["20th_century"].male, africanLabelNames["20th_century"].male),
+        { nineteenth: false }
+      )
+    ),
+    female: countryNames(
+      cappedAfricanNames(
+        withLabelNames(africanModern["20th_century"].female, africanLabelNames["20th_century"].female),
+        { nineteenth: false }
+      )
+    ),
     neutral: africanModern["20th_century"].neutral,
   },
   subsaharan_africa_21st_century: {
-    male: countryNames(africanModern["21st_century"].male),
-    female: countryNames(africanModern["21st_century"].female),
+    male: countryNames(
+      cappedAfricanNames(
+        withLabelNames(africanModern["21st_century"].male, africanLabelNames["21st_century"].male),
+        { nineteenth: false }
+      )
+    ),
+    female: countryNames(
+      cappedAfricanNames(
+        withLabelNames(africanModern["21st_century"].female, africanLabelNames["21st_century"].female),
+        { nineteenth: false }
+      )
+    ),
     neutral: africanModern["21st_century"].neutral,
   },
   // The CC0 import gave India 70 names and China 40 across both genders, the
@@ -1626,15 +1647,22 @@ export const realisticDataset: RealisticDataset = {
     neutral: [],
   },
   // Africa south of the Sahara in the century of the caravan routes and the
-  // missions. Nigeria, Ghana, Senegal and Ethiopia; South Africa had the
-  // largest cohort of the eleven and is not in the cell, because neither the
-  // western filter nor the neighbour filter could separate its settler fund
-  // from its African one. The pools are the thinnest in the row — 79 men's
-  // names and 16 women's — and that is the record, not the cleaning. See
-  // africanNames.ts.
+  // missions: Nigeria, Ghana, Senegal, Ethiopia and South Africa. The count
+  // alone is mostly settlers and mission names, so local names are added and
+  // the foreign ones capped at 30%. See africanLabelNames.ts, communities.ts.
   subsaharan_africa_1800_1900: {
-    male: countryNames(africanNineteenthCentury.male),
-    female: countryNames(africanNineteenthCentury.female),
+    male: countryNames(
+      cappedAfricanNames(
+        withLabelNames(africanNineteenthCentury.male, africanLabelNames["19th_century"].male),
+        { nineteenth: true }
+      )
+    ),
+    female: countryNames(
+      cappedAfricanNames(
+        withLabelNames(africanNineteenthCentury.female, africanLabelNames["19th_century"].female),
+        { nineteenth: true }
+      )
+    ),
     neutral: [],
   },
   india_1800_1900: {
