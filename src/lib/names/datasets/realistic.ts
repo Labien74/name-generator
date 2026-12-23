@@ -49,6 +49,7 @@ import {
 import { cappedAfricanNames, cappedEntries, cappedNames } from "./communities";
 import { africanLabelNames, withLabelNames } from "./africanLabelNames";
 import { menaLabelNames } from "./menaLabelNames";
+import { withLastSixNames, withoutMisread } from "./lastSixLabelNames";
 import { centralAsianLabelNames, realCentralAsianNames } from "./centralAsianLabelNames";
 import { easternEuropePremodernNames } from "./easternEuropePremodernNames";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
@@ -1383,7 +1384,9 @@ export const realisticDataset: RealisticDataset = {
   },
   mena_21st_century: {
     male: countryNames(
-      withLabelNames(menaModern["21st_century"].male, menaLabelNames["21st_century"].male)
+      withoutMisread(
+        withLabelNames(menaModern["21st_century"].male, menaLabelNames["21st_century"].male)
+      )
     ),
     female: countryNames(
       withLabelNames(menaModern["21st_century"].female, menaLabelNames["21st_century"].female)
@@ -1431,8 +1434,16 @@ export const realisticDataset: RealisticDataset = {
   // two thinnest regions in the set — see cc0AsianNames.ts for the sources
   // and for what each one does and does not cover.
   india_21st_century: {
-    male: [...importedNames("india", "M"), ...tag("IN", indianMale)],
-    female: [...importedNames("india", "F"), ...tag("IN", indianFemale)],
+    male: [
+      ...importedNames("india", "M"),
+      ...tag("IN", indianMale),
+      ...countryNames(withLastSixNames("india", "21st_century", "male", {})),
+    ],
+    female: [
+      ...importedNames("india", "F"),
+      ...tag("IN", indianFemale),
+      ...countryNames(withLastSixNames("india", "21st_century", "female", {})),
+    ],
     neutral: untagged(["Kiran", "Amrit", "Simran", "Jyot"]),
   },
   // India before the present day, counted off Wikidata — see
@@ -1470,8 +1481,16 @@ export const realisticDataset: RealisticDataset = {
   // surname pool of its own rather than falling back to the modern regional
   // one — see indianSurnames20thCentury.
   india_20th_century: {
-    male: tag("IN", indianMaleByPeriod["20th_century"]),
-    female: tag("IN", indianFemale20thCentury),
+    male: countryNames(
+      withLastSixNames("india", "20th_century", "male", {
+        IN: indianMaleByPeriod["20th_century"],
+      })
+    ),
+    female: countryNames(
+      withLastSixNames("india", "20th_century", "female", {
+        IN: indianFemale20thCentury,
+      })
+    ),
     neutral: untagged(indianNeutral20thCentury),
   },
   // Same thinness as the USA cell, filled the same way — see
@@ -1583,8 +1602,16 @@ export const realisticDataset: RealisticDataset = {
   // only counted neutral pools in the project outside the 20th and 21st
   // centuries.
   western_europe_1800_1900: {
-    male: countryNames(c19.western_europe.male),
-    female: countryNames(c19.western_europe.female),
+    male: countryNames(
+      cappedNames(withLastSixNames("western_europe", "19th_century", "male", c19.western_europe.male), {
+        nineteenth: true,
+      })
+    ),
+    female: countryNames(
+      cappedNames(withLastSixNames("western_europe", "19th_century", "female", c19.western_europe.female), {
+        nineteenth: true,
+      })
+    ),
     neutral: c19Neutral.western_europe,
   },
   eastern_europe_1800_1900: {
@@ -1598,8 +1625,16 @@ export const realisticDataset: RealisticDataset = {
   // take the counted pool, which already holds Andersson and Hansen at that
   // rate. See realisticBynames.
   northern_europe_1800_1900: {
-    male: countryNames(c19.northern_europe.male),
-    female: countryNames(c19.northern_europe.female),
+    male: countryNames(
+      cappedNames(withLastSixNames("northern_europe", "19th_century", "male", c19.northern_europe.male), {
+        nineteenth: true,
+      })
+    ),
+    female: countryNames(
+      cappedNames(withLastSixNames("northern_europe", "19th_century", "female", c19.northern_europe.female), {
+        nineteenth: true,
+      })
+    ),
     neutral: [],
   },
   // The first American cell before 1900: the frontier and the eastern city in
@@ -1641,8 +1676,16 @@ export const realisticDataset: RealisticDataset = {
     neutral: [],
   },
   latin_america_1800_1900: {
-    male: countryNames(c19.latin_america.male),
-    female: countryNames(c19.latin_america.female),
+    male: countryNames(
+      cappedNames(withLastSixNames("latin_america", "19th_century", "male", c19.latin_america.male), {
+        nineteenth: true,
+      })
+    ),
+    female: countryNames(
+      cappedNames(withLastSixNames("latin_america", "19th_century", "female", c19.latin_america.female), {
+        nineteenth: true,
+      })
+    ),
     neutral: [],
   },
   // The Middle East and North Africa in the Tanzimat century. No byname rule,
@@ -1652,13 +1695,28 @@ export const realisticDataset: RealisticDataset = {
   // instead — al-Atassi, al-Alusi, El Fassi.
   //
   // Libya, Algeria, Morocco, Tunisia and Palestine carry local names added from
-  // labels, with the foreign ones capped at 30%. See menaLabelNames.ts.
+  // labels, with the foreign ones capped at 30%. See menaLabelNames.ts, and
+  // lastSixLabelNames.ts for Egypt.
   mena_1800_1900: {
     male: countryNames(
-      cappedNames(withLabelNames(c19.mena.male, menaLabelNames["19th_century"].male))
+      cappedNames(
+        withLastSixNames(
+          "mena",
+          "19th_century",
+          "male",
+          withLabelNames(c19.mena.male, menaLabelNames["19th_century"].male)
+        )
+      )
     ),
     female: countryNames(
-      cappedNames(withLabelNames(c19.mena.female, menaLabelNames["19th_century"].female))
+      cappedNames(
+        withLastSixNames(
+          "mena",
+          "19th_century",
+          "female",
+          withLabelNames(c19.mena.female, menaLabelNames["19th_century"].female)
+        )
+      )
     ),
     neutral: [],
   },
@@ -1682,8 +1740,12 @@ export const realisticDataset: RealisticDataset = {
     neutral: [],
   },
   india_1800_1900: {
-    male: countryNames(c19.india.male),
-    female: countryNames(c19.india.female),
+    male: countryNames(
+      cappedNames(withLastSixNames("india", "19th_century", "male", c19.india.male))
+    ),
+    female: countryNames(
+      cappedNames(withLastSixNames("india", "19th_century", "female", c19.india.female))
+    ),
     neutral: [],
   },
   // Bakumatsu and Meiji in one cell, because a person born in 1840 lived in
