@@ -93,7 +93,7 @@ const RULES: Record<string, GenderRule> = {
   // East and South Slavic: the feminine adds -a, and the adjectival ones
   // swap -y/-i for -aya/-a.
   RU: { female: /(ova|eva|ina|yna|skaya|tskaya|aya)$/i, male: /(ov|ev|in|yn|sky|skiy|tsky|oy)$/i },
-  UA: { female: /(ova|eva|iva|ska|tska)$/i, male: /(ov|ev|iv|sky|skyi|tsky)$/i },
+  UA: { female: /(ova|eva|iva|ska|tska|cka)$/i, male: /(ov|ev|iv|sky|skyi|tsky|ski|cki|dzki)$/i },
   BG: { female: /(ova|eva|ska)$/i, male: /(ov|ev|ski)$/i },
   // Soviet Central Asia, under the reserved ISO code of the Soviet Union. The
   // -ov, -ev and -in surnames came with Russian registration in the 1920s and
@@ -129,8 +129,12 @@ const RULES: Record<string, GenderRule> = {
   byzantium: { female: /(ina|ene|issa)$/i, maleIsDefault: true },
 
   // Lithuanian marks it on both sides: -as/-is/-us for men, -ienė or the
-  // unmarried -aitė/-ytė/-utė for women.
-  LT: { female: /(ienė|aitė|ytė|utė)$/i, male: /(as|is|us|ys)$/i },
+  // unmarried -aitė/-ytė/-utė/-iūtė for women. The Poles of Lithuania keep
+  // their own -ski and -ska.
+  LT: {
+    female: /(ienė|aitė|ytė|utė|ūtė|ska|cka|dzka)$/i,
+    male: /(as|is|us|ys|ski|cki|dzki)$/i,
+  },
 };
 
 /**
@@ -162,9 +166,12 @@ export const genderedSurnameCultures = Object.keys(RULES);
  * is the same trick as the patronymics: one rule multiplies the data instead
  * of adding to it.
  *
- * Lithuanian is deliberately absent. Its feminine forms split by marital
- * status (-ienė for a wife, -aitė for a daughter) and picking one would be
- * inventing a fact about the character.
+ * Lithuanian splits its feminine by marital status (-ienė for a wife, -aitė
+ * for a daughter), and until v0.43.0 it was left out, so as not to invent a
+ * fact about the character. The price was that a Lithuanian woman of the 19th
+ * century could only draw what carries no gender, which is Polish, German and
+ * Jewish names: 81% of her surnames. So both forms are derived and the pool
+ * holds the two side by side; see FEMININE_ALSO.
  */
 const SOVIET_CENTRAL_ASIA_FEMININE: Array<[RegExp, string]> = [
   [/ov$/i, "ova"], [/ev$/i, "eva"], [/ow$/i, "owa"], [/ew$/i, "ewa"], [/in$/i, "ina"],
@@ -183,6 +190,7 @@ const FEMININE: Record<string, Array<[RegExp, string]>> = {
     [/ov$/i, "ova"], [/ev$/i, "eva"], [/in$/i, "ina"], [/yn$/i, "yna"],
   ],
   UA: [
+    [/dzki$/i, "dzka"], [/cki$/i, "cka"], [/ski$/i, "ska"],
     [/skyi$/i, "ska"], [/sky$/i, "ska"],
     [/ov$/i, "ova"], [/ev$/i, "eva"], [/iv$/i, "iva"],
   ],
@@ -198,20 +206,42 @@ const FEMININE: Record<string, Array<[RegExp, string]>> = {
   PL: [[/dzki$/i, "dzka"], [/cki$/i, "cka"], [/ski$/i, "ska"]],
   // Czech and Slovak: -ý becomes -á, a final vowel is replaced (Kučera gives
   // Kučerová, Gallo gives Gallová), anything else takes -ová (Novák gives
-  // Nováková).
-  CZ: [[/ý$/i, "á"], [/[aoe]$/i, "ová"], [/$/, "ová"]],
-  SK: [[/ý$/i, "á"], [/[aoe]$/i, "ová"], [/$/, "ová"]],
+  // Nováková). The fleeting e of -ek drops in both (Hlaváček, Hlaváčková), the
+  // one of -ec in Czech only: Slovak keeps it in Hudecová. The letters asked
+  // for before -ec keep it in Švec, Švecová.
+  CZ: [
+    [/ý$/i, "á"], [/[aoe]$/i, "ová"], [/něk$/, "ňková"], [/ek$/, "ková"],
+    [/([aeiouyáéíóúůýě].*)ec$/i, "$1cová"], [/$/, "ová"],
+  ],
+  SK: [[/ý$/i, "á"], [/[aoe]$/i, "ová"], [/ek$/, "ková"], [/$/, "ová"]],
+  // The wife's form.
+  LT: [
+    [/dzki$/i, "dzka"], [/cki$/i, "cka"], [/ski$/i, "ska"],
+    [/(ius|as|is|us|ys)$/i, "ienė"],
+  ],
 };
+
+/** The second feminine form, where a language has two: the daughter's. */
+const FEMININE_ALSO: Record<string, Array<[RegExp, string]>> = {
+  LT: [
+    [/ius$/i, "iūtė"], [/as$/i, "aitė"], [/(is|ys)$/i, "ytė"], [/us$/i, "utė"],
+  ],
+};
+
+/** Every feminine form of a masculine surname; empty when there is none. */
+export function feminineForms(culture: string, surname: string): string[] {
+  if (surnameGender(culture, surname) !== "male") return [];
+  return [FEMININE, FEMININE_ALSO].flatMap((rules) => {
+    const rule = rules[culture]?.find(([pattern]) => pattern.test(surname));
+    return rule ? [surname.replace(...rule)] : [];
+  });
+}
 
 export function feminineForm(
   culture: string,
   surname: string
 ): string | undefined {
-  if (surnameGender(culture, surname) !== "male") return undefined;
-  for (const [pattern, replacement] of FEMININE[culture] ?? []) {
-    if (pattern.test(surname)) return surname.replace(pattern, replacement);
-  }
-  return undefined;
+  return feminineForms(culture, surname)[0];
 }
 
 /**
@@ -228,8 +258,9 @@ export function derivedFeminineSurnames(
       const known = new Set(surnames);
       const added = new Set<string>();
       for (const surname of surnames) {
-        const feminine = feminineForm(culture, surname);
-        if (feminine && !known.has(feminine)) added.add(feminine);
+        for (const feminine of feminineForms(culture, surname)) {
+          if (!known.has(feminine)) added.add(feminine);
+        }
       }
       if (added.size > 0) {
         (out[region] ??= {})[culture] = [...added];

@@ -1,5 +1,5 @@
 import type { RealisticPeriod } from "../types";
-import { feminineForm, genderedSurnameCultures } from "./surnameGender";
+import { feminineForms, genderedSurnameCultures } from "./surnameGender";
 import { nordicHistoricalSurnames } from "./nordicHistorical";
 import { chineseHistoricalSurnames } from "./chineseHistoricalNames";
 import { japaneseHistoricalSurnames } from "./japaneseHistoricalNames";
@@ -12,6 +12,8 @@ import {
   menaOttomanNisbasByPeriod,
 } from "./menaNames";
 import { c19 } from "./nineteenthCenturyNames";
+import { cappedPeriodSurnames } from "./communities";
+import { realisticSurnamesByCulture } from "./realisticSurnames";
 import { africanNineteenthCentury } from "./africanNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
 import { northAmericanColonialSurnames } from "./northAmericanColonialNames";
@@ -469,7 +471,11 @@ export const realisticPeriodSurnames: Partial<
   // records worth counting and takes the nisbas of the band before it —
   // see nineteenthCenturyNames.ts.
   western_europe_1800_1900: copy(c19.western_europe.surnames),
-  eastern_europe_1800_1900: copy(c19.eastern_europe.surnames),
+  // Capped at 30% for the communities; see communities.ts.
+  eastern_europe_1800_1900: cappedPeriodSurnames(
+    c19.eastern_europe.surnames,
+    realisticSurnamesByCulture.eastern_europe
+  ),
   northern_europe_1800_1900: copy(c19.northern_europe.surnames),
   // The two colonial funds of the 1550-1800 band. The Algonquian and
   // Iroquoian cultures of the same cell are not here: their second element is
@@ -556,8 +562,8 @@ for (const pools of Object.values(realisticPeriodSurnames)) {
     if (!pool) continue;
     const known = new Set(pool);
     for (const surname of [...pool]) {
-      const feminine = feminineForm(code, surname);
-      if (feminine && !known.has(feminine)) {
+      for (const feminine of feminineForms(code, surname)) {
+        if (known.has(feminine)) continue;
         pool.push(feminine);
         known.add(feminine);
       }
