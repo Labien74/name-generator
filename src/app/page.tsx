@@ -6,7 +6,9 @@ import {
   generateNames,
   hasRealisticPeriod,
   offeredFantasyCultures,
+  realisticNameCount,
 } from "@/lib/names/generateNames";
+import { countriesByRegion, FEW_NAMES } from "@/lib/names/datasets/countries";
 import type {
   FantasyCulture,
   GenderRequest,
@@ -103,6 +105,8 @@ interface Settings {
   gender: GenderRequest;
   count: number;
   region: RealisticRegion | "";
+  /** Строка из `countriesByRegion`, "" значит «любая». */
+  country: string;
   century: RealisticCentury | "";
   /** "" значит «любой регистр» — то же, чем "" значит «любой регион». */
   culture: FantasyCulture | "";
@@ -119,16 +123,18 @@ const INITIAL: Settings = {
   gender: "male",
   count: 5,
   region: "",
+  country: "",
   century: "",
   culture: "",
   includeTitle: false,
   includeNickname: false,
 };
 
-function namesFor({ region, century, culture, ...rest }: Settings): string[] {
+function namesFor({ region, country, century, culture, ...rest }: Settings): string[] {
   return generateNames({
     ...rest,
     region: region || undefined,
+    country: country || undefined,
     century: century || undefined,
     culture: culture || "any",
   });
@@ -140,8 +146,17 @@ export default function Home() {
   // Сколько раз нажали кнопку: по нему, а не по списку, решается прокрутка.
   const [presses, setPresses] = useState(0);
   const results = useRef<HTMLDivElement>(null);
-  const { setting, gender, count, region, century, culture, includeTitle, includeNickname } =
-    settings;
+  const {
+    setting,
+    gender,
+    count,
+    region,
+    country,
+    century,
+    culture,
+    includeTitle,
+    includeNickname,
+  } = settings;
 
   /**
    * Показанный список всегда отвечает выбранным настройкам. Раньше смена
@@ -198,11 +213,40 @@ export default function Home() {
     ...option,
     disabled: !hasRealisticPeriod(option.value || undefined, century || undefined, gender),
   }));
+  const inCountry = country || undefined;
+  /**
+   * Тонкое сочетание помечается, а не прячется: имена верные, просто скоро
+   * повторятся. Только у страны — на уровне региона тонких ячеек нет.
+   */
+  const withFewNames = (label: string, forCentury: string, forCountry: string) => {
+    if (!region || !forCentury || !forCountry) return label;
+    const total = realisticNameCount(region, forCentury as RealisticCentury, gender, forCountry);
+    return total > 0 && total < FEW_NAMES ? `${label} (few names)` : label;
+  };
   const centuries = CENTURIES.map((option) => ({
     ...option,
-    disabled: !hasRealisticPeriod(region || undefined, option.value || undefined, gender),
+    // У выбранного века пометку несёт поле страны: в половине экрана она
+    // обрезалась до «1300–1550 (fev».
+    label:
+      option.value === century
+        ? option.label
+        : withFewNames(option.label, option.value, country),
+    disabled: !hasRealisticPeriod(
+      region || undefined,
+      option.value || undefined,
+      gender,
+      inCountry
+    ),
   }));
-  const hintId = [...regions, ...centuries].some((option) => option.disabled)
+  const rows = region ? countriesByRegion[region] : [];
+  const countries = rows.length > 1
+    ? rows.map(({ id, label }) => ({
+        value: id,
+        label: withFewNames(label, century, id),
+        disabled: !hasRealisticPeriod(region || undefined, century || undefined, gender, id),
+      }))
+    : [];
+  const hintId = [...regions, ...countries, ...centuries].some((option) => option.disabled)
     ? "greyed-out-hint"
     : undefined;
 
@@ -226,6 +270,7 @@ export default function Home() {
                 change({
                   setting: event.target.value as Setting,
                   region: "",
+                  country: "",
                   century: "",
                   culture: "",
                 });
@@ -283,7 +328,7 @@ export default function Home() {
                   aria-describedby={hintId}
                   value={region}
                   onChange={(event) =>
-                    change({ region: event.target.value as RealisticRegion | "" })
+                    change({ region: event.target.value as RealisticRegion | "", country: "" })
                   }
                 >
                   {regions.map((option) => (
@@ -293,6 +338,25 @@ export default function Home() {
                   ))}
                 </select>
               </label>
+
+              {countries.length > 0 && (
+                <label className={`${FIELD} col-span-2`}>
+                  Country
+                  <select
+                    className={SELECT}
+                    aria-describedby={hintId}
+                    value={country}
+                    onChange={(event) => change({ country: event.target.value })}
+                  >
+                    <option value="">Any</option>
+                    {countries.map((option) => (
+                      <option key={option.value} value={option.value} disabled={option.disabled}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
 
               <label className={FIELD}>
                 Century
@@ -336,7 +400,8 @@ export default function Home() {
                     !hasRealisticPeriod(
                       region || undefined,
                       century || undefined,
-                      option.value
+                      option.value,
+                      inCountry
                     )
                   }
                 >
