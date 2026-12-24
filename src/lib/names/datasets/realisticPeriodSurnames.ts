@@ -18,6 +18,7 @@ import { menaLabelNames } from "./menaLabelNames";
 import { realisticSurnamesByCulture } from "./realisticSurnames";
 import { africanNineteenthCentury } from "./africanNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
+import { withLateMedievalSurnames } from "./westernEuropePremodernNames";
 import { northAmericanColonialSurnames } from "./northAmericanColonialNames";
 import { latinAmericanColonialSurnames } from "./latinAmericanPremodernNames";
 import { unitedStatesSurnames19thCentury } from "./unitedStatesNames";
@@ -186,7 +187,9 @@ export const realisticPeriodSurnames: Partial<
   // Northern Europe: nobility, Finnish and farm names. See nordicHistorical.ts.
   ...nordicHistoricalSurnames,
 
-  western_europe_1300_1550: {
+  // Written by hand for the first five cultures, counted for the rest and on
+  // top of them. See westernEuropePremodernNames.ts.
+  western_europe_1300_1550: withLateMedievalSurnames({
     // Occupational and toponymic bynames that had become hereditary surnames
     // by this period.
     england: [
@@ -245,7 +248,7 @@ export const realisticPeriodSurnames: Partial<
       "Álvarez",
       "Núñez",
     ],
-  },
+  }),
 
   // Byzantium is the only culture of these two cells with a surname pool;
   // the Slavic ones and Hungary build a byname instead and never reach here.
