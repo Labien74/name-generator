@@ -56,6 +56,10 @@ import {
   westernEuropeEarlyModern,
   westernEuropeLateMedieval,
 } from "./westernEuropePremodernNames";
+import {
+  westernEuropeEarlyMedieval,
+  westernEuropeHighMedieval,
+} from "./westernEuropeEarlyMedievalNames";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
 import { greekModernNames, nordicModernNames } from "./nordicGreekModernNames";
 import {
@@ -512,43 +516,49 @@ export const realisticDataset: RealisticDataset = {
   // naming worlds that happened to sit next to each other. The Norse were a
   // fourth and have a region of their own — see northern_europe_600_1100.
   western_europe_600_1100: {
-    male: [
-      ...tag("anglo_saxon", [
-        "Æthelred", "Eadric", "Wulfstan", "Leofric", "Godwine", "Ælfric",
-        "Beorhtric", "Cuthbert", "Dunstan", "Eadmund", "Oswald", "Osric",
-        "Sigeric", "Wulfric", "Beornwulf", "Ceolwulf", "Eadwig", "Ælfheah",
-        "Æthelstan", "Byrhtnoth", "Hereward", "Wiglaf", "Swithun", "Eadgar",
-      ]),
-      ...tag("frankish", [
-        "Chlodovech", "Charles", "Pepin", "Bernard", "Gerard", "Hildebrand",
-        "Lothar", "Theuderic", "Sigibert", "Childeric", "Arnulf", "Ansgar",
-        "Berengar", "Dagobert", "Gislebert", "Guntram", "Odo", "Ratbod",
-        "Wichard", "Fulk",
-      ]),
-      ...tag("gaelic", [
-        "Áed", "Niall", "Diarmait", "Conchobar", "Domnall", "Cormac",
-        "Muirchertach", "Flann", "Ruaidrí", "Brian", "Cathal", "Fergal",
-        "Lorcán", "Tadg", "Eógan", "Donnchad", "Sitriuc", "Óengus",
-      ]),
-    ],
-    female: [
-      ...tag("anglo_saxon", [
-        "Æthelflæd", "Eadgifu", "Ælfgifu", "Wulfrun", "Godgifu", "Cwenburh",
-        "Eadburh", "Hildeburh", "Leofgifu", "Mildthryth", "Osgifu", "Sæthryth",
-        "Wulfgifu", "Æthelthryth", "Beorhtgifu", "Eanflæd", "Hereswith",
-        "Seaxburh",
-      ]),
-      ...tag("frankish", [
-        "Bertrada", "Hildegard", "Gisela", "Rotrude", "Ermengard", "Judith",
-        "Adelheid", "Clotilde", "Fredegund", "Brunhild", "Richildis",
-        "Theodrada", "Waldrada", "Emma", "Bertha",
-      ]),
-      ...tag("gaelic", [
-        "Gormlaith", "Dervorgilla", "Mór", "Sadb", "Órlaith", "Lassar",
-        "Muirenn", "Ailbe", "Cacht", "Findabair", "Étaín", "Eithne", "Rónnat",
-        "Bébinn",
-      ]),
-    ],
+    male: mergedCell(
+      [
+        ...tag("anglo_saxon", [
+          "Æthelred", "Eadric", "Wulfstan", "Leofric", "Godwine", "Ælfric",
+          "Beorhtric", "Cuthbert", "Dunstan", "Eadmund", "Oswald", "Osric",
+          "Sigeric", "Wulfric", "Beornwulf", "Ceolwulf", "Eadwig", "Ælfheah",
+          "Æthelstan", "Byrhtnoth", "Hereward", "Wiglaf", "Swithun", "Eadgar",
+        ]),
+        ...tag("frankish", [
+          "Chlodovech", "Charles", "Pepin", "Bernard", "Gerard", "Hildebrand",
+          "Lothar", "Theuderic", "Sigibert", "Childeric", "Arnulf", "Ansgar",
+          "Berengar", "Dagobert", "Gislebert", "Guntram", "Odo", "Ratbod",
+          "Wichard", "Fulk",
+        ]),
+        ...tag("gaelic", [
+          "Áed", "Niall", "Diarmait", "Conchobar", "Domnall", "Cormac",
+          "Muirchertach", "Flann", "Ruaidrí", "Brian", "Cathal", "Fergal",
+          "Lorcán", "Tadg", "Eógan", "Donnchad", "Sitriuc", "Óengus",
+        ]),
+      ],
+      countryNames(westernEuropeEarlyMedieval.male)
+    ),
+    female: mergedCell(
+      [
+        ...tag("anglo_saxon", [
+          "Æthelflæd", "Eadgifu", "Ælfgifu", "Wulfrun", "Godgifu", "Cwenburh",
+          "Eadburh", "Hildeburh", "Leofgifu", "Mildthryth", "Osgifu", "Sæthryth",
+          "Wulfgifu", "Æthelthryth", "Beorhtgifu", "Eanflæd", "Hereswith",
+          "Seaxburh",
+        ]),
+        ...tag("frankish", [
+          "Bertrada", "Hildegard", "Gisela", "Rotrude", "Ermengard", "Judith",
+          "Adelheid", "Clotilde", "Fredegund", "Brunhild", "Richildis",
+          "Theodrada", "Waldrada", "Emma", "Bertha",
+        ]),
+        ...tag("gaelic", [
+          "Gormlaith", "Dervorgilla", "Mór", "Sadb", "Órlaith", "Lassar",
+          "Muirenn", "Ailbe", "Cacht", "Findabair", "Étaín", "Eithne", "Rónnat",
+          "Bébinn",
+        ]),
+      ],
+      countryNames(westernEuropeEarlyMedieval.female)
+    ),
     // Pre-modern European name stocks were strongly gendered and had no
     // epicene pool, so this is empty rather than invented. The UI hides the
     // Neutral option wherever no period offers it.
@@ -674,55 +684,61 @@ export const realisticDataset: RealisticDataset = {
   // and are common, but they are still personal: they describe you, not your
   // family, and your children do not inherit them.
   western_europe_1100_1300: {
-    male: [
-      ...tag("england", [
-        "William", "Robert", "Richard", "Henry", "Hugh", "Walter", "Roger",
-        "Ralph", "Gilbert", "Geoffrey", "Simon", "Adam", "Thomas", "Nicholas",
-        "Peter", "Stephen", "Alan", "Baldwin", "Reginald", "Warin", "Fulk",
-        "Drogo",
-      ]),
-      ...tag("france", [
-        "Guillaume", "Thibaut", "Eudes", "Raoul", "Girart", "Aimery",
-        "Foulques", "Enguerrand", "Gaucher", "Renaud", "Hervé", "Aubry",
-        "Josselin", "Milon", "Guerin", "Garnier",
-      ]),
-      ...tag("german", [
-        "Konrad", "Friedrich", "Otto", "Heinrich", "Albrecht", "Dietrich",
-        "Siegfried", "Gottfried", "Eberhard", "Burkhard", "Reinhard",
-        "Hartmann", "Volkmar", "Wernher",
-      ]),
-      ...tag("italy", [
-        "Giovanni", "Pietro", "Jacopo", "Guido", "Ugo", "Rinaldo",
-        "Bonifacio", "Ranieri", "Alberto", "Gherardo", "Arrigo", "Manfredi",
-      ]),
-      ...tag("iberia", [
-        "Rodrigo", "Diego", "Fernando", "Alfonso", "Sancho", "García",
-        "Gonzalo", "Ramiro", "Bermudo", "Nuño", "Pelayo", "Ordoño",
-      ]),
-    ],
-    female: [
-      ...tag("england", [
-        "Matilda", "Alice", "Joan", "Isabel", "Cecily", "Avice", "Emma",
-        "Margery", "Edith", "Agnes", "Mabel", "Rohese", "Sybil", "Juliana",
-        "Constance", "Eleanor",
-      ]),
-      ...tag("france", [
-        "Aelis", "Mahaut", "Eustachie", "Hodierne", "Beatrix", "Ermengarde",
-        "Sibylle", "Adelaide", "Marguerite", "Clemence", "Isabeau", "Blanche",
-      ]),
-      ...tag("german", [
-        "Mechthild", "Kunigunde", "Adelheid", "Hedwig", "Gertrud", "Irmgard",
-        "Sophia", "Elisabeth", "Jutta", "Richenza",
-      ]),
-      ...tag("italy", [
-        "Bianca", "Caterina", "Margherita", "Imelda", "Berta", "Ghisla",
-        "Adelasia", "Giovanna", "Costanza",
-      ]),
-      ...tag("iberia", [
-        "Urraca", "Berenguela", "Sancha", "Elvira", "Teresa", "Mayor",
-        "Jimena", "Toda", "Leonor",
-      ]),
-    ],
+    male: mergedCell(
+      [
+        ...tag("england", [
+          "William", "Robert", "Richard", "Henry", "Hugh", "Walter", "Roger",
+          "Ralph", "Gilbert", "Geoffrey", "Simon", "Adam", "Thomas", "Nicholas",
+          "Peter", "Stephen", "Alan", "Baldwin", "Reginald", "Warin", "Fulk",
+          "Drogo",
+        ]),
+        ...tag("france", [
+          "Guillaume", "Thibaut", "Eudes", "Raoul", "Girart", "Aimery",
+          "Foulques", "Enguerrand", "Gaucher", "Renaud", "Hervé", "Aubry",
+          "Josselin", "Milon", "Guerin", "Garnier",
+        ]),
+        ...tag("german", [
+          "Konrad", "Friedrich", "Otto", "Heinrich", "Albrecht", "Dietrich",
+          "Siegfried", "Gottfried", "Eberhard", "Burkhard", "Reinhard",
+          "Hartmann", "Volkmar", "Wernher",
+        ]),
+        ...tag("italy", [
+          "Giovanni", "Pietro", "Jacopo", "Guido", "Ugo", "Rinaldo",
+          "Bonifacio", "Ranieri", "Alberto", "Gherardo", "Arrigo", "Manfredi",
+        ]),
+        ...tag("iberia", [
+          "Rodrigo", "Diego", "Fernando", "Alfonso", "Sancho", "García",
+          "Gonzalo", "Ramiro", "Bermudo", "Nuño", "Pelayo", "Ordoño",
+        ]),
+      ],
+      countryNames(westernEuropeHighMedieval.male)
+    ),
+    female: mergedCell(
+      [
+        ...tag("england", [
+          "Matilda", "Alice", "Joan", "Isabel", "Cecily", "Avice", "Emma",
+          "Margery", "Edith", "Agnes", "Mabel", "Rohese", "Sybil", "Juliana",
+          "Constance", "Eleanor",
+        ]),
+        ...tag("france", [
+          "Aelis", "Mahaut", "Eustachie", "Hodierne", "Beatrix", "Ermengarde",
+          "Sibylle", "Adelaide", "Marguerite", "Clemence", "Isabeau", "Blanche",
+        ]),
+        ...tag("german", [
+          "Mechthild", "Kunigunde", "Adelheid", "Hedwig", "Gertrud", "Irmgard",
+          "Sophia", "Elisabeth", "Jutta", "Richenza",
+        ]),
+        ...tag("italy", [
+          "Bianca", "Caterina", "Margherita", "Imelda", "Berta", "Ghisla",
+          "Adelasia", "Giovanna", "Costanza",
+        ]),
+        ...tag("iberia", [
+          "Urraca", "Berenguela", "Sancha", "Elvira", "Teresa", "Mayor",
+          "Jimena", "Toda", "Leonor",
+        ]),
+      ],
+      countryNames(westernEuropeHighMedieval.female)
+    ),
     neutral: [],
   },
 

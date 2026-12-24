@@ -2,6 +2,10 @@ import type { BynameRule, RealisticBynames } from "../types";
 import { nordicHistoricalBynames } from "./nordicHistorical";
 import { northAmericanIndigenousBynames } from "./northAmericanColonialNames";
 import { latinAmericanPreColumbianBynames } from "./latinAmericanPremodernNames";
+import {
+  westernEuropeEarlyBynames,
+  westernEuropeHighBynames,
+} from "./westernEuropeEarlyMedievalBynames";
 
 /**
  * Bynames for periods that predate hereditary surnames.
@@ -133,6 +137,7 @@ export const realisticBynames: RealisticBynames = {
   },
 
   western_europe_600_1100: {
+    ...westernEuropeEarlyBynames,
     // Anglo-Saxon England. No patronymic particle in common written use, so
     // place and byname-epithet only.
     anglo_saxon: [
@@ -249,6 +254,7 @@ export const realisticBynames: RealisticBynames = {
   // Occupational bynames reuse the descriptive rule: mechanically a particle
   // plus a word, even though the meaning is a trade rather than a trait.
   western_europe_1100_1300: {
+    ...westernEuropeHighBynames,
     england: [
       {
         kind: "patronymic",
@@ -410,6 +416,19 @@ export const realisticBynames: RealisticBynames = {
           Nuño: "Núñez",
           Pelayo: "Peláez",
           Ordoño: "Ordóñez",
+          // Добавлены в v0.49.0, все записаны в подписях 1100–1300 годов.
+          Pedro: "Pérez",
+          Lope: "López",
+          Juan: "Yáñez",
+          Álvaro: "Álvarez",
+          Tello: "Téllez",
+          Munio: "Muñoz",
+          Íñigo: "Íñiguez",
+          Vasco: "Vázquez",
+          Gutierre: "Gutiérrez",
+          Martín: "Martínez",
+          Domingo: "Domínguez",
+          Raimundo: "Raimúndez",
         },
       },
       {

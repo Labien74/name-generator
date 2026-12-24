@@ -752,9 +752,13 @@ describe("western_europe_600_1100 (pre-surname era)", () => {
   const PERIOD = "western_europe_600_1100";
 
   function cultureMap(gender: "male" | "female") {
-    return new Map(
-      realisticDataset[PERIOD][gender].map((entry) => [entry.name, entry.culture])
-    );
+    // Имя бывает у нескольких культур сразу: Адальберт есть и в Германии, и в
+    // Швейцарии (v0.49.0). Подходит второй элемент любой из них, и только их.
+    const cultures = new Map<string, string[]>();
+    for (const { name, culture } of realisticDataset[PERIOD][gender]) {
+      cultures.set(name, [...(cultures.get(name) ?? []), culture!]);
+    }
+    return cultures;
   }
 
   // Every byname the rules of a culture can possibly produce, expanded.
@@ -805,9 +809,10 @@ describe("western_europe_600_1100 (pre-surname era)", () => {
       expect(names).toHaveLength(10);
 
       for (const name of names) {
-        const culture = cultures.get(firstNameOf(name));
-        expect(culture).toBeDefined();
-        expect(possibleBynames(culture!, gender)).toContain(surnameOf(name));
+        const possible = (cultures.get(firstNameOf(name)) ?? []).flatMap((culture) => [
+          ...possibleBynames(culture, gender),
+        ]);
+        expect(possible).toContain(surnameOf(name));
       }
     }
   });
@@ -1249,7 +1254,9 @@ describe("irregular patronymics", () => {
 
     // The real forms change the stem, so the father name is never simply
     // suffixed: Rodrigo gives Rodriguez, not Rodrigoez.
+    // Martín is the one regular father: Martínez is the attested form.
     for (const [father, form] of Object.entries(forms!)) {
+      if (father === "Martín") continue;
       expect(form).not.toBe(`${father}ez`);
     }
     expect(Object.values(forms!)).toEqual(
@@ -1259,7 +1266,7 @@ describe("irregular patronymics", () => {
 
   it("produces no concatenated form through the generator", () => {
     const fathers = realisticDataset.western_europe_1100_1300.male
-      .filter((entry) => entry.culture === "iberia")
+      .filter((entry) => entry.culture === "iberia" && entry.name !== "Martín")
       .map((entry) => entry.name);
 
     for (let batch = 0; batch < 20; batch++) {
