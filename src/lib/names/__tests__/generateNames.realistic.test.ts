@@ -494,8 +494,12 @@ describe("western_europe_1300_1550 (late medieval spike cell)", () => {
   it("has no duplicate entries in either gender pool", () => {
     const pool = realisticDataset.western_europe_1300_1550;
 
-    expect(new Set(namesIn(pool.male)).size).toBe(pool.male.length);
-    expect(new Set(namesIn(pool.female)).size).toBe(pool.female.length);
+    // Once per culture: Thomas is English and Irish, Francisco Castilian and
+    // Portuguese, and each has to find the surnames of its own country.
+    for (const gender of ["male", "female"] as const) {
+      const keys = pool[gender].map(({ culture, name }) => `${culture}/${name}`);
+      expect(new Set(keys).size).toBe(keys.length);
+    }
   });
 
   it("pairs given names with period surnames, not the modern regional pool", () => {
@@ -518,11 +522,13 @@ describe("western_europe_1300_1550 (late medieval spike cell)", () => {
 
   it("draws most surnames from the culture of the given name itself", () => {
     const periodSurnames = realisticPeriodSurnames.western_europe_1300_1550!;
+    // Only the names that belong to one culture: for Thomas the culture cannot
+    // be told from the name.
+    const pool = realisticDataset.western_europe_1300_1550.male;
     const cultureOf = new Map(
-      realisticDataset.western_europe_1300_1550.male.map((entry) => [
-        entry.name,
-        entry.culture,
-      ])
+      pool
+        .filter(({ name }) => pool.filter((entry) => entry.name === name).length === 1)
+        .map((entry) => [entry.name, entry.culture])
     );
 
     let sameCulture = 0;
@@ -547,8 +553,8 @@ describe("western_europe_1300_1550 (late medieval spike cell)", () => {
       }
     }
 
-    // Five culture blocks, so picking blindly would land on the matching one
-    // roughly 20% of the time. The engine aims for SAME_CULTURE_SURNAME_CHANCE
+    // Eleven culture blocks, so picking blindly would land on the matching one
+    // roughly 10% of the time. The engine aims for SAME_CULTURE_SURNAME_CHANCE
     // (0.7) plus incidental hits, so anything above 0.5 proves the pairing is
     // deliberate rather than accidental.
     expect(total).toBeGreaterThan(100);

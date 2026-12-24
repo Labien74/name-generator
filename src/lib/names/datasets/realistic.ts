@@ -52,6 +52,10 @@ import { menaLabelNames } from "./menaLabelNames";
 import { withLastSixNames, withoutMisread } from "./lastSixLabelNames";
 import { centralAsianLabelNames, realCentralAsianNames } from "./centralAsianLabelNames";
 import { easternEuropePremodernNames } from "./easternEuropePremodernNames";
+import {
+  westernEuropeEarlyModern,
+  westernEuropeLateMedieval,
+} from "./westernEuropePremodernNames";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
 import { greekModernNames, nordicModernNames } from "./nordicGreekModernNames";
 import {
@@ -814,52 +818,58 @@ export const realisticDataset: RealisticDataset = {
   // Cultures here are slugs, not ISO codes: the matching surname pools live in
   // realisticPeriodSurnames.ts under the same slugs.
   western_europe_1300_1550: {
-    male: [
-      ...tag("england", [
-        "John", "William", "Thomas", "Richard", "Robert", "Henry", "Roger",
-        "Walter", "Adam", "Nicholas", "Hugh", "Geoffrey", "Simon", "Ralph",
-        "Gilbert", "Stephen", "Edmund", "Humphrey", "Lawrence", "Bartholomew",
-        "Christopher", "Giles", "Miles", "Oliver",
-      ]),
-      ...tag("france", [
-        "Guillaume", "Jean", "Pierre", "Jacques", "Colin", "Gautier", "Thibault",
-        "Raoul", "Girard", "Étienne", "Guy", "Hugues", "Renaud", "Denis",
-      ]),
-      ...tag("german", [
-        "Hans", "Heinrich", "Konrad", "Dietrich", "Ulrich", "Albrecht",
-        "Friedrich", "Hermann", "Jakob", "Kaspar",
-      ]),
-      ...tag("italy", [
-        "Giovanni", "Antonio", "Francesco", "Niccolò", "Lorenzo", "Matteo",
-        "Bartolomeo", "Domenico",
-      ]),
-      ...tag("iberia", [
-        "Juan", "Pedro", "Alfonso", "Diego", "Rodrigo", "Fernando", "Gonzalo",
-        "Sancho",
-      ]),
-    ],
-    female: [
-      ...tag("england", [
-        "Alice", "Agnes", "Joan", "Matilda", "Isabel", "Margaret", "Margery",
-        "Emma", "Cecily", "Juliana", "Elizabeth", "Katherine", "Eleanor",
-        "Beatrice", "Avice", "Maud", "Edith", "Anne", "Alison",
-      ]),
-      ...tag("france", [
-        "Jeanne", "Marguerite", "Isabeau", "Perrette", "Colette", "Jacquette",
-        "Marie", "Mahaut", "Blanche", "Agnès",
-      ]),
-      ...tag("german", [
-        "Anna", "Margarethe", "Elsbeth", "Barbara", "Ursula", "Gertrud",
-        "Kunigunde", "Adelheid",
-      ]),
-      ...tag("italy", [
-        "Caterina", "Francesca", "Lucia", "Maddalena", "Antonia", "Lisabetta",
-        "Bartolomea",
-      ]),
-      ...tag("iberia", [
-        "Juana", "María", "Constanza", "Leonor", "Teresa", "Mencía",
-      ]),
-    ],
+    male: mergedCell(
+      [
+        ...tag("england", [
+          "John", "William", "Thomas", "Richard", "Robert", "Henry", "Roger",
+          "Walter", "Adam", "Nicholas", "Hugh", "Geoffrey", "Simon", "Ralph",
+          "Gilbert", "Stephen", "Edmund", "Humphrey", "Lawrence", "Bartholomew",
+          "Christopher", "Giles", "Miles", "Oliver",
+        ]),
+        ...tag("france", [
+          "Guillaume", "Jean", "Pierre", "Jacques", "Colin", "Gautier", "Thibault",
+          "Raoul", "Girard", "Étienne", "Guy", "Hugues", "Renaud", "Denis",
+        ]),
+        ...tag("german", [
+          "Hans", "Heinrich", "Konrad", "Dietrich", "Ulrich", "Albrecht",
+          "Friedrich", "Hermann", "Jakob", "Kaspar",
+        ]),
+        ...tag("italy", [
+          "Giovanni", "Antonio", "Francesco", "Niccolò", "Lorenzo", "Matteo",
+          "Bartolomeo", "Domenico",
+        ]),
+        ...tag("iberia", [
+          "Juan", "Pedro", "Alfonso", "Diego", "Rodrigo", "Fernando", "Gonzalo",
+          "Sancho",
+        ]),
+      ],
+      countryNames(westernEuropeLateMedieval.male)
+    ),
+    female: mergedCell(
+      [
+        ...tag("england", [
+          "Alice", "Agnes", "Joan", "Matilda", "Isabel", "Margaret", "Margery",
+          "Emma", "Cecily", "Juliana", "Elizabeth", "Katherine", "Eleanor",
+          "Beatrice", "Avice", "Maud", "Edith", "Anne", "Alison",
+        ]),
+        ...tag("france", [
+          "Jeanne", "Marguerite", "Isabeau", "Perrette", "Colette", "Jacquette",
+          "Marie", "Mahaut", "Blanche", "Agnès",
+        ]),
+        ...tag("german", [
+          "Anna", "Margarethe", "Elsbeth", "Barbara", "Ursula", "Gertrud",
+          "Kunigunde", "Adelheid",
+        ]),
+        ...tag("italy", [
+          "Caterina", "Francesca", "Lucia", "Maddalena", "Antonia", "Lisabetta",
+          "Bartolomea",
+        ]),
+        ...tag("iberia", [
+          "Juana", "María", "Constanza", "Leonor", "Teresa", "Mencía",
+        ]),
+      ],
+      countryNames(westernEuropeLateMedieval.female)
+    ),
     neutral: [],
   },
 
@@ -969,58 +979,62 @@ export const realisticDataset: RealisticDataset = {
   // today, so the region-wide pools are a fair proxy. That is not true of the
   // medieval cells, which is why those carry their own surname lists.
   western_europe_1550_1800: {
-    male: [
-      ...tag("GB", [
-        "John", "William", "Thomas", "Richard", "Edward", "Henry", "James",
-        "Robert", "Samuel", "Josiah", "Ezekiel", "Obadiah", "Nathaniel",
-        "Jeremiah", "Abraham", "Caleb", "Increase", "Zachariah", "Benjamin",
-        "Elias",
-      ]),
-      ...tag("FR", [
-        "Jean", "Pierre", "Louis", "Charles", "Antoine", "François",
-        "Nicolas", "Jacques", "Claude", "Michel", "Étienne", "Gabriel",
-        "Honoré", "Barthélemy",
-      ]),
-      ...tag("DE", earlyModernGerman.male),
-      ...tag("AT", earlyModernGerman.male),
-      ...tag("IT", [
-        "Giuseppe", "Francesco", "Antonio", "Domenico", "Giovanni", "Pietro",
-        "Vincenzo", "Carlo", "Luigi", "Angelo", "Pasquale", "Gaetano",
-      ]),
-      ...tag("ES", [
-        "José", "Juan", "Manuel", "Francisco", "Pedro", "Miguel", "Diego",
-        "Blas", "Baltasar", "Nicolás", "Ventura", "Lorenzo",
-      ]),
-      ...tag("NL", [
-        "Jan", "Pieter", "Cornelis", "Dirk", "Hendrik", "Willem", "Gerrit",
-        "Klaas", "Adriaan", "Teunis",
-      ]),
-    ],
-    female: [
-      ...tag("GB", [
-        "Mary", "Elizabeth", "Anne", "Sarah", "Jane", "Margaret", "Rebecca",
-        "Hannah", "Patience", "Prudence", "Mercy", "Charity", "Temperance",
-        "Grace", "Dorcas", "Abigail", "Deborah", "Priscilla",
-      ]),
-      ...tag("FR", [
-        "Marie", "Jeanne", "Anne", "Catherine", "Marguerite", "Françoise",
-        "Madeleine", "Geneviève", "Louise", "Perrine", "Renée", "Suzanne",
-      ]),
-      ...tag("DE", earlyModernGerman.female),
-      ...tag("AT", earlyModernGerman.female),
-      ...tag("IT", [
-        "Rosa", "Angela", "Teresa", "Caterina", "Lucia", "Domenica",
-        "Carmela", "Grazia", "Agnese", "Veronica",
-      ]),
-      ...tag("ES", [
-        "Josefa", "Francisca", "Isabel", "Catalina", "Manuela", "Rosalía",
-        "Dominga", "Nicolasa", "Tomasa", "Bernarda",
-      ]),
-      ...tag("NL", [
-        "Maartje", "Geertruida", "Aaltje", "Neeltje", "Trijntje", "Grietje",
-        "Jannetje", "Willemina",
-      ]),
-    ],
+    male: mergedCell(
+      [
+        ...tag("GB", [
+          "John", "William", "Thomas", "Richard", "Edward", "Henry", "James",
+          "Robert", "Samuel", "Josiah", "Ezekiel", "Obadiah", "Nathaniel",
+          "Jeremiah", "Abraham", "Caleb", "Increase", "Zachariah", "Benjamin",
+          "Elias",
+        ]),
+        ...tag("FR", [
+          "Jean", "Pierre", "Louis", "Charles", "Antoine", "François",
+          "Nicolas", "Jacques", "Claude", "Michel", "Étienne", "Gabriel",
+          "Honoré", "Barthélemy",
+        ]),
+        ...tag("DE", earlyModernGerman.male),
+        ...tag("IT", [
+          "Giuseppe", "Francesco", "Antonio", "Domenico", "Giovanni", "Pietro",
+          "Vincenzo", "Carlo", "Luigi", "Angelo", "Pasquale", "Gaetano",
+        ]),
+        ...tag("ES", [
+          "José", "Juan", "Manuel", "Francisco", "Pedro", "Miguel", "Diego",
+          "Blas", "Baltasar", "Nicolás", "Ventura", "Lorenzo",
+        ]),
+        ...tag("NL", [
+          "Jan", "Pieter", "Cornelis", "Dirk", "Hendrik", "Willem", "Gerrit",
+          "Klaas", "Adriaan", "Teunis",
+        ]),
+      ],
+      countryNames(westernEuropeEarlyModern.male)
+    ),
+    female: mergedCell(
+      [
+        ...tag("GB", [
+          "Mary", "Elizabeth", "Anne", "Sarah", "Jane", "Margaret", "Rebecca",
+          "Hannah", "Patience", "Prudence", "Mercy", "Charity", "Temperance",
+          "Grace", "Dorcas", "Abigail", "Deborah", "Priscilla",
+        ]),
+        ...tag("FR", [
+          "Marie", "Jeanne", "Anne", "Catherine", "Marguerite", "Françoise",
+          "Madeleine", "Geneviève", "Louise", "Perrine", "Renée", "Suzanne",
+        ]),
+        ...tag("DE", earlyModernGerman.female),
+        ...tag("IT", [
+          "Rosa", "Angela", "Teresa", "Caterina", "Lucia", "Domenica",
+          "Carmela", "Grazia", "Agnese", "Veronica",
+        ]),
+        ...tag("ES", [
+          "Josefa", "Francisca", "Isabel", "Catalina", "Manuela", "Rosalía",
+          "Dominga", "Nicolasa", "Tomasa", "Bernarda",
+        ]),
+        ...tag("NL", [
+          "Maartje", "Geertruida", "Aaltje", "Neeltje", "Trijntje", "Grietje",
+          "Jannetje", "Willemina",
+        ]),
+      ],
+      countryNames(westernEuropeEarlyModern.female)
+    ),
     neutral: [],
   },
 

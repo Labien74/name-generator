@@ -101,14 +101,15 @@ describe("Латинская Америка, XX и XXI век", () => {
 });
 
 describe("Австрия 1550–1800", () => {
-  it("делит немецкие имена с Германией", () => {
+  // До v0.48.0 она брала список Германии вместе с протестантскими Traugott и
+  // Ehrenfried. Теперь у неё свой подсчёт.
+  it("отвечает своими именами, а не немецким списком", () => {
     const pool = realisticDataset.western_europe_1550_1800;
-    for (const gender of GENDERS) {
-      const of = (code: string) =>
-        pool[gender].filter(({ culture }) => culture === code).map(({ name }) => name);
-      expect(of("AT").length).toBeGreaterThan(0);
-      expect(of("AT")).toEqual(of("DE"));
-    }
+    const of = (gender: "male" | "female", code: string) =>
+      pool[gender].filter(({ culture }) => culture === code).map(({ name }) => name);
+    expect(of("male", "AT")).toEqual(expect.arrayContaining(["Leopold", "Alois"]));
+    expect(of("male", "AT")).not.toContain("Traugott");
+    expect(of("female", "AT")).toEqual(expect.arrayContaining(["Josepha", "Theresia"]));
     expect(hasRealisticPeriod("western_europe", "1550_1800", "any", "austria")).toBe(true);
   });
 });
