@@ -47,6 +47,12 @@ function nasabAndNisba(nisbas: number, nasabs = 1): BynameRule[] {
   ];
 }
 
+/** Евреи Пиренеев: `ben` / `bat` с именем отца или фамильная форма (`ibn Ezra`). */
+const SEPHARDI: BynameRule[] = [
+  { kind: "patronymic", male: { prefix: "ben" }, female: { prefix: "bat" } },
+  { kind: "surname" },
+];
+
 export const realisticBynames: RealisticBynames = {
   // North America 1550-1800, and only two of its four cultures. The two
   // colonial funds carry hereditary family names by this date — measured, 83%
@@ -138,6 +144,11 @@ export const realisticBynames: RealisticBynames = {
 
   western_europe_600_1100: {
     ...westernEuropeEarlyBynames,
+    // Подписи Пиренеев: до 1100 года насаб чаще нисбы, после — реже.
+    andalusi: nasabAndNisba(2, 3),
+    andalusi_pt: nasabAndNisba(2, 3),
+    sephardi: SEPHARDI,
+    sephardi_pt: SEPHARDI,
     // Anglo-Saxon England. No patronymic particle in common written use, so
     // place and byname-epithet only.
     anglo_saxon: [
@@ -255,6 +266,10 @@ export const realisticBynames: RealisticBynames = {
   // plus a word, even though the meaning is a trade rather than a trait.
   western_europe_1100_1300: {
     ...westernEuropeHighBynames,
+    andalusi: nasabAndNisba(3, 2),
+    andalusi_pt: nasabAndNisba(3, 2),
+    sephardi: SEPHARDI,
+    sephardi_pt: SEPHARDI,
     england: [
       {
         kind: "patronymic",
