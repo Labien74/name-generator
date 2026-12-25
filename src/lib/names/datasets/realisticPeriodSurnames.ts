@@ -1,5 +1,5 @@
-import type { RealisticPeriod } from "../types";
-import { feminineForms, genderedSurnameCultures } from "./surnameGender";
+import type { Gender, RealisticPeriod } from "../types";
+import { feminineForms, genderedSurnameCultures, surnameGender } from "./surnameGender";
 import { nordicHistoricalSurnames } from "./nordicHistorical";
 import { chineseHistoricalSurnames } from "./chineseHistoricalNames";
 import { japaneseHistoricalSurnames } from "./japaneseHistoricalNames";
@@ -17,6 +17,7 @@ import { lastSixSurnames19th, withoutMisread } from "./lastSixLabelNames";
 import { easternEuropeLateSurnames } from "./easternEuropeMedievalBynames";
 import { iberiaCommunities } from "./iberiaCommunities";
 import { menaLabelNames } from "./menaLabelNames";
+import { GREEKS_UNDER_SELJUKS, middleEastPeriodSurnames } from "./middleEastPremodernNames";
 import { realisticSurnamesByCulture } from "./realisticSurnames";
 import { africanNineteenthCentury } from "./africanNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
@@ -487,15 +488,25 @@ export const realisticPeriodSurnames: Partial<
   western_europe_600_1100: iberiaCommunities["600_1100"].second,
   western_europe_1100_1300: iberiaCommunities["1100_1300"].second,
 
-  mena_600_1100: { mena: [...menaNisbasByPeriod["600_1100"]] },
-  mena_1100_1300: { mena: [...menaNisbasByPeriod["1100_1300"]] },
+  mena_600_1100: {
+    mena: [...menaNisbasByPeriod["600_1100"]],
+    ...middleEastPeriodSurnames["600_1100"],
+    anatolia_greek: byzantineHouses["600_1100"],
+  },
+  mena_1100_1300: {
+    mena: [...menaNisbasByPeriod["1100_1300"]],
+    ...middleEastPeriodSurnames["1100_1300"],
+    anatolia_greek: GREEKS_UNDER_SELJUKS.houses,
+  },
   mena_1300_1550: {
     mena: [...menaNisbasByPeriod["1300_1550"]],
     ottoman: menaOttomanNisbasByPeriod["1300_1550"],
+    ...middleEastPeriodSurnames["1300_1550"],
   },
   mena_1550_1800: {
     mena: [...menaNisbasByPeriod["1550_1800"]],
     ottoman: menaOttomanNisbasByPeriod["1550_1800"],
+    ...middleEastPeriodSurnames["1550_1800"],
   },
 
   // Central Asia: nisbas, a pool per band — neighbours share 46%, 40% and
@@ -638,11 +649,42 @@ const GENDERED_SLUGS: Record<string, string> = {
   ...Object.fromEntries(genderedSurnameCultures.map((code) => [code, code])),
 };
 
+/**
+ * Страны Ближнего Востока до 1800 года. Правило то же, но в общий указатель рода
+ * они не идут: там слово заперто за полом на все века сразу, и `al-Tikriti` с
+ * `al-Tarabulusi` пропали бы у иракских и ливанских женщин XX века, чья фамилия
+ * по родам не меняется. Род решается внутри своей ячейки — ownPeriodSurnames.
+ *
+ * Иран с 1100 года и сельджуки пишут нисбу без артикля, её правило не трогает.
+ */
+const LOCALLY_GENDERED_SLUGS: Record<string, string> = {
+  ...Object.fromEntries(
+    Object.values(middleEastPeriodSurnames)
+      .flatMap(Object.keys)
+      .map((culture) => [culture, "arabic"])
+  ),
+  anatolia_greek: "byzantium",
+};
+
+/** Свои вторые элементы пола; undefined — род решает общий указатель. */
+export function ownPeriodSurnames(
+  period: RealisticPeriod,
+  culture: string,
+  gender: Gender
+): string[] | undefined {
+  const code = LOCALLY_GENDERED_SLUGS[culture];
+  if (!code) return undefined;
+  return realisticPeriodSurnames[period]?.[culture]?.filter((surname) => {
+    const required = surnameGender(code, surname);
+    return required === undefined || required === gender;
+  });
+}
+
 // The feminine forms are derived rather than listed, the same way the modern
 // pools do it in realisticSurnames.ts: one rule multiplies the data instead of
 // doubling the length of every list by hand.
 for (const pools of Object.values(realisticPeriodSurnames)) {
-  for (const [slug, code] of Object.entries(GENDERED_SLUGS)) {
+  for (const [slug, code] of Object.entries({ ...GENDERED_SLUGS, ...LOCALLY_GENDERED_SLUGS })) {
     const pool = pools[slug];
     if (!pool) continue;
     const known = new Set(pool);

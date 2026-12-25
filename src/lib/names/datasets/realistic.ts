@@ -60,7 +60,8 @@ import {
   westernEuropeEarlyMedieval,
   westernEuropeHighMedieval,
 } from "./westernEuropeEarlyMedievalNames";
-import { easternEuropeMedieval } from "./easternEuropeMedievalNames";
+import { easternEuropeMedieval, easternMedievalNames } from "./easternEuropeMedievalNames";
+import { GREEKS_UNDER_SELJUKS, middleEastPremodern } from "./middleEastPremodernNames";
 import { iberiaCommunities } from "./iberiaCommunities";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
 import { greekModernNames, nordicModernNames } from "./nordicGreekModernNames";
@@ -505,6 +506,33 @@ export const realisticPeriodMeta: Record<RealisticPeriod, RealisticPeriodMeta> =
   },
 };
 
+/**
+ * Имена Византии 600–1100 годов. Ими отвечают две ячейки: Восточная Европа и
+ * Анатолия, которая до Манцикерта была той же империей.
+ */
+const BYZANTINE_MEN_600 = [
+  "Konstantinos", "Michael", "Ioannes", "Leon", "Nikephoros",
+  "Theodoros", "Basileios", "Gregorios", "Stephanos", "Georgios",
+  "Eustathios", "Anastasios", "Manuel", "Symeon", "Theophanes",
+  "Kosmas", "Isaakios", "Kallinikos", "Niketas", "Ignatios",
+  "Damianos", "Theodosios", "Petros", "Paulos", "Antonios",
+  "Nikolaos", "Leontios", "Theophilos", "Ioseph", "Germanos",
+  "Alexios", "Photios", "Christophoros", "Demetrios", "Eustratios",
+  "Euthymios", "Elias", "Epiphanios", "Eugenios", "Euphemios",
+  "Eutychios", "Thomas", "Gabriel", "Kyrillos", "Andreas", "Lazaros",
+  "Bardas", "Loukas", "Methodios", "Athanasios", "Anthimos", "Neilos",
+  "Orestes", "Paschalis", "Platon", "Romanos", "Sergios", "Sisinnios",
+  "Stylianos", "Theophylaktos", "Andronikos", "Alexandros", "Arethas",
+  "Herakleios", "Ioakeim", "Konstantios", "Makarios", "Nikon",
+  "Tiberios", "David",
+];
+const BYZANTINE_WOMEN_600 = [
+  "Anna", "Maria", "Theodora", "Theophano", "Eirene", "Eudokia",
+  "Thekla", "Zoe", "Anastasia", "Theodosia", "Helena", "Aikaterine",
+  "Paraskeve", "Kassia", "Thomais", "Anthousa", "Sophia",
+  "Euphrosyne", "Martina", "Fausta",
+];
+
 export const realisticDataset: RealisticDataset = {
   // Northern Europe 1100-1800 lives in its own file: see nordicHistorical.ts.
   ...nordicHistoricalNames,
@@ -633,22 +661,7 @@ export const realisticDataset: RealisticDataset = {
         // modern-country anchor, which the measurement in ROADMAP used for
         // reach, hands back Ottomans, Seljuks, Lusignans and Venetians, and
         // those have cultures of their own.
-        ...tag("byzantium", [
-          "Konstantinos", "Michael", "Ioannes", "Leon", "Nikephoros",
-          "Theodoros", "Basileios", "Gregorios", "Stephanos", "Georgios",
-          "Eustathios", "Anastasios", "Manuel", "Symeon", "Theophanes",
-          "Kosmas", "Isaakios", "Kallinikos", "Niketas", "Ignatios",
-          "Damianos", "Theodosios", "Petros", "Paulos", "Antonios",
-          "Nikolaos", "Leontios", "Theophilos", "Ioseph", "Germanos",
-          "Alexios", "Photios", "Christophoros", "Demetrios", "Eustratios",
-          "Euthymios", "Elias", "Epiphanios", "Eugenios", "Euphemios",
-          "Eutychios", "Thomas", "Gabriel", "Kyrillos", "Andreas", "Lazaros",
-          "Bardas", "Loukas", "Methodios", "Athanasios", "Anthimos", "Neilos",
-          "Orestes", "Paschalis", "Platon", "Romanos", "Sergios", "Sisinnios",
-          "Stylianos", "Theophylaktos", "Andronikos", "Alexandros", "Arethas",
-          "Herakleios", "Ioakeim", "Konstantios", "Makarios", "Nikon",
-          "Tiberios", "David",
-        ]),
+        ...tag("byzantium", BYZANTINE_MEN_600),
       ],
       countryNames(easternEuropeMedieval["600_1100"].male)
     ),
@@ -676,12 +689,7 @@ export const realisticDataset: RealisticDataset = {
         // which fold onto about fifteen names. The empire reused a very short
         // list of women's names for seven centuries, so these pools overlap
         // heavily from band to band — unlike the men's, which turn over.
-        ...tag("byzantium", [
-          "Anna", "Maria", "Theodora", "Theophano", "Eirene", "Eudokia",
-          "Thekla", "Zoe", "Anastasia", "Theodosia", "Helena", "Aikaterine",
-          "Paraskeve", "Kassia", "Thomais", "Anthousa", "Sophia",
-          "Euphrosyne", "Martina", "Fausta",
-        ]),
+        ...tag("byzantium", BYZANTINE_WOMEN_600),
       ],
       countryNames(easternEuropeMedieval["600_1100"].female)
     ),
@@ -1387,13 +1395,32 @@ export const realisticDataset: RealisticDataset = {
   // Neutral stays empty on the four pre-modern cells, as on every other
   // pre-modern period — the PRD rule.
   mena_600_1100: {
-    male: tag("mena", menaMaleByPeriod["600_1100"]),
-    female: tag("mena", menaFemaleClassical),
+    male: mergedCell(
+      tag("mena", menaMaleByPeriod["600_1100"]),
+      countryNames(middleEastPremodern["600_1100"].male),
+      tag("anatolia_greek", BYZANTINE_MEN_600)
+    ),
+    female: mergedCell(
+      tag("mena", menaFemaleClassical),
+      countryNames(middleEastPremodern["600_1100"].female),
+      tag("anatolia_greek", [
+        ...BYZANTINE_WOMEN_600,
+        ...easternMedievalNames["600_1100"].female.byzantium,
+      ])
+    ),
     neutral: [],
   },
   mena_1100_1300: {
-    male: tag("mena", menaMaleByPeriod["1100_1300"]),
-    female: tag("mena", menaFemaleClassical),
+    male: mergedCell(
+      tag("mena", menaMaleByPeriod["1100_1300"]),
+      countryNames(middleEastPremodern["1100_1300"].male),
+      tag("anatolia_greek", GREEKS_UNDER_SELJUKS.male)
+    ),
+    female: mergedCell(
+      tag("mena", menaFemaleClassical),
+      countryNames(middleEastPremodern["1100_1300"].female),
+      tag("anatolia_greek", GREEKS_UNDER_SELJUKS.female)
+    ),
     neutral: [],
   },
   // From 1300 the cell holds two naming systems. The Arabic one keeps its
@@ -1401,25 +1428,29 @@ export const realisticDataset: RealisticDataset = {
   // household name or a -li town name, so its names are tagged apart and draw
   // their own second element and their own titles.
   mena_1300_1550: {
-    male: [
-      ...tag("mena", menaMaleByPeriod["1300_1550"]),
-      ...tag("ottoman", menaOttomanMaleByPeriod["1300_1550"]),
-    ],
-    female: [
-      ...tag("mena", menaFemaleClassical),
-      ...tag("ottoman", [...menaFemaleOttoman, ...menaFemaleClassical]),
-    ],
+    male: mergedCell(
+      tag("mena", menaMaleByPeriod["1300_1550"]),
+      tag("ottoman", menaOttomanMaleByPeriod["1300_1550"]),
+      countryNames(middleEastPremodern["1300_1550"].male)
+    ),
+    female: mergedCell(
+      tag("mena", menaFemaleClassical),
+      tag("ottoman", [...menaFemaleOttoman, ...menaFemaleClassical]),
+      countryNames(middleEastPremodern["1300_1550"].female)
+    ),
     neutral: [],
   },
   mena_1550_1800: {
-    male: [
-      ...tag("mena", menaMaleByPeriod["1550_1800"]),
-      ...tag("ottoman", menaOttomanMaleByPeriod["1550_1800"]),
-    ],
-    female: [
-      ...tag("mena", menaFemaleClassical),
-      ...tag("ottoman", [...menaFemaleOttoman, ...menaFemaleClassical]),
-    ],
+    male: mergedCell(
+      tag("mena", menaMaleByPeriod["1550_1800"]),
+      tag("ottoman", menaOttomanMaleByPeriod["1550_1800"]),
+      countryNames(middleEastPremodern["1550_1800"].male)
+    ),
+    female: mergedCell(
+      tag("mena", menaFemaleClassical),
+      tag("ottoman", [...menaFemaleOttoman, ...menaFemaleClassical]),
+      countryNames(middleEastPremodern["1550_1800"].female)
+    ),
     neutral: [],
   },
   // The two modern cells, filed by country: the country is the culture, and

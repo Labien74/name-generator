@@ -53,6 +53,9 @@ function nasabAndNisba(nisbas: number, nasabs = 1): BynameRule[] {
   ];
 }
 
+/** Только своя фамилия или нисба, без насаба. */
+const OWN_SURNAME: BynameRule[] = [{ kind: "surname" }];
+
 /** Евреи Пиренеев: `ben` / `bat` с именем отца или фамильная форма (`ibn Ezra`). */
 const SEPHARDI: BynameRule[] = [
   { kind: "patronymic", male: { prefix: "ben" }, female: { prefix: "bat" } },
@@ -89,10 +92,69 @@ export const realisticBynames: RealisticBynames = {
   // town — Mirzazade, Köprülü, Edirneli — which is a pool, so it comes through
   // the "surname" rule like the nisba. The pools are in
   // realisticPeriodSurnames.ts.
-  mena_600_1100: { mena: nasabAndNisba(1, 2) },
-  mena_1100_1300: { mena: nasabAndNisba(2, 3) },
-  mena_1300_1550: { mena: nasabAndNisba(1, 1), ottoman: nasabAndNisba(6) },
-  mena_1550_1800: { mena: nasabAndNisba(3, 2), ottoman: nasabAndNisba(6) },
+  //
+  // У стран соотношение своё, по их же подписям: в Хиджазе 600–1100 насаб вдвое
+  // чаще, перс с 1100 года известен по городу, а к 1550-му насаба в персидских
+  // подписях почти нет (5 против 213).
+  mena_600_1100: {
+    mena: nasabAndNisba(1, 2),
+    egypt: nasabAndNisba(1),
+    syria: nasabAndNisba(1),
+    iraq: nasabAndNisba(1),
+    iran: nasabAndNisba(3, 2),
+    morocco: nasabAndNisba(1),
+    tunisia: nasabAndNisba(1),
+    algeria: nasabAndNisba(1),
+    palestine: nasabAndNisba(1),
+    yemen: nasabAndNisba(1),
+    hejaz: nasabAndNisba(1, 2),
+    anatolia_greek: OWN_SURNAME,
+  },
+  mena_1100_1300: {
+    mena: nasabAndNisba(2, 3),
+    egypt: nasabAndNisba(1),
+    syria: nasabAndNisba(1),
+    iraq: nasabAndNisba(1),
+    iran: nasabAndNisba(4),
+    morocco: nasabAndNisba(1),
+    algeria: nasabAndNisba(1),
+    palestine: nasabAndNisba(1),
+    yemen: nasabAndNisba(1),
+    hejaz: nasabAndNisba(1),
+    seljuk: nasabAndNisba(2),
+    anatolia_greek: OWN_SURNAME,
+  },
+  mena_1300_1550: {
+    mena: nasabAndNisba(1, 1),
+    egypt: nasabAndNisba(3, 2),
+    syria: nasabAndNisba(1),
+    iraq: nasabAndNisba(2),
+    iran: nasabAndNisba(8),
+    morocco: nasabAndNisba(2),
+    tunisia: nasabAndNisba(1),
+    algeria: nasabAndNisba(3, 2),
+    palestine: nasabAndNisba(1),
+    lebanon: nasabAndNisba(1),
+    yemen: nasabAndNisba(1),
+    hejaz: nasabAndNisba(1),
+    ottoman: nasabAndNisba(6),
+  },
+  mena_1550_1800: {
+    mena: nasabAndNisba(3, 2),
+    egypt: nasabAndNisba(2),
+    syria: nasabAndNisba(3, 2),
+    iraq: nasabAndNisba(3),
+    iran: OWN_SURNAME,
+    morocco: nasabAndNisba(3, 2),
+    tunisia: nasabAndNisba(1),
+    algeria: nasabAndNisba(3),
+    palestine: nasabAndNisba(3),
+    lebanon: nasabAndNisba(4),
+    yemen: nasabAndNisba(1),
+    hejaz: nasabAndNisba(1),
+    oman: nasabAndNisba(1),
+    ottoman: nasabAndNisba(6),
+  },
 
   // Central Asia. The nisba pools are in realisticPeriodSurnames.ts.
   central_asia_600_1100: { central_asia: nasabAndNisba(2) },

@@ -13,9 +13,9 @@ import {
 import { wikidataSurnames } from "../datasets/wikidataSurnames";
 import {
   realisticTitlesByCulture,
-  realisticTitlesByPeriodCulture,
   realisticTitlesByEra,
   realisticTitlesByPeriod,
+  realisticTitlesByPeriodCulture,
   realisticEpithets,
 } from "../datasets/realisticTitlesAndEpithets";
 
@@ -1783,7 +1783,11 @@ describe("per-period title lists", () => {
   it("draws titles only from a period's own list where it has one", () => {
     for (const period of overridden) {
       const { region, century } = realisticPeriodMeta[period];
-      const own = realisticTitlesByPeriod[period]!.map((title) => title.text);
+      // С v0.52.0 у стран Ближнего Востока списки свои; они тоже этого периода.
+      const own = [
+        realisticTitlesByPeriod[period]!,
+        ...Object.values(realisticTitlesByPeriodCulture[period] ?? {}),
+      ].flatMap((list) => list.map((title) => title.text));
 
       for (const gender of ["male", "female"] as const) {
         const names = generateNames({

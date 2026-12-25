@@ -93,6 +93,9 @@ const CULTURE_LABELS: Record<string, string> = {
   mena: "Arab & Persian lands",
   TR: "Turkey",
   ottoman: "Ottoman Empire",
+  seljuk: "Seljuk Anatolia",
+  anatolia_greek: "Byzantine Anatolia",
+  hejaz: "Hejaz & Arabia",
 };
 
 /** Своё свойство, а не `constructor`: ключ приходит и из хранилища браузера. */
