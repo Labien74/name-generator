@@ -392,7 +392,7 @@ function buildByname(
   period: RealisticPeriod,
   culture: string | undefined,
   gender: Gender
-): { text: string; isDescriptive: boolean } | undefined {
+): { text: string; isDescriptive: boolean; isSurname: boolean } | undefined {
   const rules = culture ? realisticBynames[period]?.[culture] : undefined;
   if (!rules?.length) {
     return undefined;
@@ -407,7 +407,7 @@ function buildByname(
   // говорит, каков человек, и вешать поверх него ещё и эпитет значит выдать
   // «Bloodaxe the Wise». Поэтому оно гасит необязательное прозвище так же.
   const isDescriptive = rule.kind === "descriptive" || rule.kind === "compound";
-  return { text, isDescriptive };
+  return { text, isDescriptive, isSurname: rule.kind === "surname" };
 }
 
 /**
@@ -476,9 +476,14 @@ export function titlesFor(
 function pickTitle(
   period: RealisticPeriod,
   gender: Gender,
-  culture?: string
+  culture: string | undefined,
+  // Begum, Acharya and Munshi are both a title and a second element, and
+  // "Begum Razia Begum" is nobody's name.
+  secondElement: string
 ): string {
-  const fitting = titlesFor(period, gender, culture);
+  const fitting = titlesFor(period, gender, culture).filter(
+    ({ text }) => text !== secondElement
+  );
   return pickRandom(fitting.length > 0 ? fitting : titleListFor(period)).text;
 }
 
@@ -533,9 +538,11 @@ function composeRealisticName(
     );
   // Chinese and Japanese periods mark which half is the family name by
   // upper-casing it; see markFamilyName in types.ts. Guarded on byname so a
-  // byname can never be shouted as though it were a surname.
+  // byname can never be shouted as though it were a surname. A rule that only
+  // says "take the surname from your own list" is a surname, as in Taiwan.
   const marked =
-    realisticPeriodMeta[period].markFamilyName === true && byname === undefined;
+    realisticPeriodMeta[period].markFamilyName === true &&
+    (byname === undefined || byname.isSurname);
   const baseName = `${firstName.name} ${
     marked ? secondElement.toUpperCase() : secondElement
   }`;
@@ -543,7 +550,7 @@ function composeRealisticName(
   return withTitleAndNickname(
     baseName,
     includeTitle
-      ? pickTitle(period, gender, firstName.culture)
+      ? pickTitle(period, gender, firstName.culture, secondElement)
       : undefined,
     includeNickname && !byname?.isDescriptive
       ? pickRandom(realisticEpithets)

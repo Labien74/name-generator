@@ -1,0 +1,473 @@
+{
+  "counted": {
+    "600_1100": {
+      "bengal_hindu": {
+        "male": ["Sridhara", "Atish", "Udayana", "Mahipala", "Ballal"]
+      },
+      "nepal": {
+        "male": ["Amshuverma"]
+      },
+      "indus_hindu": {
+        "male": ["Dahir", "Jayapala", "Lakho", "Bappa", "Harsha", "Kshemendra", "Kshemaraja", "Somananda", "Vamana"],
+        "female": ["Surya"]
+      },
+      "indus_muslim": {
+        "male": ["Musa", "Imran", "Tamim", "Sinan", "Ali", "Ayaz", "Yahya"]
+      }
+    },
+    "1100_1300": {
+      "bengal_hindu": {
+        "male": ["Umapati", "Ramai", "Hemanta", "Lakshman", "Jayadeva"]
+      },
+      "bengal_muslim": {
+        "male": ["Siraj", "Makhdum", "Jalal", "Kamal"]
+      },
+      "nepal": {
+        "male": ["Jayadeva", "Abhaya"]
+      },
+      "indus_muslim": {
+        "male": ["Bodla", "Rukn", "Bahauddin", "Farid", "Ismail", "Abdul Ghafoor", "Sadruddin", "Hasan", "Muhammad", "Sarwar", "Khusrau", "Jalaluddin", "Shamsuddin", "Nasiruddin", "Tajuddin", "Mahmud", "Ahmad", "Ali", "Zakariya"],
+        "female": ["Maharban", "Qutub"]
+      },
+      "indus_hindu": {
+        "male": ["Sadhana"]
+      }
+    },
+    "1300_1550": {
+      "bengal_muslim": {
+        "male": ["Sharfuddin", "Sikandar", "Mustafa", "Fakhruddin", "Shamsuddin", "Jahan", "Ghiyasuddin", "Saifuddin", "Shihabuddin", "Alauddin", "Nur", "Jalaluddin", "Ruknuddin", "Barbak", "Taj", "Isa", "Nasiruddin", "Hamza", "Ilyas", "Yusuf", "Fateh", "Firuz", "Husain", "Mubarak", "Muhammad", "Ahmad"],
+        "female": ["Momena"]
+      },
+      "bengal_hindu": {
+        "male": ["Madhusudan", "Krittibas", "Chaitanya", "Mukundaram", "Vrindavana", "Murari", "Karnapura", "Nilambar", "Raghunatha", "Uddharan", "Jagadisha", "Nityananda", "Krishna"]
+      },
+      "nepal": {
+        "male": ["Govinda", "Jayadharma", "Raya", "Surya", "Ratna", "Jayayakshya", "Prana", "Harisimhadeva"]
+      },
+      "indus_muslim": {
+        "male": ["Qadan", "Nizamuddin", "Bilawal", "Abdul Karim", "Abdul Wahab", "Sulaiman", "Husain", "Bahlul", "Masum", "Dulla", "Jahaniyan", "Jasrat", "Gajju", "Ali", "Chakar", "Daud", "Tazi", "Roshan", "Salahuddin", "Darya", "Mubarak", "Unar", "Sanjar", "Sikandar", "Feruzudin"],
+        "female": ["Gunwar", "Hamida", "Ruqaiya"]
+      },
+      "indus_hindu": {
+        "male": ["Nanak", "Ram Das", "Bala", "Lal Dayal", "Lakhmi Das", "Angad", "Amar Das", "Prithi", "Sri Chand"],
+        "female": ["Nanaki", "Sulakhni", "Tripta"]
+      }
+    },
+    "1550_1800": {
+      "bengal_muslim": {
+        "male": ["Alivardi", "Daulat", "Daud", "Musa", "Masum", "Munim", "Murshid", "Sarfaraz", "Shuja", "Siraj", "Najabat", "Najmuddin", "Mubarak", "Muhammad", "Shamsher", "Sulaiman", "Bayazid", "Heyat", "Babar", "Dilal", "Muqarram", "Amanat", "Sikandar", "Mohsin", "Jafar", "Qasim", "Ashraf", "Azam", "Alimullah", "Alaol", "Titumir", "Ibrahim"],
+        "female": ["Amina", "Lutfunnisa", "Munni", "Pari", "Rahmat"]
+      },
+      "bengal_hindu": {
+        "male": ["Bharatchandra", "Bhairab", "Baneshwar", "Chandi", "Darpanarayan", "Durgaprasad", "Dwarkanath", "Gangadhar", "Ghanaram", "Gobindram", "Gopal", "Gopi", "Janamejaya", "Jaygopal", "Jaynarayan", "Kamalakanta", "Kashinath", "Krishnakanta", "Mathuranath", "Mrityunjay", "Narahari", "Nilmoni", "Pitambar", "Pratapaditya", "Radhakanta", "Radhamohana", "Raghunandan", "Rajchandra", "Ramdulal", "Ramkamal", "Ramnidhi", "Ramprasad", "Ramram", "Rasamay", "Shachinandan", "Sitaram", "Uday", "Vidyadhar"],
+        "female": ["Bhabani", "Rashmoni", "Shiromani", "Chandravati", "Vishnupriya"]
+      },
+      "nepal": {
+        "male": ["Pratap", "Girvan", "Amar Singh", "Damodar", "Bahadur", "Bhimsen", "Balbhadra", "Rana Bahadur", "Mathabar", "Bal Narsingh", "Raj Man", "Sher Bahadur", "Swarup", "Nain Singh", "Jitamitra", "Bhupatindra", "Sirijunga", "Jagat Prakasha", "Vamsharaj", "Kalu", "Tularam", "Yoga Narendra", "Bhakti", "Prithvi Narayan", "Bhupalendra", "Srinivasa", "Siva Simha", "Ranajit", "Vishva", "Ram", "Jagajjyoti", "Sarbajit", "Dravya", "Naresha", "Trailokya", "Kashiram", "Jaya Prakash", "Ujir Singh", "Vrajanath", "Nara Bhupal", "Bakhtawar", "Parthibendra", "Ranajor", "Ranabir", "Dambar", "Purna", "Ranadhoj"],
+        "female": ["Tripurasundari", "Gorakshya", "Rajya Lakshmi", "Raj Rajeshwari", "Indra Kumari", "Subarna Prabha", "Maneshvari", "Satyarupa", "Kaushalyawati", "Kantiwati", "Bilas Kumari", "Lakshmi"]
+      },
+      "indus_muslim": {
+        "male": ["Suleman", "Dalpat", "Fateh Ali", "Imam Bakhsh", "Fateh Muhammad", "Ghulam Mohiuddin", "Ahmed Nawaz", "Khushal", "Abdul Latif", "Sultan", "Wazir", "Ahmad", "Sachal", "Inayatullah", "Barkhurdar", "Ghulam", "Ghulam Nabi", "Noor Muhammad", "Yar Muhammad", "Abdul Hakim", "Muhammad Hashim", "Waris", "Bulleh", "Bahawal", "Khuda Bakhsh", "Sabit Ali", "Haibat", "Saadullah", "Lutufullah", "Shahdad", "Abdullah", "Munim", "Sarfraz", "Nasir Muhammad", "Sadiq", "Inayat", "Zakariya", "Shuja", "Zahid", "Allahdad", "Saleh Muhammad", "Gohar", "Afzal", "Ashraf", "Yousuf", "Yakub", "Pahar", "Diler", "Adina"],
+        "female": ["Mubarika", "Sahib Jamal", "Moran", "Anga", "Habba", "Gauhar", "Mumtaz", "Nadira", "Nur", "Roshanara", "Salima", "Jahanara"]
+      },
+      "indus_hindu": {
+        "male": ["Mokham", "Maha", "Ranjit", "Hari", "Mati Das", "Sati Das", "Mani", "Kaura", "Arjan", "Tara", "Charat", "Nand Lal", "Taru", "Khushal", "Lehna", "Baghel", "Gobind"],
+        "female": ["Jito", "Datar", "Sahib", "Desan", "Sada", "Raj", "Gajpat"]
+      },
+      "taiwan": {
+        "male": ["Ching", "Ko-tsang", "Yung-hua", "Chung-hsiao", "Shu-kuei", "Ting-li", "Yung-hsi"]
+      }
+    },
+    "1800_1900": {
+      "BD": {
+        "male": ["Abdul Karim", "Abdul Latif", "Abdul Hamid", "Abdul Hakim", "Abdul Aziz", "Abdul Khaleque", "Abdul Majid", "Abdul Matin", "Abdul Wahab", "Abdul Halim", "Ahsanullah", "Salimullah", "Habibullah", "Atiqullah", "Alimuddin", "Azimuddin", "Azizuddin", "Kafiluddin", "Mafizuddin", "Naimuddin", "Zamiruddin", "Nasiruddin", "Nazimuddin", "Tamizuddin", "Jalaluddin", "Shahabuddin", "Momtazuddin", "Ashraf", "Altaf", "Ayub", "Mosharraf", "Mansur", "Hason", "Muzaffar", "Ibrahim", "Ismail", "Mohammad", "Muhammad", "Yusuf", "Zakir", "Fazlul Karim", "Nurul Amin", "Motahar", "Golam Mostofa", "Golam Kasem", "Barkatullah", "Faizullah", "Fateh", "Dudu", "Nur", "Shahed", "Hatem", "Arjumand", "Nausher", "Abul Kalam"],
+        "female": ["Rokeya", "Karimunnesa", "Faizunnesa", "Sayera", "Feroza", "Nurunnessa"]
+      },
+      "bengal_hindu": {
+        "male": ["Prafulla", "Arun", "Atul", "Debendra", "Debi Prasad", "Dwarkanath", "Gopal", "Gopinath", "Meghnad", "Mukunda", "Ramesh", "Satyananda", "Surendra", "Surya", "Sushil", "Tulsi", "Jadunath", "Harish", "Girish", "Akshay", "Jagadish", "Anandamohan", "Balaram", "Radharaman", "Govinda", "Kaliprasanna", "Dinanath", "Sisir", "Ashwini", "Bipin", "Brajamohan", "Nabin", "Jibanananda", "Manoranjan", "Nalini", "Jatindra", "Dinesh", "Hemendranath", "Kedarnath", "Kishorilal", "Satyendra", "Upendra", "Rajanikanta", "Pulin", "Sarat", "Subodh", "Sudhir", "Trailokyanath", "Hiralal", "Haraprasad"],
+        "female": ["Rassundari", "Mrinalini", "Pankajini", "Hemprabha", "Indumati", "Kiranbala", "Saryu", "Prova", "Ashalata", "Urmila", "Kamini", "Haimabati", "Santi Sudha", "Manorama", "Jamini", "Jnanadanandini", "Mankumari", "Abala", "Anandamayi", "Shailabala", "Kusumkumari", "Shoshi", "Sahana", "Khirodasundori", "Hemanta Kumari", "Saradasundari", "Koilasbasiney", "Shibsundari", "Swarnamoyee", "Lolita"]
+      },
+      "NP": {
+        "male": ["Baburam", "Krishna Bahadur", "Bhanubhakta", "Bam Bahadur", "Jung Bahadur", "Ranodip", "Surya Bikram", "Upendra Bikram", "Chandra Shumsher", "Bir Shumsher", "Dev Shumsher", "Bhim Shumsher", "Juddha Shumsher", "Baber Shumsher", "Khadga Shumsher", "Mohan Shumsher", "Padma Shumsher", "Dhir Shumsher", "Dambar Shumsher", "Rajendra", "Surendra", "Trailokya", "Prithvi", "Narendra", "Fatte Jang", "Jagat Jung", "Jit Jung", "Lakhan", "Gyandil", "Kulbir", "Karanbahadur", "Siddhidas", "Lekhnath", "Bir Narayan", "Bhaju Ratna", "Seturam", "Motiram", "Shambhu Prasad", "Shukraraj", "Chakrapani", "Jaya Prithvi", "Dharanidhar", "Pahalman", "Krishna Lal", "Riddhi Bahadur", "Nara Dev", "Ganga Prasad", "Nisthananda", "Girish Ballabh", "Mitrasen", "Phalgunanda", "Tulsi Mehar", "Hasti Dal"],
+        "female": ["Chandra Kanta", "Lok Priya", "Lalit Rajeshwari", "Ambalika", "Lakshmi", "Yogmaya", "Rajya Lakshmi", "Samrajya Lakshmi", "Ganesh Kumari", "Dharmawati"]
+      },
+      "TW": {
+        "male": ["Yu-cheng", "Kai-tai", "Mei-chiao", "Hsien-tang", "Tsung-ming", "Hsien-jung", "Ling-yun", "Wei-chuan", "San-lien", "Feng-chia", "Chi-chuan", "Ting-shan", "Shan-chung", "Nan-ying", "Tsan-sheng", "Ching-kao", "Cheng-tsai", "Chin-huo", "Shou-hsin", "Fu-hsing", "Yi-hsien", "Ying-sheng", "Chi-shih", "Mi-chien", "Chui-sheng", "Chih-kan", "Chi-tang", "Tsu-nien", "Tzu-ching", "Wang-cheng", "Hai-chuan"],
+        "female": ["Ah-hsin"]
+      }
+    },
+    "20th_century": {
+      "BD": {
+        "male": ["Abdul Malek", "Abdur Razzak", "Abdus Salam", "Abdul Hamid", "Abdul Jabbar", "Abdul Mannan", "Abdur Rashid", "Abdul Gani", "Abul Kalam", "Abul Hashem", "Zainul Abedin", "Rezaul Karim", "Nurul Huda", "Shamsul Huda", "Kamal", "Jamal", "Jahangir", "Humayun", "Mosharraf", "Mostafa", "Anwar", "Delwar", "Akbar", "Alamgir", "Farid", "Faruk", "Iqbal", "Khaled", "Mahbub", "Mahfuz", "Mohiuddin", "Monowar", "Nasir", "Rashid", "Salahuddin", "Shahabuddin", "Shahjahan", "Tajuddin", "Tofazzal", "Zahir", "Abdullah", "Ibrahim", "Mohammad", "Muhammad", "Sultan", "Badrul", "Shafiq", "Rafiq", "Munir", "Altaf", "Mahmud", "Shamsuddin", "Sirajuddin", "Tofail", "Serajul"],
+        "female": ["Farida", "Anwara", "Selina", "Khaleda", "Dilara", "Rokeya", "Hosne Ara", "Laila", "Razia", "Nasima", "Shamima", "Nasreen", "Sufia", "Rowshan", "Shirin", "Rabeya", "Fatema", "Ayesha", "Hasina", "Salma", "Nurjahan", "Nurunnahar", "Shabnam", "Jahanara", "Nazma", "Saleha", "Shahida", "Rumana", "Afroza", "Parveen", "Mahfuza", "Mahmuda", "Shamsunnahar", "Badrunnessa", "Sayeeda", "Firoza", "Matia", "Ferdousi", "Ismat", "Hasna", "Momtaz", "Shahnaz", "Dilruba", "Sabiha", "Farzana", "Rasheda", "Rozina", "Asma", "Masuda", "Khurshida", "Taslima", "Mahbuba", "Husna", "Hamida", "Nilufar", "Monowara", "Rashida"]
+      },
+      "bengal_hindu": {
+        "male": ["Ajit", "Amal", "Anil", "Arun", "Ashok", "Asim", "Bimal", "Bijoy", "Dilip", "Gopal", "Haripada", "Jyoti", "Kanai", "Khokon", "Manik", "Mrinal", "Nirmal", "Nirmalendu", "Nitun", "Paritosh", "Pradip", "Pranab", "Priya", "Promode", "Ranjit", "Ritwik", "Sadhan", "Samar", "Shyamal", "Shankar", "Subhash", "Subir", "Sudhir", "Sukumar", "Sunil", "Suranjit", "Swapan", "Tapan", "Tarun", "Ramendu", "Santosh", "Satya", "Gautam", "Dhirendra", "Hiralal"],
+        "female": ["Mahasweta", "Arundhati", "Manikuntala", "Tripti", "Chitra", "Nalini", "Promila", "Kiran", "Nirmala", "Sushma", "Parul", "Uma", "Shobha", "Debala", "Mohini", "Lavanya", "Shantisudha", "Bishnupriya", "Suhasini", "Maitreyi", "Binapani", "Utpala", "Padma", "Anila", "Hena", "Mira", "Purabi", "Krishna", "Geeta", "Malini", "Sumita", "Minati", "Alaka", "Anjali", "Anita", "Maya", "Kalyani", "Nandita", "Shefali", "Purnima", "Kalpana", "Malabika", "Anju", "Kamala"]
+      },
+      "NP": {
+        "male": ["Ram", "Krishna", "Narayan", "Chandra", "Prakash", "Gopal", "Rajendra", "Hari", "Prem", "Man Bahadur", "Mahendra", "Ganesh", "Mohan", "Deepak", "Bal Krishna", "Durga", "Narendra", "Ramesh", "Surendra", "Surya", "Madan", "Bhim", "Govinda", "Upendra", "Purna", "Sunil", "Pushpa", "Sher Bahadur", "Kamal", "Pradeep", "Arjun", "Bharat", "Kedar", "Shankar", "Nanda", "Dilli", "Bishnu", "Amar", "Nagendra", "Tulsi", "Kiran", "Laxmi Prasad", "Gyanendra", "Bhuwan", "Shiva", "Ishwor", "Rabindra", "Ananda", "Anil", "Sitaram", "Tek Bahadur", "Mahesh", "Ashok", "Rishikesh", "Mukunda", "Khagendra", "Gajendra", "Khadga", "Dharma", "Ratna", "Madhav", "Binod", "Birendra", "Padma", "Tilak", "Baburam"],
+        "female": ["Usha", "Tara", "Shanti", "Sita", "Kalpana", "Sushila", "Gyani", "Bhuwan", "Gyanu", "Mina", "Meera", "Uma", "Sarita", "Pushpa", "Mithila", "Shashikala", "Sahana", "Goma", "Indra", "Dwarika", "Koili", "Sushma", "Prema", "Subarna", "Subhadra", "Durga", "Anuradha", "Kunta", "Sujata", "Bina", "Hisila", "Pampha", "Chandra", "Sulochana", "Sharada", "Mamata", "Binda", "Rekha", "Amrita", "Manjushree", "Tulashi", "Chitra", "Pabitra", "Sharmila", "Minakshi", "Saraswati", "Pramila", "Renuka", "Bidya", "Mangala", "Maya", "Parijat", "Radha", "Nirmala", "Laxmi", "Kamala", "Prabha", "Parbata", "Jayanti", "Indu"]
+      },
+      "TW": {
+        "male": ["Cheng-sheng", "Chih-ming", "Chin-fa", "Tai-yuan", "Cheng-jen", "Chi-chang", "Chien-ming", "Ching-chuan", "Ching-chung", "Chun-hsiung", "Chung-yi", "Hung-chih", "Jung-tai", "Ming-chang", "Ming-chi", "Ming-chung", "Ming-yi", "Shih-hsiung", "Wen-chi", "Wen-chung", "Yung-chin", "Chao-ming", "Chen-nan", "Chen-wu", "Cheng-chieh", "Cheng-hsien", "Cheng-ming", "Cheng-wen", "Cheng-yuan", "Chi-fang", "Chia-chi", "Chien-chih", "Chien-hung", "Chien-kuo", "Chih-chung", "Chih-hsiung", "Chih-pin", "Chih-te", "Chih-yu", "Chih-yung", "Chin-lang", "Chin-lung", "Chin-ming", "Chin-sheng", "Chin-shui", "Ching-hsiang", "Ching-hsing", "Ching-hui", "Chun-chi", "Chun-hsien", "Chung-hua", "Chung-ming", "Chung-yuan", "Hsi-huang", "Hsiang-lung", "Hung-yi", "Huo-shen", "Ju-lung", "Kuan-ying", "Kuang-shih"],
+        "female": ["Hui-ling", "Li-hua", "Shu-chin", "Su-mei", "Yu-mei", "Chiu-chin", "Fu-mei", "Hai-ling", "Hsiao-yun", "Li-chen", "Li-ling", "Mei-chi", "Mei-feng", "Mei-hua", "Mei-hui", "Mei-lan", "Mei-ling", "Shu-chen", "Shu-mei", "Su-chen", "Wen-hui", "Wen-ling", "Ai-yu", "Chao-shun", "Chen-chi", "Chen-wei", "Chen-wen", "Chia-chi", "Chia-ching", "Chia-fen", "Chia-ping", "Chiao-ju", "Chieh-an", "Chieh-mei", "Chien-chi", "Chien-hui", "Chih-en", "Chih-fen", "Chih-hsien", "Chih-ping", "Chih-yi", "Chin-chou", "Chin-chu", "Chin-lan", "Chin-ling", "Chin-ting", "Ching-feng", "Ching-lien", "Ching-min", "Ching-yin", "Chiung-yu", "Chu-lan", "Chu-mei", "Chuan-ju", "Chun-mei", "Chun-mi", "Chun-mien", "Chun-ying", "Chun-yu", "Chung-chuan"]
+      }
+    },
+    "21st_century": {
+      "BD": {
+        "male": ["Mohammed", "Mohammad", "Muhammad", "Abdullah", "Hasan", "Mehedi", "Mahmudul", "Shahriar", "Imran", "Asif", "Masud", "Shakil", "Arman", "Tanvir", "Arafat", "Nasir", "Jahid", "Asaduzzaman", "Faisal", "Sumon", "Sohel", "Shamim", "Saddam", "Khaled", "Murad", "Mamun", "Zakir", "Shahadat", "Sadik", "Farhad", "Sajjad", "Rakib", "Shahin", "Rifat", "Rubel", "Parvez", "Sabbir", "Alamgir", "Ahsan", "Mustafa", "Sharif", "Mehrab", "Adnan", "Nasim", "Salman", "Anwar", "Moniruzzaman", "Morshed", "Fahim", "Monir", "Tareq", "Mahmud", "Iftekhar", "Naeem", "Mohiuddin", "Saif", "Raihan", "Niaz", "Zakaria", "Minhaz", "Sadman", "Nahid", "Nuruzzaman", "Saad", "Selim", "Rashed", "Shakib", "Zahid", "Jahangir", "Arif", "Abdur Razzak"],
+        "female": ["Jannatul", "Sharmin", "Sanjida", "Shamima", "Farzana", "Nusrat", "Salma", "Anika", "Shamsunnahar", "Rumana", "Sadia", "Sabrina", "Ayesha", "Tania", "Nadia", "Shirin", "Sumi", "Rokeya", "Taslima", "Nafisa", "Rozina", "Moushumi", "Rehana", "Nasreen", "Sahara", "Mahbuba", "Sumaiya", "Dilara", "Rina", "Fairooj", "Marjana", "Murshida", "Nazia", "Farah", "Selina", "Nasima", "Sara", "Rushanara", "Arifa", "Zubaida", "Samina", "Saima", "Tahmima", "Tabassum", "Shakila", "Rahima", "Asma", "Mehnaz", "Shaila", "Nishat", "Farhana", "Humaira", "Sadika", "Tamanna", "Zakia"]
+      },
+      "bengal_hindu": {
+        "male": ["Avijit", "Rajon", "Gautam", "Biplab", "Chiranjib", "Debashish", "Subashis", "Snehasish", "Arnab", "Dhiman", "Sandip", "Arun", "Ranjan", "Uttam", "Litton", "Soumya", "Amit", "Pinak", "Sushanto", "Prosenjit", "Avishek", "Utsa", "Dipok", "Ranjit", "Jyotirmoy", "Joy", "Mithun", "Sanjit", "Tamal", "Ullas", "Anupam", "Pritom", "Subrata"],
+        "female": ["Kalpana", "Sima", "Samata", "Sudeshna", "Jyoti", "Champa", "Panna", "Gita", "Devyani", "Haimanti", "Puja", "Monika", "Payel", "Urmila", "Nishita", "Bidya", "Ritu", "Sanjana", "Rupna", "Disha", "Tithy", "Manisha", "Sapna", "Basanti", "Tamalika", "Shathi", "Krishna", "Lily", "Mita", "Deepa", "Bipasha"]
+      },
+      "NP": {
+        "male": ["Krishna", "Kiran", "Bishal", "Bibek", "Manish", "Mahesh", "Kamal", "Prem", "Prakash", "Ram", "Deepak", "Sunil", "Saroj", "Santosh", "Rohit", "Raj", "Bijay", "Raju", "Arjun", "Anil", "Bikash", "Sushil", "Dipendra", "Rajan", "Suraj", "Chandra", "Bikram", "Abhishek", "Sagar", "Surya", "Rajendra", "Hari", "Pradip", "Rajesh", "Nabin", "Bhupendra", "Indra", "Manoj", "Nirajan", "Suman", "Gyanendra", "Bharat", "Kushal", "Ganesh", "Ashok", "Yogendra", "Rabindra", "Buddhi", "Roshan", "Pramod", "Dilip", "Lalit", "Naresh", "Amar", "Sujan", "Aashish", "Biraj", "Binod", "Bimal", "Amrit", "Ayush", "Milan", "Paras", "Sandeep"],
+        "female": ["Shristi", "Sunita", "Rabina", "Asmita", "Binita", "Sita", "Gita", "Sarita", "Nisha", "Sushma", "Usha", "Bimala", "Manju", "Laxmi", "Amrita", "Karishma", "Lila", "Menuka", "Indira", "Sangita", "Sabita", "Priyanka", "Barsha", "Rekha", "Namita", "Indu", "Anju", "Sapana", "Sujata", "Gauri", "Pratima", "Bina", "Rachana", "Prabha", "Poonam", "Pushpa", "Babita", "Roshani", "Durga", "Preeti", "Namrata", "Jharana", "Pramila", "Nikita", "Sampada", "Anita", "Ashmita", "Anjana", "Mamata", "Srijana", "Shreya", "Renuka", "Anjali", "Puja", "Saraswati", "Rashmi", "Manisha"]
+      },
+      "TW": {
+        "male": ["Chia-hao", "Chih-ming", "Chun-chieh", "Chien-hung", "Chun-hung", "Chih-hao", "Chih-wei", "Wen-hsiung", "Chin-lung", "Chih-chiang", "Yu-cheng", "Cheng-wei", "Kai-wen", "Yu-jen", "Chia-hung", "Chien-ming", "Chih-kang", "Chih-yuan", "Kuan-ting", "Po-yu", "Che-yu", "Cheng-hua", "Chi-hung", "Chi-wei", "Chih-chieh", "Chih-chien", "Chih-sheng", "Ching-yao", "Chun-yang", "Kuan-wei", "Ming-chin", "Po-wei", "Shih-chieh", "Tzu-wei", "Wei-cheng", "Wei-chieh", "Wei-chung", "Wei-ting", "Yi-chuan", "Yi-feng", "Yu-chi", "Yu-hsiang", "Yu-kai", "Yuan-chih", "Chen-tung", "Chen-wei", "Cheng-hao", "Cheng-yi", "Cheng-yu", "Chi-ming", "Chia-hsien", "Chia-wei", "Chieh-sen", "Chien-chou", "Chien-chung", "Chien-hao", "Chien-jung", "Chien-liang", "Chih-chung", "Ching-ming", "Chun-han", "Chun-kai", "Chung-ming", "Chung-wei", "Chung-yen", "Hao-yu"],
+        "female": ["Shu-fen", "Shu-hui", "Mei-ling", "Ya-ting", "Mei-hui", "Li-hua", "Shu-chuan", "Shu-chen", "Yi-chun", "Shu-hua", "Yu-ting", "Yi-chen", "Pei-yu", "Yi-ting", "Chia-ling", "Li-chin", "Yi-chieh", "Chia-hsien", "Chia-ying", "Ching-wen", "Hsin-yu", "Hua-chen", "Li-chun", "Ya-hui", "Yi-ying", "Yu-hsuan", "Chen-ling", "Chia-chun", "Chia-en", "Chia-hsin", "Chia-hui", "Chia-yen", "Chiao-ling", "Chieh-yu", "Ching-ya", "Ching-yi", "Ching-yun", "Chun-yi", "En-tzu", "Fang-yi", "Hsiao-ching", "Hsiao-li", "Hsin-hui", "Hsing-yu", "Hsiu-hua", "Hsiu-wen", "Hui-lin", "Li-ting", "Li-ying", "Man-ting", "Mei-yu", "Pei-chen", "Pei-hsuan", "Pei-lin", "Pei-shan", "Pei-ying", "Pei-yun", "Shih-yi", "Shu-lin", "Szu-chi", "Szu-yu", "Tzu-hsuan", "Tzu-ying", "Wan-ting", "Wei-ling", "Wen-hsuan", "Ya-ching"]
+      }
+    }
+  },
+  "neighbour": {
+    "600_1100": {
+      "bengal_hindu": {
+        "male": ["Hemanta", "Lakshman"]
+      },
+      "nepal": {
+        "male": ["Jayadeva"]
+      }
+    },
+    "1100_1300": {
+      "bengal_hindu": {
+        "male": ["Ballal", "Udayana"]
+      },
+      "bengal_muslim": {
+        "male": ["Muhammad", "Ali", "Ghiyasuddin", "Alauddin", "Nasiruddin", "Mahmud", "Qutb"]
+      },
+      "nepal": {
+        "male": ["Govinda"]
+      },
+      "indus_muslim": {
+        "male": ["Musa", "Abdul Karim", "Salman"],
+        "female": ["Hamida", "Ruqaiya"]
+      }
+    },
+    "1300_1550": {
+      "bengal_muslim": {
+        "male": ["Ibrahim", "Zainuddin"],
+        "female": ["Amina"]
+      },
+      "bengal_hindu": {
+        "male": ["Jagannatha"],
+        "female": ["Vishnupriya"]
+      },
+      "nepal": {
+        "male": ["Narendra", "Rana"],
+        "female": ["Lakshmi"]
+      },
+      "indus_muslim": {
+        "male": ["Sadruddin", "Shahbaz", "Ibrahim", "Ismail", "Mahmud"],
+        "female": ["Gauhar", "Nadira", "Nur", "Salima", "Mumtaz"]
+      }
+    },
+    "1550_1800": {
+      "bengal_muslim": {
+        "male": ["Isa"]
+      },
+      "bengal_hindu": {
+        "female": ["Indumati"]
+      },
+      "indus_muslim": {
+        "female": ["Fatima", "Hamida", "Mahtab", "Ruqaiya"]
+      },
+      "indus_hindu": {
+        "female": ["Nanaki", "Sulakhni"]
+      },
+      "taiwan": {
+        "male": ["Ta-kai"]
+      }
+    },
+    "1800_1900": {
+      "BD": {
+        "female": ["Meher", "Daulatunnesa", "Shamsunnahar", "Sufia", "Nurjahan", "Badrunnessa", "Anwara", "Serajunnessa", "Afia", "Nurunnahar", "Zohra", "Rawshan Ara", "Jahanara", "Siddika", "Fazilatunnesa", "Halima", "Safia", "Razia", "Hamida", "Khodeja", "Zobeda", "Hosne Ara", "Husna", "Rabeya", "Sakina", "Umratul", "Ayesha", "Amena", "Mahmuda"]
+      },
+      "NP": {
+        "female": ["Shanti", "Gyani", "Sushila", "Moti", "Goma", "Indra", "Dwarika", "Koili", "Sushma", "Angur", "Tara", "Mangala", "Mira", "Suniti", "Chhinnalata", "Kalpana", "Tripurasundari", "Kantiwati", "Satyarupa", "Indra Kumari", "Saraswati"]
+      },
+      "TW": {
+        "male": ["Yung-ching", "Yung-hsi"],
+        "female": ["Hsiu-fen", "Wen-hui", "Shu-chi", "Jui-yueh", "Hsing-hua", "Shou-ling", "Ching-yin", "Shih-hsien", "Chi-chun", "Man-kuei", "Chin-chuan", "Li-hua", "Yu-mei", "Su-chen", "Mei-hua", "Shu-chen", "Mei-feng", "Shu-chin", "Mei-lan", "Pi-chu", "Ah-mei", "Hsiu-chu", "Chin-lan", "Chu-lan", "Kuei-mei", "Yu-hsiu", "Kuei-lan", "Tsui-feng", "Chun-mei", "Mei-chu", "Yu-hsia"]
+      }
+    },
+    "20th_century": {
+      "bengal_hindu": {
+        "male": ["Sanjib"]
+      }
+    },
+    "21st_century": {
+      "BD": {
+        "male": ["Abdul Malek"]
+      },
+      "bengal_hindu": {
+        "male": ["Biswajit"]
+      }
+    }
+  },
+  "fund": {
+    "600_1100": {
+      "bengal_hindu": {
+        "male": ["Silabhadra", "Santaraksita", "Aditya", "Bhaskara", "Brahmadeva", "Candrakirti", "Dharmakirti", "Divakara", "Halayudha", "Harsha", "Jayanta", "Shantideva", "Vamana", "Amarsingha", "Hemachandra"],
+        "female": ["Chandravati", "Prabhavati", "Yashodhara", "Lilavati", "Kamala", "Kalyani", "Indumati", "Ratnavali", "Padmavati", "Malati", "Madhavi", "Subhadra", "Rukmini", "Sarasvati", "Lakshmi", "Gauri", "Parvati", "Devaki", "Yashoda", "Damayanti", "Malavika", "Rohini", "Sumitra", "Sulochana", "Vasanti", "Urvashi", "Uma", "Radha", "Shyamala", "Tilottama", "Vijaya", "Arundhati", "Bhanumati", "Chitralekha"]
+      },
+      "nepal": {
+        "male": ["Aditya", "Bhaskara", "Brahmadeva", "Divakara", "Harsha", "Jayanta", "Kama", "Rajendra", "Ravigupta", "Rudrata", "Shankara", "Shantideva", "Sridhara", "Udayana", "Vamana"],
+        "female": ["Lakshmi", "Parvati", "Gauri", "Sarasvati", "Uma", "Padmavati", "Prabhavati", "Kalyani", "Kamala", "Lilavati", "Malati", "Madhavi", "Subhadra", "Sumitra", "Rohini", "Rukmini", "Ratnavali", "Yashodhara", "Yashoda", "Tilottama", "Chandravati", "Indumati", "Vasanti", "Vijaya", "Sita", "Savitri"]
+      },
+      "indus_hindu": {
+        "male": ["Aditya", "Bhaskara", "Bhoja", "Brahmadeva", "Divakara", "Jayanta", "Mahipala", "Rajendra", "Shankara", "Sridhara", "Udayana"],
+        "female": ["Lakshmi", "Parvati", "Gauri", "Sarasvati", "Uma", "Padmavati", "Kamala", "Lilavati", "Malati", "Madhavi", "Subhadra", "Sumitra", "Rohini", "Rukmini", "Ratnavali", "Yashoda", "Chandravati", "Indumati", "Sita", "Savitri", "Radha", "Ganga", "Kalyani", "Vijaya", "Ambika", "Bhavani"]
+      },
+      "indus_muslim": {
+        "female": ["Aisha", "Fatima", "Khadija", "Zainab", "Amina", "Hafsa", "Sakina"]
+      }
+    },
+    "1100_1300": {
+      "bengal_hindu": {
+        "male": ["Bhaskara", "Brahmadeva", "Govinda", "Harihara", "Harsha", "Mukundraj", "Narahari", "Narasimha", "Ramanatha", "Sarngadhara", "Somadeva", "Sriharsha", "Trilochan", "Vikrama"],
+        "female": ["Chandravati", "Padmavati", "Kamala", "Kalyani", "Indumati", "Ratnavali", "Lilavati", "Malati", "Madhavi", "Subhadra", "Rukmini", "Sarasvati", "Lakshmi", "Gauri", "Parvati", "Devaki", "Yashoda", "Damayanti", "Rohini", "Sumitra", "Sulochana", "Vasanti", "Uma", "Radha", "Shyamala", "Tilottama", "Vijaya", "Lalita", "Menaka", "Savitri"]
+      },
+      "bengal_muslim": {
+        "male": ["Ismail"],
+        "female": ["Aisha", "Fatima", "Khadija", "Zainab", "Amina", "Hafsa", "Sakina", "Rabia", "Razia", "Bilqis", "Nur"]
+      },
+      "nepal": {
+        "male": ["Bhaskara", "Brahmadeva", "Harihara", "Harsha", "Narahari", "Narasimha", "Rajendra", "Ramanatha", "Rudra", "Shanti", "Somadeva", "Sriharsha", "Udayana", "Vikrama"],
+        "female": ["Devaki", "Ambika", "Lakshmi", "Parvati", "Gauri", "Sarasvati", "Uma", "Padmavati", "Prabhavati", "Kalyani", "Kamala", "Lilavati", "Malati", "Madhavi", "Subhadra", "Sumitra", "Rohini", "Rukmini", "Ratnavali", "Yashodhara", "Yashoda", "Tilottama", "Chandravati", "Indumati", "Vasanti", "Vijaya", "Sita", "Savitri"]
+      },
+      "indus_muslim": {
+        "male": ["Abdullah", "Jamal", "Safi", "Saif"],
+        "female": ["Aisha", "Amina", "Bilqis", "Fatima", "Gauhar", "Hafsa", "Hajra", "Khadija", "Laila", "Mahtab", "Nadira", "Nargis", "Nur", "Qudsia", "Rabia", "Razia", "Sakina", "Saliha", "Salima", "Sharifa", "Shirin", "Yasmin", "Zainab", "Zinat", "Zohra", "Zubeida", "Mumtaz", "Gulnar"]
+      },
+      "indus_hindu": {
+        "male": ["Prithviraj", "Trilochan", "Govinda", "Namdev", "Rajendra", "Narahari", "Vikrama"],
+        "female": ["Lakshmi", "Parvati", "Gauri", "Sita", "Savitri", "Radha", "Kamala", "Rukmini", "Ganga"]
+      }
+    },
+    "1300_1550": {
+      "bengal_muslim": {
+        "male": ["Ismail", "Burhan"],
+        "female": ["Aisha", "Bilqis", "Fatima", "Gauhar", "Hafsa", "Hajra", "Hamida", "Khadija", "Laila", "Mahtab", "Nadira", "Nargis", "Nur", "Qudsia", "Rabia", "Razia", "Ruqaiya", "Sakina", "Saliha", "Salima", "Sharifa", "Shirin", "Yasmin", "Zainab", "Zinat", "Zohra", "Zubeida", "Mumtaz", "Gulnar"]
+      },
+      "bengal_hindu": {
+        "male": ["Ganesha", "Advaita", "Govinda", "Madhava", "Balarama", "Gopala", "Kesava", "Narayana", "Purushottama", "Sridhar", "Viswanatha"],
+        "female": ["Lakshmi", "Sita", "Padmavati", "Kamala", "Kalyani", "Indumati", "Ratnavali", "Lilavati", "Malati", "Madhavi", "Subhadra", "Rukmini", "Sarasvati", "Gauri", "Parvati", "Devaki", "Yashoda", "Damayanti", "Rohini", "Sumitra", "Sulochana", "Vasanti", "Uma", "Radha", "Shyamala", "Vijaya", "Lalita", "Savitri"]
+      },
+      "nepal": {
+        "male": ["Arjuna", "Balarama", "Chandra", "Ganesha", "Gopala", "Harihara", "Haridas", "Jagannatha", "Krishna", "Kumara", "Madhava", "Mahendra", "Narayana", "Purushottama", "Sridhar", "Viswanatha"],
+        "female": ["Parvati", "Gauri", "Sarasvati", "Uma", "Padmavati", "Kalyani", "Kamala", "Lilavati", "Malati", "Madhavi", "Subhadra", "Sumitra", "Rohini", "Rukmini", "Ratnavali", "Yashoda", "Tilottama", "Chandravati", "Indumati", "Vasanti", "Vijaya", "Sita", "Savitri", "Ganga"]
+      },
+      "indus_muslim": {
+        "male": ["Yusuf", "Zainuddin", "Fakhruddin"],
+        "female": ["Aisha", "Amina", "Bilqis", "Fatima", "Hafsa", "Hajra", "Khadija", "Laila", "Mahtab", "Nargis", "Qudsia", "Rabia", "Razia", "Sakina", "Saliha", "Sharifa", "Shirin", "Yasmin", "Zainab", "Zinat", "Zohra", "Zubeida", "Gulnar"]
+      },
+      "indus_hindu": {
+        "female": ["Amro", "Lakshmi", "Ganga", "Sita"]
+      }
+    },
+    "1550_1800": {
+      "bengal_muslim": {
+        "female": ["Aisha", "Bilqis", "Fatima", "Gauhar", "Hafsa", "Hajra", "Hamida", "Khadija", "Laila", "Mahtab", "Nadira", "Nargis", "Nur", "Qudsia", "Rabia", "Razia", "Ruqaiya", "Sakina", "Saliha", "Salima", "Sharifa", "Shirin", "Yasmin", "Zainab", "Zinat", "Zohra", "Zubeida", "Mumtaz", "Gulnar", "Jahanara", "Roshanara"]
+      },
+      "bengal_hindu": {
+        "female": ["Kamala", "Kalyani", "Ratnavali", "Lilavati", "Malati", "Madhavi", "Subhadra", "Rukmini", "Sarasvati", "Lakshmi", "Gauri", "Parvati", "Devaki", "Yashoda", "Damayanti", "Rohini", "Sumitra", "Sulochana", "Vasanti", "Uma", "Radha", "Shyamala", "Vijaya", "Lalita", "Savitri", "Annapurna", "Durgavati"]
+      },
+      "nepal": {
+        "female": ["Parvati", "Gauri", "Sarasvati", "Uma", "Padmavati", "Kalyani", "Kamala", "Lilavati", "Subhadra", "Sumitra", "Rohini", "Rukmini", "Yashoda", "Chandravati", "Indumati", "Vijaya", "Sita", "Savitri", "Ganga", "Yamuna", "Durgavati"]
+      },
+      "indus_muslim": {
+        "female": ["Zainab", "Aisha", "Amina", "Bilqis", "Dilshad", "Gulnar", "Hafsa", "Hajra", "Khadija", "Laila", "Nargis", "Qudsia", "Rabia", "Razia", "Sakina", "Saliha", "Shaista", "Sharifa", "Shirin", "Yasmin", "Zarina", "Zinat", "Zohra", "Zubeida"]
+      },
+      "indus_hindu": {
+        "female": ["Gujri"]
+      }
+    }
+  },
+  "byHand": {
+    "600_1100": {
+      "bengal_hindu": {
+        "male": ["Bala", "Samudra", "Kalyana", "Ganapati", "Mahendra", "Shashanka", "Gopala", "Dharmapala", "Devapala", "Narayanapala", "Rajyapala", "Vigrahapala", "Nayapala", "Ramapala", "Srichandra", "Govindachandra", "Chandragomin", "Vishakha"]
+      },
+      "nepal": {
+        "male": ["Gunakamadeva", "Manadeva", "Shivadeva", "Narendradeva", "Jishnugupta", "Vishnugupta", "Vasantadeva", "Udayadeva", "Bhimarjunadeva", "Raghavadeva", "Shankaradeva", "Nirbhayadeva", "Bhojadeva", "Lakshmikamadeva", "Vijayakamadeva"],
+        "female": ["Bhrikuti", "Rajyavati", "Bhoga", "Vatsa", "Kshemasundari", "Vijayavati"]
+      },
+      "indus_hindu": {
+        "male": ["Anandapala", "Chach", "Chandar", "Sahasi", "Sahiras", "Jaisimha", "Kallar", "Samanta", "Bhimadeva", "Trilochanapala", "Lalliya", "Kamalavarman", "Rasalu", "Salivahan"],
+        "female": ["Parimal", "Suhandi", "Ladi", "Didda"]
+      },
+      "indus_muslim": {
+        "male": ["Masud", "Umar", "Abdullah"],
+        "female": ["Safiyya", "Maryam"]
+      }
+    },
+    "1100_1300": {
+      "bengal_hindu": {
+        "male": ["Vijay", "Vishwarup", "Keshab", "Sharan", "Dhoyi", "Govardhan", "Halayudha", "Madhab", "Damodar", "Dasharatha", "Danuj"],
+        "female": ["Vilas", "Rama", "Tandra"]
+      },
+      "nepal": {
+        "male": ["Arniko", "Ari", "Ananta", "Jayasimha", "Jayabhima", "Someshwara", "Gunakama", "Lakshmikama", "Vijayakama", "Amritadeva", "Rudradeva", "Nanyadeva", "Gangadeva"],
+        "female": ["Bhrikuti", "Rajyavati"]
+      },
+      "indus_muslim": {
+        "male": ["Usman", "Yusuf", "Umar", "Fakhruddin", "Badruddin", "Najibuddin", "Ibrahim", "Abdul Rahman"]
+      },
+      "indus_hindu": {
+        "male": ["Jaisal"]
+      }
+    },
+    "1300_1550": {
+      "bengal_muslim": {
+        "male": ["Nusrat"]
+      },
+      "bengal_hindu": {
+        "male": ["Lochan", "Maladhar", "Vijay", "Rupa", "Sanatana", "Gadadhar"],
+        "female": ["Sachi", "Jahnava", "Rami"]
+      },
+      "nepal": {
+        "male": ["Jayasthiti", "Jayajyoti", "Jayarudra", "Jayarjuna", "Jayaraja", "Jagatsimha", "Amara", "Vishnu", "Bhuvana", "Kulamandan", "Drabya", "Yashobrahma"],
+        "female": ["Rajalla", "Devala", "Nayaka", "Samsara", "Bhrikuti"]
+      },
+      "indus_muslim": {
+        "male": ["Tamachi"],
+        "female": ["Nuri", "Marui"]
+      },
+      "indus_hindu": {
+        "male": ["Kalyan Chand", "Mahadev", "Buddha", "Bhagirath"],
+        "female": ["Khivi", "Bhani"]
+      }
+    },
+    "1550_1800": {
+      "bengal_muslim": {
+        "male": ["Usman"],
+        "female": ["Ghaseti", "Sharfunnisa", "Zinatunnisa"]
+      },
+      "bengal_hindu": {
+        "female": ["Jahnava"]
+      },
+      "nepal": {
+        "male": ["Siddhi Narasimha"],
+        "female": ["Chandraprabha", "Riddhi Lakshmi", "Bhuvana Lakshmi"]
+      },
+      "indus_hindu": {
+        "female": ["Sundari"]
+      },
+      "taiwan": {
+        "male": ["Cheng-kung", "Kuang-wen"]
+      }
+    },
+    "1800_1900": {
+      "NP": {
+        "female": ["Buddha Maya", "Dhana Kumari", "Dibya Kumari", "Tulasi", "Ganga", "Jamuna", "Hira Maya"]
+      },
+      "TW": {
+        "female": ["Yueh-hsia"]
+      }
+    },
+    "20th_century": {
+      "bengal_hindu": {
+        "male": ["Mrityunjay", "Nripendra"]
+      },
+      "NP": {
+        "male": ["Ganga Lal"]
+      }
+    },
+    "21st_century": {
+      "NP": {
+        "male": ["Siddhartha"],
+        "female": ["Niharika", "Aasha", "Kabita"]
+      }
+    }
+  },
+  "surnames": {
+    "counted": {
+      "600_1100": {
+        "bengal_hindu": ["Sena", "Dipankar"],
+        "nepal": ["Misra"],
+        "indus_hindu": ["Phulani", "Rawal", "Devi"],
+        "indus_muslim": ["Sindhi"]
+      },
+      "1100_1300": {
+        "bengal_hindu": ["Sena", "Dhara", "Nath"],
+        "bengal_muslim": ["Khan", "Shah"],
+        "nepal": ["Malla"],
+        "indus_muslim": ["Qureshi", "Chishti", "Hashmi", "Bukhari", "Sabzwari", "Khan", "Malik", "Shah"]
+      },
+      "1300_1550": {
+        "bengal_muslim": ["Khan", "Shah", "Karrani", "Alam", "Tawwama", "Khatun"],
+        "bengal_hindu": ["Das", "Ojha", "Gupta", "Chakrabarti", "Siromani", "Kaviraj", "Thakura"],
+        "nepal": ["Malla"],
+        "indus_muslim": ["Khan", "Shah", "Arghun", "Bhatti", "Rind", "Lodi", "Kamboh", "Bibi", "Begum", "Banu"]
+      },
+      "1550_1800": {
+        "bengal_muslim": ["Khan", "Karrani", "Qazi", "Ali", "Shah", "Bengali", "Gazi", "Danishmand", "Hakim", "Raza", "Munshi", "Beg", "Sarkar", "Suri", "Begum", "Bibi", "Banu"],
+        "bengal_hindu": ["Das", "Vidyalankar", "Chakrabarty", "Bandyopadhyay", "Halder", "Ray", "Tagore", "Mitra", "Sen", "Roy", "Bhattacharya", "Ghoshal", "Tarkapanchanan", "Pal", "Goswami", "Sarkar", "Basu", "Gupta"],
+        "nepal": ["Malla", "Shah", "Thapa", "Pande", "Kunwar", "Karki", "Rana", "Magar", "Chitrakar", "Poudyal", "Thebe", "Devi"],
+        "indus_muslim": ["Khan", "Shah", "Kalhoro", "Talpur", "Khattak", "Tanoli", "Qadiri", "Lahori", "Thattvi", "Sindhi", "Multani", "Bhittai", "Kasuri", "Kharal", "Sial", "Taunsvi", "Sialkoti", "Beg", "Burfat", "Yusufzai", "Alpuri", "Kamboh", "Begum", "Khatun", "Banu"],
+        "indus_hindu": ["Singh", "Kaur", "Chand", "Mal", "Rai", "Nalwa", "Nakai"],
+        "taiwan": ["Chen", "Lin", "Huang", "Chang", "Lee", "Li", "Wang", "Wu", "Liu", "Tsai", "Yang", "Hsu", "Cheng", "Hsieh", "Kuo", "Hung", "Chiu", "Tseng", "Liao", "Lai", "Chou", "Yeh", "Su", "Chuang", "Lu", "Chiang", "Ho", "Hsiao", "Lo", "Kao", "Pan", "Chien", "Chu", "Chung", "Peng", "Yu", "Chan", "Hu", "Shih", "Shen", "Chao", "Yen", "Ko", "Weng", "Wei", "Sun", "Tai", "Fan", "Fang", "Sung", "Teng", "Tu", "Hou", "Tsao", "Ting", "Ma", "Tang", "Yao", "Lien", "Lan", "Wen", "Fu", "Liang", "Ku", "Kang", "Hsueh", "Hwang", "Hong", "Liou", "Ni", "Yuan", "Chi", "Pai", "Tien", "Tung", "Jan", "Kuan", "Chin", "Ju", "Kung", "Tsui", "Mai", "Lung", "Hsiang", "Shao", "Ou", "Hsia", "Chiou", "Tso", "Perng", "Hao", "Tao", "Ying", "Juan", "Cho", "Wan", "Tuan", "Hsing", "Yin", "Nieh", "Niu", "Mei", "Ling", "Kuang", "Chiao", "Hua", "Keng", "Mo", "Tsou", "Huo", "Fei", "Pang", "Sheng", "Jen", "Pei", "Hsi", "Lei", "Tzeng", "Jang"]
+      },
+      "1800_1900": {
+        "BD": ["Ahmad", "Khan", "Chowdhury", "Haque", "Hossain", "Rahman", "Ali", "Talukdar", "Sarkar", "Biswas", "Siddiqui", "Suhrawardy", "Ghaznavi", "Islamabadi", "Siraji", "Patwary", "Akhand", "Islam", "Sikdar", "Shah", "Bhashani", "Bengali", "Majumder", "Pandit", "Khatun", "Khanam"],
+        "bengal_hindu": ["Sen", "Bose", "Ghosh", "Das", "Dutta", "Roy", "Ray", "Mitra", "Chakraborty", "Bhattacharya", "Majumdar", "Saha", "Pal", "Dhar", "Guha", "Dasgupta", "Sengupta", "Bandyopadhyay", "Chattopadhyay", "Mukhopadhyay", "Barua", "Basu", "Sarkar", "Biswas", "Talukdar", "Thakur", "Bagchi", "Lahiri", "Nandi", "Gupta", "Laha", "Devi", "Dasi"],
+        "NP": ["Rana", "Thapa", "Shrestha", "Shah", "Acharya", "Paudyal", "Khatri", "Kansakar", "Bhatta", "Dhungel", "Shastri", "Chalise", "Koirala", "Baral", "Swar", "Adhikari", "Kunwar", "Malla", "Pandey", "Pradhan", "Bajracharya", "Joshi", "Gyawali", "Magar", "Neupane", "Mahaju", "Devi"],
+        "TW": ["Chen", "Lin", "Huang", "Chang", "Lee", "Li", "Wang", "Wu", "Liu", "Tsai", "Yang", "Hsu", "Cheng", "Hsieh", "Kuo", "Hung", "Chiu", "Tseng", "Liao", "Lai", "Chou", "Yeh", "Su", "Chuang", "Lu", "Chiang", "Ho", "Hsiao", "Lo", "Kao", "Pan", "Chien", "Chu", "Chung", "Peng", "Yu", "Chan", "Hu", "Shih", "Shen", "Chao", "Yen", "Ko", "Weng", "Wei", "Sun", "Tai", "Fan", "Fang", "Sung", "Teng", "Tu", "Hou", "Tsao", "Ting", "Ma", "Tang", "Yao", "Lien", "Lan", "Wen", "Fu", "Liang", "Ku", "Kang", "Hsueh", "Hwang", "Hong", "Liou", "Ni", "Yuan", "Chi", "Pai", "Tien", "Tung", "Jan", "Kuan", "Chin", "Ju", "Kung", "Tsui", "Mai", "Lung", "Hsiang", "Shao", "Ou", "Hsia", "Chiou", "Tso", "Perng", "Hao", "Tao", "Ying", "Juan", "Cho", "Wan", "Tuan", "Hsing", "Yin", "Nieh", "Niu", "Mei", "Ling", "Kuang", "Chiao", "Hua", "Keng", "Mo", "Tsou", "Huo", "Fei", "Pang", "Sheng", "Jen", "Pei", "Hsi", "Lei", "Tzeng", "Jang"]
+      },
+      "modern": {
+        "BD": ["Rahman", "Chowdhury", "Khan", "Ahmed", "Islam", "Hossain", "Ali", "Haque", "Alam", "Ahmad", "Sarkar", "Sarker", "Kabir", "Mia", "Miah", "Bhuiyan", "Talukder", "Azad", "Hussain", "Hoque", "Haider", "Amin", "Siddiqui", "Rahim", "Imam", "Hassan", "Mollah", "Aziz", "Hakim", "Sikder", "Samad", "Fakir", "Biswas", "Khandaker", "Dewan", "Bari", "Akhand", "Prodhan", "Patwari", "Gazi", "Howlader", "Munshi", "Mridha", "Mondal", "Majumder", "Haq", "Huq", "Kazi", "Wahid", "Hayat", "Azam", "Pathan", "Choudhury", "Begum", "Khatun", "Khanam", "Banu", "Akter", "Akhter", "Sultana"],
+        "bengal_hindu": ["Das", "Roy", "Ghosh", "Saha", "Biswas", "Sarkar", "Chakraborty", "Sen", "Dutta", "Bhattacharya", "Barua", "Chakma", "Dey", "Deb", "Debnath", "Nandi", "Mondal", "Majumder", "Karmakar", "Pal", "Paul", "Dhar", "Nath", "Guha", "Bose", "Basu", "Mitra", "Sengupta", "Dasgupta", "Gupta", "Talukdar", "Barman", "Tripura", "Kundu", "Sinha", "Goswami", "Adhikary", "Nag", "Banik", "Lahiri", "Bhowmik", "Chanda", "Bhadra", "Mallick", "Shil", "Halder", "Ganguly", "Mukherjee", "Banerjee", "Chatterjee", "Bagchi", "Devi"],
+        "NP": ["Chaudhary", "Tamang", "Gurung", "Thapa", "Rana", "Yadav", "Magar", "Rai", "Shrestha", "Lama", "Chhetri", "Shah", "Sah", "Sharma", "Singh", "Bishwakarma", "Maharjan", "Nepali", "Pariyar", "Pokharel", "Pokhrel", "Tharu", "Koirala", "Joshi", "Karki", "Malla", "Acharya", "Sherpa", "Ghimire", "Subedi", "Mishra", "Adhikari", "Rijal", "Pradhan", "Giri", "Subba", "Regmi", "Sapkota", "Basnyat", "Pant", "Basnet", "Gautam", "Bogati", "Bista", "Devkota", "Budhathoki", "Shahi", "Amatya", "Bhandari", "Khatri", "Gharti", "Bajracharya", "Mahato", "Bhattarai", "Agrahari", "Jha", "Panta", "Nepal", "Oli", "Rimal", "Khadka", "Khanal", "Neupane", "Dahal", "Paudel", "Poudel", "Bohara", "Limbu", "Shakya", "Manandhar", "Tuladhar", "Chitrakar", "Dangol", "Aryal", "Upreti", "Dhakal", "Lamichhane", "Kharel", "Rawal", "Kunwar", "Mainali", "Gyawali", "Chand", "Kafle", "Baral"],
+        "TW": ["Chen", "Lin", "Huang", "Chang", "Lee", "Li", "Wang", "Wu", "Liu", "Tsai", "Yang", "Hsu", "Cheng", "Hsieh", "Kuo", "Hung", "Chiu", "Tseng", "Liao", "Lai", "Chou", "Yeh", "Su", "Chuang", "Lu", "Chiang", "Ho", "Hsiao", "Lo", "Kao", "Pan", "Chien", "Chu", "Chung", "Peng", "Yu", "Chan", "Hu", "Shih", "Shen", "Chao", "Yen", "Ko", "Weng", "Wei", "Sun", "Tai", "Fan", "Fang", "Sung", "Teng", "Tu", "Hou", "Tsao", "Ting", "Ma", "Tang", "Yao", "Lien", "Lan", "Wen", "Fu", "Liang", "Ku", "Kang", "Hsueh", "Hwang", "Hong", "Liou", "Ni", "Yuan", "Chi", "Pai", "Tien", "Tung", "Jan", "Kuan", "Chin", "Ju", "Kung", "Tsui", "Mai", "Lung", "Hsiang", "Shao", "Ou", "Hsia", "Chiou", "Tso", "Perng", "Hao", "Tao", "Ying", "Juan", "Cho", "Wan", "Tuan", "Hsing", "Yin", "Nieh", "Niu", "Mei", "Ling", "Kuang", "Chiao", "Hua", "Keng", "Mo", "Tsou", "Huo", "Fei", "Pang", "Sheng", "Jen", "Pei", "Hsi", "Lei", "Tzeng", "Jang"]
+      }
+    },
+    "byHand": {
+      "600_1100": {
+        "bengal_hindu": ["Varman", "Sharma", "Datta", "Nandi", "Mitra", "Ghosha", "Dasa", "Bhadra", "Kunda", "Naga", "Dama", "Kara", "Palita", "Bhatta", "Misra", "Acharya", "Soma", "Guha", "Devi"],
+        "nepal": ["Licchavi", "Thakuri", "Bhatta", "Sharma", "Swami", "Acharya", "Datta", "Nandi", "Mitra", "Bhadra", "Shila", "Abhira", "Dasa", "Bhikshu", "Kirata", "Bharadvaja", "Kaushika", "Gautama", "Upadhyaya", "Vajracharya", "Devi"],
+        "indus_hindu": ["Shahi", "Rai", "Bhatti", "Bhatta", "Samma", "Sumra", "Acharya", "Sharma", "Swami", "Datta", "Nandi", "Misra", "Varma", "Pandita", "Khatri", "Arora", "Lohana", "Parihar", "Chauhan", "Sodha", "Janjua"],
+        "indus_muslim": ["Thaqafi", "Habbari", "Multani", "Makrani", "Hashmi", "Mansuri", "Khatun"]
+      },
+      "1100_1300": {
+        "bengal_hindu": ["Datta", "Dasa", "Pandita", "Misra", "Mitra", "Varman", "Nandi", "Ghosha", "Basu", "Guha", "Kara", "Palita", "Bhadra", "Kunda", "Naga", "Acharya", "Sharma", "Bhatta", "Devi"],
+        "bengal_muslim": ["Khalji", "Tabrizi", "Qazi", "Shaikh", "Sayyid", "Khatun"],
+        "nepal": ["Thakuri", "Bhatta", "Acharya", "Sharma", "Misra", "Bhikshu", "Vajracharya", "Shakya", "Joshi", "Upadhyaya", "Pradhan", "Raut", "Bharo", "Mulmi", "Amatya", "Khasa", "Rawal", "Challa", "Nandi", "Shilpakar", "Devi"],
+        "indus_muslim": ["Multani", "Lahori", "Sindhi", "Uchchi", "Suhrawardi", "Ghaznavi", "Soomro", "Samma", "Khokhar", "Bhatti", "Langah", "Janjua", "Gakhar", "Awan", "Bhutta", "Bibi", "Khatun"],
+        "indus_hindu": ["Khatri", "Lohana", "Rai", "Sodha", "Arora"]
+      },
+      "1300_1550": {
+        "bengal_muslim": ["Majlis", "Malik", "Shaikh", "Sayyid", "Mirza", "Gazi", "Khandakar", "Munshi", "Chishti", "Sunargaoni", "Lakhnauti", "Qazi", "Mia", "Lashkar", "Sarkar", "Begum", "Bibi", "Banu"],
+        "bengal_hindu": ["Pandit", "Misra", "Mitra", "Tarkalankar", "Goswami", "Acharya", "Sharma", "Datta", "Basu", "Ghosh", "Sen", "Nandi", "Kundu", "Bhattacharya", "Majumdar", "Devi", "Dasi"],
+        "nepal": ["Thakuri", "Bhatta", "Acharya", "Sharma", "Misra", "Vajracharya", "Shakya", "Joshi", "Upadhyaya", "Pradhan", "Raut", "Bharo", "Varman", "Amatya", "Shah", "Khadka", "Thapa", "Rawal", "Challa", "Pande", "Aryal", "Bohara", "Devi"],
+        "indus_muslim": ["Samma", "Qureshi", "Multani", "Lahori", "Sindhi", "Uchchi", "Langah", "Lashari", "Khokhar", "Bukhari", "Chishti", "Qadri", "Soomro", "Magsi", "Janjua", "Gakhar", "Awan", "Khatun"],
+        "indus_hindu": ["Bedi", "Khatri", "Bhalla", "Trehan", "Sodhi"]
+      },
+      "1550_1800": {
+        "bengal_muslim": ["Chowdhury", "Bhuiyan", "Talukdar", "Khandakar", "Shaikh", "Sayyid", "Mirza", "Majumdar", "Mridha", "Sikdar", "Howladar", "Pathan", "Khatun", "Khanam"],
+        "bengal_hindu": ["Dutta", "Ghosh", "Mukhopadhyay", "Chattopadhyay", "Gangopadhyay", "Majumdar", "Kundu", "Nandi", "Sinha", "Saha", "Devi", "Dasi"],
+        "nepal": ["Basnyat", "Khadka", "Khawas", "Bohara", "Pantha", "Aryal", "Joshi", "Bhatta", "Acharya", "Upadhyaya", "Bajracharya", "Shakya", "Shrestha", "Pradhan", "Gurung", "Rai", "Limbu", "Khanal", "Adhikari", "Tamang", "Rokaya"],
+        "indus_muslim": ["Mohmand", "Baloch", "Qureshi", "Bhatti", "Khokhar", "Awan", "Leghari", "Bukhari", "Bibi", "Khanam"],
+        "indus_hindu": ["Khatri", "Arora", "Sodhi", "Bedi", "Devi"]
+      },
+      "1800_1900": {
+        "BD": ["Miah", "Mollah", "Bhuiyan", "Munshi", "Khandaker", "Howlader", "Pathan", "Gazi", "Begum", "Banu", "Bibi"],
+        "bengal_hindu": ["Gangopadhyay"],
+        "NP": ["Karki", "Basnyat", "Gurung", "Rai", "Limbu", "Tamang", "Tuladhar", "Shakya", "Amatya"]
+      }
+    }
+  }
+}

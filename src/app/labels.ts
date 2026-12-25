@@ -96,6 +96,10 @@ const CULTURE_LABELS: Record<string, string> = {
   seljuk: "Seljuk Anatolia",
   anatolia_greek: "Byzantine Anatolia",
   hejaz: "Hejaz & Arabia",
+  bengal_hindu: "Bengal",
+  bengal_muslim: "Bengal",
+  indus_hindu: "Sindh & Punjab",
+  indus_muslim: "Sindh & Punjab",
 };
 
 /** Своё свойство, а не `constructor`: ключ приходит и из хранилища браузера. */

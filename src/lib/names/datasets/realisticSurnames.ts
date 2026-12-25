@@ -2,6 +2,7 @@ import type { RealisticRegion } from "../types";
 import importedSurnames from "../data-import/imported-surnames.json";
 import { japaneseSurnames } from "./japaneseSurnames";
 import { wikidataSurnames } from "./wikidataSurnames";
+import { inRegion, neighbourSeconds } from "./indiaNeighboursTaiwanNames";
 import { derivedFeminineSurnames } from "./surnameGender";
 import { swedishSurnames } from "./nordic";
 import { capCommunitySurnames } from "./communities";
@@ -256,6 +257,11 @@ for (const byCountry of Object.values(surnamesByCultureRaw)) {
     byCountry[country] = [...new Set(byCountry[country])];
   }
 }
+
+// Бангладеш, Непал и Тайвань пересчитаны заново. У Тайваня из списка ушли пиньинь
+// и написания диаспоры, у Бангладеш индусские фамилии стоят отдельно.
+Object.assign(surnamesByCultureRaw.india, inRegion("india", neighbourSeconds("21st_century")));
+Object.assign(surnamesByCultureRaw.china, inRegion("china", neighbourSeconds("21st_century")));
 
 // Not more than 30% of a country's surnames may belong to the communities
 // that lived there. Before the feminine forms below, so both genders are

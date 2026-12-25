@@ -80,7 +80,20 @@ const MODERN_GREEK: GenderRule = {
   male: /(os|is|as|es)$/i,
 };
 
+/**
+ * Бенгалия, Непал, Синд: фамилия по родам не меняется, но второе слово женщины
+ * бывает чисто женским — Khatun, Devi. У сикхов пара строгая: Singh и Kaur.
+ */
+const SOUTH_ASIAN: GenderRule = {
+  female: /^(Begum|Khatun|Khanam|Banu|Bibi|Akter|Akhter|Sultana|Devi|Dasi)$/,
+  male: /^(Mia|Miah)$/,
+};
+const SIKH: GenderRule = { female: /^(Kaur|Devi)$/, male: /^Singh$/ };
+
 const RULES: Record<string, GenderRule> = {
+  south_asian: SOUTH_ASIAN,
+  sikh: SIKH,
+
   GR: MODERN_GREEK,
   CY: MODERN_GREEK,
 

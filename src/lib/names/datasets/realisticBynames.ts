@@ -1,5 +1,6 @@
 import type { BynameRule, RealisticBynames } from "../types";
 import { nordicHistoricalBynames } from "./nordicHistorical";
+import { neighbourBynames } from "./indiaNeighboursTaiwanNames";
 import { northAmericanIndigenousBynames } from "./northAmericanColonialNames";
 import { latinAmericanPreColumbianBynames } from "./latinAmericanPremodernNames";
 import {
@@ -552,4 +553,19 @@ export const realisticBynames: RealisticBynames = {
   eastern_europe_1300_1550: easternEuropeLateBynames,
 
   eastern_europe_600_1100: easternEuropeEarlyBynames,
+
+  // Соседи Индии и Тайвань берут второе слово только у своих: бенгальцу не
+  // выпадает `Tondaiman`, тайваньцу — фамилия на пиньине. У Индии, Китая и
+  // современного Пакистана правила нет, они идут прежним путём.
+  india_600_1100: neighbourBynames("india", "600_1100"),
+  india_1100_1300: neighbourBynames("india", "1100_1300"),
+  india_1300_1550: neighbourBynames("india", "1300_1550"),
+  india_1550_1800: neighbourBynames("india", "1550_1800"),
+  india_1800_1900: neighbourBynames("india", "1800_1900"),
+  india_20th_century: neighbourBynames("india", "20th_century"),
+  india_21st_century: neighbourBynames("india", "21st_century"),
+  china_1550_1800: neighbourBynames("china", "1550_1800"),
+  china_1800_1900: neighbourBynames("china", "1800_1900"),
+  china_20th_century: neighbourBynames("china", "20th_century"),
+  china_21st_century: neighbourBynames("china", "21st_century"),
 };

@@ -19,6 +19,7 @@ import { iberiaCommunities } from "./iberiaCommunities";
 import { menaLabelNames } from "./menaLabelNames";
 import { GREEKS_UNDER_SELJUKS, middleEastPeriodSurnames } from "./middleEastPremodernNames";
 import { realisticSurnamesByCulture } from "./realisticSurnames";
+import { inRegion, neighbourSeconds } from "./indiaNeighboursTaiwanNames";
 import { africanNineteenthCentury } from "./africanNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
 import { withLateMedievalSurnames } from "./westernEuropePremodernNames";
@@ -432,7 +433,14 @@ export const realisticPeriodSurnames: Partial<
   china_600_1100: { china: chineseHistoricalSurnames },
   china_1100_1300: { china: chineseHistoricalSurnames },
   china_1300_1550: { china: chineseHistoricalSurnames },
-  china_1550_1800: { china: chineseHistoricalSurnames },
+  china_1550_1800: {
+    china: chineseHistoricalSurnames,
+    ...inRegion("china", neighbourSeconds("1550_1800")),
+  },
+  // Тот же современный список, что и раньше. Записан здесь затем, чтобы правило
+  // «второй элемент только свой» нашло тайваньские фамилии.
+  china_20th_century: { ...realisticSurnamesByCulture.china },
+  china_21st_century: { ...realisticSurnamesByCulture.china },
 
   // Japan gets a pool per period where China shares one, and the difference
   // is a measurement: neighbouring Japanese periods have 19%, 53% and 71% of
@@ -461,15 +469,29 @@ export const realisticPeriodSurnames: Partial<
   // import — 34 surnames in all — so the counted pool of people born in the
   // century is the better one, and it is keyed by country code because that is
   // what the modern cells use.
-  india_600_1100: { india: indianClansByPeriod["600_1100"] },
-  india_1100_1300: { india: indianClansByPeriod["1100_1300"] },
-  india_1300_1550: { india: indianClansByPeriod["1300_1550"] },
-  india_1550_1800: { india: indianClansByPeriod["1550_1800"] },
+  india_600_1100: {
+    india: indianClansByPeriod["600_1100"],
+    ...inRegion("india", neighbourSeconds("600_1100")),
+  },
+  india_1100_1300: {
+    india: indianClansByPeriod["1100_1300"],
+    ...inRegion("india", neighbourSeconds("1100_1300")),
+  },
+  india_1300_1550: {
+    india: indianClansByPeriod["1300_1550"],
+    ...inRegion("india", neighbourSeconds("1300_1550")),
+  },
+  india_1550_1800: {
+    india: indianClansByPeriod["1550_1800"],
+    ...inRegion("india", neighbourSeconds("1550_1800")),
+  },
   // Pakistan shares its modern surnames with the 21st-century cell.
   india_20th_century: {
     IN: indianSurnames20thCentury,
     PK: [...realisticSurnamesByCulture.india.PK],
+    ...inRegion("india", neighbourSeconds("20th_century")),
   },
+  india_21st_century: { ...realisticSurnamesByCulture.india },
 
   // The Middle East and North Africa: nisbas, a pool per band — neighbours
   // share 16%, 20% and 24%. They are not surnames; realisticBynames.ts draws
@@ -601,13 +623,19 @@ export const realisticPeriodSurnames: Partial<
     africanNineteenthCentury.surnames,
     realisticSurnamesByCulture.subsaharan_africa
   ),
-  india_1800_1900: withCappedPeriodSurnames(
-    copy(c19.india.surnames),
-    lastSixSurnames19th("india"),
-    realisticSurnamesByCulture.india
-  ),
+  india_1800_1900: {
+    ...withCappedPeriodSurnames(
+      copy(c19.india.surnames),
+      lastSixSurnames19th("india"),
+      realisticSurnamesByCulture.india
+    ),
+    ...inRegion("india", neighbourSeconds("1800_1900")),
+  },
   japan_1800_1900: copy(c19.japan.surnames),
-  china_1800_1900: copy(c19.china.surnames),
+  china_1800_1900: {
+    ...copy(c19.china.surnames),
+    ...inRegion("china", neighbourSeconds("1800_1900")),
+  },
   central_asia_1800_1900: {
     central_asia: centralAsianNisbasByPeriod["1550_1800"],
   },
@@ -664,6 +692,13 @@ const LOCALLY_GENDERED_SLUGS: Record<string, string> = {
       .map((culture) => [culture, "arabic"])
   ),
   anatolia_greek: "byzantium",
+  BD: "south_asian",
+  NP: "south_asian",
+  bengal_hindu: "south_asian",
+  bengal_muslim: "south_asian",
+  nepal: "south_asian",
+  indus_muslim: "south_asian",
+  indus_hindu: "sikh",
 };
 
 /** Свои вторые элементы пола; undefined — род решает общий указатель. */

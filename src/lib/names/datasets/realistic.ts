@@ -62,6 +62,11 @@ import {
 } from "./westernEuropeEarlyMedievalNames";
 import { easternEuropeMedieval, easternMedievalNames } from "./easternEuropeMedievalNames";
 import { GREEKS_UNDER_SELJUKS, middleEastPremodern } from "./middleEastPremodernNames";
+import {
+  inRegion,
+  neighbourNames,
+  type NeighbourBand,
+} from "./indiaNeighboursTaiwanNames";
 import { iberiaCommunities } from "./iberiaCommunities";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
 import { greekModernNames, nordicModernNames } from "./nordicGreekModernNames";
@@ -273,6 +278,17 @@ function withoutToneMarks(entries: CulturedName[]): CulturedName[] {
       .normalize("NFC"),
   }));
 }
+
+/** Имена соседней страны из своей полосы, см. indiaNeighboursTaiwanNames.ts. */
+const neighbours = (
+  region: "india" | "china",
+  band: NeighbourBand,
+  gender: "male" | "female"
+) => countryNames(inRegion(region, neighbourNames(band, gender)));
+
+/** Три страны пересчитаны заново: прежние короткие списки уходят целиком. */
+const withoutRecounted = (entries: CulturedName[]) =>
+  entries.filter(({ culture }) => !["BD", "NP", "TW"].includes(culture ?? ""));
 
 const EARLY = "early_medieval" as const;
 const HIGH = "high_medieval" as const;
@@ -1520,14 +1536,16 @@ export const realisticDataset: RealisticDataset = {
   // and for what each one does and does not cover.
   india_21st_century: {
     male: [
-      ...importedNames("india", "M"),
+      ...withoutRecounted(importedNames("india", "M")),
       ...tag("IN", indianMale),
       ...countryNames(withLastSixNames("india", "21st_century", "male", {})),
+      ...neighbours("india", "21st_century", "male"),
     ],
     female: [
-      ...importedNames("india", "F"),
+      ...withoutRecounted(importedNames("india", "F")),
       ...tag("IN", indianFemale),
       ...countryNames(withLastSixNames("india", "21st_century", "female", {})),
+      ...neighbours("india", "21st_century", "female"),
     ],
     neutral: untagged(["Kiran", "Amrit", "Simran", "Jyot"]),
   },
@@ -1543,39 +1561,69 @@ export const realisticDataset: RealisticDataset = {
     // The one band with no Indo-Persian strand: Islam reaches northern India
     // with Ghazni at the end of it, and the count finds 2 Indo-Persian records
     // here against 181 in 1550-1800.
-    male: tag("india", indianMaleByPeriod["600_1100"]),
-    female: tag("india", indianFemaleClassical),
+    male: [
+      ...tag("india", indianMaleByPeriod["600_1100"]),
+      ...neighbours("india", "600_1100", "male"),
+    ],
+    female: [
+      ...tag("india", indianFemaleClassical),
+      ...neighbours("india", "600_1100", "female"),
+    ],
     neutral: [],
   },
   india_1100_1300: {
-    male: tag("india", indianMaleByPeriod["1100_1300"]),
-    female: tag("india", [...indianFemaleClassical, ...indianFemaleIndoPersian]),
+    male: [
+      ...tag("india", indianMaleByPeriod["1100_1300"]),
+      ...neighbours("india", "1100_1300", "male"),
+    ],
+    female: [
+      ...tag("india", [...indianFemaleClassical, ...indianFemaleIndoPersian]),
+      ...neighbours("india", "1100_1300", "female"),
+    ],
     neutral: [],
   },
   india_1300_1550: {
-    male: tag("india", indianMaleByPeriod["1300_1550"]),
-    female: tag("india", [...indianFemaleClassical, ...indianFemaleIndoPersian]),
+    male: [
+      ...tag("india", indianMaleByPeriod["1300_1550"]),
+      ...neighbours("india", "1300_1550", "male"),
+    ],
+    female: [
+      ...tag("india", [...indianFemaleClassical, ...indianFemaleIndoPersian]),
+      ...neighbours("india", "1300_1550", "female"),
+    ],
     neutral: [],
   },
   india_1550_1800: {
-    male: tag("india", indianMaleByPeriod["1550_1800"]),
-    female: tag("india", [...indianFemaleClassical, ...indianFemaleIndoPersian]),
+    male: [
+      ...tag("india", indianMaleByPeriod["1550_1800"]),
+      ...neighbours("india", "1550_1800", "male"),
+    ],
+    female: [
+      ...tag("india", [...indianFemaleClassical, ...indianFemaleIndoPersian]),
+      ...neighbours("india", "1550_1800", "female"),
+    ],
     neutral: [],
   },
   // Unlike the Chinese and Japanese 20th-century cells, this one keeps a
   // surname pool of its own rather than falling back to the modern regional
   // one — see indianSurnames20thCentury.
   india_20th_century: {
-    male: countryNames(
-      withLastSixNames("india", "20th_century", "male", {
-        IN: indianMaleByPeriod["20th_century"],
-      })
-    ),
-    female: countryNames(
-      withLastSixNames("india", "20th_century", "female", {
-        IN: indianFemale20thCentury,
-      })
-    ),
+    male: [
+      ...countryNames(
+        withLastSixNames("india", "20th_century", "male", {
+          IN: indianMaleByPeriod["20th_century"],
+        })
+      ),
+      ...neighbours("india", "20th_century", "male"),
+    ],
+    female: [
+      ...countryNames(
+        withLastSixNames("india", "20th_century", "female", {
+          IN: indianFemale20thCentury,
+        })
+      ),
+      ...neighbours("india", "20th_century", "female"),
+    ],
     neutral: untagged(indianNeutral20thCentury),
   },
   // Same thinness as the USA cell, filled the same way — see
@@ -1625,12 +1673,14 @@ export const realisticDataset: RealisticDataset = {
   },
   china_21st_century: {
     male: [
-      ...withoutToneMarks(importedNames("china", "M")),
+      ...withoutToneMarks(withoutRecounted(importedNames("china", "M"))),
       ...tag("CN", chineseMale),
+      ...neighbours("china", "21st_century", "male"),
     ],
     female: [
-      ...withoutToneMarks(importedNames("china", "F")),
+      ...withoutToneMarks(withoutRecounted(importedNames("china", "F"))),
       ...tag("CN", chineseFemale),
+      ...neighbours("china", "21st_century", "female"),
     ],
     neutral: untagged(["Yang", "Wei", "Jun", "Min"]),
   },
@@ -1662,16 +1712,28 @@ export const realisticDataset: RealisticDataset = {
     neutral: [],
   },
   china_1550_1800: {
-    male: tag("china", chineseMaleByPeriod["1550_1800"]),
-    female: tag("china", chineseFemaleHistorical),
+    male: [
+      ...tag("china", chineseMaleByPeriod["1550_1800"]),
+      ...neighbours("china", "1550_1800", "male"),
+    ],
+    female: [
+      ...tag("china", chineseFemaleHistorical),
+      ...neighbours("china", "1550_1800", "female"),
+    ],
     neutral: [],
   },
   // The 20th century is the one Chinese cell that pairs with the region-wide
   // surname pool instead of the dynastic one, so its names carry CN — the
   // same country code the modern import uses.
   china_20th_century: {
-    male: tag("CN", chineseMaleByPeriod["20th_century"]),
-    female: tag("CN", chineseFemale20thCentury),
+    male: [
+      ...tag("CN", chineseMaleByPeriod["20th_century"]),
+      ...neighbours("china", "20th_century", "male"),
+    ],
+    female: [
+      ...tag("CN", chineseFemale20thCentury),
+      ...neighbours("china", "20th_century", "female"),
+    ],
     neutral: untagged(chineseNeutral20thCentury),
   },
   // === The 19th century: people born 1800-1899, one cell per region ===
@@ -1825,12 +1887,18 @@ export const realisticDataset: RealisticDataset = {
     neutral: [],
   },
   india_1800_1900: {
-    male: countryNames(
-      cappedNames(withLastSixNames("india", "19th_century", "male", c19.india.male))
-    ),
-    female: countryNames(
-      cappedNames(withLastSixNames("india", "19th_century", "female", c19.india.female))
-    ),
+    male: [
+      ...withoutRecounted(
+        countryNames(cappedNames(withLastSixNames("india", "19th_century", "male", c19.india.male)))
+      ),
+      ...neighbours("india", "1800_1900", "male"),
+    ],
+    female: [
+      ...withoutRecounted(
+        countryNames(cappedNames(withLastSixNames("india", "19th_century", "female", c19.india.female)))
+      ),
+      ...neighbours("india", "1800_1900", "female"),
+    ],
     neutral: [],
   },
   // Bakumatsu and Meiji in one cell, because a person born in 1840 lived in
@@ -1846,10 +1914,14 @@ export const realisticDataset: RealisticDataset = {
   // Chinese women are recorded that badly — so the cell adds the dynastic
   // female fund the four earlier cells share.
   china_1800_1900: {
-    male: withoutToneMarks(countryNames(c19.china.male)),
+    male: [
+      ...withoutToneMarks(withoutRecounted(countryNames(c19.china.male))),
+      ...neighbours("china", "1800_1900", "male"),
+    ],
     female: [
-      ...withoutToneMarks(countryNames(c19.china.female)),
+      ...withoutToneMarks(withoutRecounted(countryNames(c19.china.female))),
       ...tag("CN", chineseFemaleHistorical),
+      ...neighbours("china", "1800_1900", "female"),
     ],
     neutral: [],
   },
