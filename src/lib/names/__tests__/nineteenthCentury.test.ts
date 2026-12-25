@@ -152,7 +152,11 @@ describe("the 19th century, region by region", () => {
       realisticPeriodSurnames.northern_europe_1800_1900?.SE?.length ?? 0
     ).toBeGreaterThan(50);
 
-    expect(realisticBynames.mena_1800_1900).toBeUndefined();
+    // Since v0.54.0 only Arabia, Jordan and Sudan have a rule here: `bin` and the
+    // nisba in their own records. The Ottoman and North African cultures have none.
+    expect(Object.keys(realisticBynames.mena_1800_1900 ?? {}).sort()).toEqual(
+      ["AE", "BH", "JO", "KW", "OM", "QA", "SA", "SD", "YE"]
+    );
     expect(realisticBynames.north_america_1800_1900).toBeUndefined();
   });
 

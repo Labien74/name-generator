@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import Home from "../page";
 import { countriesByRegion } from "@/lib/names/datasets/countries";
+import { realisticDataset } from "@/lib/names/datasets/realistic";
 
 /** Третий селект: Region → Country → Century. */
 beforeEach(() => localStorage.clear());
@@ -34,10 +35,18 @@ describe("селект страны", () => {
     select("Country", "slovakia");
     expect(option("Century", "600_1100").disabled).toBe(true);
     expect(option("Century", "21st_century").disabled).toBe(false);
-    select("Region", "mena");
-    select("Country", "qatar");
-    select("Century", "20th_century");
-    expect(option("Gender", "female").disabled).toBe(true);
+    // С v0.54.0 у каждой страны есть оба пола, поэтому пустой пол сделан нарочно.
+    const cell = realisticDataset.mena_20th_century;
+    const { female } = cell;
+    cell.female = female.filter(({ culture }) => culture !== "QA");
+    try {
+      select("Region", "mena");
+      select("Country", "qatar");
+      select("Century", "20th_century");
+      expect(option("Gender", "female").disabled).toBe(true);
+    } finally {
+      cell.female = female;
+    }
   });
 
   it("помечает тонкие сочетания, но не прячет", () => {

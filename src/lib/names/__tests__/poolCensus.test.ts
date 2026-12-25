@@ -51,8 +51,8 @@ const GRID: Record<string, [number, number, number, number]> = {
   "mena_1100_1300":                    [734, 479, 628, 628],
   "mena_1300_1550":                    [791, 713, 816, 816],
   "mena_1550_1800":                    [842, 762, 727, 727],
-  "mena_20th_century":                 [855, 572, 1525, 1510],
-  "mena_21st_century":                 [983, 656, 1525, 1510],
+  "mena_20th_century":                 [995, 893, 1689, 1677],
+  "mena_21st_century":                 [1044, 930, 1689, 1677],
   "subsaharan_africa_20th_century":    [1731, 1144, 1840, 1837],
   "subsaharan_africa_21st_century":    [2015, 1251, 1840, 1837],
   "india_21st_century":                [444, 421, 311, 311],
@@ -81,7 +81,7 @@ const GRID: Record<string, [number, number, number, number]> = {
   "latin_america_1300_1550":           [95, 36, 55, 55],
   "latin_america_1550_1800":           [330, 101, 370, 369],
   "latin_america_1800_1900":           [1619, 793, 1267, 1260],
-  "mena_1800_1900":                    [1270, 517, 1444, 1438],
+  "mena_1800_1900":                    [1571, 863, 2058, 2049],
   "subsaharan_africa_1800_1900":       [764, 394, 1173, 1170],
   "india_1800_1900":                   [347, 182, 261, 260],
   "japan_1800_1900":                   [120, 85, 150, 150],
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(73260);
-    expect(names.size).toBe(21956);
-    expect(seconds.size).toBe(23629);
+    expect(entries).toBe(74703);
+    expect(names.size).toBe(22215);
+    expect(seconds.size).toBe(24392);
   });
 });

@@ -825,7 +825,7 @@ function resolveGender(
   if (gender !== "any") {
     return gender;
   }
-  // У страны бывает записан один пол: Катар XX века — двадцать мужских имён и
+  // У страны бывает записан один пол: до v0.54.0 так стоял Катар XX века, двадцать мужских имён и
   // ни одного женского. Монета, упавшая на пустой, отпустила бы век.
   if (setting === "realistic") {
     const served = REALISTIC_ANY.filter((one) => periodsFor(filter, one).length > 0);
