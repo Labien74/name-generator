@@ -12,6 +12,7 @@ import {
 } from "../datasets/surnameGender";
 import { wikidataSurnames } from "../datasets/wikidataSurnames";
 import {
+  realisticTitlesByCulture,
   realisticTitlesByEra,
   realisticTitlesByPeriod,
   realisticEpithets,
@@ -23,6 +24,7 @@ import {
 const allRealisticTitles = [
   ...Object.values(realisticTitlesByEra).flat(),
   ...Object.values(realisticTitlesByPeriod).flat(),
+  ...Object.values(realisticTitlesByCulture).flat(),
 ].map((title) => title.text);
 
 const titleTexts = (era: NameEra) =>
@@ -809,10 +811,16 @@ describe("western_europe_600_1100 (pre-surname era)", () => {
       expect(names).toHaveLength(10);
 
       for (const name of names) {
-        const possible = (cultures.get(firstNameOf(name)) ?? []).flatMap((culture) => [
+        // Имя бывает из нескольких слов (Abd al-Rahman, Umm al-Kiram), поэтому
+        // ищется самое длинное, с которого строка начинается.
+        const given = [...cultures.keys()]
+          .filter((candidate) => name.startsWith(`${candidate} `))
+          .sort((a, b) => b.length - a.length)[0];
+        expect(given, name).toBeDefined();
+        const possible = cultures.get(given)!.flatMap((culture) => [
           ...possibleBynames(culture, gender),
         ]);
-        expect(possible).toContain(surnameOf(name));
+        expect(possible).toContain(name.slice(given.length + 1));
       }
     }
   });
@@ -896,7 +904,11 @@ describe("titles by era", () => {
     // do. The era list is still what every western European cell without an
     // override takes, which is what this checks.
     const expected = {
-      "600_1100": titleTexts("early_medieval"),
+      // Мусульмане и евреи Пиренеев носят свои титулы, а не список эпохи.
+      "600_1100": [
+        ...titleTexts("early_medieval"),
+        ...Object.values(realisticTitlesByCulture).flat().map(({ text }) => text),
+      ],
       "1300_1550": titleTexts("late_medieval"),
       "21st_century": titleTexts("modern"),
     } as const;

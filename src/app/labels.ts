@@ -69,6 +69,10 @@ const CULTURE_LABELS: Record<string, string> = {
   gaelic: "Gaelic Ireland",
   german: "German lands",
   iberia: "Iberia",
+  andalusi: "Al-Andalus",
+  andalusi_pt: "Al-Andalus",
+  sephardi: "Sephardim",
+  sephardi_pt: "Sephardim",
   // Восточная Европа
   CZ: "Czechia",
   bohemia: "Bohemia",

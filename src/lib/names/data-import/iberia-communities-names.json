@@ -1,0 +1,37 @@
+{
+  "600_1100": {
+    "male": {
+      "andalusi": ["Muhammad", "Abdallah", "Yahya", "Abd al-Rahman", "Abd al-Malik", "Hisham", "Ahmad", "Sulayman", "Ali", "Yusuf", "Umar", "Musa", "Qasim", "Mundhir", "Mutarrif", "Ghalib", "Abbas"],
+      "andalusi_pt": ["Musa", "Qasim", "Hafs", "Lubb", "Abd al-Majid", "Ismail"],
+      "sephardi": ["Joseph", "Isaac", "Abraham", "Solomon", "Judah", "Hasdai", "Moses", "Samuel"],
+      "sephardi_pt": ["Baruch", "Samuel"]
+    },
+    "female": {
+      "andalusi": ["Aisha", "Hafsa", "Jamila", "Lubna", "Wallada", "Buthaina", "Muhja", "Subh", "Asima", "Umm al-Kiram"],
+      "andalusi_pt": ["Buthaina", "Sara"],
+      "sephardi": ["Qasmuna"]
+    },
+    "second": {
+      "andalusi": ["al-Qurtubi", "al-Ishbili", "al-Gharnati", "al-Zahrawi", "al-Dani", "al-Saraqusti", "al-Turtushi", "al-Jayyani", "al-Tutili", "al-Batalyawsi"],
+      "andalusi_pt": ["al-Shantamari", "al-Shantarini"],
+      "sephardi": ["ibn Ezra", "Halevi", "ibn Naghrillah", "ibn Shaprut", "ibn Gabirol"]
+    }
+  },
+  "1100_1300": {
+    "male": {
+      "andalusi": ["Muhammad", "Ahmad", "Abdallah", "Ali", "Said", "Hasan", "Ibrahim", "Abd al-Malik", "Abd al-Munim", "Idris", "Nasr", "Faraj", "Rashid", "Zayd", "Salih", "Hazim"],
+      "andalusi_pt": ["Muhammad", "Ahmad", "Said"],
+      "sephardi": ["Abraham", "Judah", "Joseph", "Isaac", "Solomon", "Moses", "Todros", "Meir", "Zerachiah"],
+      "sephardi_pt": ["Joseph"]
+    },
+    "female": {
+      "andalusi": ["Zaynab", "Hafsa", "Fatima", "Nazhun", "Umm al-Sad"]
+    },
+    "second": {
+      "andalusi": ["al-Qurtubi", "al-Gharnati", "al-Sharishi", "al-Ishbili", "al-Mursi", "al-Shatibi", "al-Rundi", "al-Bayyasi", "al-Riquti"],
+      "andalusi_pt": ["al-Mirtuli"],
+      "sephardi": ["Halevi", "Abulafia", "ibn Ezra", "ibn Tibbon"],
+      "sephardi_pt": ["Kimhi", "Gikatilla"]
+    }
+  }
+}

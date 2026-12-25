@@ -60,6 +60,7 @@ import {
   westernEuropeEarlyMedieval,
   westernEuropeHighMedieval,
 } from "./westernEuropeEarlyMedievalNames";
+import { iberiaCommunities } from "./iberiaCommunities";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
 import { greekModernNames, nordicModernNames } from "./nordicGreekModernNames";
 import {
@@ -536,7 +537,8 @@ export const realisticDataset: RealisticDataset = {
           "Lorcán", "Tadg", "Eógan", "Donnchad", "Sitriuc", "Óengus",
         ]),
       ],
-      countryNames(westernEuropeEarlyMedieval.male)
+      countryNames(westernEuropeEarlyMedieval.male),
+      countryNames(iberiaCommunities["600_1100"].male)
     ),
     female: mergedCell(
       [
@@ -557,7 +559,8 @@ export const realisticDataset: RealisticDataset = {
           "Bébinn",
         ]),
       ],
-      countryNames(westernEuropeEarlyMedieval.female)
+      countryNames(westernEuropeEarlyMedieval.female),
+      countryNames(iberiaCommunities["600_1100"].female)
     ),
     // Pre-modern European name stocks were strongly gendered and had no
     // epicene pool, so this is empty rather than invented. The UI hides the
@@ -711,7 +714,8 @@ export const realisticDataset: RealisticDataset = {
           "Gonzalo", "Ramiro", "Bermudo", "Nuño", "Pelayo", "Ordoño",
         ]),
       ],
-      countryNames(westernEuropeHighMedieval.male)
+      countryNames(westernEuropeHighMedieval.male),
+      countryNames(iberiaCommunities["1100_1300"].male)
     ),
     female: mergedCell(
       [
@@ -737,7 +741,8 @@ export const realisticDataset: RealisticDataset = {
           "Jimena", "Toda", "Leonor",
         ]),
       ],
-      countryNames(westernEuropeHighMedieval.female)
+      countryNames(westernEuropeHighMedieval.female),
+      countryNames(iberiaCommunities["1100_1300"].female)
     ),
     neutral: [],
   },

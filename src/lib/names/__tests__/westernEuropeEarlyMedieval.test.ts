@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { patronymicOf } from "../compose";
 import { countriesByRegion } from "../datasets/countries";
 import { COMMUNITY_SHARE } from "../datasets/communities";
+import { IBERIA_COMMUNITIES } from "../datasets/iberiaCommunities";
 import { realisticBynames } from "../datasets/realisticBynames";
 import { realisticDataset } from "../datasets/realistic";
 import { realisticTitlesByEra } from "../datasets/realisticTitlesAndEpithets";
@@ -9,7 +10,7 @@ import {
   earlyMedievalNames,
   EARLY_MEDIEVAL_FROM_NEIGHBOUR,
 } from "../datasets/westernEuropeEarlyMedievalNames";
-import { generateNames, hasRealisticPeriod } from "../generateNames";
+import { generateNamesWithOrigin, hasRealisticPeriod } from "../generateNames";
 import type { Gender, RealisticPeriod } from "../types";
 
 /**
@@ -33,7 +34,13 @@ const THIN: Record<string, number> = {
 };
 /** Люксембург — 11 мужчин и 4 женщины до 1100 года, 8 и 3 после; Мальта — двое. */
 const EMPTY = ["luxembourg", "malta"];
-const COUNTRIES = countriesByRegion.western_europe.filter(({ id }) => !EMPTY.includes(id));
+/** Местные культуры; мусульман и евреев Пиренеев проверяет iberiaCommunities.test.ts. */
+const COUNTRIES = countriesByRegion.western_europe
+  .filter(({ id }) => !EMPTY.includes(id))
+  .map(({ id, cultures }) => ({
+    id,
+    cultures: cultures.filter((culture) => !IBERIA_COMMUNITIES.includes(culture)),
+  }));
 
 const own = (period: RealisticPeriod, gender: Gender, cultures: string[]) => [
   ...new Set(
@@ -174,15 +181,18 @@ describe("Западная Европа 600–1300 по странам", () => {
   });
 
   it("выбранная страна отвечает своим именем и своим вторым элементом", () => {
+    const guest = (culture: string | undefined) =>
+      culture !== undefined && IBERIA_COMMUNITIES.includes(culture);
     for (const period of PERIODS)
       for (const { id, cultures } of COUNTRIES)
         for (const gender of GENDERS) {
           const names = own(period, gender, cultures);
           const bynames = bynamesOf(period, gender, cultures);
-          for (const name of generateNames({
+          for (const { name, origin } of generateNamesWithOrigin({
             setting: "realistic", gender, count: 20,
             region: "western_europe", country: id, century: CENTURY[period],
           })) {
+            if ("period" in origin && guest(origin.culture)) continue;
             const given = names.find((candidate) => name.startsWith(`${candidate} `));
             expect(given, `${period} ${id}: ${name}`).toBeDefined();
             expect(bynames, `${period} ${id}: ${name}`).toContain(name.slice(given!.length + 1));

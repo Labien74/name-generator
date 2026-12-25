@@ -173,6 +173,29 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
 };
 
 /**
+ * Титулы общины, живущей внутри чужой ячейки: список культуры заменяет список
+ * периода целиком. `title.cultures` здесь не хватает — он привязывает титул к
+ * культуре, но открытые `King` и `Knight` достаются всем.
+ */
+const ANDALUSI_TITLES: Title[] = [
+  any("Qadi"), any("Vizier"), any("Katib"), any("Scholar"), any("Poet"),
+  any("Astronomer"), any("Merchant"), any("Governor"),
+  m("Amir"), m("Hajib"), m("Qaid"), m("Faqih"), m("Shaykh"), m("Imam"),
+  f("Amira"), f("Sayyida"), f("Shaykha"), f("Hurra"),
+];
+const SEPHARDI_TITLES: Title[] = [
+  any("Scholar"), any("Poet"), any("Astronomer"), any("Merchant"),
+  any("Translator"), any("Scribe"), any("Treasurer"), any("Vizier"),
+  m("Rabbi"), m("Dayan"), m("Nagid"), m("Nasi"), m("Hazzan"),
+];
+export const realisticTitlesByCulture: Record<string, Title[]> = {
+  andalusi: ANDALUSI_TITLES,
+  andalusi_pt: ANDALUSI_TITLES,
+  sephardi: SEPHARDI_TITLES,
+  sephardi_pt: SEPHARDI_TITLES,
+};
+
+/**
  * Titles belonging to one period, used instead of its era list.
  *
  * The era lists above are a European clock. "late_medieval" means Sir, Friar

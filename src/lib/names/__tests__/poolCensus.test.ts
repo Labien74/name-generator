@@ -22,10 +22,10 @@ const GRID: Record<string, [number, number, number, number]> = {
   "northern_europe_1100_1300":         [62, 45, 366, 366],
   "northern_europe_1300_1550":         [69, 52, 163, 163],
   "northern_europe_1550_1800":         [66, 52, 177, 177],
-  "western_europe_600_1100":           [512, 314, 356, 356],
+  "western_europe_600_1100":           [552, 336, 404, 404],
   "northern_europe_600_1100":          [42, 30, 52, 52],
   "eastern_europe_600_1100":           [124, 58, 108, 100],
-  "western_europe_1100_1300":          [480, 372, 501, 501],
+  "western_europe_1100_1300":          [519, 399, 546, 546],
   "eastern_europe_1100_1300":          [99, 57, 116, 105],
   "western_europe_1300_1550":          [575, 458, 563, 557],
   "eastern_europe_1300_1550":          [101, 54, 145, 124],
@@ -131,7 +131,7 @@ describe("перепись пулов — одна конвенция на вс�
     // У всех культур Западной Европы 600-1100 есть правила байнейма, так что
     // региональные 3245 фамилий в этой ячейке недостижимы — и в счёт не идут.
     expect(wideSurnameEntries("western_europe_600_1100", "male")).toBe(0);
-    expect(secondElementCensus("western_europe_600_1100", "male").words.size).toBe(356);
+    expect(secondElementCensus("western_europe_600_1100", "male").words.size).toBe(404);
     // А в ячейке со списком фамилий — доходит, и записей там больше, чем слов.
     expect(wideSurnameEntries("western_europe_20th_century", "male")).toBe(3245);
     expect(
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(65004);
-    expect(names.size).toBe(19923);
-    expect(seconds.size).toBe(21337);
+    expect(entries).toBe(65132);
+    expect(names.size).toBe(19938);
+    expect(seconds.size).toBe(21407);
   });
 });

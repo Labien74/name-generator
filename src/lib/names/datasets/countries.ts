@@ -39,8 +39,8 @@ export const countriesByRegion: Record<RealisticRegion, Country[]> = {
     country("luxembourg", "Luxembourg", "LU"),
     country("malta", "Malta", "MT"),
     country("netherlands", "Netherlands", "NL"),
-    country("portugal", "Portugal", "PT"),
-    country("spain", "Spain", "ES", "iberia"),
+    country("portugal", "Portugal", "PT", "andalusi_pt", "sephardi_pt"),
+    country("spain", "Spain", "ES", "iberia", "andalusi", "sephardi"),
     country("switzerland", "Switzerland", "CH"),
   ],
   eastern_europe: [

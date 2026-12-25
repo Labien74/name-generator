@@ -14,6 +14,7 @@ import {
 import { c19 } from "./nineteenthCenturyNames";
 import { cappedPeriodSurnames, withCappedPeriodSurnames } from "./communities";
 import { lastSixSurnames19th, withoutMisread } from "./lastSixLabelNames";
+import { iberiaCommunities } from "./iberiaCommunities";
 import { menaLabelNames } from "./menaLabelNames";
 import { realisticSurnamesByCulture } from "./realisticSurnames";
 import { africanNineteenthCentury } from "./africanNames";
@@ -445,6 +446,11 @@ export const realisticPeriodSurnames: Partial<
   // Copied, like the counted pools below: the feminine nisbas are pushed
   // into these lists further down, and the data module keeps the masculine
   // list it counted.
+  // Нисбы и еврейские фамильные формы Пиренеев; остальные культуры этих двух
+  // ячеек строят второй элемент правилом и сюда не заходят.
+  western_europe_600_1100: iberiaCommunities["600_1100"].second,
+  western_europe_1100_1300: iberiaCommunities["1100_1300"].second,
+
   mena_600_1100: { mena: [...menaNisbasByPeriod["600_1100"]] },
   mena_1100_1300: { mena: [...menaNisbasByPeriod["1100_1300"]] },
   mena_1300_1550: {
@@ -585,6 +591,8 @@ const GENDERED_SLUGS: Record<string, string> = {
   // untouched. See surnameGender.ts.
   mena: "arabic",
   central_asia: "arabic",
+  andalusi: "arabic",
+  andalusi_pt: "arabic",
   // The counted cells key their pools by country code rather than by slug —
   // the 20th-century Central Asian one by "SU", the 19th-century ones by PL,
   // CZ, RU, UA and the rest — so every code that has a gender rule maps to
@@ -624,10 +632,13 @@ export const periodSurnamesByGenderCulture: Record<
 > = Object.fromEntries(
   Object.entries(realisticPeriodSurnames).map(([period, pools]) => [
     period,
-    Object.fromEntries(
-      Object.entries(GENDERED_SLUGS)
-        .filter(([slug]) => pools[slug])
-        .map(([slug, code]) => [code, pools[slug]])
+    // Два слага под одним кодом складываются: у Испании и Португалии свои нисбы.
+    Object.entries(GENDERED_SLUGS).reduce<Record<string, string[]>>(
+      (byCode, [slug, code]) =>
+        pools[slug]
+          ? { ...byCode, [code]: [...(byCode[code] ?? []), ...pools[slug]] }
+          : byCode,
+      {}
     ),
   ])
 );
