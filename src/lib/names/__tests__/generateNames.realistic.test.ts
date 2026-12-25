@@ -626,16 +626,21 @@ describe("eastern_europe_1300_1550 (the mixed cell)", () => {
     const periodSurnames = new Set(
       Object.values(realisticPeriodSurnames[PERIOD]!).flat()
     );
-    const cultureOf = new Map(
-      realisticDataset[PERIOD].male.map((entry) => [entry.name, entry.culture])
-    );
+    // Benedykt is Polish and Ukrainian alike, and the Ukrainian is rightly
+    // "Benedykt Bernardovych". Only a name no byname culture shares can tell.
+    const cultures = new Map<string, string[]>();
+    for (const { name, culture } of realisticDataset[PERIOD].male) {
+      cultures.set(name, [...(cultures.get(name) ?? []), culture ?? ""]);
+    }
 
-    const names = batch("male", 20);
-    for (const name of names) {
-      const culture = cultureOf.get(firstNameOf(name));
-      if (!culture || !SURNAME_CULTURES.includes(culture as never)) continue;
+    let checked = 0;
+    for (const name of Array.from({ length: 20 }, () => batch("male", 20)).flat()) {
+      const owners = cultures.get(firstNameOf(name)) ?? [""];
+      if (!owners.every((one) => SURNAME_CULTURES.includes(one as never))) continue;
+      checked += 1;
       expect(periodSurnames, name).toContain(surnameOf(name));
     }
+    expect(checked).toBeGreaterThan(20);
   });
 
   it("agrees the Polish and Czech surnames with the gender of the bearer", () => {
@@ -1109,7 +1114,10 @@ describe("every pre-surname period", () => {
     // Eleven more since v0.53.0: the seven Indian bands and four Chinese ones,
     // where Bangladesh, Nepal, early Pakistan and Taiwan draw a surname from
     // their own list only. India and China themselves have no rule there.
-    expect(bynamePeriods).toHaveLength(32);
+    //
+    // And one since v0.54.0: the Middle East of the 19th century, where Arabia and
+    // Sudan still name a man by his father.
+    expect(bynamePeriods).toHaveLength(33);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {

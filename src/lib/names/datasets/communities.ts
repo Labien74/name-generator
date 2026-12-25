@@ -730,6 +730,44 @@ const LAST_SIX_FOREIGN_SURNAMES: Record<string, Set<string>> = {
 };
 
 /**
+ * Аравия, Иордания и Судан, v0.54.0. Арабы любой страны местные. Чужие:
+ * - в Аравии османские чиновники, выходцы из Западной Африки (`Hawsawi`), белуджи,
+ *   персы, индийцы и пакистанцы; в Йемене и Бахрейне евреи;
+ * - в Иордании европейские имена, боснийцы и курды;
+ * - в Судане динка, нуэр и крещёные южане: до 2011 года страна была одна, но язык
+ *   у них другой.
+ */
+const ARABIA_FOREIGN_GIVEN: Record<string, Set<string>> = {
+  SA: words("Celalettin Şamil Abdülkadir Kami Atuf Muhtar"),
+  YE: words("Vasfi Saadia"),
+  OM: words(""),
+  AE: words(""),
+  QA: words(""),
+  BH: words("Eunice Rehana"),
+  KW: words(""),
+  JO: words("Emily Natalie Stephanie Tia Hilda Mary Norma"),
+  SD: words("Joseph George Peter Daniel James Deng Bol Arou"),
+};
+/** Без артикля: `Al-Balushi` и `al-Balushiyya` — одна фамилия. */
+const ARABIA_FOREIGN_SURNAMES: Record<string, Set<string>> = {
+  SA: words(`
+    Akman Akyüz Arifin Chalabi Kansu Karasapan Safa Dehlavi Ojjeh Hawsawi Fallatah
+    Barnawi Shanqiti
+  `),
+  YE: words("Arusi"),
+  OM: words("Balushi Raisi Farsi"),
+  AE: words("Khan Shah Meer Bloushi Blooshi Balooshi Zarouni Gargash Ghuloum"),
+  QA: words("Ndao Abbasher Alnabawy Abel Radi Barshim Emadi"),
+  BH: words("Khan Nonoo Jamshir Gerashi Merza Ghuloom Kooheji Kanoo"),
+  KW: words(`
+    Ashkanani Dashti Kandari Bushehri Asadallah Sebzali Buloushi Beloushi Ghaloum Qali
+    Baqsami Farsi
+  `),
+  JO: words("Bushnak Karaki Farooqi"),
+  SD: words("Deng Garang Adwok Bol Chuot Liol Yak Arop"),
+};
+
+/**
  * Чужое ли имя для страны Африки. Век важен: крещёных африканцев XIX века в
  * подсчёте десятки, и `John` там чаще служащий колонии, чем местный житель.
  */
@@ -753,6 +791,7 @@ export function isCommunityName(
   if (CENTRAL_ASIA.has(country)) return CENTRAL_ASIAN_FOREIGN_GIVEN.has(name);
   if (country in NORTH_AFRICAN_FOREIGN_GIVEN)
     return NORTH_AFRICAN_FOREIGN_GIVEN[country].has(name);
+  if (country in ARABIA_FOREIGN_GIVEN) return ARABIA_FOREIGN_GIVEN[country].has(name);
   if (country in LAST_SIX_FOREIGN_GIVEN)
     return (
       LAST_SIX_FOREIGN_GIVEN[country].has(name) ||
@@ -778,6 +817,10 @@ export function isCommunitySurname(country: string, surname: string): boolean {
     return AFRICAN_FOREIGN_SURNAMES[country].has(surname);
   if (country in NORTH_AFRICAN_FOREIGN_SURNAMES)
     return NORTH_AFRICAN_FOREIGN_SURNAMES[country].has(surname);
+  if (country in ARABIA_FOREIGN_SURNAMES)
+    return ARABIA_FOREIGN_SURNAMES[country].has(
+      surname.replace(/^al-/i, "").replace(/iyya$/, "i")
+    );
   if (country in LAST_SIX_FOREIGN_SURNAMES)
     return LAST_SIX_FOREIGN_SURNAMES[country].has(surname);
   if (!(country in LANGUAGE) && country !== "RS") return false;
@@ -824,6 +867,10 @@ export const capCommunitySurnames = (country: string, names: string[]) =>
   );
 
 type ByCountry = Record<string, string[]>;
+
+/** Все страны набора под потолком, без добора из современных фамилий. */
+export const cappedSurnames = (byCountry: ByCountry) =>
+  mapCountries(byCountry, capCommunitySurnames);
 
 const mapCountries = (
   byCountry: ByCountry,

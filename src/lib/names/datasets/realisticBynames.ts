@@ -1,6 +1,7 @@
 import type { BynameRule, RealisticBynames } from "../types";
 import { nordicHistoricalBynames } from "./nordicHistorical";
 import { neighbourBynames } from "./indiaNeighboursTaiwanNames";
+import { arabiaBynames19th } from "./arabiaNames";
 import { northAmericanIndigenousBynames } from "./northAmericanColonialNames";
 import { latinAmericanPreColumbianBynames } from "./latinAmericanPremodernNames";
 import {
@@ -533,6 +534,11 @@ export const realisticBynames: RealisticBynames = {
       },
     ],
   },
+
+  // Аравия, Иордания и Судан: `bin` с именем отца или своя нисба, в Судане имя
+  // отца без частицы. У остальных стран региона правила нет, они идут прежним
+  // путём.
+  mena_1800_1900: arabiaBynames19th,
 
   eastern_europe_1100_1300: easternEuropeHighBynames,
 

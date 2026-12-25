@@ -111,14 +111,22 @@ describe("генерация по стране", () => {
   });
 
   it("«любой пол» не идёт туда, где у страны женских имён нет", () => {
-    // Монета, упавшая на пустой пол, отпускала бы век или страну.
-    expect(hasRealisticPeriod("mena", "20th_century", "female", "qatar")).toBe(false);
-    const given = givenNames("mena", ["QA"], "20th_century");
-    for (const name of generateNames({
-      setting: "realistic", gender: "any", count: 10,
-      region: "mena", century: "20th_century", country: "qatar",
-    })) {
-      expect(startsWithOneOf(name, given), name).toBe(true);
+    // Монета, упавшая на пустой пол, отпускала бы век или страну. С v0.54.0 такой
+    // ячейки в данных нет ни одной, поэтому катарские имена убраны на время проверки.
+    const cell = realisticDataset.mena_20th_century;
+    const { female } = cell;
+    cell.female = female.filter(({ culture }) => culture !== "QA");
+    try {
+      expect(hasRealisticPeriod("mena", "20th_century", "female", "qatar")).toBe(false);
+      const given = givenNames("mena", ["QA"], "20th_century");
+      for (const name of generateNames({
+        setting: "realistic", gender: "any", count: 10,
+        region: "mena", century: "20th_century", country: "qatar",
+      })) {
+        expect(startsWithOneOf(name, given), name).toBe(true);
+      }
+    } finally {
+      cell.female = female;
     }
   });
 });

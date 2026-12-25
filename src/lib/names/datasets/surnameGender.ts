@@ -88,11 +88,20 @@ const SOUTH_ASIAN: GenderRule = {
   female: /^(Begum|Khatun|Khanam|Banu|Bibi|Akter|Akhter|Sultana|Devi|Dasi)$/,
   male: /^(Mia|Miah)$/,
 };
+/**
+ * Залив и Йемен XIX века: правило нисбы то же, но судья и муфтий — должность, а
+ * не нисба, и `al-Qadiyya` вышла бы словом «дело». `al-Meshari` — от имени Мишари.
+ */
+const ARABIA: GenderRule = {
+  female: /iyya$/i,
+  male: /^al-(?!(?:Qadi|Mufti|Meshari)$).*i$/i,
+};
 const SIKH: GenderRule = { female: /^(Kaur|Devi)$/, male: /^Singh$/ };
 
 const RULES: Record<string, GenderRule> = {
   south_asian: SOUTH_ASIAN,
   sikh: SIKH,
+  arabia: ARABIA,
 
   GR: MODERN_GREEK,
   CY: MODERN_GREEK,
@@ -216,6 +225,7 @@ const FEMININE: Record<string, Array<[RegExp, string]>> = {
   TM: SOVIET_CENTRAL_ASIA_FEMININE,
   // One letter of morphology: the Arabic nisba takes -yya on the -i.
   arabic: [[/i$/i, "iyya"]],
+  arabia: [[/i$/i, "iyya"]],
   PL: [[/dzki$/i, "dzka"], [/cki$/i, "cka"], [/ski$/i, "ska"]],
   // Czech and Slovak: -ý becomes -á, a final vowel is replaced (Kučera gives
   // Kučerová, Gallo gives Gallová), anything else takes -ová (Novák gives

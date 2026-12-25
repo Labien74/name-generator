@@ -12,11 +12,16 @@ import {
   menaOttomanNisbasByPeriod,
 } from "./menaNames";
 import { c19 } from "./nineteenthCenturyNames";
-import { cappedPeriodSurnames, withCappedPeriodSurnames } from "./communities";
+import {
+  cappedPeriodSurnames,
+  cappedSurnames,
+  withCappedPeriodSurnames,
+} from "./communities";
 import { lastSixSurnames19th, withoutMisread } from "./lastSixLabelNames";
 import { easternEuropeLateSurnames } from "./easternEuropeMedievalBynames";
 import { iberiaCommunities } from "./iberiaCommunities";
 import { menaLabelNames } from "./menaLabelNames";
+import { arabiaSurnames19th } from "./arabiaNames";
 import { GREEKS_UNDER_SELJUKS, middleEastPeriodSurnames } from "./middleEastPremodernNames";
 import { realisticSurnamesByCulture } from "./realisticSurnames";
 import { inRegion, neighbourSeconds } from "./indiaNeighboursTaiwanNames";
@@ -605,12 +610,16 @@ export const realisticPeriodSurnames: Partial<
   ),
   // Libya, Algeria, Morocco, Tunisia, Palestine and Egypt are capped at 30%
   // for the foreign communities; the other countries stay as counted. See
-  // menaLabelNames.ts, lastSixLabelNames.ts and communities.ts.
-  mena_1800_1900: withCappedPeriodSurnames(
-    withoutMisread(c19.mena.surnames),
-    { ...menaLabelNames.surnames_19th_century, ...lastSixSurnames19th("mena") },
-    realisticSurnamesByCulture.mena
-  ),
+  // menaLabelNames.ts, lastSixLabelNames.ts and communities.ts. Arabia, Jordan
+  // and Sudan have lists of their own: arabiaNames.ts.
+  mena_1800_1900: {
+    ...withCappedPeriodSurnames(
+      withoutMisread(c19.mena.surnames),
+      { ...menaLabelNames.surnames_19th_century, ...lastSixSurnames19th("mena") },
+      realisticSurnamesByCulture.mena
+    ),
+    ...cappedSurnames(arabiaSurnames19th(c19.mena.surnames)),
+  },
   // Africa south of the Sahara in the 19th century. Its own counted pool, not
   // a slice of c19-names.json: that file has no African key and import files
   // are not edited. Nigeria, Ghana, Senegal and Ethiopia — 89 surnames, with
@@ -692,6 +701,10 @@ const LOCALLY_GENDERED_SLUGS: Record<string, string> = {
       .map((culture) => [culture, "arabic"])
   ),
   anatolia_greek: "byzantium",
+  // Залив и Йемен XIX века. Иорданские и суданские фамилии по родам не меняются.
+  ...Object.fromEntries(
+    ["SA", "YE", "OM", "AE", "QA", "BH", "KW"].map((country) => [country, "arabia"])
+  ),
   BD: "south_asian",
   NP: "south_asian",
   bengal_hindu: "south_asian",

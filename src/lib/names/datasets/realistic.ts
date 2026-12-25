@@ -49,6 +49,7 @@ import {
 import { cappedAfricanNames, cappedEntries, cappedNames } from "./communities";
 import { africanLabelNames, withLabelNames } from "./africanLabelNames";
 import { menaLabelNames } from "./menaLabelNames";
+import { withArabiaNames } from "./arabiaNames";
 import { withLastSixNames, withoutMisread } from "./lastSixLabelNames";
 import { centralAsianLabelNames, realCentralAsianNames } from "./centralAsianLabelNames";
 import { easternEuropePremodernNames } from "./easternEuropePremodernNames";
@@ -1476,21 +1477,37 @@ export const realisticDataset: RealisticDataset = {
   // cohort. See menaNames.ts.
   mena_20th_century: {
     male: countryNames(
-      withLabelNames(menaModern["20th_century"].male, menaLabelNames["20th_century"].male)
+      withArabiaNames(
+        "20th_century",
+        "male",
+        withLabelNames(menaModern["20th_century"].male, menaLabelNames["20th_century"].male)
+      )
     ),
     female: countryNames(
-      withLabelNames(menaModern["20th_century"].female, menaLabelNames["20th_century"].female)
+      withArabiaNames(
+        "20th_century",
+        "female",
+        withLabelNames(menaModern["20th_century"].female, menaLabelNames["20th_century"].female)
+      )
     ),
     neutral: menaModern["20th_century"].neutral,
   },
   mena_21st_century: {
     male: countryNames(
-      withoutMisread(
-        withLabelNames(menaModern["21st_century"].male, menaLabelNames["21st_century"].male)
+      withArabiaNames(
+        "21st_century",
+        "male",
+        withoutMisread(
+          withLabelNames(menaModern["21st_century"].male, menaLabelNames["21st_century"].male)
+        )
       )
     ),
     female: countryNames(
-      withLabelNames(menaModern["21st_century"].female, menaLabelNames["21st_century"].female)
+      withArabiaNames(
+        "21st_century",
+        "female",
+        withLabelNames(menaModern["21st_century"].female, menaLabelNames["21st_century"].female)
+      )
     ),
     neutral: menaModern["21st_century"].neutral,
   },
@@ -1835,15 +1852,16 @@ export const realisticDataset: RealisticDataset = {
     ),
     neutral: [],
   },
-  // The Middle East and North Africa in the Tanzimat century. No byname rule,
-  // unlike the four bands before it: of 24,151 labels in this cohort 672
+  // The Middle East and North Africa in the Tanzimat century. A byname rule
+  // only in Arabia, Jordan and Sudan (arabiaNames.ts), unlike the four bands
+  // before it: of 24,151 labels in this cohort 672
   // carry a nasab and 1,870 an article, against 21,609 that are a given name
   // plus a plain family name. The article rides inside the counted pool
   // instead — al-Atassi, al-Alusi, El Fassi.
   //
   // Libya, Algeria, Morocco, Tunisia and Palestine carry local names added from
   // labels, with the foreign ones capped at 30%. See menaLabelNames.ts, and
-  // lastSixLabelNames.ts for Egypt.
+  // lastSixLabelNames.ts for Egypt; arabiaNames.ts for Arabia, Jordan and Sudan.
   mena_1800_1900: {
     male: countryNames(
       cappedNames(
@@ -1851,7 +1869,11 @@ export const realisticDataset: RealisticDataset = {
           "mena",
           "19th_century",
           "male",
-          withLabelNames(c19.mena.male, menaLabelNames["19th_century"].male)
+          withArabiaNames(
+            "1800_1900",
+            "male",
+            withLabelNames(c19.mena.male, menaLabelNames["19th_century"].male)
+          )
         )
       )
     ),
@@ -1861,7 +1883,11 @@ export const realisticDataset: RealisticDataset = {
           "mena",
           "19th_century",
           "female",
-          withLabelNames(c19.mena.female, menaLabelNames["19th_century"].female)
+          withArabiaNames(
+            "1800_1900",
+            "female",
+            withLabelNames(c19.mena.female, menaLabelNames["19th_century"].female)
+          )
         )
       )
     ),

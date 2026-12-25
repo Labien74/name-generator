@@ -1,0 +1,189 @@
+{
+ "names": {
+  "counted": {
+   "1800_1900": {
+    "male": {
+     "SA": ["Abdullah", "Muhammad", "Ahmad", "Ali", "Ibrahim", "Abd al-Latif", "Khalid", "Sultan", "Hassan", "Hussein", "Sharaf", "Salman", "Abbas", "Saleh", "Jiluwi", "Khamis", "Rashid", "Rakan", "Fahd", "Hamad", "Suleiman", "Uthman", "Awn", "Zamil", "Surur", "Aidh", "Musa"],
+     "YE": ["Muhammad", "Ali", "Ahmad", "Hussein", "Abdullah", "Hasan", "Salih", "Umar", "Idrus", "Mahmud", "Salim", "Faisal", "Mutahar", "Muhsin"],
+     "OM": ["Said", "Faisal", "Hamad", "Muhammad", "Salim", "Himyar", "Turki", "Sultan", "Thuwaini", "Taimur", "Hamid", "Ahmad", "Ali", "Khalifa", "Mahmud", "Obaid", "Nur", "Hilal", "Abdullah", "Nasser", "Badr", "Mansour", "Juma"],
+     "AE": ["Saeed", "Saqr", "Zayed", "Tahnoun", "Sultan", "Khalifa", "Shakhbut", "Butti", "Hushur", "Rashid", "Maktoum", "Faisal", "Salim", "Juma", "Khalid", "Obeid", "Abdullah", "Dhiyab"],
+     "QA": ["Ali", "Abdullah", "Jassim", "Hamad", "Muhammad", "Abd al-Rahman", "Thani", "Faisal"],
+     "BH": ["Abdullah", "Salman", "Ali", "Muhammad", "Ahmad", "Isa", "Hamad", "Atiyah", "Yusuf", "Baqir", "Rashid", "Khalifa", "Shubar", "Hussain", "Naser"],
+     "KW": ["Ali", "Abdullah", "Muhammad", "Ahmad", "Jaber", "Darwish", "Quraines", "Sabah", "Khalifa", "Saqr", "Musaid", "Hamid", "Khalaf"],
+     "JO": ["Rashid", "Ibrahim", "Salim", "Abdullah", "Ali", "Raghib", "Mustafa", "Awni", "Youssef", "Izzat", "Taher", "Jamil", "Kamal", "Hamdi", "Hanna", "Sharaf", "Muhammad", "Rashed", "Kayed", "Mahmoud"],
+     "SD": ["Muhammad", "Ali", "Abdallah", "Fadl", "Osman", "Satti", "Hamza", "Babikr", "Abdallahi", "Khalil", "Ibrahim", "Ahmed", "Ismail", "Dardiri", "Hasan"]
+    },
+    "female": {
+     "SA": ["Ghaliyya", "Fahda", "Moudi", "Huzaima", "Sarah", "Fatima"],
+     "YE": ["Jamilah", "Ghazaal"]
+    }
+   },
+   "20th_century": {
+    "male": {
+     "SA": ["Majed", "Hani", "Othman", "Hisham"],
+     "YE": ["Hamid", "Najeeb", "Tawfiq", "Taher", "Tariq", "Rashad", "Jalal", "Muqbil", "Aidarus"],
+     "OM": ["Hamad", "Said", "Mohammed", "Mohamed", "Sulaiman", "Yusuf", "Faisal", "Habib", "Rashid", "Issa", "Ghalib", "Saif", "Hussein", "Nasser", "Moosa", "Nabil", "Qais", "Omar", "Kahlan", "Haitham", "Tariq", "Hamoud", "Talal", "Salim", "Masoud", "Awadh", "Barakat", "Hamed", "Salem", "Mansour", "Hassan", "Suhail", "Abdulaziz", "Badr", "Zahir", "Sadiq", "Amer", "Azzan", "Khalifa", "Zahran", "Khalfan", "Talib", "Qaboos"],
+     "AE": ["Omar", "Suhail", "Humaid", "Juma", "Saif", "Obaid", "Issa", "Zayed", "Tahnoon", "Yousef", "Thani", "Essa", "Falah", "Majid", "Abdulrahman", "Habib", "Taryam"],
+     "QA": ["Yousef", "Fahad", "Nasser", "Jassim", "Faraj", "Khalifa", "Hussain", "Saleh", "Masoud", "Saad", "Saeed", "Rashid", "Talal", "Ghanim", "Mansour", "Jaber", "Misfer", "Sami", "Mahmoud", "Hashem", "Faleh", "Suhaim", "Omar", "Faisal", "Ghazi", "Majid"],
+     "BH": ["Yusuf", "Hussain", "Mohamed", "Nabeel", "Salem", "Mahmoud", "Hassan", "Karim", "Saeed", "Jamal", "Mansoor", "Abdulwahab", "Abdulrahman", "Kamal", "Khamis", "Duaij", "Alawi", "Baqer", "Sadiq", "Yaser", "Majeed", "Hisham", "Saud"],
+     "KW": ["Sami", "Osama", "Essam", "Ya'qub", "Fawaz", "Marzouq", "Saud", "Hani", "Thamer"],
+     "JO": ["Marwan", "Talal", "Hani", "Osama", "Hashem", "Ghaleb", "Fayez", "Raed", "Habis", "Munir"],
+     "SD": ["Mohammed", "Amir", "Abdel Rahman", "Haider", "Siddiq", "Idris", "Farouk", "Yahya", "Mahjoub", "Awad", "Mamoun", "Hashem", "Daoud", "Gibril", "Khidir", "Sharhabil", "Yassir", "Badr"]
+    },
+    "female": {
+     "SA": ["Maha", "Aziza", "Nadia", "Sanaa", "Fatima", "Fawziyya", "Hind", "Hissa", "Lulwah", "Bahiya", "Manal", "Khayriyah", "Haifa", "Badryah", "Shadia", "Fahda", "Faiza", "Hayat", "Maryam", "Khadijah", "Halima", "Khawla", "Arwa", "Munira", "Nawal", "Noura", "Al-Bandari", "Norah"],
+     "YE": ["Huda", "Saba", "Ahlam", "Asmahan", "Afrah", "Faiqa", "Adila", "Khadija", "Azizah", "Ramziya", "Mahasin", "Nadia", "Ibtisam", "Nabila", "Waheeba", "Raufa", "Madiha", "Hooria", "Samira", "Arwa", "Rashida", "Radhia", "Su'ad", "Ishraq", "Shafiqa", "Raqiyah", "Nahla", "Mona", "Bushra"],
+     "OM": ["Samira", "Areej", "Mazoon", "Rawya", "Iman", "Shamaa", "Buthaina", "Hunaina", "Sa'ida", "Khawla", "Nura", "Nasra", "Badriyya", "Lujaina", "Rumaitha", "Fatima", "Umaima", "Laila", "Aziza", "Rabha", "Nadra", "Bushra", "Suad"],
+     "AE": ["Aisha", "Hoda", "Lubna", "Hassa", "Nujoom", "Najat", "Ousha", "Rafia", "Wedad", "Badriya", "Latifa", "Maryam", "Nashwa", "Suad", "Kulthum", "Layla", "Azza", "Hala", "Iman", "Ruzaika", "Hind", "Maisoon", "Maitha"],
+     "QA": ["Wedad", "Suad", "Nawal", "Moza", "Hessa", "Ilham", "Alya", "Wafika", "Kaltham", "Shamma", "Zakiyah", "Noura", "Noor", "Ebtesam", "Amina", "Sabah", "Sawsan", "Maysoun"],
+     "BH": ["Fawzia", "Ghada", "Mariam", "Fatima", "Sawsan", "Munira", "Zahra", "Soad", "Salwa", "Shafika", "Farah", "Latifa", "Haya", "Houda", "Sabika", "Hala", "Hessa", "Jalila", "Layla", "Ibtesam", "Lulwa", "Zainab", "Ahlaam", "Amina", "Moza", "Najma", "Nada", "Hamda", "Somaya", "Masouma", "Thuraya", "Taghreed", "Muna", "Hanan", "Istiqlal", "Faeqa"],
+     "KW": ["Sara", "Fatimah", "Aseel", "Abla", "Munira", "Lulwah", "Badria", "Dalal", "Noureya", "Fajer", "Fariha", "Fawzia", "Huda", "Ibtihal", "Najma", "Khazna", "Hessa", "Ghanima", "Faten", "Huzama", "Hidaya", "Massouma", "Taibah", "Laila", "Saadiah", "Nawal", "Raja", "Thuraya", "Amal", "Elham", "Hayat", "Aisha", "Nadia", "Samira", "Maha"],
+     "JO": ["Hind", "Rania", "Fadia", "Hanan", "Norma", "Zein", "Suheir", "Manar", "Mona", "Asma", "Abeer", "Farah", "Hala", "Huda", "Muna", "Haya", "Widad", "Toujan", "Asmahan", "Badiya", "Basma", "Majda", "Shadia", "Siham", "Aisha", "Rima", "Zaynab", "Rabiha", "Reem", "Samiha", "Nadia", "Rula", "Haifa", "Amina", "Sawsan", "Shafiqa", "Laila", "Samia", "Wafaa"],
+     "SD": ["Nahid", "Sawsan", "Muna", "Leila", "Lubna", "Nawal", "Widad", "Jalila", "Maha", "Tahani", "Khalida", "Balghis", "Hania", "Hiba", "Amal", "Hawa", "Sidiga", "Hayat", "Thuraya", "Salma", "Hala", "Munira", "Amna", "Fadwa", "Nemat", "Intisar", "Ahlam", "Amira", "Rogaia", "Safia", "Badria", "Khadiga", "Mariam", "Samia", "Najwa", "Zakia", "Hanan", "Sulafa", "Bakhita", "Iman", "Awadiya", "Ishraga"]
+    }
+   },
+   "21st_century": {
+    "male": {
+     "SA": ["Rayan", "Rakan", "Fawaz"],
+     "YE": ["Ammar", "Ayman", "Nabil", "Aref", "Hani", "Marwan", "Najib", "Rami", "Nashwan", "Mahdi", "Hamza", "Osama", "Qasim"],
+     "OM": ["Hani", "Hamed", "Issa", "Azzan", "Suhail", "Talal", "Mundhir", "Amran"],
+     "AE": ["Obaid", "Majed", "Khalfan", "Yaqoub"],
+     "QA": ["Hashim", "Yousef", "Talal", "Tameem", "Hamza", "Khalifah", "Jabor", "Anas"],
+     "BH": ["Yaqoob", "Duaij", "Dawood", "Nawaf"],
+     "KW": ["Saqer", "Rashed", "Yaqoub", "Jaber"],
+     "JO": ["Bashar", "Qusai", "Odai", "Malek", "Ghassan"],
+     "SD": ["Ali", "Abubaker", "Sharif", "Mosaab", "Talal", "Anas", "Musab", "Faris", "Malik", "Mugahid", "Bakri", "Faisal", "Mudather", "Hassan", "Yasin", "Akram", "Izzeldin", "Nagmeldin"]
+    },
+    "female": {
+     "SA": ["Rahaf", "Dalal", "Bayan", "Norah", "Wafa", "Asma", "Heba", "Shahad", "Loujain", "Raneen", "Amani", "Arwa", "Hessa"],
+     "YE": ["Sara", "Shatha", "Saba", "Haifa", "Rana", "Nawal", "Maisoon", "Ahed", "Amina", "Suha", "Tawakkol", "Nujood", "Fatima", "Maha", "Reem", "Raghda", "Sahar", "Bushra", "Nada", "Nadia", "Safa", "Ashwaq", "Hind", "Alaa", "Iman", "Intisar", "Afrah", "Rasha", "Abeer", "Ahlam", "Hadeel", "Amal"],
+     "OM": ["Aisha", "Buthaina", "Sameera", "Noor", "Zaina", "Asma", "Maitha", "Lamar", "Malak", "Zainab", "Mayyar", "Shinoona", "Fatma", "Jokha", "Ghada", "Wafa", "Hamida", "Wadha", "Mazoon", "Safiya", "Huda", "Muzna", "Sarah", "Badria", "Raiya", "Nadhira", "Laila", "Sanaa", "Fatima"],
+     "AE": ["Mahra", "Farah", "Haifa", "Maha", "Sara", "Alanoud", "Maitha", "Khadija", "Nayla", "Mona", "Bodour", "Ebtisam", "Maisoon", "Moza", "Ohoud", "Hoor", "Rawan", "Nada", "Lamya", "Shamsa", "Shahad", "Eman", "Salama", "Meera", "Ghanima", "Hind"],
+     "QA": ["Kholoud", "Dana", "Hind", "Shaima", "Aysha", "Khadija", "Noor", "Bahiya", "Nada", "Asrar", "Reem", "Fatima", "Munira", "Jawaher", "Dalal", "Mubaraka", "Mariam", "Hanan", "Bouthayna", "Tala", "Maram", "Amal", "Lina", "Sara", "Noof"],
+     "BH": ["Hajar", "Sara", "Marwa", "May", "Fatima", "Sameera", "Zohour", "Shaima", "Khulood", "Munira", "Najla", "Nouf", "Rawan", "Razan", "Manar", "Fay", "Yara", "Kaltham", "Amna", "Nadia", "Azza", "Ayat", "Manal", "Amal", "Najwa", "Wafa", "Hanan", "Roaa", "Mai", "Haifa", "Haya", "Hessa", "Aisha"],
+     "KW": ["Laila", "Rawan", "Maryam", "Sara", "Abeer", "Nada", "Noura", "Maha", "Alanoud", "Basma", "Fouz", "Mudhawi", "Anfal", "Nadia", "Tasneem", "Amna", "Maram", "Mona", "Hanadi", "Hind", "Haifa", "Lulwa", "Areej", "Amal", "Hayat", "Shaimaa", "Marwa", "Saba"],
+     "JO": ["Haneen", "Raya", "Haya", "Rahaf", "Marah", "Jumana", "Aisha", "Fatima", "Hana", "Hala"],
+     "SD": ["Safa", "Maha", "Ola", "Amel", "Nawal", "Amina", "Mariam", "Nashwa", "Haneen", "Emtithal", "Selma", "Hadeel", "Safia", "Nahla", "Noura", "Khansa", "Afra", "Azza", "Eiman", "Marwa", "Nada", "Omnia", "Esraa", "Iman", "Amira", "Shaden", "Samia", "Hala", "Rana", "Zeinab", "Mai", "Walaa", "Salma"]
+    }
+   }
+  },
+  "neighbour": {
+   "1800_1900": {
+    "male": {
+     "SA": ["Mishari"],
+     "YE": ["Alawi", "Ismail", "Saif", "Muqbil", "Abd al-Aziz", "Abd al-Karim", "Abd al-Malik", "Qasim", "Nasser", "Hamoud", "Aidarus", "Naji", "Awad", "Amin", "Hamid", "Jaber", "Mansour", "Ibrahim"],
+     "OM": ["Azzan", "Qais", "Saif", "Sulaiman", "Rashid", "Khalfan", "Zahran", "Kahlan", "Masoud", "Ghalib", "Talib", "Zahir", "Harib"],
+     "AE": ["Humaid", "Hamdan", "Hazza", "Mubarak", "Suhail", "Saif", "Hamad", "Ahmad", "Muhammad", "Ali", "Ibrahim", "Nasser", "Mana", "Majid", "Thani", "Khalfan"],
+     "QA": ["Ahmad", "Khalifa", "Mubarak", "Hassan", "Ibrahim", "Khalid", "Sultan", "Nasser", "Fahad", "Rashid", "Saad", "Faraj", "Masoud", "Salman", "Saoud", "Khalfan", "Jaber", "Misfer", "Ghanim", "Suhaim", "Saleh", "Issa", "Abd al-Aziz", "Majid", "Saeed"],
+     "BH": ["Ibrahim", "Khalid", "Hassan", "Jassim", "Mahdi", "Mansur", "Khalil", "Abd al-Rahman", "Khamis", "Saud", "Saad", "Duaij", "Mubarak", "Khalaf", "Sadiq", "Alawi"],
+     "KW": ["Yusuf", "Falah", "Marzouq", "Hamad", "Ibrahim", "Saud", "Salman", "Jassim", "Abd al-Rahman", "Abd al-Latif", "Fahad", "Mishari", "Rashid", "Sulaiman", "Badr", "Hussain"],
+     "JO": ["Khalaf", "Fahd", "Ahmad", "Khalil", "Hussein", "Hassan", "Issa", "Musa", "Salih", "Talal", "Odeh", "Fayez", "Habis", "Ghaleb"],
+     "SD": ["Idris", "Musa", "Siddiq", "Tayeb", "Mahjoub", "Bakri", "Dafallah", "Yusuf", "Yahya", "Yasin", "Mahmoud", "Awad", "Omar", "Hussein", "Badr", "Hashim", "Adam", "Daoud", "Salih", "Khidir", "Bashir"]
+    },
+    "female": {
+     "SA": ["Tarfa", "Hissa", "Lulwah", "Al-Jawhara", "Munira", "Haya", "Latifa", "Madawi", "Sultana", "Aisha", "Hamida", "Qumash", "Sita", "Wadhah", "Jawaher", "Al-Bandari", "Iffat", "Dalal", "Muhdi", "Hamda", "Fadda", "Maliha", "Zainab", "Maryam", "Khadijah", "Ruqayya", "Safiya", "Khayriyah", "Amina", "Halima", "Aliya", "Batah", "Masturah", "Habiba", "Atika"],
+     "YE": ["Fatima", "Zahra", "Amat", "Arwa", "Khadija", "Aisha", "Amina", "Amna", "Azizah", "Hooria", "Taqiya", "Rashida", "Radhia", "Raqiyah", "Nabila", "Halima", "Hamida", "Hafsa", "Mahasin", "Maryam", "Saada", "Saida", "Wardah", "Bilqis", "Asiya", "Atiqa", "Rahma", "Jawhara", "Sayida", "Nafisa", "Zainab", "Thuraya", "Qabool", "Badriah", "Safiye", "Maymuna", "Lulah", "Farida"],
+     "OM": ["Samira", "Buthaina", "Nasra", "Badriyya", "Aziza", "Rabha", "Nadra", "Khawla", "Fatima", "Umaima", "Laila", "Aisha", "Rahma", "Azza", "Zainab", "Sharifa", "Thuwaibah", "Amna", "Asila", "Rahila", "Salma", "Hind", "Taiba", "Moza", "Zouina", "Jokha", "Maryam", "Zakia", "Khadija", "Wadha", "Muzna", "Raiya", "Hamida", "Safiya", "Maitha", "Nura"],
+     "AE": ["Fatima", "Aisha", "Jamila", "Amina", "Hassa", "Ousha", "Rafia", "Badriya", "Ghazlan", "Latifa", "Maryam", "Kulthum", "Layla", "Zabyah", "Azza", "Ruzaika", "Hind", "Maitha", "Alia", "Amna", "Hamda", "Moza", "Khawla", "Tarifa", "Salha", "Shamsa", "Shamma", "Zamzam", "Salama", "Mahra", "Hessa", "Noura", "Habiba", "Khadija", "Safia", "Mira"],
+     "QA": ["Moza", "Hessa", "Alya", "Kaltham", "Shamma", "Noura", "Amina", "Aisha", "Fatima", "Maryam", "Amna", "Hamda", "Hind", "Buthaina", "Latifa", "Lolwa", "Dalal", "Sharifa", "Haya", "Ghalia", "Mira", "Wadha", "Munira", "Mudi", "Zahra", "Mubaraka", "Nasra", "Sara", "Seeta", "Shams", "Khadija", "Naima", "Jameela"],
+     "BH": ["Munira", "Fatima", "Mariam", "Zahra", "Latifa", "Haya", "Sabika", "Hessa", "Jalila", "Layla", "Lulwa", "Zainab", "Amina", "Moza", "Hamda", "Masouma", "Thuraya", "Fadhila", "Bahia", "Narjes", "Naeema", "Kaltham", "Amna", "Aisha", "Noora", "Hajar", "Salma", "Maryam", "Sara"],
+     "KW": ["Fatima", "Mariam", "Zahra", "Munira", "Lulwah", "Badria", "Dalal", "Khazna", "Hessa", "Ghanima", "Massouma", "Taibah", "Saadiah", "Thuraya", "Johar", "Aisha", "Haya", "Sharifa", "Latifa", "Bibi", "Maymuna", "Khadija", "Zainab", "Noora", "Laila", "Amna", "Sara", "Shaikhah", "Mudhawi", "Hidaya", "Najma", "Fariha", "Salma"],
+     "JO": ["Alia", "Hind", "Aisha", "Rahma", "Zaynab", "Rabiha", "Zulaikha", "Samiha", "Jamilah", "Amina", "Najmiyya", "Shafiqa", "Zakieh", "Subhieh", "Tamam", "Zahira", "Badiya", "Azza", "Majda", "Ghania", "Latifa", "Fayza", "Adiba", "Nabiha", "Nasra", "Fatima", "Maryam", "Khadija", "Salma", "Sarah", "Hilda", "Mary", "Widad", "Munira", "Abla", "Najiyeh", "Hayat", "Falak"],
+     "SD": ["Fatima", "Nafisa", "Aisha", "Amna", "Hawa", "Bakhita", "Khadiga", "Madinah", "Batoul", "Sitouna", "Safia", "Halima", "Balghis", "Zakia", "Tayba", "Awadiya", "Rogaia", "Asia", "Mariam", "Hajja", "Rahma", "Zahra", "Maymuna", "Rabha", "Amina", "Asma", "Salma", "Mihera", "Zamzam", "Fatna", "Sara", "Khalida", "Jidawia", "Saeeda", "Saadia", "Haniyah", "Rawda", "Badria", "Najwa", "Tahia"]
+    }
+   },
+   "20th_century": {
+    "female": {
+     "SA": ["Al-Jawhara"],
+     "YE": ["Bilqis", "Aisha", "Fawzia", "Najiba", "Intisar"],
+     "OM": ["Aisha", "Huda", "Rahma", "Maitha", "Azza", "Mona", "Sharifa", "Amna", "Salma", "Moza", "Jokha", "Asila", "Zakia", "Hind"],
+     "AE": ["Hessa", "Alia", "Amna", "Moza", "Hamda", "Muna", "Shamsa", "Salha", "Naema"],
+     "QA": ["Aisha", "Fatma", "Amal", "Reem", "Asma", "Maryam", "Amna", "Sara", "Maha", "Mariam", "Hamda", "Hanan", "Hind", "Buthaina", "Latifa", "Lolwa", "Mona", "Munira", "Wadha", "Ghalia"]
+    }
+   },
+   "21st_century": {
+    "female": {
+     "SA": ["Ghada"],
+     "YE": ["Arwa", "Huda", "Samah", "Dalia", "Shaima", "Entisar", "Aisha"],
+     "OM": ["Khawla", "Moza", "Ibtisam", "Basma", "Maha", "Rawan", "Amal", "Maryam", "Thuriya", "Amna"],
+     "AE": ["Shouq"],
+     "QA": ["Maha", "Asma", "Amna", "Hamda", "Aisha", "Lolwa", "Hessa", "Alanoud", "Shouq", "Najla", "Ghada", "Maryam"],
+     "BH": ["Maya", "Rana", "Alanood"],
+     "KW": ["Ghanima", "Bashayer", "Manayer", "Bedour", "Shaikhah", "Munirah"],
+     "SD": ["Hiba", "Mona", "Asma", "Duaa", "Shiroug"]
+    }
+   }
+  },
+  "shared": {
+   "1800_1900": {
+    "male": {
+     "YE": ["Abd al-Qadir"],
+     "OM": ["Majid"],
+     "AE": ["Abd al-Aziz"],
+     "BH": ["Salih", "Abd al-Latif", "Abd al-Aziz"],
+     "KW": ["Duaij", "Ghanim"],
+     "SD": ["Hamad", "Surur"]
+    },
+    "female": {
+     "OM": ["Thuraya", "Shamsa"],
+     "AE": ["Zainab"],
+     "QA": ["Zamzam", "Halima", "Safiya", "Zainab"],
+     "BH": ["Khadija", "Sharifa", "Safiya", "Shaikha", "Batoul"],
+     "KW": ["Amina", "Moudi", "Fahda", "Wadha"],
+     "JO": ["Ruqayya", "Safiya", "Halima"],
+     "SD": ["Um Kulthum"]
+    }
+   },
+   "20th_century": {
+    "female": {
+     "OM": ["Thuraya"]
+    }
+   },
+   "21st_century": {
+    "female": {
+     "BH": ["Hadeel"],
+     "JO": ["Ruba"]
+    }
+   }
+  }
+ },
+ "surnames": {
+  "counted": {
+   "modern": {
+    "SA": ["Al-Ghamdi", "Al-Rajhi", "Al-Jaber", "Al-Maliki", "Al-Sudairi", "Al-Barrak", "Al-Asmari", "Al-Mansour", "Al-Qasabi", "Al-Tuwaijri", "Al-Rabiah", "Al-Badr", "Al-Fawzan", "Al-Ahmadi", "Al-Awaji", "Al-Khudair", "Al-Amoudi", "Al-Gosaibi", "Al-Shammari", "Ghazzawi", "Al-Dakhil", "Al-Angari", "Al-Omari", "Al-Shehri", "Al-Thunayan", "Al-Shaalan", "Al-Bassam", "Al-Jasser", "Al-Suwailem", "Al-Muqrin", "Al-Mutairi"],
+    "YE": ["Al-Shami", "Al-Amri", "Al-Saqqaf", "Al-Shaabi", "Al-Iryani", "Al-Houthi", "Al-Wazir", "Al-Attas", "Al-Saadi", "Al-Hamdi", "Al-Asbahi", "Al-Subaihi", "Al-Himyari", "Al-Yarimi", "Al-Jifri", "Bajamal", "Bawazir", "Bahah", "Al-Badawi", "Al-Samawi", "Al-Yafei", "Al-Harazi", "Al-Hadhrami", "Al-Dailami", "Al-Raymi", "Al-Zubairi", "Al-Wuhayshi", "Al-Fadhli"],
+    "OM": ["Al-Said", "Al-Harrasi", "Al-Rahbi", "Al-Zawawi", "Al-Khatry", "Al-Mazroui", "Al-Hilali", "Al-Abri", "Al-Azani", "Al-Ismaili", "Al-Rumhy", "Al-Hashimi", "Al-Kharousi", "Al-Ghafiri", "Al-Maskary", "Al-Bimani", "Al-Shanfari", "Al-Mashani", "Al-Adawi", "Al-Shihhi", "Al-Mamari", "Al-Owaisi", "Al-Jabri", "Al-Aghbari", "Al-Yaqoubi", "Al-Mahruqi", "Al-Hadhrami", "Al-Tobi", "Al-Kathiri", "Al-Muqbali", "Al-Hatmi", "Al-Bahlani", "Al-Rasbi", "Al-Jahwari", "Al-Mukhaini"],
+    "AE": ["Al-Nahyan", "Al-Maktoum", "Al-Nuaimi", "Al-Suwaidi", "Al-Mazroui", "Al-Qubaisi", "Al-Otaiba", "Al-Falasi", "Al-Shamsi", "Al-Futtaim", "Al-Habtoor", "Al-Tayer", "Al-Sharqi", "Al-Rumaithi", "Al-Matrooshi", "Gargash", "Al-Gergawi", "Al-Menhali", "Al-Ketbi", "Al-Junaibi", "Al-Neyadi", "Al-Mheiri", "Al-Shehhi", "Al-Ahbabi", "Al-Zarouni", "Al-Badwawi", "Al-Midfa", "Al-Mansoori"],
+    "QA": ["Al-Emadi", "Al-Romaihi", "Al-Mohannadi", "Al-Kaabi", "Al-Mahmoud", "Al-Muraikhi", "Al-Khulaifi", "Al-Mannai", "Al-Jaidah", "Al-Missned", "Al-Naimi", "Al-Obaidly", "Al-Khater", "Al-Ansari", "Al-Subaiy", "Al-Jufairi", "Al-Nimah", "Al-Maadeed", "Al-Kubaisi", "Al-Korbi", "Al-Haidos", "Al-Suwaidi"],
+    "BH": ["Al-Khalifa", "Al-Kooheji", "Al-Shehabi", "Al-Baharna", "Al-Jamri", "Al-Zayani", "Al-Khawaja", "Al-Tajir", "Al-Ansari", "Al-Arifi", "Al-Maskati", "Al-Musawi", "Al-Muawda", "Al-Buainain", "Al-Binali", "Al-Derazi", "Al-Hamar", "Al-Murbati", "Al-Romaihi", "Kanoo", "Mushaima", "Al-Thawadi", "Al-Rowaiei", "Al-Daihi", "Al-Naimi"],
+    "KW": ["Al-Ghunaim", "Al-Shatti", "Al-Qattan", "Al-Arian", "Al-Fadhli", "Al-Jarallah", "Al-Husaini", "Al-Saqer", "Al-Khaldi", "Al-Haddad", "Al-Faraj", "Al-Yaqoub", "Al-Shamlan", "Al-Omair", "Al-Roudhan", "Al-Nesf", "Al-Badr", "Al-Meshari", "Al-Daihani", "Al-Hajraf", "Al-Bassam", "Al-Shaya", "Al-Sarraf", "Al-Harbi"],
+    "JO": ["Al-Khasawneh", "Al-Kilani", "Al-Rousan", "Al-Shboul", "Al-Mulki", "Shubeilat", "Talhouni", "Al-Nabulsi", "Hattar", "Al-Maaytah", "Sawalha", "Al-Abdallat", "Obeidat", "Al-Momani", "Al-Qudah", "Arabiyat", "Zureikat", "Gharaibeh", "Ababneh", "Al-Awamleh", "Ensour", "Kayyali", "Rimawi", "Al-Zoubi", "Smadi", "Al-Rawashdeh", "Al-Hourani", "Al-Bakhit", "Al-Bdour", "Al-Twal"],
+    "SD": ["Abdel-Rahim", "Hamid", "Mahjub", "Al-Turabi", "Al-Azhari", "Al-Tijani", "Al-Khatib", "Kordofani", "Awadalla", "Rizgalla", "Faragalla", "Siddig", "Araki", "Babikir", "Al-Tayeb", "Al-Fadil", "Al-Nur", "Al-Tahir", "Haroun", "Hamdok", "Nimeiry", "Abboud", "Surur", "Mahgoub", "Al-Fadl", "Abdelrahim", "Abdelgadir", "Daoud", "Farah", "Zakaria"]
+   },
+   "1800_1900": {
+    "SA": ["Al Saud", "al-Ahsai", "Al Rashid", "Al al-Sheikh", "al-Najdi", "al-Salim", "al-Dandan", "al-Aithan", "al-Qadi", "al-Rawaf", "Zainal", "Sabban", "al-Asiri", "al-Ateeqi", "al-Sinan", "al-Jishi", "al-Qatifi", "al-Qahtani", "al-Rubaie", "Banaja", "Ghazzawi", "al-Umayr", "al-Khatib", "al-Sudairi", "al-Jiluwi", "al-Duwaish", "al-Nabhani", "al-Saqqaf", "Sunbul", "Dahlan", "al-Khatim"],
+    "YE": ["al-Habshi", "al-Yamani", "al-Saqqaf", "Luqman", "al-Ansari", "al-Qardaei", "al-Wazir", "al-Qumindan", "al-Haddad", "al-Jufri", "al-Hamid", "al-Muhdhar", "al-Wasii", "al-Qassimi", "al-Kawkabani", "al-Houthi", "Ba-Hassan", "al-Junied", "Zabarah"],
+    "OM": ["al-Busaidi", "al-Salimi", "al-Nabhani", "ibn Raziq", "al-Kaabi", "al-Farsi", "al-Khalili"],
+    "AE": ["Al Nahyan", "al-Qasimi", "Al Maktoum"],
+    "QA": ["Al Thani", "ibn Dirham"],
+    "BH": ["Al Khalifa", "Fakhro", "Kanoo", "al-Zayid", "al-Bahrani", "al-Usfur", "al-Jamri", "al-Biladi", "al-Sitri", "al-Faihani", "al-Taan", "al-Binali"],
+    "KW": ["Al Sabah", "al-Faraj", "al-Harb", "al-Farsi", "al-Shubayb", "al-Basri", "al-Adasani", "al-Sana", "al-Ibrahim", "al-Meshari", "al-Rifai", "al-Badr", "al-Khaled", "al-Naqib"],
+    "JO": ["al-Faruqi", "al-Sharairi", "al-Mufti", "al-Nashashibi", "al-Tal", "Suheimat", "al-Outum", "Darwaza", "Anabtawi", "Tabari", "al-Dajani", "Wahbah", "al-Jayousi", "Mismar", "Annab", "al-Shurayqi", "Tukan", "Obeidat"],
+    "SD": ["al-Mirghani", "al-Mahdi", "Zangar", "al-Radi", "al-Zubayr", "Digna", "Tunbul", "Hamza", "Farah", "al-Wali", "Belkhair", "Abu Anja"]
+   }
+  },
+  "inherited": {
+   "1800_1900": {
+    "SA": ["al-Harbi", "al-Dosari", "al-Ghamdi", "al-Zahrani", "al-Mutairi", "al-Tuwaijri", "al-Bassam", "al-Khalidi", "al-Uthaymin", "al-Juhani"],
+    "YE": ["al-Shawkani", "al-Ahmar", "al-Ansi", "al-Iryani", "al-Attas", "al-Kaf", "al-Amri", "al-Mutawakkil", "al-Awlaki", "al-Fadhli", "al-Yafei", "al-Sanini", "al-Ahdal", "al-Subaihi", "Bawazir", "al-Akwa", "al-Shami", "al-Hamdi", "al-Eryani"],
+    "OM": ["al-Harthi", "al-Kharusi", "al-Riyami", "al-Hinai", "al-Wahaibi", "al-Siyabi", "al-Abri", "al-Rawahi", "al-Maawali", "al-Mahruqi", "al-Balushi", "al-Kindi", "al-Battashi", "al-Ghafiri", "al-Mamari", "al-Habsi", "al-Rahbi", "al-Aghbari", "al-Bahlani", "al-Maskari", "al-Yaqoubi", "al-Shihhi", "al-Jabri", "al-Saadi", "al-Mukhaini", "al-Gheilani", "al-Hashimi"],
+    "AE": ["al-Nuaimi", "al-Mualla", "al-Sharqi", "al-Suwaidi", "al-Dhaheri", "al-Kaabi", "al-Falasi", "al-Mazroui", "al-Qubaisi", "al-Rumaithi", "al-Shamsi", "al-Zaabi", "al-Marri", "al-Ghurair", "al-Mansoori", "al-Ketbi", "al-Shehhi", "al-Junaibi", "al-Matrooshi", "al-Naqbi", "al-Hammadi", "al-Neyadi", "al-Ameri", "al-Menhali", "al-Mheiri", "al-Midfa", "al-Otaiba", "al-Dhanhani", "al-Zeyoudi", "Lootah", "Ghobash"],
+    "QA": ["al-Kuwari", "al-Marri", "al-Attiyah", "al-Hajri", "al-Romaihi", "al-Mulla", "al-Kaabi", "al-Mahmoud", "al-Emadi", "Fakhro", "al-Ghanim", "al-Mohannadi", "al-Muraikhi", "al-Khulaifi", "al-Mannai", "al-Jaidah", "al-Missned", "al-Naimi", "al-Obaidly", "al-Khater", "al-Subaiy", "al-Sulaiti", "al-Muftah", "al-Jaber", "al-Malki", "al-Dosari", "al-Nimah", "al-Maadeed", "al-Kubaisi", "al-Haidos", "al-Suwaidi", "al-Khalifa"],
+    "BH": ["al-Dosari", "al-Thawadi", "al-Jowder", "al-Baharna", "al-Urayyid", "al-Shehabi", "al-Kooheji", "al-Rowaiei", "al-Musawi", "al-Sada", "al-Maskati", "al-Zayani", "al-Khawaja", "al-Buainain", "al-Muawda", "al-Arifi", "al-Daihi", "al-Derazi", "al-Tajir", "al-Murbati", "al-Hamar", "al-Alawi", "Mushaima", "al-Ajmi"],
+    "KW": ["al-Ghanim", "al-Mutairi", "al-Saleh", "al-Kharafi", "al-Awadhi", "al-Azmi", "al-Otaibi", "al-Shatti", "al-Ajmi", "al-Nafisi", "al-Ghunaim", "al-Adwani", "al-Ateeqi", "al-Saqer", "al-Shamlan", "al-Roudhan", "al-Nesf", "al-Rashidi", "al-Mutawa", "al-Khaldi", "al-Kandari"],
+    "JO": ["al-Majali", "al-Fayez", "al-Khasawneh", "al-Kilani", "Haddad", "Kawar", "al-Abadi", "al-Rousan", "Tarawneh", "Sukhtian", "al-Adwan", "al-Maaytah", "Hattar", "Talhouni", "al-Momani", "Haddadin", "Zureikat", "Gharaibeh", "Ababneh", "al-Qudah", "al-Shboul", "al-Nabulsi", "Malkawi", "al-Mulki"],
+    "SD": ["al-Makk", "Kordofani", "al-Azhari", "Gubara", "al-Amin", "al-Fadil", "al-Tijani", "al-Nur", "Surur", "al-Khatib", "al-Tahir", "Araki", "al-Faki", "al-Tayeb", "Awadalla", "Rizgalla", "Faragalla", "Shaddad", "al-Kabli", "al-Turabi", "Abu Rannat", "Dafallah", "al-Sadiq", "al-Hassan"]
+   }
+  }
+ }
+}

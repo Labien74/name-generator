@@ -1,5 +1,6 @@
 import type { NameEra, RealisticPeriod, Title } from "../types";
 import { indiaNeighbourTitles } from "./indiaNeighboursTitles";
+import { arabiaTitles } from "./arabiaTitles";
 
 // Hand-picked, not from an external dataset — real-world titles of each era
 // and the historical "byname" convention (Peter the Great, Richard the
@@ -398,6 +399,9 @@ export const realisticTitlesByPeriodCulture: Partial<
     iran: IRAN_SAFAVID,
     ottoman: OTTOMAN_LATE,
   },
+  mena_1800_1900: arabiaTitles["1800_1900"],
+  mena_20th_century: arabiaTitles["20th_century"],
+  mena_21st_century: arabiaTitles["21st_century"],
   india_600_1100: indiaNeighbourTitles["600_1100"],
   india_1100_1300: indiaNeighbourTitles["1100_1300"],
   india_1300_1550: indiaNeighbourTitles["1300_1550"],
