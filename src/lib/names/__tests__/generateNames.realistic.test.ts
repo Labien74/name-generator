@@ -13,6 +13,7 @@ import {
 import { wikidataSurnames } from "../datasets/wikidataSurnames";
 import {
   realisticTitlesByCulture,
+  realisticTitlesByPeriodCulture,
   realisticTitlesByEra,
   realisticTitlesByPeriod,
   realisticEpithets,
@@ -25,6 +26,9 @@ const allRealisticTitles = [
   ...Object.values(realisticTitlesByEra).flat(),
   ...Object.values(realisticTitlesByPeriod).flat(),
   ...Object.values(realisticTitlesByCulture).flat(),
+  ...Object.values(realisticTitlesByPeriodCulture).flatMap((byCulture) =>
+    Object.values(byCulture!).flat()
+  ),
 ].map((title) => title.text);
 
 const titleTexts = (era: NameEra) =>

@@ -43,15 +43,15 @@ describe("селект страны", () => {
   it("помечает тонкие сочетания, но не прячет", () => {
     render(<Home />);
     select("Region", "eastern_europe");
-    expect(option("Century", "1300_1550").text).toBe("1300–1550");
-    select("Country", "czechia");
-    expect(option("Century", "1300_1550").text).toBe("1300–1550 (few names)");
-    expect(option("Century", "1300_1550").disabled).toBe(false);
+    expect(option("Century", "600_1100").text).toBe("600–1100");
+    select("Country", "croatia");
+    expect(option("Century", "600_1100").text).toBe("600–1100 (few names)");
+    expect(option("Century", "600_1100").disabled).toBe(false);
     expect(option("Century", "21st_century").text).toBe("21st century");
     // Выбранный век стоит в узком поле, пометку показывает страна.
-    select("Century", "1300_1550");
-    expect(option("Century", "1300_1550").text).toBe("1300–1550");
-    expect(option("Country", "czechia").text).toBe("Czechia & Bohemia (few names)");
+    select("Century", "600_1100");
+    expect(option("Century", "600_1100").text).toBe("600–1100");
+    expect(option("Country", "croatia").text).toBe("Croatia (few names)");
   });
 
   it("сбрасывается при смене региона и сеттинга", () => {

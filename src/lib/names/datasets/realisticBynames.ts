@@ -7,6 +7,12 @@ import {
   westernEuropeHighBynames,
 } from "./westernEuropeEarlyMedievalBynames";
 
+import {
+  easternEuropeEarlyBynames,
+  easternEuropeHighBynames,
+  easternEuropeLateBynames,
+} from "./easternEuropeMedievalBynames";
+
 /**
  * Bynames for periods that predate hereditary surnames.
  *
@@ -465,120 +471,9 @@ export const realisticBynames: RealisticBynames = {
     ],
   },
 
-  eastern_europe_1100_1300: {
-    rus: [
-      {
-        kind: "patronymic",
-        male: { suffix: "ovich" },
-        female: { suffix: "ovna" },
-      },
-      {
-        kind: "toponymic",
-        particle: "of",
-        places: [
-          "Vladimir",
-          "Suzdal",
-          "Ryazan",
-          "Galich",
-          "Volyn",
-          "Pskov",
-          "Murom",
-          "Novgorod",
-        ],
-      },
-    ],
+  eastern_europe_1100_1300: easternEuropeHighBynames,
 
-    poland: [
-      {
-        kind: "patronymic",
-        male: { suffix: "owic" },
-        female: { suffix: "owna" },
-      },
-      {
-        kind: "toponymic",
-        particle: "z",
-        places: [
-          "Krakowa",
-          "Mazowsza",
-          "Wielkopolski",
-          "Kujaw",
-          "Opola",
-          "Sieradza",
-        ],
-      },
-    ],
-
-    bohemia: [
-      {
-        kind: "patronymic",
-        male: { suffix: "ovic" },
-        female: { suffix: "ova" },
-      },
-      {
-        kind: "toponymic",
-        particle: "z",
-        places: ["Rozmberka", "Krumlova", "Pardubic", "Lipe", "Hradce", "Zerotina"],
-      },
-    ],
-
-    hungary: [
-      // Hungarian puts the possessor first: "Istvan fia" is son of Istvan.
-      {
-        kind: "patronymic",
-        male: { suffix: " fia" },
-        female: { suffix: " leanya" },
-      },
-      {
-        kind: "toponymic",
-        particle: "de",
-        places: ["Zala", "Nyitra", "Somogy", "Bihar", "Veszprem", "Sopron"],
-      },
-    ],
-    // Serbia is in this band now, so it needs a second element here like the
-    // other four. A patronymic, not a surname: a hereditary name was a
-    // privilege of rank in these lands for centuries yet, and the dynasty's
-    // own name is a patronymic of exactly this shape — the Nemanjici are the
-    // sons of Nemanja. Spelled out rather than suffixed because the stem
-    // changes: Nemanja gives Nemanjic, Radoslav gives Radosavljevic.
-    //
-    // One list for both sexes, as in 1300-1550: Serbian -ic does not inflect
-    // for the bearer. The 600-1100 rule above does carry a separate feminine
-    // -ova, which is the older Slavic form and is left as it stands.
-    serbia: [
-      {
-        kind: "patronymic",
-        male: {},
-        female: {},
-        forms: {
-          Nemanja: "Nemanjic",
-          Stefan: "Stefanovic",
-          Vukan: "Vukanovic",
-          Uros: "Urosevic",
-          Radoslav: "Radosavljevic",
-          Vladislav: "Vladislavljevic",
-          Dragutin: "Dragutinovic",
-          Milutin: "Milutinovic",
-          Tihomir: "Tihomirovic",
-          Miroslav: "Miroslavljevic",
-          Zavida: "Zavidic",
-          Desa: "Desic",
-          Djordje: "Djordjevic",
-          Dmitar: "Dmitrovic",
-          Rastko: "Rastkovic",
-          Prvoslav: "Prvoslavljevic",
-          Grubesa: "Grubesic",
-          Strez: "Strezovic",
-        },
-      },
-      {
-        kind: "toponymic",
-        particle: "of",
-        places: ["Ras", "Zeta", "Hum", "Travunija", "Duklja", "Raska"],
-      },
-    ],
-  },
-
-  // 1300-1550 in the east, and only for two of its five cultures.
+  // 1300-1550 in the east, and not for all of its cultures.
   //
   // A hereditary surname was a privilege of rank here for much longer than in
   // the west. Russian surnames start with the nobility and reach the peasantry
@@ -589,179 +484,10 @@ export const realisticBynames: RealisticBynames = {
   // from the surname pool instead.
   //
   // Nothing in the engine needed changing for that: a culture with no rule
-  // here falls through to the surnames on its own.
-  eastern_europe_1300_1550: {
-    rus: [
-      {
-        kind: "patronymic",
-        male: {},
-        female: {},
-        // The stem is irregular, so the forms are listed rather than built:
-        // Andrei gives Andreyev, not Andreiov.
-        formsByGender: {
-          male: {
-            Bogdan: "Bogdanov",
-            Ivan: "Ivanov",
-            Vasily: "Vasilyev",
-            Fyodor: "Fyodorov",
-            Andrei: "Andreyev",
-            Mikhail: "Mikhailov",
-            Semyon: "Semyonov",
-            Timofey: "Timofeyev",
-          },
-          female: {
-            Bogdan: "Bogdanova",
-            Ivan: "Ivanova",
-            Vasily: "Vasilyeva",
-            Fyodor: "Fyodorova",
-            Andrei: "Andreyeva",
-            Mikhail: "Mikhailova",
-            Semyon: "Semyonova",
-            Timofey: "Timofeyeva",
-          },
-        },
-      },
-      {
-        kind: "patronymic",
-        male: {},
-        female: {},
-        formsByGender: {
-          male: {
-            Bogdan: "Bogdanovich",
-            Ivan: "Ivanovich",
-            Vasily: "Vasilyevich",
-            Fyodor: "Fyodorovich",
-            Andrei: "Andreyevich",
-            Mikhail: "Mikhailovich",
-            Semyon: "Semyonovich",
-            Timofey: "Timofeyevich",
-          },
-          female: {
-            Bogdan: "Bogdanovna",
-            Ivan: "Ivanovna",
-            Vasily: "Vasilyevna",
-            Fyodor: "Fyodorovna",
-            Andrei: "Andreyevna",
-            Mikhail: "Mikhailovna",
-            Semyon: "Semyonovna",
-            Timofey: "Timofeyevna",
-          },
-        },
-      },
-    ],
+  // here falls through to the surnames on its own. The countries added in
+  // v0.51.0 have a rule even where it is only a surname: it draws from their
+  // own pool and never from the shared one of the cell.
+  eastern_europe_1300_1550: easternEuropeLateBynames,
 
-    // Serbian -ić does not change for sons and daughters, so one list serves
-    // both.
-    serbia: [
-      {
-        kind: "patronymic",
-        male: {},
-        female: {},
-        forms: {
-          Stefan: "Stefanović",
-          Lazar: "Lazarević",
-          Vuk: "Vuković",
-          Milos: "Milošević",
-          Djuradj: "Đurđević",
-          Nikola: "Nikolić",
-        },
-      },
-      {
-        kind: "toponymic",
-        particle: "of",
-        places: ["Zeta", "Raška", "Hum", "Branicevo", "Mačva", "Podrinje"],
-      },
-    ],
-  },
-
-  eastern_europe_600_1100: {
-    // East Slavic. The -ovich / -ovna patronymic is the form that survived
-    // into the modern Russian middle name.
-    rus: [
-      {
-        kind: "patronymic",
-        male: { suffix: "ovich" },
-        female: { suffix: "ovna" },
-      },
-      {
-        kind: "toponymic",
-        particle: "of",
-        places: [
-          "Kiev",
-          "Novgorod",
-          "Chernigov",
-          "Polotsk",
-          "Smolensk",
-          "Pereyaslavl",
-          "Rostov",
-          "Tmutarakan",
-          "Galich",
-          "Vladimir",
-        ],
-      },
-      {
-        kind: "descriptive",
-        particle: "the",
-        epithets: [
-          "Wise",
-          "Bold",
-          "Great",
-          "Blessed",
-          "Red",
-          "Elder",
-          "Younger",
-          "Lame",
-          "Proud",
-        ],
-      },
-    ],
-
-    poland: [
-      {
-        kind: "patronymic",
-        male: { suffix: "owic" },
-        female: { suffix: "owna" },
-      },
-      {
-        kind: "toponymic",
-        particle: "z",
-        places: [
-          "Krakowa",
-          "Gniezna",
-          "Poznania",
-          "Plocka",
-          "Wroclawia",
-          "Sandomierza",
-          "Leczycy",
-          "Kalisza",
-        ],
-      },
-    ],
-
-    bohemia: [
-      {
-        kind: "patronymic",
-        male: { suffix: "ovic" },
-        female: { suffix: "ova" },
-      },
-      {
-        kind: "toponymic",
-        particle: "z",
-        places: ["Prahy", "Brna", "Olomouce", "Plzne", "Zatce", "Libice"],
-      },
-    ],
-
-    serbia: [
-      {
-        kind: "patronymic",
-        male: { suffix: "ovic" },
-        female: { suffix: "ova" },
-      },
-      {
-        kind: "descriptive",
-        particle: "the",
-        epithets: ["Grey", "Bold", "Silent", "Elder", "Younger", "Stern"],
-      },
-    ],
-  },
+  eastern_europe_600_1100: easternEuropeEarlyBynames,
 };

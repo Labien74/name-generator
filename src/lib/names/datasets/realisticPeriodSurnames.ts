@@ -14,6 +14,7 @@ import {
 import { c19 } from "./nineteenthCenturyNames";
 import { cappedPeriodSurnames, withCappedPeriodSurnames } from "./communities";
 import { lastSixSurnames19th, withoutMisread } from "./lastSixLabelNames";
+import { easternEuropeLateSurnames } from "./easternEuropeMedievalBynames";
 import { iberiaCommunities } from "./iberiaCommunities";
 import { menaLabelNames } from "./menaLabelNames";
 import { realisticSurnamesByCulture } from "./realisticSurnames";
@@ -109,6 +110,15 @@ const byzantineHouses = {
     "Komnene",
     "Dalassene",
     "Diogenissa",
+    // Eudokia Makrembolitissa, Maria Argyropoulina, Maria Taronitissa and the
+    // Maleina who was mother to Nikephoros Phokas.
+    "Makrembolites",
+    "Argyropoulos",
+    "Makrembolitissa",
+    "Argyropoulina",
+    "Taronitissa",
+    "Maleina",
+    "Tornikina",
   ],
   "1100_1300": [
     // The Komnenian aristocracy and the houses of Nicaea. Raoul is here on
@@ -144,6 +154,16 @@ const byzantineHouses = {
     "Raoulaina",
     "Tarchaneiotissa",
     "Bryennissa",
+    // Theodora Petraliphina, Eudokia Vatatzina, the Branaina of the count.
+    "Vatatzina",
+    "Branaina",
+    "Kamaterissa",
+    "Petraliphina",
+    "Philanthropene",
+    "Strategopoulina",
+    "Akropolites",
+    "Akropolitissa",
+    "Nostongonissa",
   ],
   "1300_1550": [
     // The Palaiologan court and the men of the fall, who are in the record
@@ -179,6 +199,12 @@ const byzantineHouses = {
     "Laskarina",
     "Raoulaina",
     "Tarchaneiotissa",
+    "Philanthropene",
+    "Metochitissa",
+    "Choumnaina",
+    "Apokaukissa",
+    "Gabraina",
+    "Eudaimonoioannina",
   ],
 };
 
@@ -257,7 +283,7 @@ export const realisticPeriodSurnames: Partial<
   eastern_europe_600_1100: { byzantium: byzantineHouses["600_1100"] },
   eastern_europe_1100_1300: { byzantium: byzantineHouses["1100_1300"] },
 
-  // Five of the seven eastern cultures appear here. Rus and Serbia are in
+  // Rus, Serbia and Bulgaria are the ones missing here. They are in
   // realisticBynames for this period instead: a hereditary surname was a
   // privilege of rank there well past 1550, while Polish gentry, Bohemian
   // burghers and Hungarian townsmen carried one by now.
@@ -268,6 +294,8 @@ export const realisticPeriodSurnames: Partial<
   // Dukagjini, Karl Thopia. The name is the house, inherited and fixed, so
   // it behaves as a surname and not as a patronymic built from a father.
   eastern_europe_1300_1550: {
+    // Хорватия, Литва, Румыния, Словения, Словакия и Украина.
+    ...easternEuropeLateSurnames,
     albania: [
       "Kastrioti",
       "Dukagjini",
@@ -289,6 +317,8 @@ export const realisticPeriodSurnames: Partial<
       "Bua",
       "Shpata",
       "Progoni",
+      // Из подписей выгрузки v0.51.0.
+      ..."Losha Gazulli Barleti Frangu Beçikemi Bardhi Pelini Buzuku Gjurica Dushi".split(" "),
     ],
     byzantium: byzantineHouses["1300_1550"],
     poland: [
@@ -376,6 +406,12 @@ export const realisticPeriodSurnames: Partial<
       "Német",
       "Oláh",
       "Rácz",
+      // Gentry, from the estate: counted in v0.51.0.
+      "Garai",
+      "Kanizsai",
+      "Perényi",
+      "Rozgonyi",
+      "Szilágyi",
       // And for how they looked.
       "Fehér",
       "Fekete",

@@ -24,11 +24,11 @@ const GRID: Record<string, [number, number, number, number]> = {
   "northern_europe_1550_1800":         [66, 52, 177, 177],
   "western_europe_600_1100":           [552, 336, 404, 404],
   "northern_europe_600_1100":          [42, 30, 52, 52],
-  "eastern_europe_600_1100":           [124, 58, 108, 100],
+  "eastern_europe_600_1100":           [368, 240, 312, 304],
   "western_europe_1100_1300":          [519, 399, 546, 546],
-  "eastern_europe_1100_1300":          [99, 57, 116, 105],
+  "eastern_europe_1100_1300":          [397, 260, 351, 345],
   "western_europe_1300_1550":          [575, 458, 563, 557],
-  "eastern_europe_1300_1550":          [101, 54, 145, 124],
+  "eastern_europe_1300_1550":          [661, 385, 475, 484],
   "western_europe_1550_1800":          [744, 672, 2727, 2693],
   "eastern_europe_1550_1800":          [770, 582, 989, 960],
   "western_europe_20th_century":       [3060, 2364, 2727, 2693],
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(65132);
-    expect(names.size).toBe(19938);
-    expect(seconds.size).toBe(21407);
+    expect(entries).toBe(66950);
+    expect(names.size).toBe(20505);
+    expect(seconds.size).toBe(22273);
   });
 });

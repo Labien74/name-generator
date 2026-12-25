@@ -124,11 +124,12 @@ describe("генерация по стране", () => {
 });
 
 describe("тонкие сочетания", () => {
-  it("Чехия 1300–1550 тонкая, Чехия XXI века нет", () => {
-    expect(realisticNameCount("eastern_europe", "1300_1550", "male", "czechia")).toBe(10);
-    expect(realisticNameCount("eastern_europe", "1300_1550", "female", "czechia")).toBe(7);
+  it("Словакия 1300–1550 тонкая, Словакия XXI века нет", () => {
+    // До v0.51.0 примером была Чехия, 10 и 7 имён; теперь их 64 и 34.
+    expect(realisticNameCount("eastern_europe", "1300_1550", "male", "slovakia")).toBe(31);
+    expect(realisticNameCount("eastern_europe", "1300_1550", "female", "slovakia")).toBe(20);
     expect(
-      realisticNameCount("eastern_europe", "21st_century", "male", "czechia")
+      realisticNameCount("eastern_europe", "21st_century", "male", "slovakia")
     ).toBeGreaterThanOrEqual(FEW_NAMES);
   });
 });

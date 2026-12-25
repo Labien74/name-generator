@@ -60,6 +60,7 @@ import {
   westernEuropeEarlyMedieval,
   westernEuropeHighMedieval,
 } from "./westernEuropeEarlyMedievalNames";
+import { easternEuropeMedieval } from "./easternEuropeMedievalNames";
 import { iberiaCommunities } from "./iberiaCommunities";
 import { latinAmericaModernNames } from "./latinAmericaModernNames";
 import { greekModernNames, nordicModernNames } from "./nordicGreekModernNames";
@@ -599,85 +600,91 @@ export const realisticDataset: RealisticDataset = {
   // Slavic name stock, built mostly from two-part compounds the same way the
   // Germanic names are (slav = glory, mir = peace, volod = rule).
   eastern_europe_600_1100: {
-    male: [
-      ...tag("rus", [
-        "Vladimir", "Yaroslav", "Svyatoslav", "Mstislav", "Izyaslav",
-        "Vsevolod", "Rostislav", "Oleg", "Igor", "Gleb", "Boris", "Dobrynya",
-        "Ratibor", "Putyata", "Volodar", "Bryachislav", "Vyacheslav",
-        "Sudislav",
-      ]),
-      ...tag("poland", [
-        "Mieszko", "Boleslaw", "Kazimierz", "Wladyslaw", "Zbigniew",
-        "Siemowit", "Lestek", "Przemysl", "Dobromir", "Radzim", "Sobieslaw",
-        "Wszebor", "Gniewomir", "Warcislaw",
-      ]),
-      ...tag("bohemia", [
-        "Vratislav", "Borivoj", "Spytihnev", "Sobeslav", "Udalrich",
-        "Bretislav", "Nezamysl", "Krok", "Hostivit", "Mnata", "Vojen",
-        "Oldrich",
-      ]),
-      ...tag("serbia", [
-        "Vlastimir", "Mutimir", "Caslav", "Strojimir", "Gojnik", "Pribislav",
-        "Klonimir", "Tihomir", "Zavida", "Desa",
-      ]),
-      // Byzantium, counted rather than written: citizenship of the empire
-      // (P27) finds 453 people born in this band, carrying 150 distinct
-      // given-name labels. Most of that 150 is one name in a dozen
-      // spellings — Ioannes arrives as John, Giovanni, Jean, Juan, Joan,
-      // Ioan and Ioane — so the labels are folded onto the Greek form, which
-      // is what no frequency rule can do for you. See data-import/README.md.
-      //
-      // The empire's own citizenship is the anchor in all three bands. The
-      // modern-country anchor, which the measurement in ROADMAP used for
-      // reach, hands back Ottomans, Seljuks, Lusignans and Venetians, and
-      // those have cultures of their own.
-      ...tag("byzantium", [
-        "Konstantinos", "Michael", "Ioannes", "Leon", "Nikephoros",
-        "Theodoros", "Basileios", "Gregorios", "Stephanos", "Georgios",
-        "Eustathios", "Anastasios", "Manuel", "Symeon", "Theophanes",
-        "Kosmas", "Isaakios", "Kallinikos", "Niketas", "Ignatios",
-        "Damianos", "Theodosios", "Petros", "Paulos", "Antonios",
-        "Nikolaos", "Leontios", "Theophilos", "Ioseph", "Germanos",
-        "Alexios", "Photios", "Christophoros", "Demetrios", "Eustratios",
-        "Euthymios", "Elias", "Epiphanios", "Eugenios", "Euphemios",
-        "Eutychios", "Thomas", "Gabriel", "Kyrillos", "Andreas", "Lazaros",
-        "Bardas", "Loukas", "Methodios", "Athanasios", "Anthimos", "Neilos",
-        "Orestes", "Paschalis", "Platon", "Romanos", "Sergios", "Sisinnios",
-        "Stylianos", "Theophylaktos", "Andronikos", "Alexandros", "Arethas",
-        "Herakleios", "Ioakeim", "Konstantios", "Makarios", "Nikon",
-        "Tiberios", "David",
-      ]),
-    ],
-    female: [
-      ...tag("rus", [
-        "Olga", "Malusha", "Predslava", "Rogneda", "Yaroslava", "Zvenislava",
-        "Verkhuslava", "Sbyslava", "Gorislava", "Mstislava", "Peredslava",
-        "Dobronega",
-      ]),
-      ...tag("poland", [
-        "Dobrawa", "Swietoslawa", "Rycheza", "Zwinislawa", "Wyszeslawa",
-        "Dobroniega", "Bogna", "Miloslawa", "Bozena", "Sieciecha",
-      ]),
-      ...tag("bohemia", [
-        "Libuse", "Drahomira", "Ludmila", "Vlasta", "Kazi", "Teta", "Svatava",
-        "Hedvika",
-      ]),
-      ...tag("serbia", [
-        "Jelena", "Vojislava", "Radoslava", "Desislava", "Ljubica", "Zorka",
-        "Vida", "Mirjana",
-      ]),
-      // Twenty names against seventy for the men, and that is the record
-      // rather than the curation: the count finds 32 female labels here,
-      // which fold onto about fifteen names. The empire reused a very short
-      // list of women's names for seven centuries, so these pools overlap
-      // heavily from band to band — unlike the men's, which turn over.
-      ...tag("byzantium", [
-        "Anna", "Maria", "Theodora", "Theophano", "Eirene", "Eudokia",
-        "Thekla", "Zoe", "Anastasia", "Theodosia", "Helena", "Aikaterine",
-        "Paraskeve", "Kassia", "Thomais", "Anthousa", "Sophia",
-        "Euphrosyne", "Martina", "Fausta",
-      ]),
-    ],
+    male: mergedCell(
+      [
+        ...tag("rus", [
+          "Vladimir", "Yaroslav", "Svyatoslav", "Mstislav", "Izyaslav",
+          "Vsevolod", "Rostislav", "Oleg", "Igor", "Gleb", "Boris", "Dobrynya",
+          "Ratibor", "Putyata", "Volodar", "Bryachislav", "Vyacheslav",
+          "Sudislav",
+        ]),
+        ...tag("poland", [
+          "Mieszko", "Bolesław", "Kazimierz", "Władysław", "Zbigniew",
+          "Siemowit", "Lestek", "Przemysł", "Dobromir", "Radzim", "Sobiesław",
+          "Wszebor", "Gniewomir", "Warcisław",
+        ]),
+        ...tag("bohemia", [
+          "Vratislav", "Bořivoj", "Spytihněv", "Soběslav",
+          "Břetislav", "Nezamysl", "Krok", "Hostivít", "Mnata", "Vojen",
+          "Oldřich",
+        ]),
+        ...tag("serbia", [
+          "Vlastimir", "Mutimir", "Časlav", "Strojimir", "Gojnik", "Pribislav",
+          "Klonimir", "Tihomir", "Zavida", "Desa",
+        ]),
+        // Byzantium, counted rather than written: citizenship of the empire
+        // (P27) finds 453 people born in this band, carrying 150 distinct
+        // given-name labels. Most of that 150 is one name in a dozen
+        // spellings — Ioannes arrives as John, Giovanni, Jean, Juan, Joan,
+        // Ioan and Ioane — so the labels are folded onto the Greek form, which
+        // is what no frequency rule can do for you. See data-import/README.md.
+        //
+        // The empire's own citizenship is the anchor in all three bands. The
+        // modern-country anchor, which the measurement in ROADMAP used for
+        // reach, hands back Ottomans, Seljuks, Lusignans and Venetians, and
+        // those have cultures of their own.
+        ...tag("byzantium", [
+          "Konstantinos", "Michael", "Ioannes", "Leon", "Nikephoros",
+          "Theodoros", "Basileios", "Gregorios", "Stephanos", "Georgios",
+          "Eustathios", "Anastasios", "Manuel", "Symeon", "Theophanes",
+          "Kosmas", "Isaakios", "Kallinikos", "Niketas", "Ignatios",
+          "Damianos", "Theodosios", "Petros", "Paulos", "Antonios",
+          "Nikolaos", "Leontios", "Theophilos", "Ioseph", "Germanos",
+          "Alexios", "Photios", "Christophoros", "Demetrios", "Eustratios",
+          "Euthymios", "Elias", "Epiphanios", "Eugenios", "Euphemios",
+          "Eutychios", "Thomas", "Gabriel", "Kyrillos", "Andreas", "Lazaros",
+          "Bardas", "Loukas", "Methodios", "Athanasios", "Anthimos", "Neilos",
+          "Orestes", "Paschalis", "Platon", "Romanos", "Sergios", "Sisinnios",
+          "Stylianos", "Theophylaktos", "Andronikos", "Alexandros", "Arethas",
+          "Herakleios", "Ioakeim", "Konstantios", "Makarios", "Nikon",
+          "Tiberios", "David",
+        ]),
+      ],
+      countryNames(easternEuropeMedieval["600_1100"].male)
+    ),
+    female: mergedCell(
+      [
+        ...tag("rus", [
+          "Olga", "Malusha", "Predslava", "Rogneda", "Yaroslava", "Zvenislava",
+          "Verkhuslava", "Sbyslava", "Gorislava", "Mstislava", "Peredslava",
+          "Dobronega",
+        ]),
+        ...tag("poland", [
+          "Dobrawa", "Świętosława", "Rycheza", "Zwinisława", "Wyszesława",
+          "Dobroniega", "Bogna", "Miłosława", "Bożena", "Sieciecha",
+        ]),
+        ...tag("bohemia", [
+          "Libuše", "Drahomíra", "Ludmila", "Vlasta", "Kazi", "Teta", "Svatava",
+          "Hedvika",
+        ]),
+        ...tag("serbia", [
+          "Jelena", "Vojislava", "Radoslava", "Desislava", "Ljubica", "Zorka",
+          "Vida", "Mirjana",
+        ]),
+        // Twenty names against seventy for the men, and that is the record
+        // rather than the curation: the count finds 32 female labels here,
+        // which fold onto about fifteen names. The empire reused a very short
+        // list of women's names for seven centuries, so these pools overlap
+        // heavily from band to band — unlike the men's, which turn over.
+        ...tag("byzantium", [
+          "Anna", "Maria", "Theodora", "Theophano", "Eirene", "Eudokia",
+          "Thekla", "Zoe", "Anastasia", "Theodosia", "Helena", "Aikaterine",
+          "Paraskeve", "Kassia", "Thomais", "Anthousa", "Sophia",
+          "Euphrosyne", "Martina", "Fausta",
+        ]),
+      ],
+      countryNames(easternEuropeMedieval["600_1100"].female)
+    ),
     neutral: [],
   },
 
@@ -749,84 +756,90 @@ export const realisticDataset: RealisticDataset = {
 
   // The same transition in the Slavic lands and Hungary.
   eastern_europe_1100_1300: {
-    male: [
-      ...tag("rus", [
-        "Vsevolod", "Mstislav", "Roman", "Daniil", "Konstantin", "Vasilko",
-        "Rurik", "Andrei", "Yuri", "Mikhail", "Aleksandr", "Fyodor", "Dmitri",
-        "Ingvar",
-      ]),
-      ...tag("poland", [
-        "Boleslaw", "Leszek", "Konrad", "Henryk", "Przemysl", "Wladyslaw",
-        "Mieszko", "Siemowit", "Kazimierz", "Zbigniew", "Wlodzimierz",
-        "Bogusz",
-      ]),
-      ...tag("bohemia", [
-        "Premysl", "Vaclav", "Vladislav", "Sobeslav", "Borivoj", "Zavis",
-        "Vitek", "Jindrich", "Ctibor", "Benes",
-      ]),
-      ...tag("hungary", [
-        "Bela", "Andras", "Kalman", "Imre", "Geza", "Istvan", "Lorand",
-        "Csaba", "Jakab", "Domokos",
-      ]),
-      // Serbia had this band and only this one missing: it is in 600-1100
-      // with the Vlastimirovic princes and in 1300-1550 with the despots,
-      // and the two centuries of the Grand Principality of Raska in between
-      // fell through the gap. These are the Nemanjic house and its
-      // neighbours — Zavida and his sons Tihomir, Miroslav and Nemanja,
-      // then Nemanja's own sons Vukan, Stefan and Rastko, who became Sava.
-      ...tag("serbia", [
-        "Stefan", "Nemanja", "Vukan", "Rastko", "Uros", "Radoslav",
-        "Vladislav", "Dragutin", "Milutin", "Desa", "Tihomir", "Miroslav",
-        "Zavida", "Strez", "Prvoslav", "Grubesa", "Djordje", "Dmitar",
-      ]),
-      // The Komnenian and Nicaean centuries: 315 people, 79 labels. The
-      // Norman and Frankish mercenaries the count brings with them —
-      // Roussel, Rainer, Roger, Baldwin — are dropped. They served the
-      // empire and were not of it, and western Europe holds their names.
-      ...tag("byzantium", [
-        "Ioannes", "Theodoros", "Konstantinos", "Manuel", "Georgios",
-        "Nikephoros", "Michael", "Alexios", "Andronikos", "Gregorios",
-        "Demetrios", "Isaakios", "Leon", "Ioseph", "Basileios", "Stephanos",
-        "Nikolaos", "Eustathios", "Euthymios", "Athanasios", "Isidoros",
-        "Leontios", "Matthaios", "Maximos", "Niketas", "Neilos",
-        "Philaretos", "Theodosios", "Symeon", "Barlaam", "Antonios",
-        "Thomas", "David", "Kyrillos", "Petros",
-      ]),
-    ],
-    female: [
-      ...tag("rus", [
-        "Evpraksia", "Maria", "Rostislava", "Agafia", "Feodosia", "Anna",
-        "Evfrosinia", "Marina", "Olena", "Vasilisa",
-      ]),
-      ...tag("poland", [
-        "Grzymislawa", "Salomea", "Kinga", "Jolenta", "Wierzchoslawa",
-        "Judyta", "Anastazja", "Eufrozyna", "Konstancja",
-      ]),
-      ...tag("bohemia", [
-        "Konstancie", "Anezka", "Marketa", "Bozena", "Zdislava", "Eliska",
-        "Vratislava", "Bohuslava",
-      ]),
-      // Recorded women of the same house and its marriages, which ran to
-      // Byzantium and Venice: Jevdokija was an Angelina, Ana a Dandolo.
-      ...tag("serbia", [
-        "Ana", "Jelena", "Beloslava", "Jelisaveta", "Marija", "Teodora",
-        "Jevdokija", "Komnena", "Vukosava", "Katarina",
-      ]),
-      // Twelve names, and the count's own twenty-six are fewer than that
-      // once the western brides are taken out: Constance, Berthe, Yolande,
-      // Violante, Kunegunda and Margit married into the house, they did not
-      // come out of its name stock. Agnes of France is the case that proves
-      // the rule — on marriage she was renamed Anna.
-      ...tag("byzantium", [
-        "Maria", "Theodora", "Eirene", "Anna", "Sophia", "Eudokia",
-        "Euphrosyne", "Helena", "Zoe", "Aikaterine", "Anastasia",
-        "Theophano",
-      ]),
-      ...tag("hungary", [
-        "Erzsebet", "Margit", "Ilona", "Jolan", "Piroska", "Sarolta",
-        "Gizella", "Eufrozina",
-      ]),
-    ],
+    male: mergedCell(
+      [
+        ...tag("rus", [
+          "Vsevolod", "Mstislav", "Roman", "Daniil", "Konstantin", "Vasilko",
+          "Rurik", "Andrei", "Yuri", "Mikhail", "Aleksandr", "Fyodor", "Dmitri",
+          "Ingvar",
+        ]),
+        ...tag("poland", [
+          "Bolesław", "Leszek", "Konrad", "Henryk", "Przemysł", "Władysław",
+          "Mieszko", "Siemowit", "Kazimierz", "Zbigniew", "Włodzimierz",
+          "Bogusz",
+        ]),
+        ...tag("bohemia", [
+          "Přemysl", "Václav", "Vladislav", "Soběslav", "Bořivoj", "Záviš",
+          "Vítek", "Jindřich", "Ctibor", "Beneš",
+        ]),
+        ...tag("hungary", [
+          "Béla", "András", "Kálmán", "Imre", "Géza", "István", "Loránd",
+          "Csaba", "Jakab", "Domokos",
+        ]),
+        // Serbia had this band and only this one missing: it is in 600-1100
+        // with the Vlastimirovic princes and in 1300-1550 with the despots,
+        // and the two centuries of the Grand Principality of Raska in between
+        // fell through the gap. These are the Nemanjic house and its
+        // neighbours — Zavida and his sons Tihomir, Miroslav and Nemanja,
+        // then Nemanja's own sons Vukan, Stefan and Rastko, who became Sava.
+        ...tag("serbia", [
+          "Stefan", "Nemanja", "Vukan", "Rastko", "Uroš", "Radoslav",
+          "Vladislav", "Dragutin", "Milutin", "Desa", "Tihomir", "Miroslav",
+          "Zavida", "Strez", "Prvoslav", "Grubeša", "Đorđe", "Dmitar",
+        ]),
+        // The Komnenian and Nicaean centuries: 315 people, 79 labels. The
+        // Norman and Frankish mercenaries the count brings with them —
+        // Roussel, Rainer, Roger, Baldwin — are dropped. They served the
+        // empire and were not of it, and western Europe holds their names.
+        ...tag("byzantium", [
+          "Ioannes", "Theodoros", "Konstantinos", "Manuel", "Georgios",
+          "Nikephoros", "Michael", "Alexios", "Andronikos", "Gregorios",
+          "Demetrios", "Isaakios", "Leon", "Ioseph", "Basileios", "Stephanos",
+          "Nikolaos", "Eustathios", "Euthymios", "Athanasios", "Isidoros",
+          "Leontios", "Matthaios", "Maximos", "Niketas", "Neilos",
+          "Philaretos", "Theodosios", "Symeon", "Barlaam", "Antonios",
+          "Thomas", "David", "Kyrillos", "Petros",
+        ]),
+      ],
+      countryNames(easternEuropeMedieval["1100_1300"].male)
+    ),
+    female: mergedCell(
+      [
+        ...tag("rus", [
+          "Evpraksia", "Maria", "Rostislava", "Agafia", "Feodosia", "Anna",
+          "Evfrosinia", "Marina", "Olena", "Vasilisa",
+        ]),
+        ...tag("poland", [
+          "Grzymisława", "Salomea", "Kinga", "Jolenta", "Wierzchosława",
+          "Judyta", "Anastazja", "Eufrozyna", "Konstancja",
+        ]),
+        ...tag("bohemia", [
+          "Konstancie", "Anežka", "Markéta", "Božena", "Zdislava", "Eliška",
+          "Vratislava", "Bohuslava",
+        ]),
+        // Recorded women of the same house and its marriages, which ran to
+        // Byzantium and Venice: Jevdokija was an Angelina, Ana a Dandolo.
+        ...tag("serbia", [
+          "Ana", "Jelena", "Beloslava", "Jelisaveta", "Marija", "Teodora",
+          "Jevdokija", "Komnena", "Vukosava", "Katarina",
+        ]),
+        // Twelve names, and the count's own twenty-six are fewer than that
+        // once the western brides are taken out: Constance, Berthe, Yolande,
+        // Violante, Kunegunda and Margit married into the house, they did not
+        // come out of its name stock. Agnes of France is the case that proves
+        // the rule — on marriage she was renamed Anna.
+        ...tag("byzantium", [
+          "Maria", "Theodora", "Eirene", "Anna", "Sophia", "Eudokia",
+          "Euphrosyne", "Helena", "Zoe", "Aikaterine", "Anastasia",
+          "Theophano",
+        ]),
+        ...tag("hungary", [
+          "Erzsébet", "Margit", "Ilona", "Jolán", "Piroska", "Sarolta",
+          "Gizella", "Eufrozina",
+        ]),
+      ],
+      countryNames(easternEuropeMedieval["1100_1300"].female)
+    ),
     neutral: [],
   },
 
@@ -899,92 +912,98 @@ export const realisticDataset: RealisticDataset = {
   // before the culture tagging. The tags are here so a period pool can be
   // added later without touching the names.
   eastern_europe_1300_1550: {
-    male: [
-      ...tag("poland", [
-        "Casimir", "Stanislav", "Wladyslaw", "Jan", "Mikolaj", "Piotr",
-        "Andrzej", "Jakub", "Marcin", "Wojciech",
-      ]),
-      ...tag("bohemia", [
-        "Miroslav", "Vladislav", "Jaromir", "Ottokar", "Vaclav", "Jiri",
-        "Petr", "Tomas", "Matej", "Zdenek",
-      ]),
-      ...tag("hungary", [
-        "Ladislaus", "Istvan", "Bela", "Geza", "Lajos", "Matyas", "Janos",
-        "Imre",
-      ]),
-      ...tag("rus", [
-        "Bogdan", "Ivan", "Vasily", "Fyodor", "Andrei", "Mikhail", "Semyon",
-        "Timofey",
-      ]),
-      ...tag("serbia", ["Stefan", "Lazar", "Vuk", "Milos", "Djuradj", "Nikola"]),
-      // Albania starts here and not earlier, and that is a measurement: the
-      // anchor finds 3 people born in that land before 1100 and 7 in
-      // 1100-1300, against 47 in this band. The ethnonym is first recorded
-      // in 1079 and the onomastic record of the territory before that is
-      // Byzantine. Same shape of decision as the Ottoman culture, which
-      // starts at 1300 too.
-      //
-      // The princely houses of the century before the conquest and of
-      // Skanderbeg's wars: Kastrioti, Dukagjini, Arianiti, Thopia, Muzaka,
-      // Zenebishi, Zaharia. Gjergj is Skanderbeg, Gjon his father, Hamza his
-      // nephew, Moisi and Tanush his captains.
-      ...tag("albania", [
-        "Gjergj", "Gjon", "Pal", "Tanush", "Leke", "Andrea", "Arianit",
-        "Karl", "Theodor", "Nikolle", "Gjin", "Koja", "Moisi", "Hamza",
-        "Depe", "Pjeter", "Dhimiter", "Balsha",
-      ]),
-      // The last band, and the empire ends inside it: 232 people, 84
-      // labels. The scholars of the fall are in here by name — Bessarion,
-      // Gennadios, Markos, Isidoros, Arsenios — because that is who the
-      // record of these two centuries is made of.
-      //
-      // The Latin lords the count brings along (William, Boniface, Otto of
-      // Montferrat and Athens) are dropped for the same reason as the
-      // Normans of the band before.
-      ...tag("byzantium", [
-        "Ioannes", "Manuel", "Georgios", "Theodoros", "Demetrios",
-        "Konstantinos", "Andronikos", "Michael", "Alexios", "Thomas",
-        "Symeon", "Gregorios", "Ioseph", "Markos", "Isidoros", "Isaakios",
-        "Matthaios", "Theophanes", "Athanasios", "Kallistos", "Philotheos",
-        "Basileios", "Kyriakos", "Euthymios", "Gennadios", "Ioakeim",
-        "Leon", "Leontios", "Loukas", "Maximos", "Niketas", "Nikolaos",
-        "Nikephoros", "Petros", "Raphael", "Bessarion", "Dionysios",
-        "Arsenios", "Zacharias", "Iakovos", "Alexandros",
-      ]),
-    ],
-    female: [
-      ...tag("poland", [
-        "Zofia", "Jadwiga", "Wanda", "Katarzyna", "Agnieszka", "Malgorzata",
-        "Barbara", "Elzbieta",
-      ]),
-      ...tag("bohemia", [
-        "Dobrava", "Kunigunde", "Ludmila", "Anezka", "Katerina", "Marketa",
-        "Zdenka",
-      ]),
-      ...tag("serbia", ["Milica", "Jelena", "Mara", "Olivera", "Despina"]),
-      // The Kastrioti and Arianiti women, who are recorded by name: Vojsava
-      // was Skanderbeg's mother, Donika his wife, Mamica, Mara, Jella and
-      // Vlajka his sisters.
-      ...tag("albania", [
-        "Mamica", "Vojsava", "Donika", "Angjelina", "Mara", "Jella",
-        "Vlajka", "Jerina", "Despina", "Zanfina",
-      ]),
-      // The same twelve, minus Theophano and plus Theodosia. The Italian
-      // brides of the Palaiologoi — Cleofa and Sophia Malatesta, Amadea,
-      // Fiorenza, Guglielma, Creusa — are taken out on the rule the band
-      // before set.
-      ...tag("byzantium", [
-        "Anna", "Maria", "Theodora", "Helena", "Eirene", "Sophia",
-        "Eudokia", "Aikaterine", "Zoe", "Anastasia", "Euphrosyne",
-        "Theodosia",
-      ]),
-      ...tag("rus", [
-        "Anastasia", "Evdokia", "Maria", "Agrafena", "Vasilisa", "Praskovya",
-      ]),
-      ...tag("hungary", [
-        "Erzsebet", "Margit", "Ilona", "Katalin", "Borbala", "Zsofia",
-      ]),
-    ],
+    male: mergedCell(
+      [
+        ...tag("poland", [
+          "Kazimierz", "Stanisław", "Władysław", "Jan", "Mikołaj", "Piotr",
+          "Andrzej", "Jakub", "Marcin", "Wojciech",
+        ]),
+        ...tag("bohemia", [
+          "Miroslav", "Vladislav", "Jaromír", "Otakar", "Václav", "Jiří",
+          "Petr", "Tomáš", "Matěj", "Zdeněk",
+        ]),
+        ...tag("hungary", [
+          "László", "István", "Béla", "Géza", "Lajos", "Mátyás", "János",
+          "Imre",
+        ]),
+        ...tag("rus", [
+          "Bogdan", "Ivan", "Vasily", "Fyodor", "Andrei", "Mikhail", "Semyon",
+          "Timofey",
+        ]),
+        ...tag("serbia", ["Stefan", "Lazar", "Vuk", "Miloš", "Đurađ", "Nikola"]),
+        // Albania starts here and not earlier, and that is a measurement: the
+        // anchor finds 3 people born in that land before 1100 and 7 in
+        // 1100-1300, against 47 in this band. The ethnonym is first recorded
+        // in 1079 and the onomastic record of the territory before that is
+        // Byzantine. Same shape of decision as the Ottoman culture, which
+        // starts at 1300 too.
+        //
+        // The princely houses of the century before the conquest and of
+        // Skanderbeg's wars: Kastrioti, Dukagjini, Arianiti, Thopia, Muzaka,
+        // Zenebishi, Zaharia. Gjergj is Skanderbeg, Gjon his father, Hamza his
+        // nephew, Moisi and Tanush his captains.
+        ...tag("albania", [
+          "Gjergj", "Gjon", "Pal", "Tanush", "Lekë", "Andrea", "Arianit",
+          "Karl", "Teodor", "Nikollë", "Gjin", "Koja", "Moisi", "Hamza",
+          "Depe", "Pjetër", "Dhimitër", "Balsha",
+        ]),
+        // The last band, and the empire ends inside it: 232 people, 84
+        // labels. The scholars of the fall are in here by name — Bessarion,
+        // Gennadios, Markos, Isidoros, Arsenios — because that is who the
+        // record of these two centuries is made of.
+        //
+        // The Latin lords the count brings along (William, Boniface, Otto of
+        // Montferrat and Athens) are dropped for the same reason as the
+        // Normans of the band before.
+        ...tag("byzantium", [
+          "Ioannes", "Manuel", "Georgios", "Theodoros", "Demetrios",
+          "Konstantinos", "Andronikos", "Michael", "Alexios", "Thomas",
+          "Symeon", "Gregorios", "Ioseph", "Markos", "Isidoros", "Isaakios",
+          "Matthaios", "Theophanes", "Athanasios", "Kallistos", "Philotheos",
+          "Basileios", "Kyriakos", "Euthymios", "Gennadios", "Ioakeim",
+          "Leon", "Leontios", "Loukas", "Maximos", "Niketas", "Nikolaos",
+          "Nikephoros", "Petros", "Raphael", "Bessarion", "Dionysios",
+          "Arsenios", "Zacharias", "Iakovos", "Alexandros",
+        ]),
+      ],
+      countryNames(easternEuropeMedieval["1300_1550"].male)
+    ),
+    female: mergedCell(
+      [
+        ...tag("poland", [
+          "Zofia", "Jadwiga", "Wanda", "Katarzyna", "Agnieszka", "Małgorzata",
+          "Barbara", "Elżbieta",
+        ]),
+        ...tag("bohemia", [
+          "Dobrava", "Kunhuta", "Ludmila", "Anežka", "Kateřina", "Markéta",
+          "Zdenka",
+        ]),
+        ...tag("serbia", ["Milica", "Jelena", "Mara", "Olivera", "Despina"]),
+        // The Kastrioti and Arianiti women, who are recorded by name: Vojsava
+        // was Skanderbeg's mother, Donika his wife, Mamica, Mara, Jella and
+        // Vlajka his sisters.
+        ...tag("albania", [
+          "Mamica", "Vojsava", "Donika", "Angjelina", "Mara", "Jella",
+          "Vlajka", "Jerina", "Despina", "Zanfina",
+        ]),
+        // The same twelve, minus Theophano and plus Theodosia. The Italian
+        // brides of the Palaiologoi — Cleofa and Sophia Malatesta, Amadea,
+        // Fiorenza, Guglielma, Creusa — are taken out on the rule the band
+        // before set.
+        ...tag("byzantium", [
+          "Anna", "Maria", "Theodora", "Helena", "Eirene", "Sophia",
+          "Eudokia", "Aikaterine", "Zoe", "Anastasia", "Euphrosyne",
+          "Theodosia",
+        ]),
+        ...tag("rus", [
+          "Anastasia", "Evdokia", "Maria", "Agrafena", "Vasilisa", "Praskovya",
+        ]),
+        ...tag("hungary", [
+          "Erzsébet", "Margit", "Ilona", "Katalin", "Borbála", "Zsófia",
+        ]),
+      ],
+      countryNames(easternEuropeMedieval["1300_1550"].female)
+    ),
     neutral: [],
   },
 
