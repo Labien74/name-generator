@@ -6,12 +6,15 @@ import type {
   RealisticBynames,
   RealisticPeriod,
 } from "../types";
+import { northernEuropePremodern } from "./northernEuropePremodernNames";
+import type { NorthernBand } from "./northernEuropePremodernNames";
 
 /**
- * Northern Europe from 1100 to 1800 — the stretch where Scandinavia used to
- * vanish from the grid entirely.
+ * Northern Europe from 600 to 1800, by country: the bynames, the family names
+ * and the hand-picked given names. The counted given names, which are the
+ * larger part since v0.55.0, live in northernEuropePremodernNames.ts.
  *
- * Hand-picked, like the other historical cells. The one structural fact that
+ * The one structural fact that
  * shapes everything here: below the nobility, Scandinavia did not have family
  * names until the 19th century. Denmark made them compulsory in 1828, Sweden
  * in 1901, Norway in 1923, and Iceland never did. So every cell below builds
@@ -37,6 +40,7 @@ import type {
  */
 
 type NordicPeriod =
+  | "northern_europe_600_1100"
   | "northern_europe_1100_1300"
   | "northern_europe_1300_1550"
   | "northern_europe_1550_1800";
@@ -48,11 +52,37 @@ const times = (n: number, rule: BynameRule): BynameRule[] => Array(n).fill(rule)
 
 const FAMILY: BynameRule = { kind: "surname" };
 
-// Old Norse, as in the Viking-age cell. Genitive s plus son/dóttir.
-const NORSE_PATRONYMIC: BynameRule = {
+/** "Heikki:Heikin" — the name and the genitive its son and daughter carry. */
+function fathers(pairs: string): Record<string, string> {
+  return Object.fromEntries(pairs.trim().split(/\s+/).map((pair) => pair.split(":")));
+}
+
+/** Отчество из родительного падежа, только для отцов, живущих в этой ячейке. */
+const inflected = (
+  genitives: Record<string, string>,
+  son: string,
+  daughter: string,
+  cell?: CulturedName[]
+): BynameRule => {
+  const known = Object.entries(genitives).filter(
+    ([father]) => !cell || cell.some(({ name }) => name === father)
+  );
+  const forms = (ending: string) =>
+    Object.fromEntries(known.map(([father, stem]) => [father, stem + ending]));
+  return {
+    kind: "patronymic",
+    male: {},
+    female: {},
+    formsByGender: { male: forms(son), female: forms(daughter) },
+  };
+};
+
+// Norway writes the son the Old Norse way until 1550 and the daughter in the
+// same Norwegian spelling as the given names around her: Olavsson, Olavsdatter.
+const NORWEGIAN_PATRONYMIC: BynameRule = {
   kind: "patronymic",
   male: { suffix: "sson" },
-  female: { suffix: "sdóttir" },
+  female: { suffix: "sdatter" },
 };
 const OLD_DANISH_PATRONYMIC: BynameRule = {
   kind: "patronymic",
@@ -73,54 +103,69 @@ const SWEDISH_PATRONYMIC: BynameRule = {
 // Finnish puts the father in the genitive, which changes the stem — Heikki
 // gives Heikinpoika, Matti Matinpoika — so the forms are listed rather than
 // built. Daughters take -tytär.
-const FINNISH_FATHERS: Record<string, string> = {
-  Heikki: "Heikin", Matti: "Matin", Olli: "Ollin", Lauri: "Laurin",
-  Pekka: "Pekan", Antti: "Antin", Juho: "Juhon", Erkki: "Erkin",
-  Martti: "Martin", Simo: "Simon", Paavo: "Paavon", Tuomas: "Tuomaan",
-  Jaakko: "Jaakon", Mikko: "Mikon", Niilo: "Niilon", Yrjö: "Yrjön",
-};
-const FINNISH_PATRONYMIC: BynameRule = {
-  kind: "patronymic",
-  male: {},
-  female: {},
-  formsByGender: {
-    male: Object.fromEntries(
-      Object.entries(FINNISH_FATHERS).map(([name, stem]) => [name, `${stem}poika`])
-    ),
-    female: Object.fromEntries(
-      Object.entries(FINNISH_FATHERS).map(([name, stem]) => [name, `${stem}tytär`])
-    ),
-  },
-};
+//
+// The names before 1300 are reconstructed, and so are these genitives: the
+// modern Finnish declension applied to them, with consonant gradation. Names
+// whose genitive is uncertain are left out of the fathers.
+const FINNISH_FATHERS = fathers(`
+  Heikki:Heikin Matti:Matin Olli:Ollin Lauri:Laurin Pekka:Pekan Antti:Antin
+  Juho:Juhon Erkki:Erkin Martti:Martin Simo:Simon Paavo:Paavon Tuomas:Tuomaan
+  Jaakko:Jaakon Mikko:Mikon Niilo:Niilon Yrjö:Yrjön
+  Klaus:Klaun Maunu:Maunun Paavali:Paavalin Eerik:Eerikin Klemetti:Klemetin
+  Olavi:Olavin Pentti:Pentin Hintsa:Hintsan Juhana:Juhanan Pietari:Pietarin
+  Tönne:Tönnen Kustaa:Kustaan Kaarle:Kaarlen Juhani:Juhanin Taavetti:Taavetin
+  Hartikka:Hartikan Elias:Eliaksen
+  Kaukovalta:Kaukovallan Ihalempi:Ihalemmen Ihamuoto:Ihamuodon
+  Ikäheimo:Ikäheimon Ikävalko:Ikävalkon Ikitiera:Ikitieran Ikopäivä:Ikopäivän
+  Kaivattu:Kaivatun Kaukomieli:Kaukomielen Kauko:Kaukon Kekko:Kekon Kokko:Kokon
+  Kontio:Kontion Kostia:Kostian Kultimo:Kultimon Lalli:Lallin
+  Maanavilja:Maanaviljan Meripäivä:Meripäivän Mielitty:Mielityn Mielo:Mielon
+  Montaja:Montajan Nousia:Nousian Osma:Osman Osmo:Osmon Otava:Otavan
+  Päivälapsi:Päivälapsen Päiviä:Päiviän Rautia:Rautian Sarijoutsi:Sarijoutsen
+  Sotijalo:Sotijalon Tapatora:Tapatoran Tiera:Tieran Toivelempi:Toivelemmen
+  Toivottu:Toivotun Torio:Torion Unaja:Unajan Untamo:Untamon Unto:Unton
+  Utujoutsi:Utujoutsen Valta:Vallan Valtari:Valtarin Vihavaino:Vihavainon
+  Viljakka:Viljakan Viljari:Viljarin Äijö:Äijön Arijoutsi:Arijoutsen
+  Aikamieli:Aikamielen Aikio:Aikion Auvo:Auvon Hyvätty:Hyvätyn
+`);
 
 // Icelandic inflects the father's name too — Sigurður gives Sigurðsson,
 // Bjarni Bjarnason, Sturla Sturluson — so concatenation produces non-words
 // and the forms are listed. These are the patronymic stems as written, which
 // is not always the textbook genitive: Guðmundsson, not Guðmundarson.
-const ICELANDIC_FATHERS: Record<string, string> = {
-  Snorri: "Snorra", Sturla: "Sturlu", Gissur: "Gissurar", Kolbeinn: "Kolbeins",
-  Þórður: "Þórðar", Sighvatur: "Sighvats", Jón: "Jóns", Hrafn: "Hrafns",
-  Ari: "Ara", Oddur: "Odds", Sæmundur: "Sæmundar", Páll: "Páls",
-  Þorgils: "Þorgils", Böðvar: "Böðvars", Ketill: "Ketils", Hallur: "Halls",
-  Árni: "Árna", Björn: "Björns", Einar: "Einars", Ólafur: "Ólafs",
-  Þorsteinn: "Þorsteins", Ögmundur: "Ögmunds", Loftur: "Lofts",
-  Eggert: "Eggerts", Grímur: "Gríms", Bjarni: "Bjarna",
-  Guðmundur: "Guðmunds", Sigurður: "Sigurðs", Magnús: "Magnús",
-  Hallgrímur: "Hallgríms", Brynjólfur: "Brynjólfs",
-};
-const ICELANDIC_PATRONYMIC: BynameRule = {
-  kind: "patronymic",
-  male: {},
-  female: {},
-  formsByGender: {
-    male: Object.fromEntries(
-      Object.entries(ICELANDIC_FATHERS).map(([name, stem]) => [name, `${stem}son`])
-    ),
-    female: Object.fromEntries(
-      Object.entries(ICELANDIC_FATHERS).map(([name, stem]) => [name, `${stem}dóttir`])
-    ),
-  },
-};
+const ICELANDIC_FATHERS = fathers(`
+  Snorri:Snorra Sturla:Sturlu Gissur:Gissurar Kolbeinn:Kolbeins Þórður:Þórðar
+  Sighvatur:Sighvats Jón:Jóns Hrafn:Hrafns Ari:Ara Oddur:Odds Sæmundur:Sæmundar
+  Páll:Páls Þorgils:Þorgils Böðvar:Böðvars Ketill:Ketils Hallur:Halls Árni:Árna
+  Björn:Björns Einar:Einars Ólafur:Ólafs Þorsteinn:Þorsteins Ögmundur:Ögmunds
+  Loftur:Lofts Eggert:Eggerts Grímur:Gríms Bjarni:Bjarna Guðmundur:Guðmunds
+  Sigurður:Sigurðs Magnús:Magnús Hallgrímur:Hallgríms Brynjólfur:Brynjólfs
+`);
+
+/** Отцы, добавленные вместе с именами до 1800 года. XIX век их не берёт. */
+const ICELANDIC_EARLIER_FATHERS = fathers(`
+  Helgi:Helga Þorbjörn:Þorbjörns Þórir:Þóris Þorkell:Þorkels Þorgeir:Þorgeirs
+  Þorgrímur:Þorgríms Þórólfur:Þórólfs Eiríkur:Eiríks Þórarinn:Þórarins
+  Eyvindur:Eyvindar Haraldur:Haralds Ingólfur:Ingólfs Önundur:Önundar
+  Þormóður:Þormóðs Úlfur:Úlfs Jörundur:Jörundar Atli:Atla Geirmundur:Geirmundar
+  Illugi:Illuga Ormur:Orms Hrólfur:Hrólfs Eilífur:Eilífs Örn:Arnar
+  Þorvaldur:Þorvalds Ásbjörn:Ásbjarnar Herjólfur:Herjólfs Auðunn:Auðuns
+  Ásgeir:Ásgeirs Steinn:Steins Ásmundur:Ásmundar Eyjólfur:Eyjólfs
+  Snæbjörn:Snæbjarnar Örlygur:Örlygs Þorleifur:Þorleifs Sigmundur:Sigmundar
+  Gunnar:Gunnars Ljótur:Ljóts Ingimundur:Ingimundar Flóki:Flóka
+  Hámundur:Hámundar Gestur:Gests Egill:Egils Leifur:Leifs Höskuldur:Höskulds
+  Bárður:Bárðar Brandur:Brands Kjartan:Kjartans
+  Þorlákur:Þorláks Máni:Mána Nikulás:Nikulás Styrmir:Styrmis Klængur:Klængs
+  Gunnlaugur:Gunnlaugs Halldór:Halldórs Teitur:Teits Sveinn:Sveins
+  Þorvarður:Þorvarðar Már:Más Arnór:Arnórs Markús:Markús Hafliði:Hafliða
+  Vigfús:Vigfús Aron:Arons
+  Guðbrandur:Guðbrands Eysteinn:Eysteins Torfi:Torfa Marteinn:Marteins
+  Narfi:Narfa Haukur:Hauks Gottskálk:Gottskálks Bergur:Bergs
+  Arngrímur:Arngríms Gísli:Gísla Stefán:Stefáns
+  Finnur:Finns Jónas:Jónas Skúli:Skúla Steingrímur:Steingríms Benedikt:Benedikts
+  Jakob:Jakobs Hannes:Hannesar Geir:Geirs Hálfdan:Hálfdanar
+  Sveinbjörn:Sveinbjarnar Tómas:Tómas Ísleifur:Ísleifs
+`);
 
 const NORSE_EPITHETS: BynameRule = {
   kind: "descriptive",
@@ -160,7 +205,10 @@ export const norseCompoundByname: CompoundByname = {
   ],
 };
 
-export const nordicHistoricalNames: Record<NordicPeriod, Record<Gender, CulturedName[]>> = {
+const handPicked: Record<
+  Exclude<NordicPeriod, "northern_europe_600_1100">,
+  Record<Gender, CulturedName[]>
+> = {
   // The kingdoms settle and the Church arrives: Magnus, Kristin and Cecilia
   // come in beside the old Norse stock, which is still the larger half.
   // The Iceland of the sagas' own writers — Snorri, Sturla — sits here.
@@ -247,7 +295,7 @@ export const nordicHistoricalNames: Record<NordicPeriod, Record<Gender, Cultured
         "Margareta", "Kerstin", "Elin", "Karin",
       ]),
       ...tag("iceland", [
-        "Ólöf", "Solveig", "Guðrún", "Kristín", "Margrét", "Valgerður",
+        "Ólöf", "Sólveig", "Guðrún", "Kristín", "Margrét", "Valgerður",
         "Þórunn", "Ingibjörg", "Helga", "Steinunn",
       ]),
       ...tag("finland", [
@@ -310,6 +358,68 @@ export const nordicHistoricalNames: Record<NordicPeriod, Record<Gender, Cultured
   },
 };
 
+/** Ручные имена и вслед за ними — всё, что собрано по источникам. */
+const cell = (century: NorthernBand, base?: Record<Gender, CulturedName[]>) => {
+  const all = (gender: "male" | "female") => [
+    ...(base?.[gender] ?? []),
+    ...Object.entries(northernEuropePremodern[century][gender]).flatMap(
+      ([culture, names]) => tag(culture, names)
+    ),
+  ];
+  return { male: all("male"), female: all("female"), neutral: [] };
+};
+
+export const nordicHistoricalNames: Record<NordicPeriod, Record<Gender, CulturedName[]>> = {
+  northern_europe_600_1100: cell("600_1100"),
+  northern_europe_1100_1300: cell("1100_1300", handPicked.northern_europe_1100_1300),
+  northern_europe_1300_1550: cell("1300_1550", handPicked.northern_europe_1300_1550),
+  northern_europe_1550_1800: cell("1550_1800", handPicked.northern_europe_1550_1800),
+};
+
+const menOf = (period: NordicPeriod, culture: string) =>
+  nordicHistoricalNames[period].male.filter((entry) => entry.culture === culture);
+
+const icelandic = (period: NordicPeriod, culture: string): BynameRule =>
+  inflected(
+    { ...ICELANDIC_FATHERS, ...ICELANDIC_EARLIER_FATHERS },
+    "son",
+    "dóttir",
+    menOf(period, culture)
+  );
+const finnish = (period: NordicPeriod, culture: string): BynameRule =>
+  inflected(FINNISH_FATHERS, "poika", "tytär", menOf(period, culture));
+
+const from = (places: string): BynameRule => ({
+  kind: "toponymic",
+  particle: "of",
+  places: places.trim().split(/\s+/),
+});
+const known = (epithets: string[]): BynameRule => ({
+  kind: "descriptive",
+  particle: "the",
+  epithets,
+});
+
+/**
+ * Прозвища эпохи викингов в переводе: hinn rauði, svarti, hvíti, digri, gamli,
+ * spaki, hávi. Общие для всех четырёх стран, добавки у страны свои.
+ */
+const VIKING_EPITHETS = [
+  "Red", "Black", "White", "Bold", "Strong", "Silent", "Wise", "Old", "Tall", "Stout",
+];
+/**
+ * Финские прозвища (lisänimi) в переводе: Hirvi, Repo, Susi, Kalamies,
+ * Joutsimies, Rautia, Venemies, Laulaja. Tall, Elder, Bear и Hunter — по их образцу.
+ */
+const FINNISH_EPITHETS = known([
+  "Bear", "Elk", "Fox", "Wolf", "Fisher", "Archer", "Smith", "Tall", "Elder",
+  "Ferryman", "Singer", "Hunter",
+]);
+const FINNISH_PLACES = from(`
+  Häme Savo Karjala Kalanti Halikko Köyliö Hauho Sääksmäki Vanaja Laitila Perniö
+  Eura Nousiainen
+`);
+
 // Farm names: a Norwegian was known by the farm before the name was handed
 // down, and these are the commonest of them.
 const NORWEGIAN_FARMS = [
@@ -364,9 +474,40 @@ export const nordicHistoricalSurnames: Partial<
 };
 
 export const nordicHistoricalBynames: RealisticBynames = {
+  northern_europe_600_1100: {
+    denmark: [
+      ...times(3, OLD_DANISH_PATRONYMIC),
+      known([...VIKING_EPITHETS, "Good", "Swift"]),
+      norseCompoundByname,
+      from("Jelling Hedeby Lejre Ribe Roskilde Lund Viborg Aarhus Odense"),
+    ],
+    norway: [
+      ...times(3, NORWEGIAN_PATRONYMIC),
+      known([...VIKING_EPITHETS, "Lucky", "Far-Travelled"]),
+      norseCompoundByname,
+      from("Lade Nidaros Viken Møre Avaldsnes Kaupang Hålogaland Sogn Oppland Jæren"),
+    ],
+    sweden: [
+      ...times(3, SWEDISH_PATRONYMIC),
+      known([...VIKING_EPITHETS, "Victorious", "Rune Carver"]),
+      norseCompoundByname,
+      from("Uppsala Birka Sigtuna Skara Husaby Täby Gotland Svealand Götaland"),
+    ],
+    iceland: [
+      ...times(4, icelandic("northern_europe_600_1100", "iceland")),
+      known([...VIKING_EPITHETS, "Lucky", "Deep-Minded", "Shipwright"]),
+      norseCompoundByname,
+      from("Borg Hvammur Helgafell Reykjavík Hlíðarendi Bergþórshvoll Haukadalur Hof"),
+    ],
+    finland: [
+      ...times(3, finnish("northern_europe_600_1100", "finland")),
+      ...times(2, FINNISH_EPITHETS),
+      FINNISH_PLACES,
+    ],
+  },
   northern_europe_1100_1300: {
     norway: [
-      ...times(3, NORSE_PATRONYMIC),
+      ...times(3, NORWEGIAN_PATRONYMIC),
       NORSE_EPITHETS,
       norseCompoundByname,
       {
@@ -401,27 +542,32 @@ export const nordicHistoricalBynames: RealisticBynames = {
       },
     ],
     iceland: [
-      ...times(3, ICELANDIC_PATRONYMIC),
+      ...times(3, icelandic("northern_europe_1100_1300", "iceland")),
       {
         kind: "toponymic",
         particle: "of",
         places: ["Oddi", "Haukadalur", "Skálholt", "Hólar", "Reykholt", "Sauðafell"],
       },
     ],
+    finland: [
+      ...times(3, finnish("northern_europe_1100_1300", "finland")),
+      ...times(2, FINNISH_EPITHETS),
+      FINNISH_PLACES,
+    ],
   },
   northern_europe_1300_1550: {
-    norway: [...times(2, NORSE_PATRONYMIC), FAMILY],
+    norway: [...times(2, NORWEGIAN_PATRONYMIC), FAMILY],
     denmark: [...times(3, OLD_DANISH_PATRONYMIC), FAMILY],
     sweden: [...times(3, SWEDISH_PATRONYMIC), FAMILY],
-    iceland: [ICELANDIC_PATRONYMIC],
-    finland: [...times(2, FINNISH_PATRONYMIC), ...times(2, FAMILY)],
+    iceland: [icelandic("northern_europe_1300_1550", "iceland")],
+    finland: [...times(2, finnish("northern_europe_1300_1550", "finland")), ...times(2, FAMILY)],
   },
   northern_europe_1550_1800: {
     DK: [...times(3, DANISH_PATRONYMIC), FAMILY],
     SE: [...times(3, SWEDISH_PATRONYMIC), FAMILY],
     NO: [...times(2, DANISH_PATRONYMIC), FAMILY],
-    IS: [ICELANDIC_PATRONYMIC],
-    FI: [...times(2, FINNISH_PATRONYMIC), ...times(2, FAMILY)],
+    IS: [icelandic("northern_europe_1550_1800", "IS")],
+    FI: [...times(2, finnish("northern_europe_1550_1800", "FI")), ...times(2, FAMILY)],
   },
   // The 19th century, and Iceland is the only entry. The other four take the
   // counted surname pool instead, because that pool already carries the
@@ -434,6 +580,6 @@ export const nordicHistoricalBynames: RealisticBynames = {
   // it keeps the rule — which is also how its 127 counted given names turn
   // into bynames without a word list.
   northern_europe_1800_1900: {
-    IS: [ICELANDIC_PATRONYMIC],
+    IS: [inflected(ICELANDIC_FATHERS, "son", "dóttir")],
   },
 };

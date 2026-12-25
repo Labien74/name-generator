@@ -1,6 +1,7 @@
 import type { NameEra, RealisticPeriod, Title } from "../types";
 import { indiaNeighbourTitles } from "./indiaNeighboursTitles";
 import { arabiaTitles } from "./arabiaTitles";
+import { frenchCanadianTitles19th, nordicTitles } from "./nordicTitles";
 
 // Hand-picked, not from an external dataset — real-world titles of each era
 // and the historical "byname" convention (Peter the Great, Richard the
@@ -58,7 +59,6 @@ const ANGLO_SAXON = "anglo_saxon";
 // the Arabic and Persian fund, and the Ottoman one from 1300 on.
 const MENA = "mena";
 const OTTOMAN = "ottoman";
-const NORSE = "norse";
 // The two cultures the Central Asian cells are tagged with: the khanates and
 // the Kazakh and Kyrgyz steppe.
 const CENTRAL_ASIA = "central_asia";
@@ -87,9 +87,7 @@ const BRAZIL = "brazil";
 export const realisticTitlesByEra: Record<NameEra, Title[]> = {
   early_medieval: [
     only(m("Ealdorman"), ANGLO_SAXON), only(m("Thegn"), ANGLO_SAXON),
-    only(m("Atheling"), ANGLO_SAXON), only(m("Earl"), ANGLO_SAXON, NORSE),
-    only(m("Jarl"), NORSE), only(m("Huscarl"), NORSE), only(m("Skald"), NORSE),
-    only(m("Hersir"), NORSE), only(any("Lawspeaker"), NORSE),
+    only(m("Atheling"), ANGLO_SAXON), only(m("Earl"), ANGLO_SAXON),
     m("Abbot"), m("Bishop"), m("Reeve"), m("Chieftain"), m("King"),
     m("Priest"),
     // Mother is how an abbess was addressed, the counterpart of Father.
@@ -108,9 +106,6 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     f("Baroness"), f("Anchoress"), f("Damsel"),
     any("Steward"), any("Almoner"), any("Clerk"), any("Scribe"),
     any("Pilgrim"),
-    only(m("Jarl"), "norway", "sweden"), only(m("Chieftain"), "iceland"),
-    only(any("Lawspeaker"), "norway", "sweden", "iceland"),
-    only(any("Skald"), "norway", "iceland"),
   ],
   late_medieval: [
     m("Master"), m("Sir"), m("Friar"), m("Abbot"), m("Bishop"),
@@ -121,7 +116,6 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     only(f("Goodwife"), "england"), f("Lady"), f("Widow"),
     any("Steward"), any("Clerk"), any("Apothecary"), any("Chronicler"),
     any("Merchant"), any("Mason"), any("Vintner"),
-    only(any("Lawman"), "norway", "sweden", "iceland"),
   ],
   early_modern: [
     // Mister spreads through exactly this period, from a contraction of
@@ -359,6 +353,11 @@ export const realisticTitlesByPeriodCulture: Partial<
       ...LATE_TRADES,
     ],
   },
+  northern_europe_600_1100: nordicTitles["600_1100"],
+  northern_europe_1100_1300: nordicTitles["1100_1300"],
+  northern_europe_1300_1550: nordicTitles["1300_1550"],
+  northern_europe_1550_1800: nordicTitles["1550_1800"],
+  north_america_1800_1900: { canada_fr: frenchCanadianTitles19th },
   mena_600_1100: {
     morocco: MAGHREB_EARLY,
     tunisia: MAGHREB_EARLY,

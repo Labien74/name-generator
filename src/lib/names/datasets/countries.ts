@@ -68,11 +68,11 @@ export const countriesByRegion: Record<RealisticRegion, Country[]> = {
     country("ukraine", "Ukraine", "UA"),
   ],
   northern_europe: [
-    country("denmark", "Denmark", "DK", "denmark", "norse"),
+    country("denmark", "Denmark", "DK", "denmark"),
     country("finland", "Finland", "FI", "finland"),
-    country("iceland", "Iceland", "IS", "iceland", "norse"),
-    country("norway", "Norway", "NO", "norway", "norse"),
-    country("sweden", "Sweden", "SE", "sweden", "norse"),
+    country("iceland", "Iceland", "IS", "iceland"),
+    country("norway", "Norway", "NO", "norway"),
+    country("sweden", "Sweden", "SE", "sweden"),
   ],
   north_america: [
     country("united_states", "United States & colonies", "US", "british_america"),

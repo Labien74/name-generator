@@ -848,17 +848,22 @@ describe("western_europe_600_1100 (pre-surname era)", () => {
     // The Norse moved to a region of their own, and they are still the
     // clearest case of a patronymic built from the father's name.
     const NORTH = "northern_europe_600_1100";
-    const norseFathers = realisticDataset[NORTH].male
-      .filter((entry) => entry.culture === "norse")
-      .map((entry) => entry.name);
+    // Since v0.55.0 it is five countries; Norway and Sweden build -sson.
+    for (const culture of ["norway", "sweden"]) {
+      const fathers = realisticDataset[NORTH].male
+        .filter((entry) => entry.culture === culture)
+        .map((entry) => entry.name);
 
-    const patronymics = [...possibleBynames("norse", "male", NORTH)].filter((byname) =>
-      byname.endsWith("sson")
-    );
+      const patronymics = [...possibleBynames(culture, "male", NORTH)].filter((byname) =>
+        byname.endsWith("sson")
+      );
 
-    expect(patronymics.length).toBe(norseFathers.length);
-    for (const father of norseFathers) {
-      expect(patronymics).toContain(`${father}sson`);
+      expect(fathers.length).toBeGreaterThan(30);
+      expect(patronymics.length).toBe(fathers.length);
+      for (const father of fathers) {
+        // Magnus gives Magnusson: the two s's meet and one is written.
+        expect(patronymics).toContain(`${father.replace(/s$/, "")}sson`);
+      }
     }
   });
 

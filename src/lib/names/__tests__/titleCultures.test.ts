@@ -28,8 +28,11 @@ function culturesOf(period: RealisticPeriod): Set<string | undefined> {
 
 describe("titles bound to a culture", () => {
   it("keeps Jarl with the Norse and Ealdorman with the Anglo-Saxons", () => {
-    expect(texts(EARLY_WEST, "male", "norse")).toContain("Jarl");
-    expect(texts(EARLY_WEST, "male", "norse")).not.toContain("Ealdorman");
+    // С v0.55.0 у северных стран свои списки в своём регионе.
+    for (const culture of ["denmark", "norway", "sweden"]) {
+      expect(texts("northern_europe_600_1100", "male", culture)).toContain("Jarl");
+      expect(texts("northern_europe_600_1100", "male", culture)).not.toContain("Ealdorman");
+    }
     expect(texts(EARLY_WEST, "male", "anglo_saxon")).toContain("Ealdorman");
     expect(texts(EARLY_WEST, "male", "anglo_saxon")).not.toContain("Jarl");
     expect(texts("eastern_europe_600_1100", "male", "rus")).not.toContain("Jarl");

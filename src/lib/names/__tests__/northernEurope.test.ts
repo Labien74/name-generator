@@ -36,7 +36,10 @@ describe("Northern Europe as a region", () => {
 
   it("takes the Norse out of Western Europe instead of copying them", () => {
     expect(culturesOf("western_europe_600_1100").has("norse")).toBe(false);
-    expect([...culturesOf("northern_europe_600_1100")]).toEqual(["norse"]);
+    // Одна культура `norse` до v0.55.0, пять стран после.
+    expect([...culturesOf("northern_europe_600_1100")].sort()).toEqual([
+      "denmark", "finland", "iceland", "norway", "sweden",
+    ]);
   });
 
   it("moves the Nordic countries out of Western Europe in the modern cells", () => {
@@ -130,12 +133,19 @@ describe("Northern Europe as a region", () => {
       "northern_europe_1300_1550",
       "northern_europe_1550_1800",
     ] as const) {
-      const icelanders = new Set(
+      const isIcelandic = (culture?: string) => culture === "iceland" || culture === "IS";
+      // Имя, общее с другой страной (Helga — и норвежка), исландке не приписать.
+      const shared = new Set(
         realisticDataset[period].female
-          .filter((entry) => entry.culture === "iceland" || entry.culture === "IS")
+          .filter((entry) => !isIcelandic(entry.culture))
           .map((entry) => entry.name)
       );
-      expect(icelanders.size, period).toBeGreaterThan(0);
+      const icelanders = new Set(
+        realisticDataset[period].female
+          .filter((entry) => isIcelandic(entry.culture) && !shared.has(entry.name))
+          .map((entry) => entry.name)
+      );
+      expect(icelanders.size, period).toBeGreaterThan(20);
       const names = generateNames({
         setting: "realistic",
         gender: "female",
@@ -145,6 +155,17 @@ describe("Northern Europe as a region", () => {
       });
       for (const name of names.filter((n) => icelanders.has(firstNameOf(n)))) {
         // A patronymic, or "of" a place in the saga age — never a family name.
+        expect(name, period).toMatch(/dóttir$| of /);
+      }
+      // А выбранная страна отвечает так всеми именами, включая общие.
+      for (const name of generateNames({
+        setting: "realistic",
+        gender: "female",
+        count: 100,
+        region: "northern_europe",
+        country: "iceland",
+        century: realisticPeriodMeta[period].century,
+      })) {
         expect(name, period).toMatch(/dóttir$| of /);
       }
     }
