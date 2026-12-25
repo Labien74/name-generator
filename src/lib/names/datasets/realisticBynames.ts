@@ -184,34 +184,6 @@ export const realisticBynames: RealisticBynames = {
   // nordicHistorical.ts.
   ...nordicHistoricalBynames,
 
-  // The Viking age. The patronymic is the dominant form and is still live in
-  // Iceland today.
-  northern_europe_600_1100: {
-    norse: [
-      {
-        kind: "patronymic",
-        male: { suffix: "sson" },
-        female: { suffix: "sdottir" },
-      },
-      {
-        kind: "descriptive",
-        particle: "the",
-        epithets: [
-          "Red",
-          "Black",
-          "Bold",
-          "Lucky",
-          "Strong",
-          "Silent",
-          "Wise",
-          "Old",
-          "Far-Travelled",
-          "Shipwright",
-        ],
-      },
-    ],
-  },
-
   western_europe_600_1100: {
     ...westernEuropeEarlyBynames,
     // Подписи Пиренеев: до 1100 года насаб чаще нисбы, после — реже.

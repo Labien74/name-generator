@@ -551,7 +551,7 @@ const BYZANTINE_WOMEN_600 = [
 ];
 
 export const realisticDataset: RealisticDataset = {
-  // Northern Europe 1100-1800 lives in its own file: see nordicHistorical.ts.
+  // Northern Europe 600-1800 lives in its own file: see nordicHistorical.ts.
   ...nordicHistoricalNames,
 
   // Early medieval western Europe: the Germanic and Gaelic name stock
@@ -611,33 +611,6 @@ export const realisticDataset: RealisticDataset = {
     // Pre-modern European name stocks were strongly gendered and had no
     // epicene pool, so this is empty rather than invented. The UI hides the
     // Neutral option wherever no period offers it.
-    neutral: [],
-  },
-
-  // The Viking age: Norway, Denmark, Sweden and the Atlantic settlements
-  // from Iceland to Dublin. One culture rather than three countries, because
-  // the name stock was shared across all of them and the kingdoms were still
-  // being made. Bynames, no surnames — see realisticBynames.ts.
-  northern_europe_600_1100: {
-    male: [
-      ...tag("norse", [
-        "Eirik", "Harald", "Bjorn", "Sigurd", "Olaf", "Ragnar", "Thorvald",
-        "Gunnar", "Ivar", "Halfdan", "Leif", "Ketil", "Sten", "Ulf", "Rolf",
-        "Arnbjorn", "Thorstein", "Egil", "Grim", "Hakon", "Sigvaldi", "Ottar",
-        "Agnar", "Arne", "Asbjorn", "Bard", "Einar", "Erling", "Finn",
-        "Frode", "Gorm", "Hallvard", "Ingolf", "Kare", "Orm", "Snorri",
-        "Svein", "Thorkel", "Toki", "Vagn", "Hrafn", "Styrbjorn",
-      ]),
-    ],
-    female: [
-      ...tag("norse", [
-        "Astrid", "Gudrun", "Sigrid", "Thora", "Helga", "Ingrid", "Ragnhild",
-        "Asa", "Freydis", "Hallgerd", "Jorunn", "Solveig", "Thyra", "Unn",
-        "Yrsa", "Bergljot",
-        "Alfhild", "Aslaug", "Bodil", "Dagny", "Estrid", "Gunnhild", "Gyda",
-        "Hild", "Ragna", "Sigrun", "Tove", "Gunnvor", "Thordis", "Vigdis",
-      ]),
-    ],
     neutral: [],
   },
 

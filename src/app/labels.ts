@@ -81,7 +81,6 @@ const CULTURE_LABELS: Record<string, string> = {
   RU: "Russia",
   rus: "Rus",
   // Северная Европа
-  norse: "Norse",
   // Америки
   US: "United States",
   british_america: "British colonies",

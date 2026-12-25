@@ -19,11 +19,11 @@ import type { Gender, RealisticPeriod } from "../types";
  * элементов мужских, различных вторых элементов женских.
  */
 const GRID: Record<string, [number, number, number, number]> = {
-  "northern_europe_1100_1300":         [62, 45, 366, 366],
-  "northern_europe_1300_1550":         [69, 52, 163, 163],
-  "northern_europe_1550_1800":         [66, 52, 177, 177],
+  "northern_europe_1100_1300":         [255, 169, 558, 564],
+  "northern_europe_1300_1550":         [229, 166, 282, 288],
+  "northern_europe_1550_1800":         [227, 190, 288, 289],
   "western_europe_600_1100":           [552, 336, 404, 404],
-  "northern_europe_600_1100":          [42, 30, 52, 52],
+  "northern_europe_600_1100":          [316, 199, 626, 636],
   "eastern_europe_600_1100":           [368, 240, 312, 304],
   "western_europe_1100_1300":          [519, 399, 546, 546],
   "eastern_europe_1100_1300":          [397, 260, 351, 345],
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(74703);
-    expect(names.size).toBe(22215);
-    expect(seconds.size).toBe(24392);
+    expect(entries).toBe(76036);
+    expect(names.size).toBe(22608);
+    expect(seconds.size).toBe(25240);
   });
 });
