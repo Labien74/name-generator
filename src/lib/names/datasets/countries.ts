@@ -6,10 +6,10 @@ import type { RealisticRegion } from "../types";
  * `CZ`, у домодерновой `bohemia`, а мастеру нужна одна Чехия.
  *
  * Одна культура может стоять в нескольких строках: викинги — в четырёх,
- * испанские Индии — во всей испанской Америке. Так делается, только когда
+ * испанские Индии — во всей испанской Америке, Византия — в Греции и на Кипре. Так делается, только когда
  * подходит и сама форма имён. Франки записаны по-французски («de Austrasie»)
  * и Германии не годятся, Иберия по-испански и не годится Португалии, Русь
- * по-русски («Vladimir», а не «Volodymyr») и не годится Украине. Арабо-персидский фонд до 1800 года не делится: внутри него
+ * по-русски («Vladimir», а не «Volodymyr») и не годится Украине: у неё свой список. Арабо-персидский фонд до 1800 года не делится: внутри него
  * записи по странам не размечены, и «Египет 600–1100» выдавал бы персов.
  */
 export interface Country {
@@ -47,7 +47,7 @@ export const countriesByRegion: Record<RealisticRegion, Country[]> = {
     country("albania", "Albania", "AL", "albania"),
     country("bulgaria", "Bulgaria", "BG"),
     country("croatia", "Croatia", "HR"),
-    country("cyprus", "Cyprus", "CY"),
+    country("cyprus", "Cyprus", "CY", "byzantium"),
     country("czechia", "Czechia & Bohemia", "CZ", "bohemia"),
     country("greece", "Greece & Byzantium", "GR", "byzantium"),
     country("hungary", "Hungary", "HU", "hungary"),

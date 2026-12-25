@@ -196,6 +196,84 @@ export const realisticTitlesByCulture: Record<string, Title[]> = {
 };
 
 /**
+ * Титулы культуры в отдельном веке: заменяют список периода целиком, как
+ * realisticTitlesByCulture, но меняются от полосы к полосе. Куропалат и
+ * протоспафарий ушли с реформой Алексея Комнина, севаст и деспот с ней пришли;
+ * царя у сербов не было до 1346 года.
+ *
+ * Слова местные, латиницей; занятия без пола — общие английские, как в соседних
+ * списках. У албанских форма определённая: к имени говорят `Zonja Donika`.
+ */
+const EASTERN_TRADES = [any("Merchant"), any("Scribe"), any("Healer"), any("Pilgrim")];
+const LATE_TRADES = [any("Merchant"), any("Scribe"), any("Chronicler"), any("Mason")];
+
+export const realisticTitlesByPeriodCulture: Partial<
+  Record<RealisticPeriod, Record<string, Title[]>>
+> = {
+  eastern_europe_600_1100: {
+    byzantium: [
+      m("Basileus"), m("Kouropalates"), m("Magistros"), m("Patrikios"),
+      m("Protospatharios"), m("Spatharios"), m("Strategos"), m("Domestikos"),
+      m("Droungarios"), m("Logothetes"), m("Chartoularios"), m("Hegoumenos"),
+      f("Basilissa"), f("Augousta"), f("Zoste"), f("Patrikia"),
+      f("Protospatharissa"), f("Strategissa"), f("Diakonissa"), f("Hegoumene"),
+      ...EASTERN_TRADES,
+    ],
+    serbia: [
+      m("Knez"), m("Župan"), m("Arhont"), m("Vojvoda"), m("Kralj"),
+      m("Vladika"), m("Iguman"),
+      f("Kneginja"), f("Županica"), f("Kraljica"), f("Gospa"), f("Igumanija"),
+      f("Monahinja"),
+      ...EASTERN_TRADES,
+    ],
+  },
+  eastern_europe_1100_1300: {
+    byzantium: [
+      m("Basileus"), m("Despotes"), m("Sebastokrator"), m("Kaisar"),
+      m("Protosebastos"), m("Sebastos"), m("Doux"), m("Protostrator"),
+      m("Protovestiarios"), m("Logothetes"), m("Archon"), m("Hegoumenos"),
+      f("Basilissa"), f("Despoina"), f("Sebastokratorissa"), f("Kaisarissa"),
+      f("Protosebaste"), f("Sebaste"), f("Doukissa"), f("Hegoumene"),
+      ...EASTERN_TRADES,
+    ],
+    serbia: [
+      m("Župan"), m("Kralj"), m("Knez"), m("Vojvoda"), m("Kaznac"),
+      m("Tepčija"), m("Stavilac"), m("Vlastelin"), m("Arhiepiskop"),
+      m("Iguman"),
+      f("Kraljica"), f("Kneginja"), f("Županica"), f("Gospa"),
+      f("Vlastelinka"), f("Igumanija"), f("Monahinja"),
+      ...EASTERN_TRADES,
+    ],
+  },
+  eastern_europe_1300_1550: {
+    byzantium: [
+      m("Despotes"), m("Sebastokrator"), m("Kaisar"), m("Protostrator"),
+      m("Stratopedarches"), m("Protovestiarios"), m("Mesazon"), m("Kephale"),
+      m("Archon"), m("Hegoumenos"),
+      f("Despoina"), f("Basilissa"), f("Kaisarissa"), f("Protostratorissa"),
+      f("Protovestiarissa"), f("Archontissa"), f("Hegoumene"),
+      ...LATE_TRADES,
+    ],
+    serbia: [
+      m("Car"), m("Despot"), m("Kesar"), m("Sevastokrator"), m("Knez"),
+      m("Vojvoda"), m("Čelnik"), m("Logotet"), m("Kefalija"), m("Protovestijar"),
+      m("Vlastelin"), m("Patrijarh"), m("Iguman"),
+      f("Carica"), f("Despotica"), f("Kesarica"), f("Sevastokratorica"),
+      f("Kneginja"), f("Vojvotkinja"), f("Vlastelinka"), f("Gospa"),
+      f("Igumanija"),
+      ...LATE_TRADES,
+    ],
+    albania: [
+      m("Princi"), m("Zoti"), m("Konti"), m("Despoti"), m("Vojvoda"),
+      m("Kapedani"), m("Prijësi"), m("Fisniku"), m("Peshkopi"), m("Abati"),
+      f("Princesha"), f("Zonja"), f("Kontesha"), f("Despotesha"), f("Fisnikja"),
+      f("Abacesha"), f("Murgesha"),
+      ...LATE_TRADES,
+    ],
+  },
+};
+
+/**
  * Titles belonging to one period, used instead of its era list.
  *
  * The era lists above are a European clock. "late_medieval" means Sir, Friar

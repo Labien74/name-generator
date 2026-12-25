@@ -34,6 +34,7 @@ import { fantasyCultureInventory } from "./datasets/fantasyCultureInventory";
 import { fantasyCultureMechanisms } from "./datasets/fantasyCultureMechanisms";
 import {
   realisticTitlesByCulture,
+  realisticTitlesByPeriodCulture,
   realisticTitlesByEra,
   realisticTitlesByPeriod,
   realisticEpithets,
@@ -451,7 +452,11 @@ export function titlesFor(
   gender: Gender,
   culture?: string
 ): Title[] {
-  const own = culture === undefined ? undefined : realisticTitlesByCulture[culture];
+  const own =
+    culture === undefined
+      ? undefined
+      : (realisticTitlesByPeriodCulture[period]?.[culture] ??
+        realisticTitlesByCulture[culture]);
   return (own ?? titleListFor(period)).filter(
     (title) =>
       (title.gender === undefined || title.gender === gender) &&
