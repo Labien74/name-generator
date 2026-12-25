@@ -85,6 +85,9 @@ describe("the 19th century, region by region", () => {
       const SLUGGED: Partial<Record<RealisticPeriod, string[]>> = {
         central_asia_1800_1900: ["central_asia", "steppe"],
         north_america_1800_1900: ["US", "canada_en", "canada_fr"],
+        // Бенгальские индусы стоят отдельно от мусульман `BD` (v0.53.0): под
+        // одной культурой выходил бы `Abdul Chakraborty`.
+        india_1800_1900: ["BD", "IN", "NP", "PK", "bengal_hindu"],
       };
       const expected =
         SLUGGED[period] ??

@@ -13,6 +13,11 @@ import type { RealisticRegion } from "../types";
  * своей строкой: внутри него страны не размечены, и «Египет 600–1100» выдавал бы
  * персов. У стран с v0.52.0 свои списки, у Турции по векам: `anatolia_greek` и
  * `seljuk` до 1300 года, `ottoman` после. `hejaz` — Саудовская Аравия.
+ *
+ * Соседи Индии и Тайвань со своими списками с v0.53.0. Строка Бангладеш держит
+ * мусульман и индусов порознь, Пакистан до 1800 года — тоже: вторые элементы у
+ * них разные. Санскритские имена Непала и Бенгалии общие с Индией, ханьские
+ * имена Тайваня 1550–1800 — с Китаем, в островной записи.
  */
 export interface Country {
   id: string;
@@ -143,14 +148,14 @@ export const countriesByRegion: Record<RealisticRegion, Country[]> = {
     country("zimbabwe", "Zimbabwe", "ZW"),
   ],
   india: [
-    country("bangladesh", "Bangladesh", "BD"),
+    country("bangladesh", "Bangladesh", "BD", "bengal_hindu", "bengal_muslim"),
     country("india", "India", "IN", "india"),
-    country("nepal", "Nepal", "NP"),
-    country("pakistan", "Pakistan", "PK"),
+    country("nepal", "Nepal", "NP", "nepal"),
+    country("pakistan", "Pakistan", "PK", "indus_hindu", "indus_muslim"),
   ],
   japan: [country("japan", "Japan", "JP", "japan")],
   china: [
     country("china", "China", "CN", "china"),
-    country("taiwan", "Taiwan", "TW"),
+    country("taiwan", "Taiwan", "TW", "taiwan"),
   ],
 };

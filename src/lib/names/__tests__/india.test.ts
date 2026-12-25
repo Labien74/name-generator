@@ -32,8 +32,13 @@ const PRE_MODERN: RealisticPeriod[] = [
   "india_1550_1800",
 ];
 
+/** Только сама Индия: у соседей с v0.53.0 в тех же ячейках свои списки. */
 const namesOf = (period: RealisticPeriod, gender: "male" | "female") =>
-  new Set(realisticDataset[period][gender].map((entry) => entry.name));
+  new Set(
+    realisticDataset[period][gender]
+      .filter(({ culture }) => culture === "india")
+      .map((entry) => entry.name)
+  );
 
 describe("India across the whole timeline", () => {
   it("fills every cell of the row", () => {
@@ -57,6 +62,8 @@ describe("India across the whole timeline", () => {
       gender: "male",
       count: 30,
       region: "india",
+      // Neighbours share the cell since v0.53.0 and have names of their own.
+      country: "india",
       century: "1300_1550",
     });
     for (const name of names) {

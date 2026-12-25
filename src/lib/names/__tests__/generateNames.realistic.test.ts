@@ -716,7 +716,9 @@ describe("culture tagging", () => {
     // than one country — `canada_en` and `canada_fr`, measured apart because
     // under one culture four names in ten would have crossed the two funds.
     // See canadianNames.ts. Every other modern culture is still a country.
-    const CANADA = ["canada_en", "canada_fr"];
+    // Bengali Hindus are the other: they stand apart from the Muslims of `BD`,
+    // so that nobody is called "Abdul Chakraborty".
+    const CANADA = ["canada_en", "canada_fr", "bengal_hindu"];
     for (const period of periods) {
       for (const gender of ["male", "female"] as const) {
         for (const entry of realisticDataset[period][gender]) {
@@ -1103,7 +1105,11 @@ describe("every pre-surname period", () => {
     // the indigenous North American ones are: a Nahua or Quechua name has no
     // second element, and the band above it already carries hereditary
     // Spanish and Portuguese surnames.
-    expect(bynamePeriods).toHaveLength(21);
+    //
+    // Eleven more since v0.53.0: the seven Indian bands and four Chinese ones,
+    // where Bangladesh, Nepal, early Pakistan and Taiwan draw a surname from
+    // their own list only. India and China themselves have no rule there.
+    expect(bynamePeriods).toHaveLength(32);
   });
 
   it.each(bynamePeriods)("builds only valid bynames for %s", (period) => {
@@ -1153,7 +1159,10 @@ describe("every pre-surname period", () => {
             for (const byname of possibleBynamesFor(period, culture, gender)) possible.add(byname);
           }
         }
-        expect(possible, `${name} in ${period}`).toContain(second);
+        // Chinese cells print the family name in capitals.
+        const marked = realisticPeriodMeta[period].markFamilyName === true;
+        const forms = marked ? [...possible].map((word) => word.toUpperCase()) : [...possible];
+        expect(forms, `${name} in ${period}`).toContain(second);
       }
     }
   });

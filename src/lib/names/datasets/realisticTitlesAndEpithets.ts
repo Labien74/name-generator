@@ -1,4 +1,5 @@
 import type { NameEra, RealisticPeriod, Title } from "../types";
+import { indiaNeighbourTitles } from "./indiaNeighboursTitles";
 
 // Hand-picked, not from an external dataset — real-world titles of each era
 // and the historical "byname" convention (Peter the Great, Richard the
@@ -397,6 +398,17 @@ export const realisticTitlesByPeriodCulture: Partial<
     iran: IRAN_SAFAVID,
     ottoman: OTTOMAN_LATE,
   },
+  india_600_1100: indiaNeighbourTitles["600_1100"],
+  india_1100_1300: indiaNeighbourTitles["1100_1300"],
+  india_1300_1550: indiaNeighbourTitles["1300_1550"],
+  india_1550_1800: indiaNeighbourTitles["1550_1800"],
+  india_1800_1900: indiaNeighbourTitles["1800_1900"],
+  india_20th_century: indiaNeighbourTitles["20th_century"],
+  india_21st_century: indiaNeighbourTitles["21st_century"],
+  china_1550_1800: indiaNeighbourTitles["1550_1800"],
+  china_1800_1900: indiaNeighbourTitles["1800_1900"],
+  china_20th_century: indiaNeighbourTitles["20th_century"],
+  china_21st_century: indiaNeighbourTitles["21st_century"],
 };
 
 /**
