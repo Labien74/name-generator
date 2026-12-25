@@ -47,10 +47,10 @@ const GRID: Record<string, [number, number, number, number]> = {
   "central_asia_1300_1550":            [103, 69, 138, 138],
   "central_asia_1550_1800":            [188, 121, 211, 211],
   "central_asia_20th_century":         [400, 104, 293, 293],
-  "mena_600_1100":                     [400, 136, 593, 593],
-  "mena_1100_1300":                    [218, 136, 311, 311],
-  "mena_1300_1550":                    [219, 345, 474, 474],
-  "mena_1550_1800":                    [262, 345, 385, 385],
+  "mena_600_1100":                     [1068, 568, 812, 807],
+  "mena_1100_1300":                    [734, 479, 628, 628],
+  "mena_1300_1550":                    [791, 713, 816, 816],
+  "mena_1550_1800":                    [842, 762, 727, 727],
   "mena_20th_century":                 [855, 572, 1525, 1510],
   "mena_21st_century":                 [983, 656, 1525, 1510],
   "subsaharan_africa_20th_century":    [1731, 1144, 1840, 1837],
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(66950);
-    expect(names.size).toBe(20505);
-    expect(seconds.size).toBe(22273);
+    expect(entries).toBe(70846);
+    expect(names.size).toBe(20826);
+    expect(seconds.size).toBe(23514);
   });
 });

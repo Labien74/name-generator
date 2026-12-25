@@ -18,6 +18,7 @@ import { realisticDataset, realisticPeriodMeta } from "./datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "./datasets/realisticSurnames";
 import {
   realisticPeriodSurnames,
+  ownPeriodSurnames,
   periodSurnamesByGenderCulture,
 } from "./datasets/realisticPeriodSurnames";
 import { realisticBynames } from "./datasets/realisticBynames";
@@ -348,7 +349,11 @@ function applyByname(
   }
   if (rule.kind === "surname") {
     const own = realisticPeriodSurnames[period]?.[culture] ?? [];
-    return own.length > 0 ? pickRandom(surnamesFittingGender(own, gender)) : undefined;
+    return own.length > 0
+      ? pickRandom(
+          ownPeriodSurnames(period, culture, gender) ?? surnamesFittingGender(own, gender)
+        )
+      : undefined;
   }
 
   // Irregular languages list their forms explicitly rather than having them

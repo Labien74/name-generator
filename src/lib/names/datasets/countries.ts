@@ -9,8 +9,10 @@ import type { RealisticRegion } from "../types";
  * испанские Индии — во всей испанской Америке, Византия — в Греции и на Кипре. Так делается, только когда
  * подходит и сама форма имён. Франки записаны по-французски («de Austrasie»)
  * и Германии не годятся, Иберия по-испански и не годится Португалии, Русь
- * по-русски («Vladimir», а не «Volodymyr») и не годится Украине: у неё свой список. Арабо-персидский фонд до 1800 года не делится: внутри него
- * записи по странам не размечены, и «Египет 600–1100» выдавал бы персов.
+ * по-русски («Vladimir», а не «Volodymyr») и не годится Украине: у неё свой список. Арабо-персидский фонд до 1800 года стоит
+ * своей строкой: внутри него страны не размечены, и «Египет 600–1100» выдавал бы
+ * персов. У стран с v0.52.0 свои списки, у Турции по векам: `anatolia_greek` и
+ * `seljuk` до 1300 года, `ottoman` после. `hejaz` — Саудовская Аравия.
  */
 export interface Country {
   id: string;
@@ -104,28 +106,28 @@ export const countriesByRegion: Record<RealisticRegion, Country[]> = {
     country("uzbekistan", "Uzbekistan", "UZ", "central_asia"),
   ],
   mena: [
-    country("algeria", "Algeria", "DZ"),
+    country("algeria", "Algeria", "DZ", "algeria"),
     country("arab_persian", "Arab & Persian lands before 1800", "mena"),
     country("bahrain", "Bahrain", "BH"),
-    country("egypt", "Egypt", "EG"),
-    country("iran", "Iran", "IR"),
-    country("iraq", "Iraq", "IQ"),
+    country("egypt", "Egypt", "EG", "egypt"),
+    country("iran", "Iran", "IR", "iran"),
+    country("iraq", "Iraq", "IQ", "iraq"),
     country("israel", "Israel", "IL"),
     country("jordan", "Jordan", "JO"),
     country("kuwait", "Kuwait", "KW"),
-    country("lebanon", "Lebanon", "LB"),
+    country("lebanon", "Lebanon", "LB", "lebanon"),
     country("libya", "Libya", "LY"),
-    country("morocco", "Morocco", "MA"),
-    country("oman", "Oman", "OM"),
-    country("palestine", "Palestine", "PS"),
+    country("morocco", "Morocco", "MA", "morocco"),
+    country("oman", "Oman", "OM", "oman"),
+    country("palestine", "Palestine", "PS", "palestine"),
     country("qatar", "Qatar", "QA"),
-    country("saudi_arabia", "Saudi Arabia", "SA"),
+    country("saudi_arabia", "Saudi Arabia", "SA", "hejaz"),
     country("sudan", "Sudan", "SD"),
-    country("syria", "Syria", "SY"),
-    country("tunisia", "Tunisia", "TN"),
-    country("turkey", "Turkey & Ottomans", "TR", "ottoman"),
+    country("syria", "Syria", "SY", "syria"),
+    country("tunisia", "Tunisia", "TN", "tunisia"),
+    country("turkey", "Turkey & Ottomans", "TR", "ottoman", "seljuk", "anatolia_greek"),
     country("uae", "United Arab Emirates", "AE"),
-    country("yemen", "Yemen", "YE"),
+    country("yemen", "Yemen", "YE", "yemen"),
   ],
   subsaharan_africa: [
     country("cameroon", "Cameroon", "CM"),

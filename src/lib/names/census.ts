@@ -1,6 +1,7 @@
 import { realisticBynames } from "./datasets/realisticBynames";
 import { realisticDataset, realisticPeriodMeta } from "./datasets/realistic";
 import {
+  ownPeriodSurnames,
   realisticPeriodSurnames,
   periodSurnamesByGenderCulture,
 } from "./datasets/realisticPeriodSurnames";
@@ -118,7 +119,9 @@ function bynameValues(
   }
   if (rule.kind === "surname") {
     const own = realisticPeriodSurnames[period]?.[culture] ?? [];
-    return own.length > 0 ? surnamesFittingGender(own, gender) : [];
+    return own.length > 0
+      ? (ownPeriodSurnames(period, culture, gender) ?? surnamesFittingGender(own, gender))
+      : [];
   }
   if (rule.formsByGender) {
     return Object.values(

@@ -207,18 +207,111 @@ export const realisticTitlesByCulture: Record<string, Title[]> = {
 const EASTERN_TRADES = [any("Merchant"), any("Scribe"), any("Healer"), any("Pilgrim")];
 const LATE_TRADES = [any("Merchant"), any("Scribe"), any("Chronicler"), any("Mason")];
 
+/** Византия двух ранних полос: ею отвечают и Восточная Европа, и Анатолия. */
+const BYZANTIUM_EARLY: Title[] = [
+  m("Basileus"), m("Kouropalates"), m("Magistros"), m("Patrikios"),
+  m("Protospatharios"), m("Spatharios"), m("Strategos"), m("Domestikos"),
+  m("Droungarios"), m("Logothetes"), m("Chartoularios"), m("Hegoumenos"),
+  f("Basilissa"), f("Augousta"), f("Zoste"), f("Patrikia"),
+  f("Protospatharissa"), f("Strategissa"), f("Diakonissa"), f("Hegoumene"),
+  ...EASTERN_TRADES,
+];
+const BYZANTIUM_HIGH: Title[] = [
+  m("Basileus"), m("Despotes"), m("Sebastokrator"), m("Kaisar"),
+  m("Protosebastos"), m("Sebastos"), m("Doux"), m("Protostrator"),
+  m("Protovestiarios"), m("Logothetes"), m("Archon"), m("Hegoumenos"),
+  f("Basilissa"), f("Despoina"), f("Sebastokratorissa"), f("Kaisarissa"),
+  f("Protosebaste"), f("Sebaste"), f("Doukissa"), f("Hegoumene"),
+  ...EASTERN_TRADES,
+];
+
+/**
+ * Ближний Восток по странам. Слова написаны руками, подсчёта за ними нет: списки
+ * `mena_*` ниже одни на весь регион и раздавали `Lalla` иракцам, а `Caliph` —
+ * персам. Египту, Сирии, Ираку и Палестине до 1550 года они подходят как есть.
+ */
+const MAGHREB_EARLY: Title[] = [
+  any("Qadi"), any("Katib"), any("Scholar"), any("Poet"), any("Merchant"), any("Governor"),
+  m("Amir"), m("Qaid"), m("Shaykh"), m("Imam"), m("Faqih"), m("Murabit"), m("Hajib"),
+  f("Amira"), f("Sayyida"), f("Shaykha"), f("Hurra"), f("Murabita"), f("Lalla"),
+];
+const MAGHREB_LATE: Title[] = [
+  any("Qadi"), any("Katib"), any("Scholar"), any("Merchant"), any("Governor"), any("Astronomer"),
+  m("Sultan"), m("Mawlay"), m("Sidi"), m("Sharif"), m("Qaid"), m("Murabit"), m("Shaykh"),
+  m("Hajji"),
+  f("Sultana"), f("Lalla"), f("Sharifa"), f("Hurra"), f("Sayyida"), f("Shaykha"), f("Hajja"),
+];
+/** Алжир и Тунис под османами: янычарские и корсарские чины. */
+const REGENCY: Title[] = [
+  any("Qadi"), any("Mufti"), any("Katib"), any("Scholar"), any("Merchant"), any("Dragoman"),
+  any("Reis"),
+  m("Dey"), m("Bey"), m("Pasha"), m("Agha"), m("Qaid"), m("Sidi"), m("Shaykh"), m("Hajji"),
+  f("Lalla"), f("Hanim"), f("Sharifa"), f("Sayyida"), f("Shaykha"), f("Hajja"),
+];
+/** Египет, Сирия, Ирак, Палестина и Ливан под османами. */
+const MASHRIQ_LATE: Title[] = [
+  any("Qadi"), any("Mufti"), any("Katib"), any("Scholar"), any("Merchant"), any("Dragoman"),
+  any("Governor"), any("Astronomer"), any("Steward"),
+  m("Amir"), m("Pasha"), m("Bey"), m("Agha"), m("Shaykh"), m("Sharif"), m("Hajji"),
+  f("Amira"), f("Sitt"), f("Sayyida"), f("Sharifa"), f("Shaykha"), f("Hajja"),
+];
+/** Йемен, Хиджаз и Оман: имамы, шерифы и племенные шейхи. */
+const ARABIA: Title[] = [
+  any("Qadi"), any("Mufti"), any("Faqih"), any("Scholar"), any("Poet"), any("Merchant"),
+  any("Governor"), any("Guide"),
+  m("Imam"), m("Sharif"), m("Sayyid"), m("Amir"), m("Shaykh"), m("Sultan"), m("Hajji"),
+  f("Sharifa"), f("Sayyida"), f("Amira"), f("Shaykha"), f("Hurra"), f("Hajja"),
+];
+const IRAN_EARLY: Title[] = [
+  any("Dabir"), any("Vizier"), any("Scholar"), any("Poet"), any("Astronomer"), any("Merchant"),
+  any("Treasurer"),
+  m("Marzban"), m("Dihqan"), m("Spahbed"), m("Ustandar"), m("Amir"), m("Mobad"), m("Shaykh"),
+  f("Banu"), f("Shahbanu"), f("Khatun"), f("Bibi"), f("Sayyida"), f("Kadbanu"),
+];
+const IRAN_HIGH: Title[] = [
+  any("Qazi"), any("Vizier"), any("Dabir"), any("Scholar"), any("Poet"), any("Astronomer"),
+  any("Merchant"),
+  m("Sultan"), m("Atabeg"), m("Amir"), m("Khwaja"), m("Malik"), m("Pir"), m("Shaykh"), m("Dihqan"),
+  f("Khatun"), f("Malika"), f("Banu"), f("Bibi"), f("Sayyida"), f("Kadbanu"),
+];
+const IRAN_LATE: Title[] = [
+  any("Qazi"), any("Vizier"), any("Munshi"), any("Scholar"), any("Poet"), any("Merchant"),
+  any("Astronomer"),
+  m("Sultan"), m("Khan"), m("Mirza"), m("Khwaja"), m("Amir"), m("Beg"), m("Pir"), m("Mawlana"),
+  f("Begum"), f("Khatun"), f("Khanum"), f("Bibi"), f("Aghacha"), f("Banu"),
+];
+const IRAN_SAFAVID: Title[] = [
+  any("Qazi"), any("Vizier"), any("Munshi"), any("Scholar"), any("Poet"), any("Merchant"),
+  any("Astronomer"),
+  m("Shah"), m("Khan"), m("Mirza"), m("Mullah"), m("Akhund"), m("Beg"), m("Aqa"), m("Hajji"),
+  m("Qurchi"),
+  f("Begum"), f("Khanum"), f("Khatun"), f("Bibi"), f("Shahbanu"), f("Hajiyeh"),
+];
+const SELJUK: Title[] = [
+  any("Kadi"), any("Vizier"), any("Scholar"), any("Poet"), any("Merchant"), any("Dragoman"),
+  m("Sultan"), m("Atabeg"), m("Melik"), m("Emir"), m("Bey"), m("Subashi"), m("Pervane"), m("Ahi"),
+  m("Dede"),
+  f("Hatun"), f("Melike"), f("Sultana"), f("Baci"), f("Kadin"), f("Bibi"),
+];
+const OTTOMAN_EARLY: Title[] = [
+  any("Kadi"), any("Mufti"), any("Katip"), any("Scholar"), any("Merchant"), any("Dragoman"),
+  any("Treasurer"),
+  m("Sultan"), m("Bey"), m("Beylerbey"), m("Pasha"), m("Celebi"), m("Hoca"), m("Sipahi"), m("Agha"),
+  m("Dede"),
+  f("Hatun"), f("Sultana"), f("Haseki"), f("Baci"), f("Hanim"), f("Kadin"),
+];
+const OTTOMAN_LATE: Title[] = [
+  any("Kadi"), any("Mufti"), any("Katip"), any("Efendi"), any("Reis"), any("Scholar"),
+  any("Merchant"), any("Dragoman"), any("Admiral"),
+  m("Sultan"), m("Pasha"), m("Bey"), m("Agha"), m("Celebi"), m("Hoca"), m("Sipahi"),
+  f("Hanim"), f("Hatun"), f("Sultana"), f("Valide"), f("Haseki"), f("Kalfa"),
+];
+
 export const realisticTitlesByPeriodCulture: Partial<
   Record<RealisticPeriod, Record<string, Title[]>>
 > = {
   eastern_europe_600_1100: {
-    byzantium: [
-      m("Basileus"), m("Kouropalates"), m("Magistros"), m("Patrikios"),
-      m("Protospatharios"), m("Spatharios"), m("Strategos"), m("Domestikos"),
-      m("Droungarios"), m("Logothetes"), m("Chartoularios"), m("Hegoumenos"),
-      f("Basilissa"), f("Augousta"), f("Zoste"), f("Patrikia"),
-      f("Protospatharissa"), f("Strategissa"), f("Diakonissa"), f("Hegoumene"),
-      ...EASTERN_TRADES,
-    ],
+    byzantium: BYZANTIUM_EARLY,
     serbia: [
       m("Knez"), m("Župan"), m("Arhont"), m("Vojvoda"), m("Kralj"),
       m("Vladika"), m("Iguman"),
@@ -228,14 +321,7 @@ export const realisticTitlesByPeriodCulture: Partial<
     ],
   },
   eastern_europe_1100_1300: {
-    byzantium: [
-      m("Basileus"), m("Despotes"), m("Sebastokrator"), m("Kaisar"),
-      m("Protosebastos"), m("Sebastos"), m("Doux"), m("Protostrator"),
-      m("Protovestiarios"), m("Logothetes"), m("Archon"), m("Hegoumenos"),
-      f("Basilissa"), f("Despoina"), f("Sebastokratorissa"), f("Kaisarissa"),
-      f("Protosebaste"), f("Sebaste"), f("Doukissa"), f("Hegoumene"),
-      ...EASTERN_TRADES,
-    ],
+    byzantium: BYZANTIUM_HIGH,
     serbia: [
       m("Župan"), m("Kralj"), m("Knez"), m("Vojvoda"), m("Kaznac"),
       m("Tepčija"), m("Stavilac"), m("Vlastelin"), m("Arhiepiskop"),
@@ -270,6 +356,46 @@ export const realisticTitlesByPeriodCulture: Partial<
       f("Abacesha"), f("Murgesha"),
       ...LATE_TRADES,
     ],
+  },
+  mena_600_1100: {
+    morocco: MAGHREB_EARLY,
+    tunisia: MAGHREB_EARLY,
+    algeria: MAGHREB_EARLY,
+    iran: IRAN_EARLY,
+    anatolia_greek: BYZANTIUM_EARLY,
+  },
+  mena_1100_1300: {
+    morocco: MAGHREB_EARLY,
+    algeria: MAGHREB_EARLY,
+    yemen: ARABIA,
+    hejaz: ARABIA,
+    iran: IRAN_HIGH,
+    seljuk: SELJUK,
+    anatolia_greek: BYZANTIUM_HIGH,
+  },
+  mena_1300_1550: {
+    morocco: MAGHREB_LATE,
+    tunisia: MAGHREB_LATE,
+    algeria: MAGHREB_LATE,
+    yemen: ARABIA,
+    hejaz: ARABIA,
+    iran: IRAN_LATE,
+    ottoman: OTTOMAN_EARLY,
+  },
+  mena_1550_1800: {
+    egypt: MASHRIQ_LATE,
+    syria: MASHRIQ_LATE,
+    iraq: MASHRIQ_LATE,
+    palestine: MASHRIQ_LATE,
+    lebanon: MASHRIQ_LATE,
+    morocco: MAGHREB_LATE,
+    tunisia: REGENCY,
+    algeria: REGENCY,
+    yemen: ARABIA,
+    hejaz: ARABIA,
+    oman: ARABIA,
+    iran: IRAN_SAFAVID,
+    ottoman: OTTOMAN_LATE,
   },
 };
 
