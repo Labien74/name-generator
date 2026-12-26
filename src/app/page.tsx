@@ -5,6 +5,7 @@ import { countryOptions } from "./labels";
 import { LanguageSwitch } from "./language-switch";
 import { messages, type Messages } from "./messages";
 import { NameLists } from "./name-lists";
+import { Segmented } from "./segmented";
 import {
   generateNamesWithOrigin,
   hasRealisticPeriod,
@@ -12,7 +13,10 @@ import {
   realisticNameCount,
 } from "@/lib/names/generateNames";
 import { FEW_NAMES } from "@/lib/names/datasets/countries";
+import { isFantasyHumanCulture } from "@/lib/names/datasets/fantasyHumanRegisters";
 import { useLanguage } from "@/lib/useLanguage";
+import { NAME_SCRIPTS, setNameScript, useNameScript } from "@/lib/useNameScript";
+import { useRussianNames } from "@/lib/useRussianNames";
 import type {
   FantasyCulture,
   GeneratedName,
@@ -107,6 +111,9 @@ export default function Home() {
   // Сколько раз нажали кнопку: по нему, а не по списку, решается прокрутка.
   const [presses, setPresses] = useState(0);
   const results = useRef<HTMLDivElement>(null);
+  const script = useNameScript();
+  const cyrillic = language === "ru" && script === "cyrillic";
+  const russian = useRussianNames(cyrillic, names);
   const {
     setting,
     gender,
@@ -228,6 +235,15 @@ export default function Home() {
   const hintId = [...regions, ...countries, ...centuries].some((option) => option.disabled)
     ? "greyed-out-hint"
     : undefined;
+
+  const hasCyrillic = setting === "fantasy" && !isFantasyHumanCulture(culture);
+  const scriptHint = !cyrillic
+    ? undefined
+    : !hasCyrillic
+      ? t.onlyLatin
+      : russian.failed
+        ? t.cyrillicFailed
+        : undefined;
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-zinc-50 px-4 py-6 font-sans sm:px-6 lg:py-16 dark:bg-black">
@@ -423,6 +439,26 @@ export default function Home() {
             </label>
           </div>
 
+          {language === "ru" && (
+            <div className="col-span-2 flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                <span aria-hidden>{t.nameScript}</span>
+                <Segmented
+                  label={t.nameScript}
+                  describedBy={scriptHint && "script-hint"}
+                  options={NAME_SCRIPTS.map((value) => ({ value, text: t.nameScripts[value] }))}
+                  value={script}
+                  onChange={setNameScript}
+                />
+              </div>
+              {scriptHint && (
+                <p id="script-hint" className="text-sm text-zinc-500 dark:text-zinc-400">
+                  {scriptHint}
+                </p>
+              )}
+            </div>
+          )}
+
           <button
             className="col-span-2 rounded-full bg-foreground px-5 py-3 font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
             onClick={generate}
@@ -432,7 +468,13 @@ export default function Home() {
         </div>
 
         <div ref={results} className="flex min-w-0 flex-col gap-4 *:scroll-mt-4 lg:gap-8">
-          <NameLists names={names} language={language} onMore={generate} />
+          <NameLists
+            names={names}
+            language={language}
+            cyrillic={cyrillic}
+            spell={russian.spell}
+            onMore={generate}
+          />
         </div>
       </main>
     </div>

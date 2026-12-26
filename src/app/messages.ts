@@ -1,4 +1,5 @@
 import type { Language } from "@/lib/language";
+import type { NameScript } from "@/lib/useNameScript";
 import type {
   FantasyCulture,
   GenderRequest,
@@ -36,6 +37,11 @@ export interface Messages {
   greyedOut: string;
   includeTitle: string;
   includeNickname: string;
+  /** Письмо имён. Переключатель стоит только на русском экране. */
+  nameScript: string;
+  nameScripts: Record<NameScript, string>;
+  onlyLatin: string;
+  cyrillicFailed: string;
   generate: string;
   newNames: string;
   generatedNames: string;
@@ -59,7 +65,7 @@ export interface Messages {
   /**
    * `lang` у имён. Имена приходят из десятков языков, и какой это язык, экран
    * не знает: «язык не определён, письмо латинское». На английском экране
-   * разметки нет, там латиница и так читается верно.
+   * разметки нет, там латиница и так читается верно. У кириллицы `lang="ru"`.
    */
   nameLang: string | undefined;
 }
@@ -113,6 +119,10 @@ const en: Messages = {
   greyedOut: "Greyed-out options have no names for this combination.",
   includeTitle: "Include title",
   includeNickname: "Include nickname",
+  nameScript: "Names",
+  nameScripts: { cyrillic: "Cyrillic", latin: "Latin" },
+  onlyLatin: "Realistic and human names come in Latin letters only for now.",
+  cyrillicFailed: "Cyrillic did not load: names are in Latin letters for now.",
   generate: "Generate",
   newNames: "New names",
   generatedNames: "Generated names",
@@ -187,6 +197,10 @@ const ru: Messages = {
   greyedOut: "Для серых вариантов в этом сочетании имён нет.",
   includeTitle: "С титулом",
   includeNickname: "С прозвищем",
+  nameScript: "Имена",
+  nameScripts: { cyrillic: "Кириллица", latin: "Латиница" },
+  onlyLatin: "Для реализма и людей пока есть только латиница.",
+  cyrillicFailed: "Кириллица не загрузилась: имена пока латиницей.",
   generate: "Сгенерировать",
   newNames: "Новые имена",
   generatedNames: "Сгенерированные имена",

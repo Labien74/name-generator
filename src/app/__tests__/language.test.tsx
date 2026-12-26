@@ -280,6 +280,8 @@ it.each(["realistic", "fantasy"])("на русском экране не ост�
     configurable: true,
   });
   render(<Home />);
+  // Словарь имён грузится отдельно: дождаться, чтобы имена не сменились посреди теста.
+  await act(async () => void (await import("@/lib/names/russian")));
   expect(latinLeftovers([])).toEqual([]);
   choose("Сеттинг", setting);
   if (setting === "realistic") choose("Регион", "north_america");

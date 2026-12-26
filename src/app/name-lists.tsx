@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { copyText } from "@/lib/copyText";
-import type { GeneratedName, NameOrigin } from "@/lib/names/types";
+import type { GeneratedName } from "@/lib/names/types";
 import {
+  addCyrillic,
   removeName,
   saveName,
   setNote,
   undoRemove,
   useSavedNames,
+  type SavedName,
 } from "@/lib/savedNames";
+import type { SpellInRussian } from "@/lib/useRussianNames";
 import type { Language } from "@/lib/language";
 import { originLabel } from "./labels";
 import { messages } from "./messages";
@@ -19,52 +22,80 @@ const CARD =
 // Кнопки 44 на 44: меньше на телефоне пальцем не попасть.
 const ICON_BUTTON =
   "flex size-11 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-black/[.05] dark:text-zinc-400 dark:hover:bg-white/[.08]";
-// `peek` — широкий экран с мышью, см. globals.css: подпись там справа и видна
-// по наведению на строку. Прозрачная, а не убранная: место занято, строка не
-// прыгает, а диктор её читает.
+// `peek` — широкий экран с мышью, см. globals.css: происхождение там справа и
+// видно по наведению на строку. Прозрачное, а не убранное: место занято, строка
+// не прыгает, а диктор его читает. Второе написание стоит под именем всегда,
+// поэтому подпись там распадается на две ячейки сетки.
 const NAME_BUTTON =
-  "flex min-h-11 min-w-0 flex-1 cursor-copy flex-col justify-center rounded-md text-left text-lg text-black peek:flex-row peek:items-center peek:justify-between peek:gap-4 dark:text-zinc-50";
+  "flex min-h-11 min-w-0 flex-1 cursor-copy flex-col justify-center rounded-md text-left text-lg text-black peek:grid peek:grid-cols-[minmax(0,1fr)_auto] peek:content-center peek:items-center peek:gap-x-4 dark:text-zinc-50";
+const CAPTION = "max-w-full min-w-0 text-sm break-words text-zinc-500 peek:contents dark:text-zinc-400";
 const ORIGIN =
-  "text-sm text-zinc-500 transition-opacity peek:shrink-0 peek:opacity-0 peek:group-hover:opacity-100 peek:group-has-focus-visible:opacity-100 dark:text-zinc-400";
+  "transition-opacity peek:col-start-2 peek:row-start-1 peek:text-sm peek:opacity-0 peek:group-hover:opacity-100 peek:group-has-focus-visible:opacity-100";
 
 const MESSAGE_MS = 2000;
 
-/** Имя, касание которого его копирует, и подпись, откуда оно. */
+/** Имя, каким его видно: крупное написание, его язык и второе, если есть. */
+interface Written {
+  text: string;
+  lang: string | undefined;
+  latin?: string;
+}
+
+const Name = ({ written: { text, lang } }: { written: Written }) => <span lang={lang}>{text}</span>;
+
+/** Имя, касание которого его копирует, и подпись: латиница и откуда оно. */
 function NameButton({
-  name,
+  written,
   origin,
   language,
   onCopy,
 }: {
-  name: string;
-  origin?: NameOrigin;
+  written: Written;
+  origin?: SavedName["origin"];
   language: Language;
-  onCopy: (name: string) => void;
+  onCopy: (written: Written) => void;
 }) {
   const id = useId();
   const label = originLabel(origin, language);
   const [place, century] = label?.split(" · ") ?? [];
   const t = messages[language];
+  const { text, lang, latin } = written;
   return (
     <button
       type="button"
-      aria-label={t.copy(name)}
-      aria-describedby={label && id}
+      aria-label={t.copy(text)}
+      aria-describedby={latin || label ? id : undefined}
       className={NAME_BUTTON}
-      onClick={() => onCopy(name)}
+      onClick={() => onCopy(written)}
     >
-      <span lang={t.nameLang} className="max-w-full min-w-0 break-words">
-        {name}
+      <span lang={lang} className="max-w-full min-w-0 break-words">
+        {text}
       </span>
-      {label && (
-        <span id={id} className={ORIGIN}>
-          {place}
-          {century && (
-            // Период не рвётся по тире, когда подпись занимает две строки.
+      {(latin || label) && (
+        <span id={id} className={CAPTION}>
+          {latin && (
+            <span lang={t.nameLang} className="min-w-0 peek:row-start-2 peek:text-sm">
+              {latin}
+            </span>
+          )}
+          {latin && label && (
+            // Пробелы снаружи: внутри скрытого span диктор их теряет.
             <>
-              {" · "}
-              <span className="whitespace-nowrap">{century}</span>
+              {" "}
+              <span className="peek:hidden">·</span>{" "}
             </>
+          )}
+          {label && (
+            <span className={ORIGIN}>
+              {place}
+              {century && (
+                // Период не рвётся по тире, когда подпись занимает две строки.
+                <>
+                  {" · "}
+                  <span className="whitespace-nowrap">{century}</span>
+                </>
+              )}
+            </span>
           )}
         </span>
       )}
@@ -76,19 +107,40 @@ function NameButton({
 export function NameLists({
   names,
   language,
+  cyrillic,
+  spell,
   onMore,
 }: {
   names: GeneratedName[];
   language: Language;
+  /** Просят ли имена кириллицей: русский экран и выбранное письмо. */
+  cyrillic: boolean;
+  /** Нет, пока словарь не загрузился. */
+  spell?: SpellInRussian;
   onMore: () => void;
 }) {
   const { items, removed, persisted } = useSavedNames();
   const t = messages[language];
   // Что случилось, а не готовая фраза: язык могут сменить, пока она на экране.
-  const [message, setMessage] = useState<{ copied?: string }>();
+  const [message, setMessage] = useState<{ copied?: Written }>();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  useEffect(() => {
+    if (spell) addCyrillic(spell);
+  }, [items, spell]);
+
+  /** Без русской формы имя целиком латинское: два письма не смешиваются. */
+  function write(made: GeneratedName | SavedName): Written {
+    const russian = cyrillic
+      ? (("cyrillic" in made ? made.cyrillic : undefined) ?? spell?.(made))
+      : undefined;
+    return russian
+      ? { text: russian, lang: "ru", latin: made.name }
+      : { text: made.name, lang: t.nameLang };
+  }
+  const written = names.map(write);
 
   /**
    * Нажатая кнопка исчезает вместе со строкой, и фокус падал на body: с
@@ -109,8 +161,8 @@ export function NameLists({
     nextFocus.current = { selector, preventScroll: event.detail !== 0 };
   }
 
-  async function copy(name: string) {
-    const copied = await copyText(name);
+  async function copy(name: Written) {
+    const copied = await copyText(name.text);
     setMessage(copied ? { copied: name } : {});
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setMessage(undefined), MESSAGE_MS);
@@ -124,16 +176,18 @@ export function NameLists({
             {t.tapHint}
           </p>
           <ul aria-label={t.generatedNames} className="flex flex-col divide-y divide-black/[.06] dark:divide-white/[.1]">
-            {names.map(({ name, origin }, index) => {
+            {names.map((made, index) => {
+              const { name, origin } = made;
+              const { text } = written[index];
               const isSaved = items.some((item) => item.name === name);
               return (
                 <li key={`${name}-${index}`} className="group flex items-center gap-2 py-1">
-                  <NameButton name={name} origin={origin} language={language} onCopy={copy} />
+                  <NameButton written={written[index]} origin={origin} language={language} onCopy={copy} />
                   <button
                     type="button"
-                    aria-label={isSaved ? t.unsave(name) : t.save(name)}
+                    aria-label={isSaved ? t.unsave(text) : t.save(text)}
                     className={ICON_BUTTON}
-                    onClick={() => (isSaved ? removeName(name) : saveName(name, origin))}
+                    onClick={() => (isSaved ? removeName(name) : saveName(made))}
                   >
                     <svg
                       aria-hidden
@@ -177,49 +231,53 @@ export function NameLists({
           </p>
           {items.length > 0 && (
             <ul className="flex flex-col gap-3">
-              {items.map(({ name, note, origin }) => (
-                <li key={name} className="flex flex-col gap-1">
-                  <div className="group flex items-center gap-2">
-                    <NameButton name={name} origin={origin} language={language} onCopy={copy} />
-                    <button
-                      type="button"
-                      data-remove={name}
-                      aria-label={t.remove(name)}
-                      className={ICON_BUTTON}
-                      onClick={(event) => {
-                        focusNext("[data-undo]", event);
-                        removeName(name);
-                      }}
-                    >
-                      <svg
-                        aria-hidden
-                        viewBox="0 0 24 24"
-                        className="size-5 fill-none stroke-current"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
+              {items.map((item) => {
+                const { name, note, origin } = item;
+                const shown = write(item);
+                return (
+                  <li key={name} className="flex flex-col gap-1">
+                    <div className="group flex items-center gap-2">
+                      <NameButton written={shown} origin={origin} language={language} onCopy={copy} />
+                      <button
+                        type="button"
+                        data-remove={name}
+                        aria-label={t.remove(shown.text)}
+                        className={ICON_BUTTON}
+                        onClick={(event) => {
+                          focusNext("[data-undo]", event);
+                          removeName(name);
+                        }}
                       >
-                        <path d="M6 6l12 12M18 6 6 18" />
-                      </svg>
-                    </button>
-                  </div>
-                  {/* text-base: поле мельче 16px iOS при касании приближает. */}
-                  <input
-                    type="text"
-                    aria-label={t.whoIs(name)}
-                    placeholder={t.notePlaceholder}
-                    maxLength={200}
-                    value={note}
-                    onChange={(event) => setNote(name, event.target.value)}
-                    className="min-h-11 rounded-md border border-black/45 bg-white px-3 py-2 text-base text-black placeholder:text-zinc-500 dark:border-white/40 dark:bg-black dark:text-zinc-50 dark:placeholder:text-zinc-400"
-                  />
-                </li>
-              ))}
+                        <svg
+                          aria-hidden
+                          viewBox="0 0 24 24"
+                          className="size-5 fill-none stroke-current"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                        >
+                          <path d="M6 6l12 12M18 6 6 18" />
+                        </svg>
+                      </button>
+                    </div>
+                    {/* text-base: поле мельче 16px iOS при касании приближает. */}
+                    <input
+                      type="text"
+                      aria-label={t.whoIs(shown.text)}
+                      placeholder={t.notePlaceholder}
+                      maxLength={200}
+                      value={note}
+                      onChange={(event) => setNote(name, event.target.value)}
+                      className="min-h-11 rounded-md border border-black/45 bg-white px-3 py-2 text-base text-black placeholder:text-zinc-500 dark:border-white/40 dark:bg-black dark:text-zinc-50 dark:placeholder:text-zinc-400"
+                    />
+                  </li>
+                );
+              })}
             </ul>
           )}
           {removed && (
             <p className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
               <span id="removed-name" className="min-w-0 break-words">
-                {t.removed} <span lang={t.nameLang}>{removed.item.name}</span>
+                {t.removed} <Name written={write(removed.item)} />
               </span>
               <button
                 type="button"
@@ -243,7 +301,12 @@ export function NameLists({
         {names.length > 0 && (
           <>
             {t.nameCount(names.length)}:{" "}
-            <span lang={t.nameLang}>{names.map(({ name }) => name).join(", ")}</span>
+            {written.map((name, index) => (
+              <Fragment key={index}>
+                {index > 0 && ", "}
+                <Name written={name} />
+              </Fragment>
+            ))}
           </>
         )}
       </div>
@@ -258,7 +321,7 @@ export function NameLists({
       >
         {message?.copied ? (
           <>
-            {t.copied} <span lang={t.nameLang}>{message.copied}</span>
+            {t.copied} <Name written={message.copied} />
           </>
         ) : (
           message && t.copyFailed

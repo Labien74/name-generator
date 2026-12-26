@@ -54,11 +54,12 @@ import type {
   Gender,
   GenderRequest,
   GeneratedName,
+  NamePiece,
   RealisticCentury,
   RealisticPeriod,
   RealisticRegion,
   Setting,
-  SyllableDataset,
+  SyllablePool,
   Title,
 } from "./types";
 
@@ -92,9 +93,12 @@ function pickRandom<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)];
 }
 
-function buildSyllableName(dataset: SyllableDataset, gender: Gender): string {
-  const { prefixes, suffixes } = dataset[gender];
-  return `${pickRandom(prefixes)}${pickRandom(suffixes)}`;
+function syllablesOf({ prefixes, suffixes }: SyllablePool): NamePiece {
+  return [pickRandom(prefixes), pickRandom(suffixes)];
+}
+
+function textOf(piece: NamePiece, joiner = ""): string {
+  return typeof piece === "string" ? piece : piece.join(joiner);
 }
 
 function withTitleAndNickname(
@@ -281,7 +285,11 @@ export { patronymicOf };
  * фэнтезийная — как необязательное прозвище.
  */
 export function compoundOf(rule: CompoundByname): string {
-  return `${pickRandom(rule.stems)}${rule.joiner}${pickRandom(rule.heads)}`;
+  return textOf(compoundPieceOf(rule), rule.joiner);
+}
+
+function compoundPieceOf({ stems, heads }: CompoundByname): NamePiece {
+  return [pickRandom(stems), pickRandom(heads)];
 }
 
 /**
@@ -301,12 +309,18 @@ function registerBynamesOf(culture: FantasyCultureRequest) {
  *
  * Регистр сращение берёт своё всегда, эпитет — свой или общий поровну.
  */
-function pickFantasyNickname(culture: FantasyCultureRequest): string {
+function pickFantasyNickname(culture: FantasyCultureRequest): {
+  text: string;
+  piece: NamePiece;
+} {
   const own = registerBynamesOf(culture);
   if (Math.random() < 0.5) {
-    return compoundOf(own?.compound ?? fantasyCompoundByname);
+    const rule = own?.compound ?? fantasyCompoundByname;
+    const piece = compoundPieceOf(rule);
+    return { text: textOf(piece, rule.joiner), piece };
   }
-  return pickRandom(own && Math.random() < 0.5 ? own.epithets : fantasyEpithets);
+  const text = pickRandom(own && Math.random() < 0.5 ? own.epithets : fantasyEpithets);
+  return { text, piece: text };
 }
 
 const fitsGender = (gender: Gender) => (title: Title) =>
@@ -337,36 +351,36 @@ function applyByname(
   period: RealisticPeriod,
   culture: string,
   gender: Gender
-): string | undefined {
-  if (rule.kind === "toponymic") {
-    return `${rule.particle} ${pickRandom(rule.places)}`;
-  }
-  if (rule.kind === "descriptive") {
-    return `${rule.particle} ${pickRandom(rule.epithets)}`;
+): { text: string; piece: NamePiece } | undefined {
+  const oneOf = (words: string[]) => {
+    if (words.length === 0) return undefined;
+    const text = pickRandom(words);
+    return { text, piece: text };
+  };
+  if (rule.kind === "toponymic" || rule.kind === "descriptive") {
+    const word = pickRandom(rule.kind === "toponymic" ? rule.places : rule.epithets);
+    return { text: `${rule.particle} ${word}`, piece: [rule.particle, word] };
   }
   if (rule.kind === "compound") {
-    return compoundOf(rule);
+    const piece = compoundPieceOf(rule);
+    return { text: textOf(piece, rule.joiner), piece };
   }
   if (rule.kind === "surname") {
     const own = realisticPeriodSurnames[period]?.[culture] ?? [];
     return own.length > 0
-      ? pickRandom(
-          ownPeriodSurnames(period, culture, gender) ?? surnamesFittingGender(own, gender)
-        )
+      ? oneOf(ownPeriodSurnames(period, culture, gender) ?? surnamesFittingGender(own, gender))
       : undefined;
   }
 
   // Irregular languages list their forms explicitly rather than having them
   // concatenated.
   if (rule.formsByGender) {
-    const forms = Object.values(
-      gender === "female" ? rule.formsByGender.female : rule.formsByGender.male
+    return oneOf(
+      Object.values(gender === "female" ? rule.formsByGender.female : rule.formsByGender.male)
     );
-    return forms.length > 0 ? pickRandom(forms) : undefined;
   }
   if (rule.forms) {
-    const forms = Object.values(rule.forms);
-    return forms.length > 0 ? pickRandom(forms) : undefined;
+    return oneOf(Object.values(rule.forms));
   }
 
   // Patronymic: built from a male given name of the same culture, which is
@@ -379,35 +393,28 @@ function applyByname(
   }
 
   const father = pickRandom(fathers).name;
-  return patronymicOf(father, gender === "female" ? rule.female : rule.male);
+  const text = patronymicOf(father, gender === "female" ? rule.female : rule.male);
+  return { text, piece: [father, text] };
 }
 
 /**
  * The second element of a name in a period that predates surnames. Returns
- * the text plus whether it was a descriptive epithet, because the optional
- * nickname is the same shape and stacking them reads badly ("the Red the
- * Wise").
+ * the text plus the kind of the rule: a descriptive epithet is the same shape
+ * as the optional nickname, and stacking them reads badly ("the Red the Wise").
  */
 function buildByname(
   period: RealisticPeriod,
   culture: string | undefined,
   gender: Gender
-): { text: string; isDescriptive: boolean; isSurname: boolean } | undefined {
+): { text: string; piece: NamePiece; kind: BynameRule["kind"] } | undefined {
   const rules = culture ? realisticBynames[period]?.[culture] : undefined;
   if (!rules?.length) {
     return undefined;
   }
 
   const rule = pickRandom(rules);
-  const text = applyByname(rule, period, culture!, gender);
-  if (!text) {
-    return undefined;
-  }
-  // Составное прозвище — такое же описательное, как «the Red»: оно тоже
-  // говорит, каков человек, и вешать поверх него ещё и эпитет значит выдать
-  // «Bloodaxe the Wise». Поэтому оно гасит необязательное прозвище так же.
-  const isDescriptive = rule.kind === "descriptive" || rule.kind === "compound";
-  return { text, isDescriptive, isSurname: rule.kind === "surname" };
+  const made = applyByname(rule, period, culture!, gender);
+  return made && { ...made, kind: rule.kind };
 }
 
 /**
@@ -496,16 +503,22 @@ function buildRealisticName(
   const { periods, cultures } = resolveRealisticPeriods(filter, gender);
   const period = pickRandom(periods);
   const firstName = pickRandom(namesIn(period, gender, cultures));
-  const name = composeRealisticName(
-    period,
-    firstName,
-    gender,
-    includeTitle,
-    includeNickname,
-    cultures
-  );
-  return { name, origin: { period, culture: firstName.culture } };
+  return {
+    ...composeRealisticName(
+      period,
+      firstName,
+      gender,
+      includeTitle,
+      includeNickname,
+      cultures
+    ),
+    origin: { period, culture: firstName.culture },
+  };
 }
+
+/** Имя без подписи, откуда оно: её ставит тот, кто знает запрос. */
+type NameWithParts = Omit<GeneratedName, "origin">;
+
 
 /**
  * Сборка имени из уже выбранных ячейки и имени — всё, что идёт после выбора.
@@ -520,7 +533,7 @@ function composeRealisticName(
   includeTitle: boolean,
   includeNickname: boolean,
   onlyCultures?: string[]
-): string {
+): NameWithParts {
   // Periods listed in realisticBynames have no hereditary surnames, so the
   // second element is a byname instead. A culture with no rules there (the
   // untagged placeholder names) still falls back to a surname.
@@ -542,20 +555,33 @@ function composeRealisticName(
   // says "take the surname from your own list" is a surname, as in Taiwan.
   const marked =
     realisticPeriodMeta[period].markFamilyName === true &&
-    (byname === undefined || byname.isSurname);
+    (byname === undefined || byname.kind === "surname");
   const baseName = `${firstName.name} ${
     marked ? secondElement.toUpperCase() : secondElement
   }`;
 
-  return withTitleAndNickname(
-    baseName,
-    includeTitle
-      ? pickTitle(period, gender, firstName.culture, secondElement)
-      : undefined,
-    includeNickname && !byname?.isDescriptive
-      ? pickRandom(realisticEpithets)
-      : undefined
-  );
+  // Составное прозвище — такое же описательное, как «the Red»: оно тоже
+  // говорит, каков человек, и вешать поверх него ещё и эпитет значит выдать
+  // «Bloodaxe the Wise». Поэтому оно гасит необязательное прозвище так же.
+  const isDescriptive = byname?.kind === "descriptive" || byname?.kind === "compound";
+  const title = includeTitle
+    ? pickTitle(period, gender, firstName.culture, secondElement)
+    : undefined;
+  const nickname =
+    includeNickname && !isDescriptive ? pickRandom(realisticEpithets) : undefined;
+
+  return {
+    name: withTitleAndNickname(baseName, title, nickname),
+    parts: {
+      gender,
+      title,
+      given: firstName.name,
+      second: byname?.piece ?? secondElement,
+      rule: byname?.kind,
+      nickname,
+      cell: { period, culture: firstName.culture },
+    },
+  };
 }
 
 /**
@@ -622,7 +648,7 @@ export const offeredFantasyCultures: FantasyCulture[] = ALL_FANTASY_CULTURES.fil
 function buildFantasyCultureFirstName(
   culture: FantasyCulture,
   gender: Gender
-): string {
+): NamePiece {
   const lattice = fantasyCultureMechanisms[culture]?.syllables?.[gender];
   const curated = fantasyRealNamesByCulture[culture]?.[gender] ?? [];
   const takeCurated =
@@ -633,7 +659,7 @@ function buildFantasyCultureFirstName(
     return pickRandom(curated);
   }
   if (lattice) {
-    return `${pickRandom(lattice.prefixes)}${pickRandom(lattice.suffixes)}`;
+    return syllablesOf(lattice);
   }
   throw new Error(
     `Fantasy culture "${culture}" has no ${gender} names: its pools are phase 3 work`
@@ -649,13 +675,13 @@ function buildFantasyCultureFirstName(
  * минимальна, и смесь повторяется реже произведения в одиночку. Расчёт лежит
  * у данных регистра.
  */
-function buildFantasyCultureSurname(culture: FantasyCulture): string {
+function buildFantasyCultureSurname(culture: FantasyCulture): NamePiece {
   const { compoundSurnames, curatedSurnameChance = 0 } =
     fantasyCultureMechanisms[culture] ?? {};
   const curated = fantasySurnamesByCulture[culture] ?? fantasySurnames;
 
   if (compoundSurnames && Math.random() >= curatedSurnameChance) {
-    return compoundOf(compoundSurnames);
+    return compoundPieceOf(compoundSurnames);
   }
   return pickRandom(curated);
 }
@@ -750,7 +776,7 @@ function buildHumanRegisterName(
   gender: Gender,
   includeTitle: boolean,
   includeNickname: boolean
-): string {
+): NameWithParts {
   const { periods, cultures } = fantasyHumanRegisters[culture];
   const filled = periods.filter(
     (period) => humanRegisterNames(culture, period, gender).length > 0
@@ -771,27 +797,31 @@ function buildFantasyName(
   culture: FantasyCultureRequest,
   includeTitle: boolean,
   includeNickname: boolean
-): string {
+): NameWithParts {
   if (culture !== "any" && isFantasyHumanCulture(culture)) {
     return buildHumanRegisterName(culture, gender, includeTitle, includeNickname);
   }
-  const firstName =
+  const given: NamePiece =
     culture === "any"
       ? Math.random() < FANTASY_REAL_NAME_CHANCE
         ? pickRandom(fantasyRealNames[gender])
-        : buildSyllableName(fantasyDataset, gender)
+        : syllablesOf(fantasyDataset[gender])
       : buildFantasyCultureFirstName(culture, gender);
-  const surname =
+  const second: NamePiece =
     culture === "any"
       ? pickRandom(fantasySurnames)
       : buildFantasyCultureSurname(culture);
-  const baseName = `${firstName} ${surname}`;
+  const title = includeTitle ? pickFantasyTitle(gender, culture) : undefined;
+  const nickname = includeNickname ? pickFantasyNickname(culture) : undefined;
 
-  return withTitleAndNickname(
-    baseName,
-    includeTitle ? pickFantasyTitle(gender, culture) : undefined,
-    includeNickname ? pickFantasyNickname(culture) : undefined
-  );
+  return {
+    name: withTitleAndNickname(
+      `${textOf(given)} ${textOf(second)}`,
+      title,
+      nickname?.text
+    ),
+    parts: { gender, title, given, second, nickname: nickname?.piece },
+  };
 }
 
 /**
@@ -861,7 +891,7 @@ function buildName(
     return buildRealisticName(gender, filter, includeTitle, includeNickname);
   }
   return {
-    name: buildFantasyName(gender, culture, includeTitle, includeNickname),
+    ...buildFantasyName(gender, culture, includeTitle, includeNickname),
     origin: { race: culture },
   };
 }
