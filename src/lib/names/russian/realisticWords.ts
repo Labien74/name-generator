@@ -70,6 +70,12 @@ export const titles = dictionary(`
   Teniente=Лейтенант, Sargento=Сержант, Alcalde=Алькальд, Juez=Судья, Ingeniero=Инженер
   Escribano=Нотариус, Boticario=Аптекарь, Capataz=Надсмотрщик/Надсмотрщица
   Arriero=Погонщик/Погонщица
+
+  Burgomaster=Бургомистр, Scholar=Учёный, Pastor=Пастор/Пастор, Sexton=Пономарь
+  Lay Preacher=Странствующий Проповедник/Странствующая Проповедница
+  Skald=Скальд, Rune Carver=Резчик Рун/Резчица Рун, Völva=Вёльва
+  Nunna=Монахиня, Abbedissa=Аббатиса, Skipper=Шкипер
+  Crofter=Арендатор/Арендаторша
 `);
 
 /** До 1550 года эти слова значили другое. */
@@ -88,4 +94,41 @@ export const epithets = dictionary(`
 
   Bald=Лысый, Pious=Благочестивый, Simple=Простодушный, Stammerer=Заика/Заика
   Fat=Толстый, Quarrelsome=Сварливый, Hammer=Молот/Молот, Short=Низкорослый
+
+  Brave=Храбрый, Victorious=Победоносный, White=Белый, Stout=Дородный, Crooked=Кривой
+  Silent=Молчаливый, Old=Старый, Lucky=Удачливый, Far-Travelled=Странствующий
+  Deep-Minded=Мудрейший, Shipwright=Корабел/Корабел, Rune Carver=Резчик Рун/Резчица Рун
+  Bear=Медведь/Медведица, Elk=Лось/Лосиха, Fox=Лис/Лисица, Wolf=Волк/Волчица
+  Fisher=Рыбак/Рыбачка, Archer=Лучник/Лучница, Smith=Кузнец/Кузнечиха
+  Ferryman=Паромщик/Паромщица, Singer=Певец/Певица, Hunter=Охотник/Охотница
 `);
+
+/**
+ * Прозвища викингов из двух частей. Часть тела складывается в одно слово по роду
+ * носителя: `Blue` + `tooth` — «Синезубый», `Синезубая`; вещь остаётся фразой со
+ * своим родом: `Blood` + `axe` — «Кровавая Секира». Где сборка звучит плохо или
+ * прозвище давно известно, слово записано целиком.
+ */
+export const compoundBynames = {
+  stems: dictionary(`
+    Blood=Кровавый|Кроваво, Fork=Раздвоенный|Вило, Blue=Синий|Сине
+    Iron=Железный|Железно, Fair=Светлый|Светло, Grey=Серый|Серо, Silk=Шёлковый|Шелково
+    Long=Длинный|Длинно, Red=Красный|Красно, Black=Чёрный|Черно, White=Белый|Бело
+    Sharp=Острый|Остро, Stout=Толстый|Толсто, Broad=Широкий|Широко
+    Hard=Жёсткий|Твердо, Bare=Обнажённый|Голо, Thin=Тонкий|Тонко, Wry=Кривой|Криво
+  `),
+  heads: dictionary(`
+    axe=f:Секира, cloak=m:Плащ
+    beard=-бородый, tooth=-зубый, side=-бокий, hair=-волосый, leg=-ногий, foot=-ногий
+    hand=-рукий, brow=-бровый, eye=-глазый, skull=-головый, back=-спинный, mouth=-ротый
+  `),
+  whole: dictionary(`
+    Fair hair=Прекрасноволосый, Red hair=Рыжеволосый, Red beard=Рыжебородый
+    Red brow=Рыжебровый, Grey hair=Седоволосый, Grey beard=Седобородый
+    Grey brow=Седобровый, Bare hair=Простоволосый, Bare foot=Босоногий
+    Bare beard=Безбородый, Bare brow=Безбровый, Bare tooth=Беззубый, Bare skull=Лысый
+    Bare cloak=Потёртый Плащ, Bare eye=Пучеглазый, Bare mouth=Безусый
+    Hard axe=Твёрдая Секира, Hard hair=Жестковолосый, Hard beard=Жесткобородый
+    Silk hair=Шелковолосый, Blood hair=Кровавокудрый, Grey skull=Седоголовый
+  `),
+};

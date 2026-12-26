@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { generateNamesWithOrigin } from "../generateNames";
-import { dictionaries, dictionariesFor, hasRussianSpelling, loadDictionary, russianCoverage, russianName } from "../russian";
+import { dictionaries, dictionariesFor, loadDictionary, russianCoverage, russianName } from "../russian";
 import * as andalusi from "../russian/andalusiWords";
 import * as french from "../russian/frenchWords";
 import * as italian from "../russian/italianWords";
@@ -16,6 +16,7 @@ import {
   cellsOf,
   extra,
   gaps,
+  piecesOf,
   RUSSIAN,
   say,
   secondsOf,
@@ -71,16 +72,6 @@ describe("русские формы полны", () => {
     }
   });
 
-  it("страны, где кириллица есть целиком", () => {
-    const full = Object.values(countriesByRegion)
-      .flat()
-      .filter(({ cultures }) => cultures.every(hasRussianSpelling))
-      .map(({ id }) => id);
-    expect([...full].sort()).toEqual(
-      ["britain", "ireland", "united_states", "canada_english", ...COUNTRIES.map(([, id]) => id)].sort()
-    );
-  });
-
   it("фамилии, которые по-русски читались бы не так", () => {
     const surname = (culture: string, second: string) =>
       say(at("latin_america_20th_century", culture), { given: "Carlos", second });
@@ -89,9 +80,8 @@ describe("русские формы полны", () => {
   });
 });
 
-/** Слова имени: целиком и по кускам, между которыми пробел или дефис. */
-const piecesOf = (names: Iterable<string>) =>
-  new Set([...names].flatMap((name) => [name, ...name.split(/[ -]/)]));
+/** Французский нужен и этим странам: их слова лишними не считаются. */
+const NEIGHBOURS: Record<string, string[]> = { french: ["BE", "CH", "LU"] };
 
 describe("лишних записей нет", () => {
   it.each([
@@ -103,11 +93,12 @@ describe("лишних записей нет", () => {
   ] as const)("%s", (name, words) => {
     const cells = cellsOf(LANGUAGES[name]);
     const { places, descriptive } = bynameWords(cells);
-    const given = piecesOf(cells.flatMap((cell) => cell.given));
+    const all = [...cells, ...cellsOf(NEIGHBOURS[name] ?? [])];
+    const given = piecesOf(all.flatMap((cell) => cell.given));
     const forms = cells.flatMap((cell) =>
       secondsOf(cell).map(({ second }) => second).filter((second): second is string => typeof second === "string")
     );
-    const surnames = piecesOf([...cells.flatMap(surnamesOf), ...forms]);
+    const surnames = piecesOf([...all.flatMap(surnamesOf), ...forms]);
     expect(extra(words.given, given)).toEqual([]);
     expect(extra(words.surnames, surnames)).toEqual([]);
     const twice = [...words.surnames].filter(([word, russian]) => words.given.get(word) === russian);

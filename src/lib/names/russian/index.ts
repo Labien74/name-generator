@@ -1,5 +1,9 @@
 import { countriesByRegion } from "../datasets/countries";
-import { isFantasyHumanCulture } from "../datasets/fantasyHumanRegisters";
+import {
+  fantasyHumanRegisters,
+  isFantasyHumanCulture,
+  type FantasyHumanCulture,
+} from "../datasets/fantasyHumanRegisters";
 import { realisticPeriodMeta } from "../datasets/realistic";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
 import { realisticSurnamesByCulture } from "../datasets/realisticSurnames";
@@ -18,7 +22,7 @@ import type { RussianLanguage } from "./realistic";
 const loaders = {
   fantasy: () => import("./fantasy").then((module) => module.russianFantasyName),
   /** Сборка и общие слова: титулы и прозвища. Нужен любому языку ниже. */
-  realistic: () => import("./realistic").then((module) => module.russianRealisticName),
+  realistic: () => import("./realistic"),
   english: () => import("./english").then((module) => module.english),
   french: () => import("./french").then((module) => module.french),
   spanish: () => import("./spanish").then((module) => module.spanish),
@@ -26,6 +30,13 @@ const loaders = {
   portuguese: () => import("./portuguese").then((module) => module.portuguese),
   /** Арабы и евреи средневековых Испании и Португалии. */
   andalusi: () => import("./andalusi").then((module) => module.andalusi),
+  german: () => import("./german").then((module) => module.german),
+  dutch: () => import("./dutch").then((module) => module.dutch),
+  /** Датский, норвежский и шведский. */
+  nordic: () => import("./nordic").then((module) => module.nordic),
+  icelandic: () => import("./icelandic").then((module) => module.icelandic),
+  finnish: () => import("./finnish").then((module) => module.finnish),
+  maltese: () => import("./maltese").then((module) => module.maltese),
 };
 export type Dictionary = keyof typeof loaders;
 /** Все готовые словари: экран догружает их в запас, чтобы имена работали без сети. */
@@ -35,27 +46,39 @@ type Language = {
   [K in Dictionary]: Awaited<ReturnType<(typeof loaders)[K]>> extends RussianLanguage ? K : never;
 }[Dictionary];
 
-/** Чьим словарём пишется культура. Нет в списке — кириллицы ещё нет. */
-const LANGUAGES = new Map<string, Language>(
+/**
+ * Чьим словарём пишется культура. Нет в списке — кириллицы ещё нет. Где говорят
+ * на нескольких языках, словарей несколько: слово ищется по очереди, свой первым.
+ */
+const LANGUAGES = new Map<string, readonly Language[]>(
   (
     [
       [
-        "english",
+        ["english"],
         ["GB", "IE", "US", "canada_en", "england", "anglo_saxon", "gaelic", "british_america"],
       ],
-      ["french", ["FR", "canada_fr", "france", "frankish", "new_france"]],
+      [["french"], ["FR", "canada_fr", "france", "frankish", "new_france"]],
       [
-        "spanish",
+        ["spanish"],
         [
           ...["ES", "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "MX", "PE", "PR", "PY"],
           ...["UY", "VE", "iberia", "spanish_america", "aztec", "inca"],
         ],
       ],
-      ["italian", ["IT", "italy"]],
-      ["portuguese", ["PT", "BR", "brazil"]],
-      ["andalusi", ["andalusi", "andalusi_pt", "sephardi", "sephardi_pt"]],
+      [["italian"], ["IT", "italy"]],
+      [["portuguese"], ["PT", "BR", "brazil"]],
+      [["andalusi"], ["andalusi", "andalusi_pt", "sephardi", "sephardi_pt"]],
+      [["german"], ["DE", "AT", "german"]],
+      [["german", "french", "italian"], ["CH"]],
+      [["german", "french"], ["LU"]],
+      [["dutch"], ["NL"]],
+      [["dutch", "french"], ["BE"]],
+      [["maltese", "english", "italian"], ["MT"]],
+      [["nordic"], ["DK", "denmark", "NO", "norway", "SE", "sweden"]],
+      [["icelandic"], ["IS", "iceland"]],
+      [["finnish"], ["FI", "finland"]],
     ] as const
-  ).flatMap(([language, cultures]) => cultures.map((culture) => [culture, language] as const))
+  ).flatMap(([languages, cultures]) => cultures.map((culture) => [culture, languages] as const))
 );
 
 export const hasRussianSpelling = (culture: string) => LANGUAGES.has(culture);
@@ -65,6 +88,12 @@ const loaded: Loaded = {};
 export async function loadDictionary<K extends Dictionary>(name: K): Promise<void> {
   loaded[name] ??= (await loaders[name]()) as Loaded[K];
 }
+
+/** Словари этих культур и общий к ним, каждый один раз. */
+const dictionariesOf = (cultures: string[]): Dictionary[] => [
+  "realistic",
+  ...new Set(cultures.flatMap((culture) => LANGUAGES.get(culture)!)),
+];
 
 /** Имя с экрана или из хранилища браузера: там может лежать что угодно. */
 type Made = Partial<Pick<GeneratedName, "origin" | "parts">>;
@@ -93,15 +122,25 @@ function realisticCultures(parts: NameParts): [string, string] | undefined {
 
 function needed({ origin, parts }: Made): Dictionary[] {
   if (!origin || !parts) return [];
-  if ("race" in origin) return raceDictionaries(origin.race);
+  if ("race" in origin) {
+    if (!isFantasyHumanCulture(origin.race)) return ["fantasy"];
+    if (!humanCultures(origin.race)) return [];
+  }
   const cultures = realisticCultures(parts);
-  return cultures
-    ? ["realistic", ...new Set(cultures.map((culture) => LANGUAGES.get(culture)!))]
-    : [];
+  return cultures ? dictionariesOf(cultures) : [];
 }
 
-function raceDictionaries(race: FantasyCultureRequest): Dictionary[] {
-  return isFantasyHumanCulture(race) ? [] : ["fantasy"];
+/**
+ * Люди фэнтези — это ячейки реализма, и пишутся они теми же словарями. Открыты,
+ * только когда готовы все их культуры: югу не хватает Византии.
+ */
+function humanCultures(race: FantasyHumanCulture): string[] | undefined {
+  const { periods, cultures } = fantasyHumanRegisters[race];
+  const regions = new Set(periods.map((period) => realisticPeriodMeta[period].region));
+  const all =
+    cultures ??
+    [...regions].flatMap((region) => countriesByRegion[region].flatMap((one) => one.cultures));
+  return all.every(hasRussianSpelling) ? all : undefined;
 }
 
 /** Какие словари нужны имени. Пусто — оно останется латинским. */
@@ -127,8 +166,11 @@ export function russianCoverage(request: RussianRequest): {
   dictionaries: Dictionary[];
 } {
   if ("race" in request) {
-    const dictionaries = raceDictionaries(request.race);
-    return { names: dictionaries.length > 0 ? "all" : "none", dictionaries };
+    if (!isFantasyHumanCulture(request.race)) return { names: "all", dictionaries: ["fantasy"] };
+    const cultures = humanCultures(request.race);
+    return cultures
+      ? { names: "all", dictionaries: dictionariesOf(cultures) }
+      : { names: "none", dictionaries: [] };
   }
   const { region, country } = request;
   const countries = region ? countriesByRegion[region] : Object.values(countriesByRegion).flat();
@@ -139,7 +181,7 @@ export function russianCoverage(request: RussianRequest): {
   if (spelled.length === 0) return { names: "none", dictionaries: [] };
   return {
     names: spelled.length === cultures.length ? "all" : "some",
-    dictionaries: ["realistic", ...new Set(spelled.map((culture) => LANGUAGES.get(culture)!))],
+    dictionaries: dictionariesOf(spelled),
   };
 }
 
@@ -152,20 +194,20 @@ export function russianName(made: Made): string | undefined {
   const { origin, parts } = made;
   if (!origin || !parts) return undefined;
   try {
-    if ("race" in origin) return loaded.fantasy?.(origin.race, parts);
+    if ("race" in origin) {
+      if (!isFantasyHumanCulture(origin.race)) return loaded.fantasy?.(origin.race, parts);
+      if (!humanCultures(origin.race)) return undefined;
+    }
     const cultures = realisticCultures(parts);
-    if (!cultures) return undefined;
-    const [own, other] = cultures.map((culture) => ({
-      culture,
-      language: loaded[LANGUAGES.get(culture)!],
-    }));
-    if (!own.language || !other.language) return undefined;
-    return loaded.realistic?.(
-      parts,
-      parts.cell!.period,
-      { ...own, language: own.language },
-      { ...other, language: other.language }
-    );
+    if (!cultures || !loaded.realistic) return undefined;
+    const { oneOf, russianRealisticName } = loaded.realistic;
+    const [own, other] = cultures.map((culture) => {
+      const languages = LANGUAGES.get(culture)!.map((name) => loaded[name]);
+      return languages.every((one) => one !== undefined)
+        ? { culture, language: oneOf(languages) }
+        : undefined;
+    });
+    return own && other && russianRealisticName(parts, parts.cell!.period, own, other);
   } catch {
     // Части приходят и из хранилища браузера, а там может лежать что угодно.
     return undefined;

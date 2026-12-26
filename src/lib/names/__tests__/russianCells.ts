@@ -63,8 +63,14 @@ export function secondsOf({ period, culture, gender }: Cell): Second[] {
     if (rule.kind === "surname") {
       return surnamesOf({ period, culture }).map((second) => ({ rule: rule.kind, second }));
     }
-    if (rule.kind !== "patronymic" || rule.formsByGender) {
-      throw new Error(`Unexpected rule ${rule.kind}`);
+    if (rule.kind === "compound") {
+      return rule.stems.flatMap((stem) =>
+        rule.heads.map((head) => ({ rule: rule.kind, second: [stem, head] }))
+      );
+    }
+    if (rule.formsByGender) {
+      const forms = gender === "female" ? rule.formsByGender.female : rule.formsByGender.male;
+      return Object.values(forms).map((second) => ({ rule: rule.kind, second }));
     }
     if (rule.forms) {
       return Object.values(rule.forms).map((second) => ({ rule: rule.kind, second }));
@@ -79,8 +85,8 @@ export function secondsOf({ period, culture, gender }: Cell): Second[] {
 }
 
 const PARTICLES =
-  "из|сын|дочь|мак|уа|инген|де|дю|дель|ла|ле|лас|лос|ди|да|делла|ду|дос|душ|дас|даш|э|и|фон|ибн|бинт|бен|бат";
-const WORD = "(?:[ОДЛдл]'|а[а-я]{1,2}-)?[А-ЯЁ][а-яё]*(?:-(?:и-)?[А-ЯЁ][а-яё]*)*";
+  "из|сын|дочь|мак|уа|инген|де|дю|дель|ла|ле|лас|лос|ди|да|делла|ду|дос|душ|дас|даш|э|и|фон|дер|цу|ван|ден|тен|тер|аф|ибн|бинт|бен|бат";
+const WORD = "(?:[ОДЛдл]'|а[а-я]{1,2}-)?[А-ЯЁ][а-яё]*(?:-(?:[ио]-)?[А-ЯЁ][а-яё]*)*";
 export const RUSSIAN = new RegExp(`^${WORD}(?: (?:(?:${PARTICLES}) )*${WORD})*$`);
 
 export function say(
@@ -127,6 +133,10 @@ export function gaps(cells: Cell[]): string[] {
   }
   return [...bad];
 }
+
+/** Слова имени: целиком и по кускам, между которыми пробел или дефис. */
+export const piecesOf = (names: Iterable<string>) =>
+  new Set([...names].flatMap((name) => [name, ...name.split(/[ -]/)]));
 
 export const extra = (words: Map<string, string>, known: Set<string>) =>
   [...words.keys()].filter((word) => !known.has(word));
