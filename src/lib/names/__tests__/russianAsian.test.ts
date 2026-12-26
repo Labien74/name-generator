@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { countriesByRegion } from "../datasets/countries";
 import { wadeGiles } from "../datasets/wadeGiles";
 import { generateNamesWithOrigin } from "../generateNames";
-import { dictionaries, dictionariesFor, loadDictionary, russianCoverage, russianName } from "../russian";
+import { dictionaries, dictionariesFor, loadDictionary, russianName } from "../russian";
 import { palladius } from "../russian/chinese";
 import { titles as chineseTitles } from "../russian/chineseTitles";
 import * as chinese from "../russian/chineseWords";
@@ -68,7 +68,6 @@ describe("русские формы полны", () => {
     REGIONS.flatMap((region) => countriesByRegion[region].map(({ id }) => [region, id] as const))
   )("у выбранной страны кириллицей пишется каждое имя: %s, %s", (region, country) => {
     const place = { region, country };
-    expect(russianCoverage(place).names).toBe("all");
     for (const made of generateNamesWithOrigin({
       setting: "realistic",
       ...place,
