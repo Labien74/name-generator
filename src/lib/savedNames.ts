@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-import type { NameOrigin } from "./names/types";
+import type { GeneratedName, NameOrigin, NameParts } from "./names/types";
+import type { SpellInRussian } from "./useRussianNames";
 
 /**
  * Сохранённые имена: звёздочка на экране, пометка «кому досталось».
@@ -18,6 +19,13 @@ export interface SavedName {
   note: string;
   /** Нет у сохранённых до v0.40.0. Из хранилища приходит без проверки. */
   origin?: NameOrigin;
+  /**
+   * Русское написание, каким его видели при сохранении: правка словаря чужие
+   * заметки не переписывает. Нет, если русской формы ещё не было.
+   */
+  cyrillic?: string;
+  /** Из чего записать имя кириллицей. Нет у сохранённых до v0.57.0. */
+  parts?: NameParts;
 }
 
 interface SavedNamesState {
@@ -43,6 +51,8 @@ function read(): SavedName[] {
         name: item.name,
         note: typeof item.note === "string" ? item.note : "",
         origin: item.origin,
+        cyrillic: typeof item.cyrillic === "string" ? item.cyrillic : undefined,
+        parts: item.parts,
       }));
   } catch {
     return [];
@@ -84,9 +94,24 @@ export function useSavedNames(): SavedNamesState {
   return useSyncExternalStore(subscribe, () => state, () => EMPTY);
 }
 
-export function saveName(name: string, origin?: NameOrigin) {
+export function saveName({ name, origin, parts }: GeneratedName) {
   if (state.items.some((item) => item.name === name)) return;
-  commit([...state.items, { name, note: "", origin }]);
+  commit([...state.items, { name, note: "", origin, parts }]);
+}
+
+/**
+ * Дописывает русское написание тем, у кого его нет. Отдельно от сохранения:
+ * звёздочку нажимают и на английском экране, где словарь не загружен.
+ */
+export function addCyrillic(spell: SpellInRussian) {
+  let changed = false;
+  const items = state.items.map((item) => {
+    const cyrillic = item.cyrillic ?? spell(item);
+    if (cyrillic === item.cyrillic) return item;
+    changed = true;
+    return { ...item, cyrillic };
+  });
+  if (changed) commit(items, state.removed);
 }
 
 export function removeName(name: string) {

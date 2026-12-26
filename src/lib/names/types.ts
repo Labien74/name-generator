@@ -146,9 +146,41 @@ export type NameOrigin =
   | { period: RealisticPeriod; culture?: string }
   | { race: FantasyCultureRequest };
 
+/** Слово целиком или пара, из которой его собрал движок: «Thor» + «gard». */
+export type NamePiece = string | readonly [string, string];
+
+/**
+ * Из чего собрано имя. Латинская строка остаётся главной, а части нужны, чтобы
+ * записать то же имя другим письмом: написание зависит от культуры, прозвище
+ * — от пола, а порядок частей у языков свой. Готовую строку назад не разобрать.
+ */
+export interface NameParts {
+  /** Пол, из чьего набора взято имя: запрос «любой» к этому моменту решён. */
+  gender: Gender;
+  title?: string;
+  given: NamePiece;
+  /** Фамилия или то, что стоит вместо неё, — какое, говорит `rule`. */
+  second: NamePiece;
+  /**
+   * Правило, собравшее второй элемент; нет — фамилия. Парой приходят
+   * «частица, место», «частица, прозвище», «основа, вершина» и «отец,
+   * отчество»; отчество из готовых форм — одним словом.
+   */
+  rule?: BynameRule["kind"];
+  nickname?: NamePiece;
+  /**
+   * Ячейка и культура личного имени, если оно посчитано, а не выдумано. У
+   * людей фэнтези в `origin` одна раса, и культуру больше взять неоткуда.
+   * Фамилия без фильтра страны может быть соседской: её культуру искать в
+   * пуле той же ячейки.
+   */
+  cell?: { period: RealisticPeriod; culture?: string };
+}
+
 export interface GeneratedName {
   name: string;
   origin: NameOrigin;
+  parts: NameParts;
 }
 
 export type RealisticDataset = Record<RealisticPeriod, Record<Gender, CulturedName[]>>;
