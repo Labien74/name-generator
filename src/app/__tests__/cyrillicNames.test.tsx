@@ -4,7 +4,7 @@ import Home from "../page";
 import { LANGUAGE_KEY } from "@/lib/language";
 import { NAME_SCRIPT_KEY } from "@/lib/useNameScript";
 import { SAVED_NAMES_KEY } from "@/lib/savedNames";
-import { loadDictionary } from "@/lib/names/russian";
+import { dictionaries, loadDictionary } from "@/lib/names/russian";
 
 /** Имена кириллицей на русском экране: фэнтези без людей, английские и ирландские. */
 const writeText = vi.fn<(text: string) => Promise<void>>();
@@ -22,7 +22,7 @@ const choose = (label: string, value: string) =>
 /** Словарь приходит отдельным файлом, экран ждать его не должен. */
 const open = async () => {
   render(<Home />);
-  await act(async () => void (await Promise.all((["fantasy", "realistic", "english"] as const).map(loadDictionary))));
+  await act(async () => void (await Promise.all(dictionaries.map(loadDictionary))));
 };
 const buttons = (list = 0) =>
   within(screen.getAllByRole("list")[list])
@@ -133,13 +133,17 @@ describe("где кириллицы ещё нет", () => {
 });
 
 describe("реализм", () => {
-  const PARTLY = /есть у Британии, Ирландии, США и английской Канады, остальное латиницей/;
+  const PARTLY =
+    /есть у Британии, Ирландии, Франции, Италии, Испании, Португалии и почти всей Америки, остальное латиницей/;
 
   it.each([
     ["western_europe", "britain", "1100_1300"],
     ["western_europe", "ireland", "600_1100"],
     ["north_america", "united_states", "20th_century"],
     ["north_america", "canada_english", "1800_1900"],
+    ["north_america", "canada_french", "1550_1800"],
+    ["western_europe", "spain", "600_1100"],
+    ["latin_america", "brazil", "20th_century"],
   ])("%s, %s, %s: всё кириллицей, объяснять нечего", async (region, country, century) => {
     await open();
     choose("Регион", region);
@@ -160,6 +164,8 @@ describe("реализм", () => {
     await open();
     expect(scripts()).toHaveAccessibleDescription(PARTLY);
     choose("Регион", "north_america");
+    expect(scripts()).toHaveAccessibleDescription(PARTLY);
+    choose("Регион", "western_europe");
     expect(scripts()).toHaveAccessibleDescription(PARTLY);
     choose("Количество", "10");
     press("Сгенерировать");

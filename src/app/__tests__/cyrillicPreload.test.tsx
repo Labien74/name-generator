@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { LANGUAGE_KEY } from "@/lib/language";
+import { russianCoverage } from "@/lib/names/russian";
 import { NAME_SCRIPT_KEY } from "@/lib/useNameScript";
 
 /**
@@ -20,6 +21,9 @@ vi.mock("@/lib/names/russian", async (importOriginal) => ({
     );
   },
 }));
+
+/** Чего ждёт первый экран: на нём реализм без выбранного места, то есть все его языки. */
+const NEEDED = russianCoverage({}).dictionaries;
 
 let idle: (() => void)[] = [];
 const flush = () => act(async () => void (await new Promise((done) => setTimeout(done, 0))));
@@ -70,10 +74,10 @@ afterEach(() => {
 
 it("сперва нужные словари, остальные в простое и только после них", async () => {
   const dictionaries = await open("ru");
-  expect(network.asked).toEqual(["realistic", "english"]);
+  expect(network.asked).toEqual(NEEDED);
   await rest();
-  expect(network.asked).toHaveLength(2);
-  await answer("arrive", "realistic", "english");
+  expect(network.asked).toHaveLength(NEEDED.length);
+  await answer("arrive", ...NEEDED);
   await finish();
   // Список берётся у самих загрузчиков: словарь нового этапа попадёт сюда сам.
   expect([...network.asked].sort()).toEqual([...dictionaries].sort());
@@ -83,7 +87,7 @@ it("сперва нужные словари, остальные в просто
 it("пока страница не загрузилась, фоновой загрузки нет", async () => {
   const state = vi.spyOn(document, "readyState", "get").mockReturnValue("interactive");
   await open("ru");
-  await answer("arrive", "realistic", "english");
+  await answer("arrive", ...NEEDED);
   await rest();
   expect(network.asked).not.toContain("fantasy");
   state.mockReturnValue("complete");
@@ -95,7 +99,7 @@ it("пока страница не загрузилась, фоновой заг
 it("браузер без requestIdleCallback тоже догружает", async () => {
   vi.stubGlobal("requestIdleCallback", undefined);
   await open("ru");
-  await answer("arrive", "realistic", "english");
+  await answer("arrive", ...NEEDED);
   await vi.waitFor(() => expect(network.asked).toContain("fantasy"), 3000);
 });
 
@@ -110,15 +114,15 @@ it.each([
 
 it("переключился на латиницу до простоя — догрузки нет", async () => {
   await open("ru");
-  await answer("arrive", "realistic", "english");
+  await answer("arrive", ...NEEDED);
   fireEvent.click(screen.getByRole("button", { name: "Латиница" }));
   await finish();
-  expect(network.asked).toEqual(["realistic", "english"]);
+  expect(network.asked).toEqual(NEEDED);
 });
 
 it("сбой фоновой догрузки не виден, выбор сеттинга пробует снова", async () => {
   await open("ru");
-  await answer("arrive", "realistic", "english");
+  await answer("arrive", ...NEEDED);
   await rest();
   await answer("fail", "fantasy");
   expect(complaint()).not.toBeInTheDocument();
@@ -133,7 +137,7 @@ it("сбой фоновой догрузки не виден, выбор сет�
 
 it("словарь понадобился, пока грузился в фоне: о сбое экран говорит", async () => {
   await open("ru");
-  await answer("arrive", "realistic", "english");
+  await answer("arrive", ...NEEDED);
   await rest();
   choose("Сеттинг", "fantasy");
   await flush();
