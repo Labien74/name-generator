@@ -19,51 +19,58 @@ export const given = dictionary(`
   Barlaam=Варлаам, Basileios=Василий, Bessarion=Виссарион
   Charalampos=Харалампос, Charilaos=Харилаос, Charles=Чарльз, Christakis=Христакис
   Christodoulos=Христодулос, Christoforos=Христофорос
-  Christophoros=Христофор, Christos=Христос, Cyrille=Сирил
+  Christophoros=Христофор, Christos=Христос, Chrystalla=Христалла, Cyrille=Сирил
   Damianos=Дамиан, Daniel=Даниэль, David=Давид, Demetrio=Деметрио
   Demetrios=Димитрий|Димитриос, Dimitar=Димитр, Dimitri=Димитри, Dimitrios=Димитриос
   Dimitris=Димитрис, Dimosthenis=Димостенис, Dine=Дине, Dinos=Динос
   Dionysios=Дионисий|Дионисиос, Domenico=Доменико, Doros=Дорос, Efstathios=Эфстатиос
-  Efthimios=Эфтимиос, Efthimis=Эфтимис, Elias=Илия|Элиас, Emin=Эмин, Emmanouil=Эммануил
+  Efthimios=Эфтимиос, Efthimis=Эфтимис, Eftychia=Эфтихия
+  Elias=Илия|Элиас, Emin=Эмин, Emmanouil=Эммануил
   Emmanuel=Эммануил, Epameinondas=Эпаминондас, Epiphanios=Епифаний
   Eratosthenis=Эратостенис, Eugenios=Евгений, Euphemios=Евфимий, Eustathios=Евстафий
   Eustratios=Евстратий, Euthymios=Евфимий, Eutychios=Евтихий, Evaggelis=Эвангелис
   Evagoras=Эвагорас, Evangelos=Эвангелос, Evgenios=Эвгениос, Fatin=Фатин
-  Filippos=Филиппос, Fivos=Фивос, Foma=Фома, Fotis=Фотис, Fragiskos=Франгискос
-  Francisco=Франсиско, Frixos=Фриксос, Gabriel=Гавриил
+  Filippos=Филиппос, Fivos=Фивос, Fotis=Фотис, Fragiskos=Франгискос
+  Frixos=Фриксос, Gabriel=Гавриил
   Gennadios=Геннадий, George=Джордж, Georges=Жорж, Georgi=Георги
   Georgios=Георгий|Георгиос, Gerasimos=Герасимос, Germanos=Герман, Giannis=Яннис
   Giorgio=Джорджо, Giorgos=Йоргос, Giovanni=Джованни, Gregorios=Григорий
   Grigorios=Григориос, Haridemos=Харидемос, Haris=Харис, Hasan=Хасан, Herakleios=Ираклий
   Hristo=Христо, Hüseyin=Хусейн, Iakovos=Иаков|Иаковос, Ieronimos=Иеронимос
   Ignatios=Игнатий, Ilias=Илиас, Ioakeim=Иоаким, Ioannes=Иоанн, Ioannis=Иоаннис
-  Ioánnis=Иоаннис, Ioseph=Иосиф, Iosif=Иосиф, Iraklis=Ираклис, Isaakios=Исаак
-  Isidoros=Исидор, Ivan=Иван, Jacques=Жак, Jean=Жан, John=Джон, Joseph=Джозеф
+  Ioseph=Иосиф, Iosif=Иосиф, Iraklis=Ираклис, Isaakios=Исаак
+  Isidoros=Исидор, Ivan=Иван, Jacques=Жак, Jean=Жан, Joseph=Джозеф
   Kallinikos=Каллиник, Kallistos=Каллист, Kamil=Камиль
   Konstantinos=Константин|Константинос, Konstantios=Константий, Kosmas=Косма|Космас
   Kostas=Костас, Kostis=Костис, Kypros=Кипрос, Kyriakos=Кириак|Кирьякос
   Kyrillos=Кирилл|Кириллос, Lakis=Лакис, Lambros=Ламброс, Lazaros=Лазарь
-  Lefteris=Лефтерис, Leon=Лев|Леон, Leontios=Леонтий|Леонтиос, Lisos=Лисос, Louis=Луис
-  Loukas=Лука|Лукас, Mahmud=Махмуд, Makarios=Макарий|Макариос, Makis=Макис, Manolis=Манолис
+  Lefteris=Лефтерис, Leon=Лев|Леон, Leontios=Леонтий|Леонтиос, Lisos=Лисос
+  Loukas=Лука|Лукас, Loukia=Лукия, Mahmud=Махмуд
+  Makarios=Макарий|Макариос, Makis=Макис, Manolis=Манолис
   Manuel=Мануил, Marco=Марко, Marinos=Маринос, Marios=Мариос, Markos=Марк|Маркос
   Matthaios=Матфей, Maximos=Максим, Mehmet=Мехмет, Menelaos=Менелаос
   Methodios=Мефодий, Michael=Михаил|Михаэль, Michail=Михаил, Michalakis=Михалакис
   Michalis=Михалис, Michel=Мишель, Mikhail=Михаил, Miltiades=Мильтиадис, Mustafa=Мустафа
-  Napoleon=Наполеон, Necmi=Неджми, Neilos=Нил, Neophitos=Неофитос
+  Myrofora=Мирофора, Napoleon=Наполеон, Necmi=Неджми, Neilos=Нил, Neophitos=Неофитос
   Neophytos=Неофитос, Nicolas=Николас, Nikephoros=Никифор, Niketas=Никита
-  Nikola=Никола, Nikolaos=Николай|Николаос, Nikólaos=Николаос, Nikolas=Николас
-  Nikolay=Николай, Nikon=Никон, Nikos=Никос, Orestes=Орестес, Othon=Отон, Pampos=Пампос
+  Nikola=Никола, Nikolaos=Николай|Николаос, Nikolas=Николас
+  Nikolay=Николай, Nikon=Никон, Nikos=Никос, Orestes=Орестес
+  Othon=Отон, Ourania=Урания, Pampos=Пампос
   Panagiotis=Панайотис, Panagis=Панайис, Panicos=Паникос, Panos=Панос, Pantelis=Пантелис
   Paolo=Паоло, Parthenios=Партениос, Paschalis=Паскалис, Paul=Пауль, Paulos=Павел
-  Pavel=Павел, Pavlos=Павлос, Periklis=Периклис, Petros=Пётр|Петрос, Philaretos=Филарет
+  Pavel=Павел, Pavlos=Павлос, Periklis=Периклис
+  Persefoni=Персефони, Petros=Пётр|Петрос, Philaretos=Филарет
   Philotheos=Филофей, Photios=Фотий, Pieris=Пиерис, Pietro=Пьетро, Platon=Платон
-  Prodromos=Продромос, Raphael=Рафаэль, Renos=Ренос, Romanos=Роман
+  Polyxeni=Поликсени, Prodromos=Продромос, Raphael=Рафаэль, Renos=Ренос, Romanos=Роман
   Samuel=Самуэль, Savvas=Саввас, Sergios=Сергий, Sisinnios=Сисинний
   Sophocles=Софоклис, Sotirios=Сотириос, Sotiris=Сотирис, Spiros=Спирос
-  Spyridon=Спиридон, Stamatios=Стаматиос, Stathis=Статис, Stavros=Ставрос, Stefan=Стефан
+  Spyridon=Спиридон, Stamatios=Стаматиос, Stathis=Статис
+  Stavros=Ставрос, Stavroula=Ставрула, Stefan=Стефан
   Stefanos=Стефанос, Stelios=Стелиос, Stephanos=Стефан
-  Stylianos=Стилиан|Стилианос, Şükrü=Шюкрю, Symeon=Симеон, Takis=Такис, Tasos=Тасос
-  Thanasis=Танасис, Thanos=Танос, Themistoklis=Темистоклис, Theodoros=Феодор|Теодорос
+  Styliani=Стилиани, Stylianos=Стилиан|Стилианос, Şükrü=Шюкрю
+  Symeon=Симеон, Takis=Такис, Tasos=Тасос
+  Thanasis=Танасис, Thanos=Танос, Theano=Феано
+  Themistoklis=Темистоклис, Theodoros=Феодор|Теодорос
   Theodosios=Феодосий, Theoharis=Теохарис, Theophanes=Феофан
   Theophilos=Феофил, Theophylaktos=Феофилакт, Thomas=Фома|Томас
   Tiberios=Тиверий, Timoleon=Тимолеон, Triantafyllos=Триантафиллос, Vangelis=Вангелис
@@ -80,7 +87,7 @@ export const given = dictionary(`
   Barbara=Варвара, Charito=Харито, Christiana=Христиана, Christina=Христина
   Chrysoula=Хрисула, Chryssa=Хрисса, Cybele=Кибела, Daniella=Даниэлла, Daphne=Дафна
   Despina=Деспина, Diamantina=Диамантина, Dimitra=Димитра, Dina=Дина, Dora=Дора
-  Edith=Эдит, Efi=Эфи, Efrosine=Эфросини, Eftyhia=Эфтихия, Eirene=Ирина
+  Efi=Эфи, Efrosine=Эфросини, Eftyhia=Эфтихия, Eirene=Ирина
   Ekaterina=Екатерина, Eleftheria=Элефтерия, Elena=Елена, Eleni=Элени, Elina=Элина
   Elisabet=Элисабет, Elisavet=Элисавет, Eliza=Элиза, Elizabeth=Элизабет, Elli=Элли
   Ellie=Элли, Elpinike=Эльпиника, Elsi=Элси, Emilia=Эмилия, Emily=Эмили
@@ -88,10 +95,10 @@ export const given = dictionary(`
   Eudoxia=Евдоксия, Eugenia=Евгения, Eugenie=Эжени, Eugénie=Эжени, Euphrosyne=Евфросиния
   Eupraxia=Евпраксия, Eva=Эва, Evangelia=Эвангелия, Evangelina=Эвангелина
   Evanthia=Эвантия, Evgenia=Эвгения, Evi=Эви, Fani=Фани, Fausta=Фавста, Fikriye=Фикрие
-  Filippa=Филиппа, Fotini=Фотини, Georgia=Георгия, Giota=Йота, Gogo=Гого, Grace=Грейс
+  Filippa=Филиппа, Fotini=Фотини, Georgia=Георгия, Giota=Йота, Gogo=Гого
   Gregoria=Григория, Hatice=Хатидже, Helen=Хелен, Helena=Елена, Helene=Элен, Ida=Ида
   Ifigenia=Ифигения, Ioanna=Иоанна, Irene=Ирена, Irini=Ирини, Isabella=Изабелла
-  Jenny=Дженни, Joanna=Иоанна, Juana=Хуана, Juliana=Юлиана, Kalinikia=Калиникия
+  Jenny=Дженни, Joanna=Иоанна, Juliana=Юлиана, Kalinikia=Калиникия
   Kalliopi=Каллиопи, Kalomaria=Каломария, Karolina=Каролина, Kassia=Кассия
   Katerina=Катерина, Kathinka=Катинка, Katia=Катя, Katina=Катина, Keti=Кети, Kira=Кира
   Kleoniki=Клеоники, Kleopatra=Клеопатра, Konstantia=Констанция
@@ -107,7 +114,7 @@ export const given = dictionary(`
   Paraskeve=Параскева, Paraskevi=Параскеви, Pelagia=Пелагия, Petra=Петра
   Poulcheria=Пульхерия, Prokopia=Прокопия, Regina=Регина, Rena=Рена, Rita=Рита
   Roula=Рула, Roza=Роза, Sabiha=Сабиха, Sara=Сара, Simonis=Симонида, Sofia=София
-  Sofía=София, Sophia=София, Stefania=Стефания, Stella=Стелла, Stephanie=Стефани
+  Sophia=София, Stefania=Стефания, Stella=Стелла, Stephanie=Стефани
   Stiliani=Стилиани, Tania=Таня, Tatiana=Татьяна, Teresa=Тереза, Thalia=Талия
   Thamar=Тамара, Thekla=Фёкла, Theodora=Феодора|Теодора, Theodosia=Феодосия
   Theodote=Феодота, Theoktiste=Феоктиста, Theophano=Феофано, Thomais=Фомаида
@@ -133,8 +140,8 @@ export const surnames = dictionary(`
   Aristotelous=Аристотелус, Artymatas=Артиматас, Asimakopoulos=Асимакопулос
   Aslanidis=Асланидис, Aspiotis=Аспиотис, Assiotis=Ассиотис, Athanasiadis=Атанасиадис
   Athanasopoulos=Атанасопулос, Avgerinos=Авгеринос, Avlonitis=Авлонитис, Aziz=Азиз
-  Bey=Бей, Botsaris=Боцарис, Buchkov=Бучков/Бучкова, Çami=Чами, Carasso=Карассо
-  Cariddi=Каридди, Charalambides=Хараламбидис, Charalambous=Хараламбус
+  Botsaris=Боцарис, Buchkov=Бучков/Бучкова, Çami=Чами, Carasso=Карассо
+  Charalambides=Хараламбидис, Charalambous=Хараламбус
   Charalampous=Хараламбус, Chasiotis=Хасиотис, Chatzigiannis=Хадзияннис
   Chatzinicolaou=Хадзиниколау, Chatzis=Хадзис, Chatzopoulos=Хадзопулос
   Chervenivanov=Червениванов/Червениванова, Chopov=Чопов/Чопова
@@ -142,7 +149,7 @@ export const surnames = dictionary(`
   Christofias=Христофиас, Christoforidis=Христофоридис, Christophides=Христофидис
   Christophorou=Христофору, Christopoulos=Христопулос, Christou=Христу
   Chrysanthou=Хрисанту, Chrysoloras=Хрисолорас, Chrysostomou=Хрисостому
-  Cleanthous=Клеантус, Clerides=Клиридис, Constantin=Константин, Constantinou=Константину
+  Cleanthous=Клеантус, Clerides=Клиридис, Constantinou=Константину
   Costa=Коста, Damianidis=Дамианидис, Damianou=Дамиану, Daskalakis=Даскалакис
   Deligiannis=Делияннис, Demosthenous=Демостенус, Dervis=Дервис, Diamantis=Диамантис
   Diamantopoulos=Диамантопулос, Dimitrakopoulos=Димитракопулос, Dimitriadis=Димитриадис
@@ -159,8 +166,8 @@ export const surnames = dictionary(`
   Giannakopoulos=Яннакопулос, Giannopoulos=Яннопулос, Giannoulis=Яннулис
   Giotopoulos=Йотопулос, Gonatas=Гонатас, Goumas=Гумас, Grammatikopoulos=Грамматикопулос
   Grigoriadis=Григориадис, Grivas=Гривас, Hadjicaros=Хаджикарос
-  Hadjigeorgiou=Хаджигеоргиу, Hadjioannou=Хаджииоанну, Haggigrigoriou=Хаджигригориу
-  Haggipavlou=Хаджипавлу, Iakovides=Яковидис, Ierides=Иеридис, Iliev=Илиев/Илиева
+  Hadjigeorgiou=Хаджигеоргиу, Hadjigrigoriou=Хаджигригориу, Hadjioannou=Хаджииоанну
+  Hadjipavlou=Хаджипавлу, Iakovides=Яковидис, Ierides=Иеридис, Iliev=Илиев/Илиева
   Ioannidis=Иоаннидис, Ioannou=Иоанну, Iordanidis=Йорданидис, Israel=Исраэль
   Ivanov=Иванов/Иванова, Kakoullis=Какуллис, Kalli=Калли, Kalogeropoulos=Калогеропулос
   Kalogiannis=Калояннис, Kambouroglou=Камбуроглу, Kampas=Кампас, Kanaris=Канарис
@@ -199,7 +206,7 @@ export const surnames = dictionary(`
   Papadakis=Пападакис, Papadiamantopoulos=Пападиамантопулос, Papadimitriou=Пападимитриу
   Papadopoulos=Пападопулос, Papageorgiou=Папагеоргиу, Papahagi=Папахаджи
   Papaioannou=Папаиоанну, Papakonstantinou=Папаконстантину, Papandreou=Папандреу
-  Papandréou=Папандреу, Papanikolaou=Папаниколау, Papathanasiou=Папатанасиу
+  Papanikolaou=Папаниколау, Papathanasiou=Папатанасиу
   Papavasileiou=Папавасилиу, Papayiannis=Папаяннис, Papazoglou=Папазоглу
   Papoutsis=Папуцис, Pappas=Паппас, Patrikios=Патрикиос, Patsalides=Пацалидис
   Pavlidis=Павлидис, Pavlou=Павлу, Pelekanos=Пелеканос, Perdicaris=Пердикарис
@@ -211,7 +218,7 @@ export const surnames = dictionary(`
   Ralli=Ралли, Rallis=Раллис, Rentzos=Ренцос, Rodosthenous=Родостенус, Rossos=Россос
   Rouphos=Руфос, Sakellariou=Сакеллариу, Salem=Салем, Salvagos=Сальвагос, Samaras=Самарас
   Santamas=Сантамас, Sarris=Саррис, Savva=Савва, Savvides=Саввидис, Severis=Северис
-  Sfakianakis=Сфакианакис, Shiakalis=Шиакалис, Simítis=Симитис, Simopoulos=Симопулос
+  Sfakianakis=Сфакианакис, Shiakalis=Шиакалис, Simitis=Симитис, Simopoulos=Симопулос
   Skarvelis=Скарвелис, Skouras=Скурас, Skourtis=Скуртис, Skylakakis=Скилакакис
   Solomides=Соломидис, Sophokleous=Софоклеус, Souroullas=Суруллас, Sozos=Созос
   Spanos=Спанос, Stamoulis=Стамулис, Stathatos=Стататос, Stathopoulos=Статопулос
@@ -224,8 +231,8 @@ export const surnames = dictionary(`
   Triantafyllou=Триантафиллу, Trikoupis=Трикупис, Tsakalotos=Цакалотос, Vasileiou=Василиу
   Vassiliadis=Василиадис, Venizelos=Венизелос, Vlachos=Влахос, Votsis=Воцис
   Xanthopoulos=Ксантопулос, Xenofontos=Ксенофонтос, Xenos=Ксенос, Yiangou=Янгу
-  Zachariades=Захариадис, Zachariou=Захариу, Zafiriou=Зафириу, Zaimīs=Заимис
-  Zambas=Замбас, Zervos=Зервос, Ziogas=Зиогас, Zografos=Зографос
+  Zachariades=Захариадис, Zachariou=Захариу, Zafiriou=Зафириу
+  Zaimis=Заимис, Zambas=Замбас, Zervos=Зервос, Ziogas=Зиогас, Zografos=Зографос
 
   Akropolites=Акрополит, Akropolitissa=Акрополитисса, Apokaukissa=Апокавкисса, Apokaukos=Апокавк
   Argyropoulina=Аргиропулина, Argyropoulos=Аргиропул|Аргиропулос, Argyros=Аргир|Аргирос

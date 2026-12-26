@@ -182,7 +182,7 @@ export const surnames = dictionary(`
   Bernardini=Бернардини, Berti=Берти, Bertini=Бертини, Betti=Бетти, Bettini=Беттини
   Bevilacqua=Бевилаккуа, Bianchi=Бьянки, Bianchini=Бьянкини, Bianco=Бьянко
   Bignami=Биньями, Bini=Бини, Biondi=Бьонди, Bonetti=Бонетти, Boni=Бони
-  Borbón-Dos Sicilias=Бурбон-Сицилийский/Бурбон-Сицилийская, Borghi=Борги
+  Borghi=Борги
   Borromeo=Борромео, Bossi=Босси, Brambilla=Брамбилла, Brunetti=Брунетти, Bruni=Бруни
   Bucci=Буччи, Buonaccorsi=Буонаккорси, Calabrese=Калабрезе, Calvi=Кальви, Cantoni=Кантони
   Cappelli=Каппелли, Cappello=Каппелло, Capponi=Каппони, Caputo=Капуто

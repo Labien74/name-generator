@@ -213,8 +213,8 @@ describe("порог, по которому регистр попадает в �
 
     // Человеческие регистры фэнтезийных слов не имеют вовсе, и глубину им
     // даёт не этот фонд, а названные ячейки реалистичной части (фаза 5).
-    expect(sizes(fantasyCultureDepth("human_north")).female).toEqual([533]);
-    expect(sizes(fantasyCultureDepth("human_south")).female).toEqual([446]);
+    expect(sizes(fantasyCultureDepth("human_north")).female).toEqual([530]);
+    expect(sizes(fantasyCultureDepth("human_south")).female).toEqual([444]);
   });
 
   it("выпускает в селектор все восемь регистров", () => {

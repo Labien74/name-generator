@@ -21,7 +21,7 @@ export const given = dictionary(`
   Alexis=Алексис, Alfred=Альфред, Ali=Али, Alice=Алиса, Alicia=Алисия, Aliénor=Алиенора
   Aline=Алин, Alix=Аликс, Alizée=Ализе, Allan=Аллан, Alphonse=Альфонс, Amable=Амабль
   Amalberge=Амальберга, Amandine=Амандин, Amaury=Амори, Ambre=Амбр, Amédée=Амедей
-  Amélie=Амели, Amicie=Амиси, Amine=Амин, Anaïs=Анаис, Anatole=Анатоль, Andre=Андре
+  Amélie=Амели, Amicie=Амиси, Amine=Амин, Anaïs=Анаис, Anatole=Анатоль
   André=Андре, Andréa=Андреа, Andrée=Андре, Andy=Энди, Angadrême=Ангадрема, Ange=Анж
   Angèle=Анжель, Angélique=Анжелика, Anita=Анита, Anna=Анна, Annabelle=Аннабель, Anne=Анна
   Annette=Аннетт, Annick=Анник, Annie=Анни, Anségise=Ансегиз, Ansgar=Ансгар
@@ -29,7 +29,7 @@ export const given = dictionary(`
   Ariane=Ариана, Aristide=Аристид, Arlette=Арлетт, Armand=Арман, Armelle=Армель
   Arnaud=Арно, Arnoul=Арнуль, Arnulf=Арнульф, Arthur=Артур, Asceline=Аселина, Aubry=Обри
   Aude=Од, Audeburge=Одебурга, Audrey=Одри, Augusta=Огюста, Auguste=Огюст
-  Augustin=Огюстен, Augustine=Огюстина, Aurélia=Орелия, Aurelie=Орели, Aurélie=Орели
+  Augustin=Огюстен, Augustine=Огюстина, Aurélia=Орелия, Aurélie=Орели
   Aurélien=Орельен, Aurore=Орор, Austreberthe=Остреберта, Axel=Аксель, Axelle=Аксель
   Aymeric=Эмерик, Baptiste=Батист, Barbara=Барбара, Barbe=Барб, Barthélemy=Бартелеми
   Bastien=Бастьен, Baudouin=Бодуэн, Beatrice=Беатрис, Béatrice=Беатрис, Beatrix=Беатрикс
@@ -47,7 +47,7 @@ export const given = dictionary(`
   Christel=Кристель, Christelle=Кристель, Christian=Кристиан, Christiane=Кристиана
   Christine=Кристин, Christophe=Кристоф, Christopher=Кристофер, Cindy=Синди, Claire=Клер
   Clara=Клара, Clarisse=Кларисса, Claude=Клод, Claudette=Клодетт, Claudie=Клоди
-  Claudine=Клодин, Clemence=Клеманс, Clémence=Клеманс, Clement=Клеман, Clément=Клеман
+  Claudine=Клодин, Clemence=Клеманс, Clémence=Клеманс, Clément=Клеман
   Clémentine=Клементина, Clotilde=Клотильда, Colette=Колетт, Colin=Колен, Coline=Колин
   Conan=Конан, Constance=Констанс, Constant=Констан, Coralie=Корали, Corentin=Корантен
   Corine=Корин, Corinne=Коринна, Cynthia=Синтия, Cyrielle=Сириэль, Cyril=Сирил
@@ -65,7 +65,7 @@ export const given = dictionary(`
   Erembourg=Эрембурга, Eric=Эрик, Éric=Эрик, Erick=Эрик, Erik=Эрик, Ermengard=Эрменгарда
   Ermengarde=Эрменгарда, Ermentrude=Эрментруда, Ermine=Эрмина, Ernest=Эрнест
   Ernestine=Эрнестина, Erwan=Эрван, Esclarmonde=Эсклармонда, Estelle=Эстель, Esther=Эстер
-  Etienne=Этьен, Étienne=Этьен, Étiennette=Этьеннетта, Eudes=Эд, Eugène=Эжен
+  Étienne=Этьен, Étiennette=Этьеннетта, Eudes=Эд, Eugène=Эжен
   Eugénie=Эжени, Eustache=Эсташ, Eustachie=Эсташи, Eva=Ева, Éva=Ева, Ève=Ева
   Evelyne=Эвелин, Évelyne=Эвелин, Évrard=Эврар, Fabien=Фабьен, Fabienne=Фабьенна
   Fabrice=Фабрис, Fanny=Фанни, Farid=Фарид, Félicie=Фелиси, Félicité=Фелисите
@@ -73,11 +73,11 @@ export const given = dictionary(`
   Flodoard=Флодоард, Flora=Флора, Florence=Флоранс, Florent=Флоран, Florian=Флориан
   Floriane=Флориана, Foulques=Фульк, France=Франс, Francine=Франсин, Francis=Франсис
   Franck=Франк, François=Франсуа, Françoise=Франсуаза, Frank=Франк, Fred=Фред
-  Freddy=Фредди, Fredegund=Фредегонда, Frederic=Фредерик, Frédéric=Фредерик
+  Freddy=Фредди, Fredegund=Фредегонда, Frédéric=Фредерик
   Frédérique=Фредерика, Frédérune=Фредеруна, Frédésende=Фредесенда, Fulk=Фульк
   Gabriel=Габриэль, Gabrielle=Габриэль, Gaby=Габи, Gaël=Гаэль, Gaëlle=Гаэль, Gaëtan=Гаэтан
   Garnier=Гарнье, Garsende=Гарсенда, Gary=Гари, Gaspard=Гаспар, Gaston=Гастон
-  Gaucher=Гоше, Gauthier=Готье, Gautier=Готье, Genevieve=Женевьева, Geneviève=Женевьева
+  Gaucher=Гоше, Gauthier=Готье, Gautier=Готье, Geneviève=Женевьева
   Geoffrey=Жоффре, Geoffroy=Жоффруа, George=Жорж, Georges=Жорж, Georgette=Жоржетта
   Gérald=Жеральд, Géraldine=Жеральдина, Gerard=Жерар, Gérard=Жерар, Géraud=Жеро
   Gerberge=Герберга, Germain=Жермен, Germaine=Жермена, Gervais=Жерве, Ghislain=Гислен
@@ -99,7 +99,7 @@ export const given = dictionary(`
   Janick=Жаник, Janine=Жанин, Jany=Жани, Jason=Джейсон, Jean=Жан, Jeanine=Жанин
   Jeanne=Жанна, Jeannette=Жаннетта, Jeannine=Жаннин, Jehan=Жеан, Jehanne=Жеанна
   Jennifer=Дженнифер, Jenny=Дженни, Jérémie=Жереми, Jeremy=Жереми, Jérémy=Жереми
-  Jerome=Жером, Jérôme=Жером, Jessica=Джессика, Jimmy=Джимми, Joachim=Жоашен, Joan=Жоан
+  Jérôme=Жером, Jessica=Джессика, Jimmy=Джимми, Joachim=Жоашен, Joan=Жоан
   Jocelyne=Жослин, Joel=Жоэль, Joël=Жоэль, Joëlle=Жоэль, Johan=Йоан, Johann=Йоанн
   Johanna=Йоханна, Johanne=Жоанна, John=Джон, Jonathan=Жонатан, Jordan=Жордан, Joris=Жорис
   José=Жозе, Josée=Жозе, Joseph=Жозеф, Joséphine=Жозефина, Josephte=Жозефта
@@ -127,13 +127,13 @@ export const given = dictionary(`
   Mathurin=Матюрен, Matteo=Маттео, Matthias=Матиас, Matthieu=Матьё, Maud=Мод, Maude=Мод
   Maurice=Морис, Max=Макс, Maxellende=Максельенда, Maxence=Максанс, Maxime=Максим
   Maya=Майя, Mehdi=Мехди, Melanie=Мелани, Mélanie=Мелани, Mélissa=Мелисса, Melvin=Мелвин
-  Mia=Мия, Michael=Микаэль, Michaël=Микаэль, Michel=Мишель, Michele=Мишель, Michèle=Мишель
-  Micheline=Мишлин, Michelle=Мишель, Mickael=Микаэль, Mickaël=Микаэль, Milon=Милон
+  Mia=Мия, Michael=Микаэль, Michaël=Микаэль, Michel=Мишель, Michèle=Мишель
+  Micheline=Мишлин, Michelle=Мишель, Mickaël=Микаэль, Milon=Милон
   Mireille=Мирей, Mohamed=Мохамед, Moïse=Моиз, Monique=Моник, Morgan=Морган
   Morgane=Моргана, Moussa=Муса, Muhammad=Мухаммад, Muriel=Мюриэль, Murielle=Мюриэль
   Mustapha=Мустафа, Myriam=Мириам, Nabil=Набиль, Nadège=Надеж, Nadia=Надя, Nadine=Надин
   Napoléon=Наполеон, Narcisse=Нарсис, Natacha=Наташа, Nathalie=Натали, Nathan=Натан
-  Nelly=Нелли, Nicolas=Николя, Nicole=Николь, Nina=Нина, Noah=Ноа, Noé=Ноэ, Noel=Ноэль
+  Nelly=Нелли, Nicolas=Николя, Nicole=Николь, Nina=Нина, Noah=Ноа, Noé=Ноэ
   Noël=Ноэль, Noëlle=Ноэль, Noémie=Ноэми, Nolwenn=Нольвенн, Norbert=Норбер, Océane=Осеан
   Octave=Октав, Odette=Одетта, Odile=Одиль, Odo=Одо, Odon=Одон, Olga=Ольга, Olivia=Оливия
   Olivier=Оливье, Omar=Омар, Ombeline=Омбелина, Onfroi=Онфруа, Ophélie=Офели, Oscar=Оскар
@@ -146,18 +146,18 @@ export const given = dictionary(`
   Quentin=Кантен, Rachel=Рашель, Rachid=Рашид, Radegonde=Радегонда, Raimbaut=Рембо
   Rainulf=Райнульф, Ramnulf=Рамнульф, Raoul=Рауль, Raphael=Рафаэль, Raphaël=Рафаэль
   Raphaëlle=Рафаэль, Ratbod=Ратбод, Raymond=Раймон, Raymonde=Раймонда, Regine=Режин
-  Régine=Режин, Regis=Режис, Régis=Режис, Rémi=Реми, Rémy=Реми, Renaud=Рено, René=Рене
+  Régine=Режин, Régis=Режис, Rémi=Реми, Rémy=Реми, Renaud=Рено, René=Рене
   Renée=Рене, Renelde=Ренельда, Richard=Ришар, Richarde=Рихарда, Richilde=Рихильда
   Richildis=Рихильда, Rictrude=Риктруда, Robert=Робер, Robin=Робен, Rodolphe=Родольф
   Roger=Роже, Roland=Ролан, Romain=Ромен, Romane=Роман, Romuald=Ромуальд, Ronan=Ронан
   Rosalie=Розали, Rose=Роза, Roseline=Розелин, Roselyne=Розелин, Rotrude=Ротруда
   Roxanne=Роксана, Rudy=Руди, Sabine=Сабина, Sabrina=Сабрина, Sacha=Саша
   Salaberge=Салаберга, Samir=Самир, Samuel=Самюэль, Samy=Сами, Sancie=Санси, Sandra=Сандра
-  Sandrine=Сандрин, Sandy=Сэнди, Sara=Сара, Sarah=Сара, Sebastien=Себастьен
+  Sandrine=Сандрин, Sandy=Сэнди, Sara=Сара, Sarah=Сара
   Sébastien=Себастьен, Séraphin=Серафен, Serge=Серж, Séverine=Северина, Sibylle=Сибилла
   Sigibert=Сигиберт, Simon=Симон, Simone=Симона, Sofiane=Софиан, Solange=Соланж
   Solène=Солен, Sonia=Соня, Sophie=Софи, Stanislas=Станислас, Steeve=Стив, Stefan=Стефан
-  Stephane=Стефан, Stéphane=Стефан, Stephanie=Стефани, Stéphanie=Стефани, Steve=Стив
+  Stéphane=Стефан, Stephanie=Стефани, Stéphanie=Стефани, Steve=Стив
   Steven=Стивен, Suzanne=Сюзанна, Sylvain=Сильвен, Sylvia=Сильвия, Sylviane=Сильвиана
   Sylvie=Сильви, Tamara=Тамара, Tanguy=Танги, Tatiana=Татьяна, Teddy=Тедди, Théo=Тео
   Théodérade=Теодерада, Théodore=Теодор, Theodrada=Теодрада, Théophile=Теофиль
@@ -165,7 +165,7 @@ export const given = dictionary(`
   Thierry=Тьерри, Thomas=Тома, Tiago=Тьяго, Tibors=Тибор, Timothée=Тимоте, Tiphaine=Тифен
   Tom=Том, Tony=Тони, Toussaint=Туссен, Tristan=Тристан, Ugo=Уго, Valentin=Валентен
   Valentine=Валентина, Valerie=Валери, Valérie=Валери, Vanessa=Ванесса
-  Vénérande=Венеранда, Veronique=Вероник, Véronique=Вероник, Victoire=Виктуар
+  Vénérande=Венеранда, Véronique=Вероник, Victoire=Виктуар
   Victor=Виктор, Victoria=Виктория, Victorine=Викторина, Vincent=Венсан, Violaine=Виолен
   Virginie=Виржини, Viviane=Вивиана, Vivien=Вивьен, Vladimir=Владимир, Waldrada=Вальдрада
   Walter=Вальтер, Waudru=Водрю, Wichard=Вихард, Wilfrid=Вильфрид, Wilfried=Вильфрид
@@ -177,7 +177,7 @@ export const given = dictionary(`
   Ambroise=Амбруаз, Angeline=Анжелина, Arsène=Арсен, Blaise=Блез, Cathie=Кати
   Chrétien=Кретьен, Corneille=Корнель, Egide=Эжид, Euphrasie=Эфрази, Firmin=Фирмен
   Gontier=Гонтье, Guerric=Геррик, Hilaire=Илер, Hugonette=Юганетта, Idelette=Иделетта
-  Jaquette=Жакетта, Jeannot=Жанно, Jerôme=Жером, Joelle=Жоэль, Joscelin=Жослен, Josse=Жосс
+  Jaquette=Жакетта, Jeannot=Жанно, Jerôme=Жером, Joscelin=Жослен, Josse=Жосс
   Maïté=Маите, Mariette=Мариетта, Mermette=Мерметта, Octavie=Октавия, Othon=Отон
   Remi=Реми, Remy=Реми, Roberte=Роберта, Rolende=Роланда, Rolette=Ролетта, Rosine=Розина
   Séraphine=Серафина, Sidonie=Сидони, Simonne=Симона, Urbain=Урбен, Valère=Валер
@@ -215,7 +215,7 @@ export const surnames = dictionary(`
   Faure=Фор, Fauré=Форе, Favre=Фавр, Ferrand=Ферран, Ferrari=Феррари, Flamel=Фламель
   Fleury=Флёри, Fontaine=Фонтен, Fortier=Фортье, Fortin=Фортен, Fould=Фульд
   Fourcade=Фуркад, Fournier=Фурнье, Franchère=Франшер, Froment=Фроман, Gagné=Ганье
-  Gagnon=Ганьон, Gaillard=Гайяр, Garcia=Гарсия, García=Гарсия, Gaspé=Гаспе, Gaudin=Годен
+  Gagnon=Ганьон, Gaillard=Гайяр, Garcia=Гарсия, Gaspé=Гаспе, Gaudin=Годен
   Gaultier=Готье, Gay=Ге, Gillet=Жилле, Gingras=Женгра, Giraud=Жиро, Giroux=Жиру
   Godard=Годар, Gosselin=Госслен, Goulet=Гуле, Grandpré=Гранпре, Granville=Гранвиль
   Grenier=Гренье, Gros=Гро, Guay=Ге, Guillard=Гийяр, Guillon=Гийон, Guillot=Гийо

@@ -69,6 +69,23 @@ describe("titles bound to a culture", () => {
     }
   });
 
+  it("offers no title twice to the same person", () => {
+    // A word written twice in a list is drawn twice as often as its
+    // neighbours, and nothing on the screen says why.
+    const twice: string[] = [];
+    for (const period of periods) {
+      for (const culture of [undefined, ...culturesOf(period)]) {
+        for (const gender of ["male", "female"] as const) {
+          const offered = texts(period, gender, culture);
+          for (const text of new Set(offered.filter((one, i) => offered.indexOf(one) !== i))) {
+            twice.push(`${period}/${culture}/${gender}: ${text}`);
+          }
+        }
+      }
+    }
+    expect(twice).toEqual([]);
+  });
+
   it("names only cultures that exist in that period", () => {
     // A typo in a culture list would silently hide the title from everybody.
     // A title list shared by several periods only has to match somewhere, so

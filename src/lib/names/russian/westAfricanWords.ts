@@ -8,18 +8,19 @@ import { dictionary } from "./compose";
  * **Добавил имя этим странам — добавь русскую форму**, иначе упадёт тест.
  */
 export const given = dictionary(`
-  Abass=Абасс, Abdulai=Абдулай, Abeiku=Абейку, Ablade=Абладе, Aboagye=Абоагье
+  Abass=Абасс, Abdul=Абдул, Abdulai=Абдулай, Abeiku=Абейку, Ablade=Абладе, Aboagye=Абоагье
   Abubakar=Абубакар, Abubakari=Абубакари, Adriaan=Адриан, Agyare=Агьяре, Akoto=Акото
   Akwasi=Акваси, Alhassan=Альхассан, Amadu=Амаду, Amankwa=Аманква, Amon=Амон, Anane=Анане
   Andreas=Андреас, Andrews=Эндрюс, Annor=Аннор, Asante=Асанте, Asare=Асаре, Asiedu=Асиеду
   Ato=Ато, Azumah=Азума, Babatu=Бабату, Badu=Баду, Blessing=Блессинг, Boahene=Боахене
-  Boakye=Боакье, Bright=Брайт, Bukari=Букари, Burghardt=Бургхардт, Christiaan=Кристиан
+  Boakye=Боакье, Bright=Брайт, Bukari=Букари, Christiaan=Кристиан
   Christoph=Кристоф, Collins=Коллинз, Dako=Дако, Deen=Дин, Ebo=Эбо, Ekow=Эко, Elisa=Элиса
   Elvis=Элвис, Enock=Енох, Erasmus=Эразмус, Essuman=Эссуман, Evans=Эванс, Fiifi=Фифи
   Forster=Форстер, Godfred=Годфред, Godfried=Годфрид, Godson=Годсон, Godwin=Годвин
   Hackman=Хакман, Hamidu=Хамиду, Haruna=Харуна, Hendrik=Хендрик, Iddriss=Иддрис
   Iddrisu=Иддрису, Ignatius=Игнатиус, Imoro=Иморо, Ishmael=Измаил, Issah=Исса
-  Issifu=Иссифу, Jojo=Джоджо, Justice=Джастис, Kingsley=Кингсли, Kobena=Кобена
+  Issifu=Иссифу, Johnson=Джонсон, Jojo=Джоджо
+  Justice=Джастис, Kingsley=Кингсли, Kobena=Кобена
   Kobina=Кобина, Koby=Коби, Kodwo=Кодво, Kodzo=Кодзо, Kofi=Кофи, Kojo=Коджо, Komla=Комла
   Kow=Коу, Kwabena=Квабена, Kwadwo=Квадво, Kwaku=Кваку, Kwakye=Квакье, Kwame=Кваме
   Kwamena=Квамена, Kwami=Квами, Kwasi=Кваси, Kwaw=Квав, Kweku=Квеку, Kwesi=Квеси, Lord=Лорд
@@ -35,7 +36,7 @@ export const given = dictionary(`
   Amanua=Амануа, Amerley=Амерли, Amma=Амма, Ayishetu=Айишету, Benedicta=Бенедикта
   Comfort=Комфорт, Dzifa=Дзифа, Dzodzi=Дзодзи, Efua=Эфуа, Ernestina=Эрнестина, Esi=Эси
   Faustina=Фаустина, Francisca=Франсиска, Freda=Фреда, Frema=Фрема, Fulera=Фулера
-  Gifty=Гифти, Gizella=Гизелла, Konadu=Конаду, Kyeiwaa=Кьейва, Laadi=Лаади, Lariba=Лариба
+  Gifty=Гифти, Konadu=Конаду, Kyeiwaa=Кьейва, Laadi=Лаади, Lariba=Лариба
   Leticia=Летиция, Maa=Маа, Maame=Мааме, Mavis=Мэвис, Mawuena=Мавуэна, Memuna=Мемуна
   Naa=Наа, Naana=Наана, Peace=Пийс, Petronella=Петронелла, Portia=Порция, Princess=Принцесс
   Rahinatu=Рахинату, Ramatu=Рамату, Serwaa=Серваа, Takyiwaa=Такьива, Yaa=Яа, Yaba=Яба
@@ -72,7 +73,7 @@ export const given = dictionary(`
   Olumuyiwa=Олумуйива, Olusegun=Олусегун, Olusola=Олусола, Oluwafemi=Олувафеми
   Oluwaseun=Олувасеун, Oluwatobi=Олуватоби, Oluwole=Олуволе, Onyekachi=Оньекачи
   Osita=Осита, Ovonramwen=Овонрамвен, Pascal=Паскаль, Pita=Пита, Pius=Пиус, Rasheed=Рашид
-  Remi=Реми, Remigio=Ремиджио, Rotimi=Ротими, Salihu=Салиху, Salisu=Салису, Samson=Самсон
+  Remi=Реми, Rotimi=Ротими, Salihu=Салиху, Salisu=Салису, Samson=Самсон
   Sani=Сани, Segun=Сегун, Seyi=Сейи, Shehu=Шеху, Shuaibu=Шуайбу, Siegfried=Зигфрид
   Sodeinde=Содейнде, Sule=Суле, Sunday=Сандей, Taiwo=Тайво, Tijjani=Тиджани, Tobi=Тоби
   Tosin=Тосин, Tunde=Тунде, Tunji=Тунджи, Uche=Уче, Uchenna=Ученна, Ugo=Уго
@@ -124,14 +125,14 @@ export const surnames = dictionary(`
   Botchway=Ботчвей, Botwe=Ботве, Boye=Бойе, Busia=Бусиа, Casely-Hayford=Кейсли-Хейфорд
   Chinery=Чинери, Christaller=Кристаллер, Cobbinah=Коббина, Coffie=Коффи, Cofie=Кофи
   Crabbe=Крабб, Cudjoe=Каджо, Dadson=Дадсон, Dadzie=Дадзи, Dankwah=Данква, Danquah=Данква
-  Darko=Дарко, Doe=Доу, Donkor=Донкор, Doyer=Дойер, Du Bois=Дюбуа, Duah=Дуа, Dwamena=Двамена
+  Darko=Дарко, Doe=Доу, Donkor=Донкор, Doyer=Дойер, Duah=Дуа, Dwamena=Двамена
   Dwomoh=Двомо, Edusei=Эдусей, Erskine=Эрскин, Eshun=Эшун, Forson=Форсон
   Frimpong=Фримпонг, Fuseini=Фусейни, Gbeho=Гбехо, Glover=Гловер, Gomashie=Гомаши
   Gyamfi=Гьямфи, Gyan=Гьян, Gyasi=Гьяси, Gyimah=Гьима, Hagan=Хаган, Hermans=Херманс
   Hesse=Хессе, Huydecoper=Хёйдекопер, Iddi=Идди, Karikari=Карикари, Kingston=Кингстон
   Koomson=Кумсон, Koranteng=Корантенг, Korsah=Корса, Kotei=Котей, Kotey=Котей
   Kuffour=Куффур, Kwarteng=Квартенг, Kyeremeh=Кьереме, Ladzekpo=Ладзекпо, Laing=Лэйнг
-  Lamptey=Лэмпти, Lartey=Ларти, Last=Ласт, Limann=Лиманн, Mantey=Мантей, Manu=Ману
+  Lamptey=Лэмпти, Lartey=Ларти, Limann=Лиманн, Mantey=Мантей, Manu=Ману
   Marfo=Марфо, Mends=Мендс, Mensah=Менса, Moro=Моро, Muntari=Мунтари, Musah=Муса, Narh=Нар
   Nartey=Нартей, Nkansah=Нканса, Nketia=Нкетиа, Nkrumah=Нкрума, Nortey=Нортей, Nsiah=Нсиа
   Nuamah=Нуама, Nurudeen=Нурудин, Nyantakyi=Ньянтакьи, Nyarko=Ньярко, Obeng=Обенг
@@ -141,8 +142,8 @@ export const surnames = dictionary(`
   Quartey=Квартей, Papafio=Папафио, Quashigah=Квашига, Quaynor=Квейнор, Rawlings=Ролингс
   Reindorf=Райндорф, Renner=Реннер, Ruhle=Руле, Sackey=Саки, Safo=Сафо, Sai=Сай
   Sarpong=Сарпонг, Sawyerr=Сойер, Schroder=Шрёдер, Sekyere=Секьере, Selormey=Селорми
-  Sowah=Соуа, Suleman=Сулеман, Tagoe=Таго, Tak=Такк, Takyi=Такьи, Tor=Тор, Toupin=Тупен
-  Trip=Трип, Tweneboah=Твенебоа, Twum=Твум, Twumasi=Твумаси, Vroom=Врум, Wharton=Уортон
+  Sowah=Соуа, Suleman=Сулеман, Tagoe=Таго, Takyi=Такьи
+  Tweneboah=Твенебоа, Twum=Твум, Twumasi=Твумаси, Vroom=Врум, Wharton=Уортон
   Wiredu=Виреду, Yamoah=Ямоа, Yaro=Яро, Yawson=Явсон, Yidana=Йидана, de Leeuw=де Леу
   de Veer=де Вер, van Dijk=ван Дейк
 
@@ -153,18 +154,18 @@ export const surnames = dictionary(`
   Agbebi=Агбеби, Agbo=Агбо, Agu=Агу, Ajao=Аджао, Akande=Аканде, Akanji=Аканджи
   Akindele=Акинделе, Akintola=Акинтола, Akinyele=Акиньеле, Akinyemi=Акиньеми, Alabi=Алаби
   Alade=Аладе, Alakija=Алакиджа, Alao=Алао, Aluko=Алуко, Amadi=Амади, Ameh=Аме
-  Anosike=Аносике, Antetokounmpo=Адетокунбо, Apata=Апата, Archibong=Арчибонг, Aremu=Арему
+  Anosike=Аносике, Apata=Апата, Archibong=Арчибонг, Aremu=Арему
   Arinze=Аринзе, Ayeni=Айени, Babalola=Бабалола, Babangida=Бабангида, Badmus=Бадмус
   Bakare=Бакаре, Balogun=Балогун, Bowyer=Бойер, Braithwaite=Брейтуэйт, Buhari=Бухари
-  Chukwu=Чукву, Coker=Кокер, Coquard=Кокар, Crowther=Краутер, Dada=Дада, Daniels=Дэниелс
+  Chukwu=Чукву, Coker=Кокер, Crowther=Краутер, Dada=Дада, Daniels=Дэниелс
   Dantata=Дантата, Daramola=Дарамола, Dawam=Давам, Dede=Деде, Dike=Дике, Duru=Дуру
-  Egharevba=Эгаревба, Ehrhardt=Эрхардт, Ejiofor=Эджиофор, Eke=Эке, Ekezie=Экезие, Ekpo=Экпо
-  Enenche=Эненче, Ezeh=Эзе, Fashola=Фашола, Gbadamosi=Гбадамоси, Girouard=Жируар
-  Gollan=Голлан, Gowers=Гауэрс, Herrera=Эррера, Ibeh=Ибе, Ibekwe=Ибекве, Idahosa=Идахоса
+  Egharevba=Эгаревба, Ejiofor=Эджиофор, Eke=Эке, Ekezie=Экезие, Ekpo=Экпо
+  Enenche=Эненче, Ezeh=Эзе, Fashola=Фашола, Gbadamosi=Гбадамоси
+  Gollan=Голлан, Ibeh=Ибе, Ibekwe=Ибекве, Idahosa=Идахоса
   Igbokwe=Игбокве, Irabor=Ирабор, Iwuoha=Ивуоха, Kanu=Кану, Kosoko=Косоко, Kuti=Кути
   Laima=Лаима, Liman=Лиман, MacGregor=Макгрегор, Macaulay=Маколей, Madu=Маду, Maduka=Мадука
   Majekodunmi=Маджекодунми, Makanjuola=Маканджуола, Makinde=Макинде, Makinwa=Макинва
-  Martins=Мартинс, McCallum=Маккаллум, McCrear=Маккрир, Njoku=Нджоку, Nnaji=Ннаджи
+  Martins=Мартинс, McCallum=Маккаллум, Njoku=Нджоку, Nnaji=Ннаджи
   Nwachukwu=Нвачукву, Nwafor=Нвафор, Nwana=Нвана, Nwankwo=Нванкво, Nweke=Нвеке, Nwoko=Нвоко
   Nwokolo=Нвоколо, Nwosu=Нвосу, Obasi=Обаси, Obi=Оби, Oboh=Оббо, Odia=Одиа, Odunsi=Одунси
   Ofoegbu=Офоэгбу, Ogundipe=Огундипе, Ogunlesi=Огунлеси, Okafor=Окафор, Okala=Окала, Oke=Оке
@@ -172,9 +173,9 @@ export const surnames = dictionary(`
   Okonkwo=Оконкво, Okorie=Окори, Okoro=Окоро, Okoronkwo=Окоронкво, Okotie=Окоти, Okoye=Окойе
   Olanrewaju=Оланреваджу, Omagbemi=Омагбеми, Omoniyi=Омонийи, Omotoso=Омотосо, Oni=Онни
   Onu=Ону, Onyeka=Оньека, Onyema=Оньема, Opara=Опара, Oriakhi=Ориахи, Orji=Орджи, Oseni=Оссени
-  Osofisan=Ософисан, Owolabi=Оволаби, Oyedepo=Ойедепо, Pagener=Пагенер, Popoola=Попоола
+  Osofisan=Ософисан, Owolabi=Оволаби, Oyedepo=Ойедепо, Popoola=Попоола
   Randle=Рэндл, Salami=Салами, Sambo=Самбо, Sapara=Сапара, Solanke=Соланке, Tafa=Тафа
   Tall=Таль, Tanko=Танко, Tinubu=Тинубу, Tugwell=Тагвелл, Uchendu=Ученду, Udoh=Удо, Ugwu=Угву
-  Ukwuoma=Уквуома, Umoh=Умо, Uwaifo=Увайфо, Veenstra=Венстра, Waziri=Вазири
+  Ukwuoma=Уквуома, Umoh=Умо, Uwaifo=Увайфо, Waziri=Вазири
   de Figueiredo=ди Фигейреду
 `);

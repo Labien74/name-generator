@@ -24,15 +24,16 @@ export const given = dictionary(`
   Lea=Лея, Leah=Лея, Liat=Лиат, Lior=Лиор, Liran=Лиран, Liron=Лирон, Maayan=Мааян, Masha=Маша
   Matan=Матан, Matityahu=Матитьягу, Meir=Меир, Melech=Мелех, Menachem=Менахем, Menahem=Менахем
   Mendel=Мендель, Meytal=Мейталь, Michael=Михаэль, Michal=Михаль, Mika=Мика, Miki=Мики, Miri=Мири
-  Miriam=Мирьям, Mor=Мор, Moran=Моран, Mordecai=Мордехай, Mordechai=Мордехай, Mosche=Моше
+  Miriam=Мирьям, Mor=Мор, Moran=Моран, Mordecai=Мордехай, Mordechai=Мордехай
   Moshe=Моше, Myriam=Мирьям, Naama=Наама, Nachum=Нахум, Nadav=Надав, Naftali=Нафтали, Nahum=Нахум
   Naomi=Наоми, Nehemiah=Нехемия, Neta=Нета, Nir=Нир, Nisan=Нисан, Nissim=Нисим, Noa=Ноа
   Nurit=Нурит, Oded=Одед, Ofir=Офир, Ofra=Офра, Omri=Омри, Ora=Ора, Ori=Ори, Orit=Орит, Orly=Орли
-  Orna=Орна, Pesaḥ=Песах, Pinchas=Пинхас, Pnina=Пнина, Rachel=Рахель, Reuven=Реувен, Rina=Рина
+  Orna=Орна, Pesach=Песах, Pinchas=Пинхас, Pnina=Пнина
+  Rachel=Рахель, Reuven=Реувен, Rina=Рина
   Rivka=Ривка, Ron=Рон, Roni=Рони, Ronit=Ронит, Rotem=Ротем, Roy=Рой, Ruth=Рут, Shabtai=Шабтай
   Shahar=Шахар, Shai=Шай, Shalom=Шалом, Shani=Шани, Sharon=Шарон, Shaul=Шауль, Shay=Шай
   Shimon=Шимон, Shir=Шир, Shira=Шира, Shlomit=Шломит, Shlomo=Шломо, Shneur=Шнеур, Shoshana=Шошана
-  Shraga=Шрага, Shulamit=Шуламит, Simcha=Симха, Sivan=Сиван, Smadar=Смадар, Šošana=Шошана
+  Shraga=Шрага, Shulamit=Шуламит, Simcha=Симха, Sivan=Сиван, Smadar=Смадар
   Tal=Таль, Tali=Тали, Tom=Том, Tomer=Томер, Tova=Това, Tzila=Цила, Tzipora=Ципора, Uri=Ури
   Yaacov=Яаков, Yaakov=Яаков, Yael=Яэль, Yair=Яир, Yaniv=Янив, Yarden=Ярден, Yechiel=Йехиэль
   Yehoshua=Йегошуа, Yehuda=Йегуда, Yehudit=Йегудит, Yeshayahu=Йешаягу, Yisrael=Исраэль
@@ -63,7 +64,7 @@ export const surnames = dictionary(`
   Gluskin=Глускин, Golan=Голан, Goldberg=Гольдберг, Goren=Горен, Gorfinkel=Горфинкель
   Greenberg=Гринберг, Gross=Гросс, Gruenwald=Грюнвальд, Grüntal=Грюнталь, Gurion=Гурион
   Hameiri=Хамеири, Hantke=Гантке, Harel=Харель, Harit=Харит, Harpaz=Харпаз, Hatchwell=Хачуэл
-  Haviv=Хавив, Hazan=Хазан, Ḥazzan=Хаззан, Herberg=Герберг, Hochberg=Хохберг, Hurvitz=Гурвиц
+  Haviv=Хавив, Hazan=Хазан, Hazzan=Хаззан, Herberg=Герберг, Hochberg=Хохберг, Hurvitz=Гурвиц
   Hushi=Хуши, Israeli=Исраэли, Janco=Янко, Jarblum=Жарблюм, Kadmon=Кадмон, Kaplan=Каплан, Katz=Кац
   Kaznelson=Кацнельсон, Khadra=Хадра, Klein=Кляйн, Koren=Корен, Landau=Ландау, Landsman=Ландсман
   Lev=Лев, Levi=Леви, Levin=Левин, Levy=Леви, Maimon=Маймон, Malka=Малка, Maman=Маман

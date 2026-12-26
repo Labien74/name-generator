@@ -5,8 +5,8 @@ import { dictionary } from "./compose";
  * запись Гонконга (`Wong`, `Cheung`). Остальное правило в `chinese.ts` пишет само.
  */
 export const exceptions = dictionary(`
-  Aisin Gioro=Айсиньгёро, Aixinjueluo=Айсиньгёро, Irgen Gioro=Иргэн Гёро
-  Yiergenjueluo=Иргэн Гёро, Jueluo=Гёро, Gūwalgiya=Гувалгия, Guaerjia=Гувалгия
+  Aisin Gioro=Айсиньгёро, Gioro=Гёро, Irgen Gioro=Иргэн Гёро
+  Guwalgiya=Гувалгия
   Fuca=Фуча, Hitara=Хитара, Tunggiya=Тунгия, Yehe Nara=Ехэ Нара, Borjigin=Борджигин
   Gyatso=Гьяцо
 

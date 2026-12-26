@@ -104,6 +104,7 @@ import {
   centralAsianFemale20thCentury,
   centralAsianNeutral20thCentury,
 } from "./centralAsianHistoricalNames";
+import { cleaned } from "./cleanup";
 
 type ImportedEntry = { country: string; name: string };
 type ImportedRegion = { F: ImportedEntry[]; M: ImportedEntry[] };
@@ -550,7 +551,22 @@ const BYZANTINE_WOMEN_600 = [
   "Euphrosyne", "Martina", "Fausta",
 ];
 
-export const realisticDataset: RealisticDataset = {
+/**
+ * Женщины Кипра XIX века. Подсчёт нашёл одно имя, английское `Grace`; его убирает
+ * cleanup.ts, а список набран руками из греческих имён, которые на острове носили
+ * в том веке. Турецких нет по той же причине, что в nordicGreekModernNames.ts:
+ * фамилия под `CY` греческая.
+ */
+const CYPRIOT_WOMEN_1800 = [
+  "Maria", "Eleni", "Anna", "Despina", "Panagiota", "Katerina", "Kyriaki",
+  "Theodora", "Evanthia", "Sofia", "Ioanna", "Paraskevi", "Vasiliki",
+  "Anastasia", "Christina", "Chrystalla", "Kalliopi", "Polyxeni", "Persefoni",
+  "Loukia", "Athina", "Eftychia", "Elisavet", "Irini", "Aspasia", "Erato",
+  "Stavroula", "Marina", "Styliani", "Theano", "Myrofora", "Ourania",
+  "Kleopatra", "Zoe", "Pelagia", "Angeliki", "Fotini", "Antigoni",
+];
+
+const assembled: RealisticDataset = {
   // Northern Europe 600-1800 lives in its own file: see nordicHistorical.ts.
   ...nordicHistoricalNames,
 
@@ -1753,7 +1769,10 @@ export const realisticDataset: RealisticDataset = {
   },
   eastern_europe_1800_1900: {
     male: countryNames(cappedNames(c19.eastern_europe.male)),
-    female: countryNames(cappedNames(c19.eastern_europe.female)),
+    female: mergedCell(
+      countryNames(cappedNames(c19.eastern_europe.female)),
+      tag("CY", CYPRIOT_WOMEN_1800)
+    ),
     neutral: [],
   },
   // The Nordic five. Only Iceland builds a patronymic here, and the share of
@@ -1953,3 +1972,37 @@ export const realisticDataset: RealisticDataset = {
     neutral: [],
   },
 };
+
+/**
+ * Имена одного пола без мусора: решения и причины — в cleanup.ts. Потолок общин
+ * уже стоял, но мусор уходит и из местных, и доля чужих сдвигается за 30%
+ * (Словакия XIX века: 32,6%). Повторный потолок срезает один-два имени с хвоста.
+ */
+function cleanedNames(
+  field: "male" | "female",
+  entries: CulturedName[],
+  nineteenth: boolean
+): CulturedName[] {
+  const byCulture = new Map<string | undefined, string[]>();
+  for (const { culture, name } of entries) {
+    const names = byCulture.get(culture);
+    if (names) names.push(name);
+    else byCulture.set(culture, [name]);
+  }
+  return [...byCulture].flatMap(([culture, names]) => {
+    if (culture === undefined) return untagged(names);
+    const kept = { [culture]: cleaned(culture, field, names) };
+    return tag(culture, cappedNames(kept, { nineteenth })[culture]);
+  });
+}
+
+export const realisticDataset = Object.fromEntries(
+  Object.entries(assembled).map(([period, cell]) => [
+    period,
+    {
+      ...cell,
+      male: cleanedNames("male", cell.male, period.endsWith("1800_1900")),
+      female: cleanedNames("female", cell.female, period.endsWith("1800_1900")),
+    },
+  ])
+) as RealisticDataset;

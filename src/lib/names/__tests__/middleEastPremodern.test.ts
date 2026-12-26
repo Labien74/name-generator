@@ -56,12 +56,16 @@ const ENOUGH = 30;
 /** Где записей не хватило даже с добором, стоит замер, а не цель. */
 const THIN: Record<string, number> = {};
 
-/** Имён до v0.52.0, мужских и женских: меньше стать не должно. */
+/**
+ * Имён до v0.52.0, мужских и женских: меньше стать не должно. Мужские 400, 218,
+ * 162 и 171 уменьшены в v0.64.1: ушли титулы, обломки и двойники одного имени
+ * (`Qadi`, `Abw`, `Abi Bakr` рядом с `Abu Bakr`).
+ */
 const BEFORE: Record<MiddleEastBand, Record<string, [number, number]>> = {
-  "600_1100": { arab_persian: [400, 136] },
-  "1100_1300": { arab_persian: [218, 136] },
-  "1300_1550": { arab_persian: [162, 136], turkey: [57, 209] },
-  "1550_1800": { arab_persian: [171, 136], turkey: [91, 209] },
+  "600_1100": { arab_persian: [385, 136] },
+  "1100_1300": { arab_persian: [213, 136] },
+  "1300_1550": { arab_persian: [152, 136], turkey: [57, 209] },
+  "1550_1800": { arab_persian: [163, 136], turkey: [91, 209] },
 };
 
 const own = (band: MiddleEastBand, gender: Gender, cultures: string[]) => [

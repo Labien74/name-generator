@@ -306,6 +306,19 @@ const OTTOMAN_LATE: Title[] = [
 export const realisticTitlesByPeriodCulture: Partial<
   Record<RealisticPeriod, Record<string, Title[]>>
 > = {
+  // Бразилия XIX века до v0.64.1 брала испанский список соседей: «Alcalde João».
+  // Coronel во внутренних землях полком не командовал — он владел округой.
+  latin_america_1800_1900: {
+    BR: [
+      any("General"), any("Coronel"), any("Comandante"), any("Capitão"),
+      any("Alferes"), any("Juiz"), any("Desembargador"), any("Bacharel"),
+      any("Doutor"), any("Engenheiro"), any("Boticário"), any("Tropeiro"),
+      any("Lavrador"), any("Feitor"),
+      m("Dom"), f("Dona"), m("Barão"), f("Baronesa"), m("Padre"),
+      m("Vigário"), m("Fazendeiro"), f("Fazendeira"), m("Mestre"), f("Mestra"),
+      f("Madre"), f("Sinhá"), f("Parteira"), f("Viúva"),
+    ],
+  },
   eastern_europe_600_1100: {
     byzantium: BYZANTIUM_EARLY,
     serbia: [
@@ -683,7 +696,7 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
   mena_1300_1550: [
     any("Qadi"), any("Mufti"), any("Faqih"), any("Muhtasib"), any("Katib"),
     any("Scholar"), any("Merchant"), any("Dragoman"), any("Governor"),
-    any("Astronomer"), any("Treasurer"), any("Treasurer"),
+    any("Astronomer"), any("Treasurer"),
     m("Sultan"), m("Amir"), m("Mamluk"), m("Shaykh"), m("Sharif"), m("Hajji"),
     f("Sultana"), f("Khatun"), f("Sayyida"), f("Shaykha"), f("Hajja"),
     only(any("Kadi"), OTTOMAN), only(m("Bey"), OTTOMAN), only(m("Celebi"), OTTOMAN),
@@ -908,8 +921,8 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     only(m("Squire"), "GB", "IE"), only(m("Vicar"), "GB"),
     only(m("Curate"), "GB", "IE"), only(m("Junker"), "DE"),
     only(any("Burgomaster"), "DE", "NL", "BE", "AT", "LU"),
-    only(m("Abbé"), "FR", "BE"), only(m("Don"), "ES", "IT", "PT"),
-    only(f("Doña"), "ES"), only(any("Maestro"), "IT", "ES"),
+    only(m("Abbé"), "FR", "BE"), only(m("Don"), "ES", "IT"),
+    only(m("Dom"), "PT"), only(f("Dona"), "PT"), only(f("Doña"), "ES"), only(any("Maestro"), "IT", "ES"),
   ],
   eastern_europe_1800_1900: [
     any("Professor"), any("Doctor"), any("Engineer"), any("Agronomist"),
@@ -1090,15 +1103,15 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     // and the land around it; a Bandeirante went inland for slaves and gold
     // and a Sertanista stayed there. Padre is the one word both funds spell
     // the same way, so it is bound to both rather than duplicated.
-    only(any("Padre"), SPANISH_AMERICA, BRAZIL),
-    only(any("Obispo"), SPANISH_AMERICA), only(any("Bispo"), BRAZIL),
+    only(m("Padre"), SPANISH_AMERICA, BRAZIL),
+    only(m("Obispo"), SPANISH_AMERICA), only(m("Bispo"), BRAZIL),
     only(any("Governador"), BRAZIL), only(any("Capitão-mor"), BRAZIL),
     only(any("Donatário"), BRAZIL), only(any("Senhor de engenho"), BRAZIL),
     only(any("Bandeirante"), BRAZIL), only(any("Sertanista"), BRAZIL),
     only(any("Desembargador"), BRAZIL), only(any("Ouvidor"), BRAZIL),
     only(any("Provedor"), BRAZIL), only(any("Almotacé"), BRAZIL),
     only(any("Meirinho"), BRAZIL), only(any("Juiz"), BRAZIL),
-    only(any("Vigário"), BRAZIL), only(any("Cônego"), BRAZIL),
+    only(m("Vigário"), BRAZIL), only(m("Cônego"), BRAZIL),
     only(any("Bacharel"), BRAZIL), only(any("Feitor"), BRAZIL),
     only(any("Lavrador"), BRAZIL), only(any("Tropeiro"), BRAZIL),
     only(any("Almocreve"), BRAZIL), only(any("Alferes"), BRAZIL),
@@ -1126,8 +1139,8 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
   ],
   latin_america_1800_1900: [
     // The independence wars and the estate that outlived them. The words are
-    // the ones the century used in Spanish and Portuguese: a Coronel of the
-    // Brazilian interior commanded no regiment, he owned the district.
+    // the ones the century used in Spanish. Brazil speaks Portuguese and has a
+    // list of its own in realisticTitlesByPeriodCulture.
     any("General"), any("Coronel"), any("Comandante"), any("Teniente"),
     any("Sargento"), any("Alcalde"), any("Juez"), any("Doctor"),
     any("Ingeniero"), any("Escribano"), any("Boticario"), any("Capataz"),
@@ -1137,8 +1150,6 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     f("Partera"), f("Curandera"), f("Viuda"), f("Matron"),
     only(any("Gaucho"), "AR", "UY", "PY"), only(any("Vaquero"), "MX"),
     only(m("Hacendado"), "MX", "PE", "CL", "VE", "CO"),
-    only(m("Barão"), "BR"), only(m("Fazendeiro"), "BR"),
-    only(any("Bandeirante"), "BR"),
   ],
   central_asia_1800_1900: [
     // The khanates of Bukhara, Khiva and Kokand on one side and the Kazakh

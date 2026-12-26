@@ -17,7 +17,7 @@ export const given = dictionary(`
   Edgaras=Эдгарас, Edmundas=Эдмундас, Eduardas=Эдуардас, Edvinas=Эдвинас
   Egidijus=Эгидиюс, Ernestas=Эрнестас, Eugenijus=Эугениюс, Evaldas=Эвалдас
   Feliksas=Феликсас, Gabrielius=Габриэлюс, Gediminas=Гедиминас, Giedrius=Гедрюс
-  Gintaras=Гинтарас, Gintautas=Гинтаутас, Grigalius=Григалюс, Gytis=Гитис
+  Gintaras=Гинтарас, Gintautas=Гинтаутас, Gražina=Гражина, Grigalius=Григалюс, Gytis=Гитис
   Henrikas=Хенрикас, Herkus=Геркус, Ignas=Игнас, Israel=Исраэль, Jaunius=Яунюс
   Jaunutis=Яунутис, Jeronimas=Йеронимас, Jogaila=Йогайла, Jokūbas=Йокубас
   Jonušas=Йонушас, Juozapas=Юозапас, Juozas=Юозас, Jurgis=Юргис, Jurša=Юрша, Justas=Юстас
@@ -48,7 +48,7 @@ export const given = dictionary(`
   Darata=Дарата, Deimantė=Дейманте, Donata=Доната, Dovilė=Довиле, Edita=Эдита, Eglė=Эгле
   Elija=Элия, Elvyra=Эльвира, Elžbieta=Эльжбета, Emilija=Эмилия, Eugenija=Эугения
   Evelina=Эвелина, Fedora=Федора, Felicija=Фелиция, Gabija=Габия, Gabrielė=Габриэле
-  Genovaitė=Геновайте, Giedrė=Гедре, Gintarė=Гинтаре, Grazhina=Гражина, Ieva=Иева
+  Genovaitė=Геновайте, Giedrė=Гедре, Gintarė=Гинтаре, Ieva=Иева
   Indrė=Индре, Iveta=Ивета, Jadvyga=Ядвига, Joana=Йоана, Jovita=Йовита, Julija=Юлия
   Jūratė=Юрате, Jurga=Юрга, Jurgita=Юргита, Juzė=Юзе, Kamilė=Камиле
   Konstancija=Констанция, Kotryna=Котрина, Ksawera=Ксавера, Laima=Лайма, Laimutė=Лаймуте

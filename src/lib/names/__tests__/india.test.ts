@@ -6,6 +6,7 @@ import {
   titleListFor,
 } from "../generateNames";
 import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
+import { cleaned } from "../datasets/cleanup";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
 import { realisticTitlesByEra } from "../datasets/realisticTitlesAndEpithets";
 import {
@@ -112,7 +113,13 @@ describe("India across the whole timeline", () => {
       const pool = realisticPeriodSurnames[period]?.india ?? [];
       expect(pool.length, period).toBeGreaterThanOrEqual(15);
       expect(pool, period).toEqual(
-        indianClansByPeriod[realisticPeriodMeta[period].century as keyof typeof indianClansByPeriod]
+        cleaned(
+          "india",
+          "surnames",
+          indianClansByPeriod[
+            realisticPeriodMeta[period].century as keyof typeof indianClansByPeriod
+          ]
+        )
       );
     }
     // The 20th-century cell has a counted surname pool of its own, as the

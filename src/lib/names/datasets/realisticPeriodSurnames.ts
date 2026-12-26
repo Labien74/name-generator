@@ -1,4 +1,5 @@
 import type { Gender, RealisticPeriod } from "../types";
+import { cleaned } from "./cleanup";
 import { feminineForms, genderedSurnameCultures, surnameGender } from "./surnameGender";
 import { nordicHistoricalSurnames } from "./nordicHistorical";
 import { chineseHistoricalSurnames } from "./chineseHistoricalNames";
@@ -726,6 +727,14 @@ export function ownPeriodSurnames(
     const required = surnameGender(code, surname);
     return required === undefined || required === gender;
   });
+}
+
+// Мусор уходит до женских форм, иначе от убранной фамилии осталась бы её женская
+// пара. Решения и причины — в cleanup.ts.
+for (const pools of Object.values(realisticPeriodSurnames)) {
+  for (const culture of Object.keys(pools)) {
+    pools[culture] = cleaned(culture, "surnames", pools[culture]);
+  }
 }
 
 // The feminine forms are derived rather than listed, the same way the modern

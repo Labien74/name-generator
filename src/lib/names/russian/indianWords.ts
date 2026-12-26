@@ -12,15 +12,15 @@ import { dictionary } from "./compose";
  */
 export const given = dictionary(`
   Aadhya=Адхья, Aale=Але, Aarav=Арав, Aarya=Арья, Aasha=Аша, Aashish=Ашиш, Abala=Абала
-  Abdul Gani=Абдул-Гани, Abdul Ghafoor=Абдул-Гафур, Abdul Hafeez=Абдул-Хафиз
+  Abdul=Абдул, Abdul Gani=Абдул-Гани, Abdul Ghafoor=Абдул-Гафур, Abdul Hafeez=Абдул-Хафиз
   Abdul Khaleque=Абдул-Халек, Abdul Mannan=Абдул-Маннан, Abdul Matin=Абдул-Матин
   Abdul Qayyum=Абдул-Кайюм, Abdul Wahab=Абдул-Ваххаб, Abdulqadir=Абдул-Кадир
-  Abdur Razzak=Абдур Раззак, Abdus=Абдус, Abdus Salam=Абдус Салам, Abemo=Абемо, Abeni=Абени
+  Abdur Razzak=Абдур Раззак, Abdus Salam=Абдус Салам, Abemo=Абемо, Abeni=Абени
   Abha=Абха, Abhai=Абхай, Abhay=Абхай, Abhaya=Абхая, Abhijit=Абхиджит, Abhimanyu=Абхиманью
-  Abhishek=Абхишек, Abida=Абида, Abirami=Абирами, Abu'l=Абул, Abul=Абул, Abul Hashem=Абул Хашем
+  Abhishek=Абхишек, Abida=Абида, Abu'l=Абул, Abul=Абул, Abul Hashem=Абул Хашем
   Abul Kalam=Абул Калам, Achala=Ачала, Acharya=Ачарья, Achyutananda=Ачьютананда, Acyuta=Ачьюта
   Adeel=Адил, Adho=Адхо, Adidamu=Адидаму, Adina=Адина, Aditi=Адити, Aditya=Адитья
-  Adrianus=Адрианус, Advaita=Адвайта, Afarin=Афарин, Afia=Афия, Afroza=Афроза, Afsana=Афсана
+  Advaita=Адвайта, Afarin=Афарин, Afia=Афия, Afroza=Афроза, Afsana=Афсана
   Aftab=Афтаб, Agha=Ага, Ahalya=Ахалья, Ahilyabai=Ахильябай, Ahmadullah=Ахмадулла
   Ahmed Nawaz=Ахмед Наваз, Ahsan=Ахсан, Ahsanullah=Ахсанулла, Aiborlang=Айборланг, Ajabde=Аджабде
   Ajay=Аджай, Ajit=Аджит, Ajmal=Аджмал, Ajoy=Аджой, Akalanka=Акаланка, Akali=Акали, Akato=Акато
@@ -39,7 +39,7 @@ export const given = dictionary(`
   Ananta=Ананта, Anasuya=Анасуя, Andal=Андал, Anga=Анга, Angad=Ангад, Angur=Ангур, Anika=Аника
   Anil=Анил, Anila=Анила, Anima=Анима, Anita=Анита, Anjali=Анджали, Anjan=Анджан, Anjana=Анджана
   Anju=Анджу, Anjum=Анджум, Anjuman=Анджуман, Annambhatta=Аннамбхатта, Annapurna=Аннапурна
-  Anoop=Ануп, Antaji=Антаджи, Antonie=Антони, Anu=Ану, Anup=Ануп, Anupam=Анупам, Anupama=Анупама
+  Anoop=Ануп, Antaji=Антаджи, Anu=Ану, Anup=Ануп, Anupam=Анупам, Anupama=Анупама
   Anuradha=Анурадха, Anwara=Анвара, Aparna=Апарна, Appa=Аппа, Apparao=Аппарао, Arabinda=Арабинда
   Arafat=Арафат, Arakhita=Аракхита, Arati=Арати, Archana=Арчана, Ardeshir=Ардешир, Arenla=Аренла
   Ari=Ари, Arifa=Арифа, Arimalla=Арималла, Arinjaya=Аринджая, Arjan=Арджан, Arjun=Арджун
@@ -61,7 +61,7 @@ export const given = dictionary(`
   Balakrishna=Балакришна, Balakrishnan=Балакришнан, Balamurugan=Баламуруган, Balaram=Баларам
   Balarama=Баларама, Balasaheb=Баласахеб, Balbhadra=Балбхадра, Balbir=Балбир, Balchand=Балчанд
   Balchandra=Балчандра, Baldev=Балдев, Balkrishna=Балкришна, Ballal=Баллал, Balram=Балрам
-  Baltus=Балтус, Balwant=Балвант, Bam Bahadur=Бам Бахадур, Banabhatta=Банабхатта
+  Balwant=Балвант, Bam Bahadur=Бам Бахадур, Banabhatta=Банабхатта
   Banamali=Банамали, Banarasidas=Банарасидас, Banda=Банда, Bande=Банде, Baneshwar=Банешвар
   Banisha=Баниша, Banteilang=Бантейланг, Bappa=Баппа, Bapu=Бапу, Bapusaheb=Бапусахеб
   Barajuram=Бараджурам, Barbak=Барбак, Bari=Бари, Barkat=Баркат, Barkatullah=Баркатулла
@@ -106,7 +106,7 @@ export const given = dictionary(`
   Daniyal=Данияль, Danuj=Данудж, Darab=Дараб, Dard=Дард, Darihun=Дарихун, Darisha=Дариша
   Darpanarayan=Дарпанараян, Darshan=Даршан, Darshana=Даршана, Darya=Дария, Dasharatha=Дашаратха
   Dasi=Даси, Dasopant=Дасопант, Datar=Датар, Daulat=Даулат, Daulatunnesa=Даулатуннеса
-  Dawar=Давар, Dawsonne=Доусон, Dayaram=Даярам, Debabrata=Дебабрата, Debala=Дебала
+  Dawar=Давар, Dayaram=Даярам, Debabrata=Дебабрата, Debala=Дебала
   Debashish=Дебашиш, Debendra=Дебендра, Debi Prasad=Деби Прасад, Dechen=Дечен, Deep=Дип
   Deepa=Дипа, Deepak=Дипак, Deepali=Дипали, Deepika=Дипика, Deepti=Дипти, Delwar=Делвар
   Desan=Десан, Dev=Дев, Dev Shumsher=Дев Шумшер, Devaki=Деваки, Devala=Девала, Devapala=Девапала
@@ -122,7 +122,7 @@ export const given = dictionary(`
   Donboklang=Донбокланг, Drabya=Драбья, Draupadi=Драупади, Dravya=Дравья, Dudu=Дуду
   Dulari=Дулари, Dulla=Дулла, Durga=Дурга, Durgaprasad=Дургапрасад, Durgavati=Дургавати
   Dwarika=Дварика, Dwarkanath=Дварканатх, Ehelepola=Эхелепола, Eknath=Экнатх
-  Enkateshwarlu=Энкатешварлу, Enugula=Энугула, Ereyanga=Эреянга, Fahim=Фахим, Fahmida=Фахмида
+  Enugula=Энугула, Ereyanga=Эреянга, Fahim=Фахим, Fahmida=Фахмида
   Fairooj=Файруз, Faizi=Файзи, Faizullah=Файзулла, Faizunnesa=Файзуннеса, Fakhruddin=Фахруддин
   Fakir=Факир, Faqir=Факир, Farad=Фарад, Faraz=Фараз, Farha=Фарха, Farhana=Фархана, Farooq=Фарук
   Farrah=Фаррах, Farrukh=Фаррух, Farrukhsiyar=Фаррукхсияр, Farzana=Фарзана, Fateh=Фатех
@@ -144,14 +144,14 @@ export const given = dictionary(`
   Gopalakrusna=Гопалакрушна, Gopalan=Гопалан, Gopalanand=Гопалананд, Gopaldev=Гопалдев, Gopi=Гопи
   Gopikabai=Гопикабай, Gopinath=Гопинатх, Gorakshya=Горакшья, Gourangiya=Гаурангия, Gouri=Гаури
   Govardhan=Говардхан, Govind=Говинд, Govinda=Говинда, Govindachandra=Говиндачандра
-  Govindan=Говиндан, Govindasvami=Говиндасвами, Govindoo=Говинду, Gowri=Гаури, Gujarat=Гуджарат
+  Govindan=Говиндан, Govindasvami=Говиндасвами, Govindoo=Говинду, Gowri=Гаури
   Gujri=Гуджри, Gul=Гуль, Gulab=Гулаб, Gulbadan=Гульбадан, Gulbadi=Гульбади, Gulbahar=Гульбахар
   Gulrukh=Гульрух, Gulzar=Гульзар, Guman=Гуман, Gunabhadra=Гунабхадра, Gunakama=Гунакама
   Gunakamadeva=Гунакамадева, Gunavarma=Гунаварма, Gunwar=Гунвар, Gurbaksh=Гурбакш
   Gurcharan=Гурчаран, Gurdas=Гурдас, Gurudas=Гурудас, Gurunath=Гурунатх, Gusainji=Гусайнджи
   Gyan=Гьян, Gyandil=Гьяндил, Gyanendra=Гьянендра, Gyani=Гьяни, Gyanu=Гьяну, Habba=Хабба
   Hadidas=Хадидас, Haibat=Хайбат, Haimabati=Хаймабати, Haimanti=Хайманти, Haji=Хаджи
-  Hajra=Хаджра, Hakeem=Хаким, Hakob=Акоп, Halayudha=Халаюдха, Haleema=Халима, Hambirao=Хамбирао
+  Hajra=Хаджра, Hakeem=Хаким, Halayudha=Халаюдха, Haleema=Халима, Hambirao=Хамбирао
   Hamir=Хамир, Hansa=Ханса, Haqiqat=Хакикат, Har=Хар, Hara=Хара, Haradatta=Харадатта
   Haraprasad=Харапрасад, Hargobind=Харгобинд, Hari=Хари, Haribans=Харибанс, Haridas=Харидас
   Haridatta=Харидатта, Harihar=Харихар, Harihara=Харихара, Haripada=Харипада, Haris=Харис
@@ -159,7 +159,7 @@ export const given = dictionary(`
   Harsha=Харша, Haseena=Хасина, Hashimi=Хашими, Hasina=Хасина, Hason=Хасон, Hasti Dal=Хасти Дал
   Hathiram=Хатхирам, Hayatullah=Хаятулла, Hema=Хема, Hemachandra=Хемачандра, Hemalatha=Хемалата
   Hemant=Хемант, Hemanta=Хеманта, Hemendranath=Хемендранатх, Hemlata=Хемлата, Hemprabha=Хемпрабха
-  Hemu=Хему, Hena=Хена, Henricus=Хенрикус, Heyat=Хеят, Hijab=Хиджаб, Hina=Хина, Hira=Хира
+  Hemu=Хему, Hena=Хена, Heyat=Хеят, Hijab=Хиджаб, Hina=Хина, Hira=Хира
   Hiralal=Хиралал, Hiranand=Хирананд, Hisila=Хисила, Hoinu=Хоину, Honaji=Хонаджи
   Honnamma=Хоннамма, Hosne Ara=Хосне Ара, Hotoli=Хотоли, Hulakki=Хулакки, Huma=Хума
   Humaira=Хумайра, Humayun=Хумаюн, Hushang=Хушанг, Husna=Хусна, I'tizam=Итизам, Ibemcha=Ибемча
@@ -177,22 +177,23 @@ export const given = dictionary(`
   Jamsetjee=Джамсетджи, Jamshed=Джамшед, Jamshedji=Джамшедджи, Jamuna=Джамуна, Janabai=Джанабай
   Janaki=Джанаки, Janamejaya=Джанамеджая, Janardan=Джанардан, Janardanswamy=Джанардансвами
   Jannatul=Джаннатул, Janullah=Джанулла, Jasobanta=Джасобанта, Jasrat=Джасрат, Jassa=Джасса
-  Jaswant=Джасвант, Jathedar=Джатхедар, Jatindra=Джатиндра, Javed=Джавед, Javeria=Джаверия
+  Jaswant=Джасвант, Jatindra=Джатиндра, Javed=Джавед, Javeria=Джаверия
   Jawan=Джаван, Jaya=Джая, Jayabhima=Джаябхима, Jayadeva=Джаядева, Jayadharma=Джаядхарма
   Jayajyoti=Джаяджьоти, Jayalakshmi=Джаялакшми, Jayamkondar=Джаямкондар, Jayamma=Джаямма
   Jayant=Джаянт, Jayanta=Джаянта, Jayanthi=Джаянти, Jayanti=Джаянти, Jayapala=Джаяпала
   Jayaraja=Джаяраджа, Jayarjuna=Джаярджуна, Jayarudra=Джаярудра, Jayashree=Джаяшри
   Jayasimha=Джаясимха, Jayasthiti=Джаястхити, Jayatirtha=Джаятиртха, Jayayakshya=Джаяякшья
-  Jaygopal=Джайгопал, Jayi=Джаи, Jaynarayan=Джайнараян, Jayshree=Джайшри, Jeronis=Йеронис
+  Jaygopal=Джайгопал, Jayi=Джаи, Jaynarayan=Джайнараян, Jayshree=Джайшри
   Jharana=Джхарана, Jibanananda=Джибанананда, Jijabai=Джиджабай, Jilpa=Джилпа
   Jinaratna=Джинаратна, Jinasena=Джинасена, Jishnugupta=Джишнугупта, Jit Jung=Джит Джунг
   Jitamitra=Джитамитра, Jitendra=Джитендра, Jito=Джито, Jiwan=Дживан, Jiya=Джия
-  Jnanadanandini=Джнанаданандини, Joginder=Джогиндер, Johan=Йохан, Joy=Джой, Joymoti=Джоймоти
+  Jnanadanandini=Джнанаданандини, Joao=Жуан, Joginder=Джогиндер
+  Jose=Жозе, Joy=Джой, Joymoti=Джоймоти
   Juddha Shumsher=Джуддха Шумшер, Junaid=Джунайд, Jung Bahadur=Джунг Бахадур
   Jyesthadeva=Джьештхадева, Jyothi=Джьоти, Jyoti=Джьоти, Jyotirmoy=Джьотирмой, Jyotsna=Джьотсна
   Kabi=Каби, Kabiballabh=Кабибаллабх, Kabir=Кабир, Kabisurjya=Кабисурджья, Kabita=Кабита
   Kadambari=Кадамбари, Kafiluddin=Кафилуддин, Kafur=Кафур, Kailash=Кайлаш, Kaini=Кайни, Kala=Кала
-  Kalamandalam=Каламандалам, Kalhana=Калхана, Kalim=Калим, Kaling=Калинг
+  Kalhana=Калхана, Kalim=Калим, Kaling=Калинг
   Kaliprasanna=Калипрасанна, Kalisankara=Калишанкара, Kallar=Каллар, Kallata=Каллата
   Kalpana=Калпана, Kalu=Калу, Kalyan=Кальян, Kalyana=Кальяна, Kalyanamalla=Кальянамалла
   Kalyani=Кальяни, Kam=Кам, Kama=Кама, Kamakshi=Камакши, Kamal=Камал, Kamala=Камала
@@ -206,7 +207,7 @@ export const given = dictionary(`
   Karthikeyan=Картикеян, Karuna=Каруна, Karunai=Карунай, Kashibai=Кашибай, Kashif=Кашиф
   Kashinath=Кашинатх, Kashiram=Каширам, Kasturi=Кастури, Kaul=Каул, Kaura=Каура
   Kaushalyawati=Каушальявати, Kavikalanidhi=Кавикаланидхи, Kavita=Кавита, Kavitha=Кавита
-  Kaviyoor=Кавиюр, Kazi=Кази, Kedar=Кедар, Kedarnath=Кедарнатх, Kehri=Кехри, Kempe=Кемпе
+  Kazi=Кази, Kedar=Кедар, Kedarnath=Кедарнатх, Kehri=Кехри, Kempe=Кемпе
   Kesava=Кешава, Kesavadas=Кешавадас, Keshab=Кешаб, Keshav=Кешав, Kesiraja=Кешираджа
   Ketakadas=Кетакадас, Ketaki=Кетаки, Ketaladevi=Кеталадеви, Khadga=Кхадга
   Khadga Shumsher=Кхадга Шумшер, Khadim=Хадим, Khagendra=Кхагендра, Khaleda=Халеда, Khande=Кханде
@@ -226,12 +227,13 @@ export const given = dictionary(`
   Kumari=Кумари, Kumarila=Кумарила, Kumkum=Кумкум, Kumud=Кумуд, Kumudendu=Кумуденду
   Kumudini=Кумудини, Kunchan=Кунчан, Kunta=Кунта, Kuntala=Кунтала, Kunti=Кунти, Kunwar=Кунвар
   Kunzes=Кунзес, Kuppambika=Куппамбика, Kushal=Кушал, Kusum=Кусум, Kusumkumari=Кусумкумари
-  Kutubi=Кутуби, Kyrshan=Киршан, La'lchand=Лалчанд, Lachit=Лачит, Ladi=Лади, Lahuji=Лахуджи
+  Kutubi=Кутуби, Kyrshan=Киршан, Lachit=Лачит, Ladi=Лади, Lahuji=Лахуджи
   Lakhan=Лакхан, Lakhimadevi=Лакхимадеви, Lakhmi=Лакхми, Lakhmi Das=Лакхми Дас, Lakho=Лакхо
   Lakshmamma=Лакшмамма, Lakshman=Лакшман, Lakshmi=Лакшми, Lakshmibai=Лакшмибай
   Lakshmidevi=Лакшмидеви, Lakshmikama=Лакшмикама, Lakshmikamadeva=Лакшмикамадева
   Laksmidhara=Лакшмидхара, Lal=Лал, Lal Dayal=Лал Даял, Lalawmpuia=Лалавмпуиа
-  Lalawmpuii=Лалавмпуии, Lalchhanhima=Лалчханхима, Lalchhanhimi=Лалчханхими
+  Lalawmpuii=Лалавмпуии, Lalchand=Лалчанд
+  Lalchhanhima=Лалчханхима, Lalchhanhimi=Лалчханхими
   Lalchhuanawma=Лалчхуанавма, Laldinpuii=Лалдинпуии, Lalduhawma=Лалдухавма, Lalduhawmi=Лалдухавми
   Lalhlimpuii=Лалхлимпуии, Lalhmachhuana=Лалхмачхуана, Lalhmangaihi=Лалхмангайхи
   Lalhmangaihzuali=Лалхмангайхзуали, Lalhmingmawii=Лалхмингмавии, Lalhriatpuia=Лалхриатпуиа
@@ -243,7 +245,7 @@ export const given = dictionary(`
   Lalrinawma=Лалринавма, Lalrinchhana=Лалринчхана, Lalrindiki=Лалриндики, Lalrinmawii=Лалринмавии
   Lalrinpuii=Лалринпуии, Lalruatfela=Лалруатфела, Laltanpuia=Лалтанпуиа, Laltanpuii=Лалтанпуии
   Lalthlamuana=Лалтхламуана, Lama=Лама, Lamphrang=Лампхранг, Lata=Лата, Latha=Лата, Latika=Латика
-  Laurens=Лауренс, Lavanya=Лаванья, Laxman=Лакшман, Laxmi=Лакшми, Leela=Лила, Leelawati=Лилавати
+  Lavanya=Лаванья, Laxman=Лакшман, Laxmi=Лакшми, Leela=Лила, Leelawati=Лилавати
   Leena=Лина, Lehna=Лехна, Lekhnath=Лекхнатх, Lhingneikim=Лхингнейким, Liaquat=Лиакат, Lila=Лила
   Lilavati=Лилавати, Lily=Лили, Litton=Литтон, Lochan=Лочан, Lochandas=Лочандас
   Lok Priya=Лок Прия, Lokanath=Локанатх, Lokho=Локхо, Lolita=Лолита, Lopamudra=Лопамудра
@@ -278,19 +280,19 @@ export const given = dictionary(`
   Menaka=Менака, Menuka=Менука, Merina=Мерина, Mhabemo=Мхабемо, Mhabeni=Мхабени
   Mhaimbhat=Мхаймбхат, Mhalo=Мхало, Mhao=Мхао, Mhathung=Мхатхунг, Mian=Миан, Miangul=Миангул
   Mihir=Михир, Mihr=Михр, Milan=Милан, Mina=Мина, Minakshi=Минакши, Minati=Минати, Minhaz=Минхаз
-  Mini=Мини, Mira=Мира, Miskina=Мискина, Miss=Мисс, Mita=Мита, Mithila=Митхила, Mithun=Митхун
+  Mini=Мини, Mira=Мира, Miskina=Мискина, Mita=Мита, Mithila=Митхила, Mithun=Митхун
   Mitramisra=Митрамишра, Mitrasen=Митрасен, Moba=Моба, Mohan=Мохан, Mohan Shumsher=Мохан Шумшер
-  Mohd=Мохаммад, Mohinder=Мохиндер, Mohini=Мохини, Mohiuddin=Мохиуддин, Mokham=Мокхам, Mola=Мола
+  Mohinder=Мохиндер, Mohini=Мохини, Mohiuddin=Мохиуддин, Mokham=Мокхам, Mola=Мола
   Momena=Момена, Momina=Момина, Momtaz=Момтаз, Momtazuddin=Момтазуддин, Monalisa=Моналиса
   Monika=Моника, Moniruzzaman=Монируззаман, Monowar=Моновар, Monowara=Моновара, Monyu=Монью
   Moran=Моран, Morarasaheb=Морарасахеб, Moreshwar=Морешвар, Moresvara=Морешвара, Morika=Морика
   Moropant=Моропант, Morshed=Моршед, Mosharraf=Мошарраф, Motahar=Мотахар, Moti=Моти
   Motiram=Мотирам, Moushumi=Моушуми, Mozaffar=Мозаффар, Mridula=Мридула, Mrinal=Мринал
-  Mrinalini=Мриналини, Mrityunjay=Мритьюнджай, Mrs=Миссис, Mubarika=Мубарика, Muddu=Мудду
+  Mrinalini=Мриналини, Mrityunjay=Мритьюнджай, Mubarika=Мубарика, Muddu=Мудду
   Muddupalani=Муддупалани, Mughali=Мугали, Mughato=Мугхато, Muhamad=Мухамад, Muiz=Муиз
   Mukesh=Мукеш, Mukta=Мукта, Muktabai=Муктабай, Muktanand=Муктананд, Mukul=Мукул, Mukund=Мукунд
   Mukunda=Мукунда, Mukundaram=Мукундарам, Mukundraj=Мукундрадж, Mulaghatika=Мулагхатика
-  Muldas=Мулдас, Mulla=Мулла, Mulugu=Мулугу, Mummadi=Муммади, Munishvara=Мунишвара, Munni=Мунни
+  Muldas=Мулдас, Mulugu=Мулугу, Mummadi=Муммади, Munishvara=Мунишвара, Munni=Мунни
   Muqarram=Мукаррам, Murali=Мурали, Murari=Мурари, Murshida=Муршида, Murtada=Муртада
   Murtaza=Муртаза, Murugan=Муруган, Musarrat=Мусаррат, Mushafi=Мушафи, Musharraf=Мушарраф
   Mushfiq=Мушфик, Mushtaq=Муштак, Muthuswami=Мутусвами, Mutty=Мутти, Muzafar=Музафар
@@ -308,11 +310,11 @@ export const given = dictionary(`
   Naresh=Нареш, Naresha=Нареша, Nargis=Наргис, Naro=Наро, Narola=Нарола, Naropa=Наропа
   Naseem=Насим, Naseeruddin=Насируддин, Nasim=Насим, Nasima=Насима, Nasiruddin=Насируддин
   Nasreen=Насрин, Nasruddin=Насруддин, Nassir=Нассир, Natarajan=Натараджан, Nauman=Науман
-  Nausher=Наушер, Naveed=Навид, Naveen=Навин, Naw=Нав, Nayaka=Наяка, Nayana=Наяна
+  Nausher=Наушер, Naveed=Навид, Naveen=Навин, Nayaka=Наяка, Nayana=Наяна
   Nayapala=Наяпала, Nazeer=Назир, Nazia=Назия, Nazimuddin=Назимуддин, Nazir=Назир, Nazma=Назма
   Nchumbemo=Нчумбемо, Nchumbeni=Нчумбени, Neela=Нила, Neelam=Нилам, Neelima=Нилима, Neena=Нина
   Neera=Нира, Neeraj=Нирадж, Neeta=Нита, Nemichandra=Немичандра, Nemneilhing=Немнейлхинг
-  Nengneilhing=Ненгнейлхинг, Niaz=Нияз, Nibedita=Нибедита, Nicolaas=Николас, Nida=Нида
+  Nengneilhing=Ненгнейлхинг, Niaz=Нияз, Nibedita=Нибедита, Nida=Нида
   Nidha=Нидха, Nigar=Нигар, Nighat=Нигат, Niharika=Нихарика, Nijaguna=Ниджагуна, Nikhil=Никхил
   Nikita=Никита, Nilakantha=Нилакантха, Nilambar=Ниламбар, Nilesh=Нилеш, Nilima=Нилима
   Nilmoni=Нилмони, Nimai=Нимай, Nipata=Нипата, Nirajan=Нираджан, Niranjan=Ниранджан
@@ -333,7 +335,7 @@ export const given = dictionary(`
   Parthibendra=Партхибендра, Parul=Парул, Parvathi=Парвати, Parvati=Парвати
   Parvatibai=Парватибай, Parveen=Парвин, Parvez=Парвез, Paul=Пол, Pawan=Паван, Payanda=Паянда
   Payel=Паель, Pdianghun=Пдиангхун, Peary=Пеари, Perumal=Перумал, Phalgunanda=Пхалгунанда
-  Pieter=Питер, Pillai=Пиллай, Pillalamarri=Пиллаламарри, Pinak=Пинак, Pingala=Пингала
+  Pillai=Пиллай, Pillalamarri=Пиллаламарри, Pinak=Пинак, Pingala=Пингала
   Pingali=Пингали, Pir=Пир, Pitambar=Питамбар, Pitambara=Питамбара, Ponnamma=Поннамма
   Pooja=Пуджа, Poonam=Пунам, Poonthanam=Пунтанам, Poornima=Пурнима, Pothana=Потана, Prabha=Прабха
   Prabhakar=Прабхакар, Prabhasadharma=Прабхасадхарма, Prabhat=Прабхат, Prabhavati=Прабхавати
@@ -385,7 +387,7 @@ export const given = dictionary(`
   Sabina=Сабина, Sabita=Сабита, Sabitri=Сабитри, Sachal=Сачал, Sachi=Сачи, Sada=Сада
   Sadanand=Садананд, Sadayavarman=Садаяварман, Saddam=Саддам, Sadhan=Садхан, Sadhana=Садхана
   Sadhu=Садху, Sadia=Садия, Sadman=Садман, Sadruddin=Садруддин, Sagar=Сагар, Sahana=Сахана
-  Sahara=Сахара, Sahasi=Сахаси, Sahib=Сахиб, Sahibzada=Сахибзада, Sahiras=Сахирас, Saibai=Сайбай
+  Sahara=Сахара, Sahasi=Сахаси, Sahib=Сахиб, Sahiras=Сахирас, Saibai=Сайбай
   Saifuddin=Сайфуддин, Saima=Саима, Saira=Саира, Saiyyad=Сайяд, Sajid=Саджид, Sakeena=Сакина
   Sakhubai=Сакхубай, Sakinah=Сакинах, Sakthivel=Сактивел, Salahuddin=Салахуддин, Salar=Салар
   Saleem=Салим, Saleha=Салеха, Salil=Салил, Salimullah=Салимулла, Salivahan=Саливахан
@@ -405,7 +407,7 @@ export const given = dictionary(`
   Sathyanarayan=Сатьянараян, Sati Das=Сати Дас, Satish=Сатиш, Satwant=Сатвант, Satya=Сатья
   Satyabhama=Сатьябхама, Satyananda=Сатьянанда, Satyanarayana=Сатьянараяна, Satyarupa=Сатьярупа
   Satyavathi=Сатьявати, Satyavati=Сатьявати, Satyendra=Сатьендра, Savita=Савита, Savithri=Савитри
-  Savitri=Савитри, Saw=Сав, Sayana=Саяна, Sayeeda=Сайида, Sayera=Сайера, Seema=Сима, Seetha=Сита
+  Savitri=Савитри, Sayana=Саяна, Sayeeda=Сайида, Sayera=Сайера, Seema=Сима, Seetha=Сита
   Seiminthang=Сейминтханг, Sekar=Секар, Selina=Селина, Selvam=Селвам, Selvi=Селви
   Senthilkumar=Сентилкумар, Serajul=Сераджул, Serajunnessa=Сераджуннесса, Seturam=Сетурам
   Shabbir=Шаббир, Shabeer=Шабир, Shachi=Шачи, Shachinandan=Шачинандан, Shahabuddin=Шахабуддин
@@ -429,7 +431,7 @@ export const given = dictionary(`
   Shristi=Шристи, Shuaib=Шуайб, Shubha=Шубха, Shubhangi=Шубханги, Shukraraj=Шукрарадж, Shyam=Шьям
   Shyama=Шьяма, Shyamacharan=Шьямачаран, Shyamal=Шьямал, Shyamala=Шьямала, Siddhartha=Сиддхартха
   Siddhi Narasimha=Сиддхи Нарасимха, Siddhidas=Сиддхидас, Siddika=Сиддика, Sidkeong=Сидкеонг
-  Sidra=Сидра, Sikandar=Сикандар, Sikkil=Сиккил, Silabhadra=Шилабхадра, Sima=Сима, Sindhu=Синдху
+  Sidra=Сидра, Sikandar=Сикандар, Silabhadra=Шилабхадра, Sima=Сима, Sindhu=Синдху
   Singabhupala=Сингабхупала, Singh=Сингх, Sipra=Сипра, Sirajuddin=Сираджуддин
   Sirijunga=Сириджунга, Siriyamma=Сириямма, Sisir=Сисир, Sita=Сита, Sitaram=Ситарам
   Siva Simha=Шива Симха, Sivagami=Шивагами, Sivakumar=Шивакумар, Smita=Смита, Sneha=Снеха
@@ -468,9 +470,9 @@ export const given = dictionary(`
   Trilochanapala=Трилочанапала, Tripta=Трипта, Tripti=Трипти, Tripurasundari=Трипурасундари
   Tularam=Туларам, Tulashi=Тулаши, Tulasi=Туласи, Tulsi=Тулси, Tulsidas=Тулсидас, Tuluva=Тулува
   Tushar=Тушар, Ubaidullah=Убайдулла, Udai=Удай, Uday=Удай, Udayadeva=Удаядева, Udayana=Удаяна
-  Uddharan=Уддхаран, Uddin=Уддин, Ujir Singh=Уджир Сингх, Ullas=Уллас, Uma=Ума, Umair=Умаир
+  Uddharan=Уддхаран, Ujir Singh=Уджир Сингх, Ullas=Уллас, Uma=Ума, Umair=Умаир
   Umapati=Умапати, Umesh=Умеш, Umratul=Умратул, Unar=Унар, Upendra=Упендра, Urmila=Урмила
-  Urvashi=Урваши, Usha=Уша, Usman=Усман, Ustad=Устад, Uththama=Уттама, Utpala=Утпала
+  Urvashi=Урваши, Usha=Уша, Usman=Усман, Uththama=Уттама, Utpala=Утпала
   Utpaladeva=Утпаладева, Utsa=Утса, Uttam=Уттам, Uzair=Узаир, Uzma=Узма, Vacaspati=Вачаспати
   Vaiyapuri=Вайяпури, Vallabha=Валлабха, Valli=Валли, Vamana=Вамана, Vamika=Вамика
   Vamsharaj=Вамшарадж, Vandana=Вандана, Vani=Вани, Vanlalhruaia=Ванлалхруая
@@ -479,7 +481,8 @@ export const given = dictionary(`
   Vasavadatta=Васавадатта, Vasudevan=Васудеван, Vasudha=Васудха, Vasugupta=Васугупта
   Vasundhara=Васундхара, Vatsa=Ватса, Vatsala=Ватсала, Ved=Вед, Vedant=Ведант, Vedanta=Веданта
   Veena=Вина, Veer=Вир, Veera=Вира, Veeramma=Вирамма, Velmurugan=Велмуруган, Venkata=Венката
-  Venkatalakshmi=Венкаталакшми, Venkatesh=Венкатеш, Venkateswarlu=Венкатешварлу, Venu=Вену
+  Venkatalakshmi=Венкаталакшми, Venkatesh=Венкатеш
+  Venkateshwarlu=Венкатешварлу, Venkateswarlu=Венкатешварлу, Venu=Вену
   Venugopal=Венугопал, Vibha=Вибха, Vidya=Видья, Vidyadhar=Видьядхар, Vidyapati=Видьяпати
   Vigrahapala=Виграхапала, Viholi=Вихоли, Vijay=Виджай, Vijaya=Виджая, Vijayakama=Виджаякама
   Vijayakamadeva=Виджаякамадева, Vijayalakshmi=Виджаялакшми, Vijayalaya=Виджаялая
@@ -505,13 +508,14 @@ export const given = dictionary(`
 
 /** Фамилии, которых нет среди имён. */
 export const surnames = dictionary(`
-  Abhira=Абхира, Abidi=Абиди, Abroo=Абру, Achakzai=Ачакзай, Achanta=Ачанта, Achudan=Ачудан
+  Abhira=Абхира, Abidi=Абиди, Abidin=Абидин, Abroo=Абру
+  Achakzai=Ачакзай, Achanta=Ачанта, Achudan=Ачудан
   Adak=Адак, Adhikari=Адхикари, Adhikary=Адхикари, Advani=Адвани, Afridi=Африди, Agarwal=Агарвал
   Aggarwal=Аггарвал, Agrahari=Аграхари, Agrawal=Агравал, Ahluwalia=Ахлувалия, Aiyar=Айяр
   Akbarabadi=Акбарабади, Akhand=Аханд, Akhter=Ахтер, Akkiraju=Аккираджу, Akter=Ахтер
   Alaidroos=Алайдрус, Alpuri=Алпури, Alvar=Алвар, Alvi=Алви, Amatya=Аматья, Ambedkar=Амбедкар
   Amma=Амма, Amoghavarsha=Амогхаварша, Angre=Ангре, Annamacharya=Аннамачарья, Annaya=Анная
-  Appasaheb=Аппасахеб, Apte=Апте, Ara=Ара, Arora=Арора, Arya=Арья, Aryal=Арьял, Ashabi=Ашаби
+  Appasaheb=Аппасахеб, Apte=Апте, Arora=Арора, Arya=Арья, Aryal=Арьял, Ashabi=Ашаби
   Auliya=Аулия, Aurangabadi=Аурангабади, Awan=Аван, Azimabadi=Азимабади, Babaji=Бабаджи
   Babu=Бабу, Bada'uni=Бадауни, Badajena=Бададжена, Badayuni=Бадаюни, Bagchi=Багчи, Bahari=Бахари
   Bahl=Бахл, Bahraichi=Бахрайчи, Bahubalendra=Бахубалендра, Bai=Бай, Baig=Байг, Bairagi=Байраги
@@ -551,36 +555,36 @@ export const surnames = dictionary(`
   Devaraja=Девараджа, Devarshi=Деварши, Devkota=Девкота, Devulapalli=Девулапалли, Dewan=Деван
   Dey=Дей, Dhakal=Дхакал, Dhar=Дхар, Dhara=Дхара, Dharmanna=Дхарманна, Dhawan=Дхаван
   Dhillon=Дхиллон, Dholakia=Дхолакия, Dhungel=Дхунгел, Didamari=Дидамари, Digavalli=Дигавалли
-  Dihli=Дихли, Dikshit=Дикшит, Dikshita=Дикшита, Dikshitar=Дикшитар, Diksita=Дикшита, Ditta=Дитта
+  Dikshit=Дикшит, Dikshita=Дикшита, Dikshitar=Дикшитар, Diksita=Дикшита, Ditta=Дитта
   Dixit=Диксит, Dogar=Догар, Dubey=Дубей, Durrani=Дуррани, Dutt=Дутт, Dutta=Дутта
-  Duvvuri=Дуввури, Dvija=Двиджа, Dwija=Двиджа, Dwivedi=Двиведи, Erberveld=Эрбервельд
-  Ezhuthachan=Эжутачан, Fadnavis=Фаднавис, Firdausi=Фирдауси, Founder=Фаундер
-  Franciscus=Францискус, Frederik=Фредерик, Fyzee=Файзи, Gabharu=Габхару, Gabol=Габол
+  Duvvuri=Дуввури, Dvija=Двиджа, Dwija=Двиджа, Dwivedi=Двиведи
+  Ezhuthachan=Эжутачан, Fadnavis=Фаднавис, Firdausi=Фирдауси
+  Fyzee=Файзи, Gabharu=Габхару, Gabol=Габол
   Gaekwar=Гаэквар, Gagar=Гагар, Gahadavala=Гахадавала, Gaikwad=Гайквад, Gaikwar=Гайквар
   Gakhar=Гахар, Gami=Гами, Gandhe=Гандхе, Gandhi=Ганди, Gangadharakavi=Гангадхаракави
   Gangohi=Гангохи, Gangopadhyay=Гангопадхьяй, Ganguly=Гангули, Garg=Гарг, Garhori=Гархори
-  Gaur=Гаур, Gautama=Гаутама, Gazdar=Газдар, Gazi=Гази, General=Дженерал, Gharti=Гхарти
+  Gaur=Гаур, Gautama=Гаутама, Gazdar=Газдар, Gazi=Гази, Gharti=Гхарти
   Ghatak=Гхатак, Ghatika=Гхатика, Ghimire=Гхимире, Ghose=Гхош, Ghosh=Гхош, Ghosha=Гхоша
-  Ghoshal=Гхошал, Giri=Гири, Giriyamma=Гириямма, Godbole=Годболе, Goel=Гоэл, Goenka=Гоэнка
+  Ghoshal=Гхошал, Giri=Гири, Godbole=Годболе, Goel=Гоэл, Goenka=Гоэнка
   Gogoi=Гогои, Gokhale=Гокхале, Gopamawi=Гопамави, Gopanna=Гопанна, Goparaju=Гопараджу
   Gosain=Госайн, Goswami=Госвами, Goud=Гауд, Gowda=Гауда, Goyal=Гоял, Guha=Гуха, Guhila=Гухила
-  Guillaume=Гийом, Gujar=Гуджар, Gujarati=Гуджарати, Gujrati=Гуджрати, Gupta=Гупта, Gupte=Гупте
-  Gurazada=Гуразада, Gurung=Гурунг, Gustaf=Густав, Gyawali=Гьявали, Habbari=Хаббари, Hafeez=Хафиз
+  Gujar=Гуджар, Gujarati=Гуджарати, Gujrati=Гуджрати, Gupta=Гупта, Gupte=Гупте
+  Gurazada=Гуразада, Gurung=Гурунг, Gyawali=Гьявали, Habbari=Хаббари, Hafeez=Хафиз
   Haidri=Хайдри, Halder=Халдер, Hanuman=Хануман, Haq=Хак, Haque=Хак, Hardoul=Хардул, Hashmi=Хашми
   Hazarika=Хазарика, Hazarvi=Хазарви, Hembram=Хембрам, Holkar=Холкар, Hoque=Хок, Hosayn=Хосейн
-  Hossain=Хоссейн, Hota=Хота, House=Хаус, Howladar=Хауладар, Howlader=Хауладер, Hoysala=Хойсала
-  Huq=Хак, Hyderabad=Хайдарабад, Irani=Ирани, Isami=Исами, Islamabadi=Исламабади, Iyengar=Айенгар
-  Iyer=Айер, Jacobsz=Якобс, Jadhav=Джадхав, Jagabandhu=Джагабандху, Jah=Джах
+  Hossain=Хоссейн, Hota=Хота, Howladar=Хауладар, Howlader=Хауладер, Hoysala=Хойсала
+  Huq=Хак, Irani=Ирани, Isami=Исами, Islamabadi=Исламабади, Iyengar=Айенгар
+  Iyer=Айер, Jadhav=Джадхав, Jagabandhu=Джагабандху, Jah=Джах
   Jahanabadi=Джаханабади, Jahangasht=Джахангашт, Jain=Джайн, Jaiswal=Джайсвал
   Jalandhari=Джаландхари, Janjua=Джанджуа, Jatoi=Джатои, Jaunpuri=Джаунпури
   Jayatirthacharya=Джаятиртхачарья, Jejeebhoy=Джеджибхой, Jena=Джена, Jha=Джха, Jhaveri=Джхавери
   Jhinjhanvi=Джхинджханви, Jinnah=Джинна, Jivan=Дживан, Jodha=Джодха, Jogezai=Джогезай
-  Joglekar=Джоглекар, Jonge=Йонге, Joshi=Джоши, Junejo=Джунеджо, Jung=Джунг, Jurat=Джурат
+  Joglekar=Джоглекар, Joshi=Джоши, Junejo=Джунеджо, Jung=Джунг, Jurat=Джурат
   Juya=Джуя, Jyeshtadevan=Джьештхадеван, Kadam=Кадам, Kadamba=Кадамба, Kafle=Кафле, Kaiser=Кайсер
   Kakatiya=Какатия, Kalan=Калан, Kale=Кале, Kalhoro=Калхоро, Kamat=Камат, Kamble=Камбле
   Kamboh=Камбо, Kamilpuri=Камилпури, Kandali=Кандали, Kanhaiya=Канхайя, Kansakar=Кансакар
   Kanungo=Канунго, Kapoor=Капур, Kapur=Капур, Kar=Кар, Kara=Кара, Karikalan=Карикалан
-  Karki=Карки, Karmakar=Кармакар, Karrani=Каррани, Kashmir=Кашмир, Kashmiri=Кашмири
+  Karki=Карки, Karmakar=Кармакар, Karrani=Каррани, Kashmiri=Кашмири
   Kashyap=Кашьяп, Kasuri=Касури, Kathanar=Катанар, Kattabommu=Каттабомму, Kaur=Каур
   Kaushik=Каушик, Kaushika=Каушика, Kaviraj=Кавирадж, Kaviraja=Кавираджа, Kazmi=Казми
   Kempadevaraja=Кемпадевараджа, Ketana=Кетана, Khadka=Кхадка, Khairabadi=Хайрабади, Khalji=Халджи
@@ -588,12 +592,12 @@ export const surnames = dictionary(`
   Kharal=Харал, Khare=Кхаре, Kharel=Кхарел, Khasa=Кхаса, Khatik=Кхатик, Khatri=Кхатри
   Khattak=Хаттак, Khatun=Хатун, Khawas=Кхавас, Khokhar=Хохар, Khomane=Кхомане, Khosla=Кхосла
   Khoso=Хосо, Khuntia=Кхунтия, Khurana=Кхурана, Kirata=Кирата, Kohli=Кохли, Koirala=Коирала
-  Kothari=Котхари, Koya=Коя, Krayenhoff=Крайенхофф, Kshemananda=Кшемананда, Kulkarni=Кулкарни
+  Kothari=Котхари, Koya=Коя, Kshemananda=Кшемананда, Kulkarni=Кулкарни
   Kunda=Кунда, Kundu=Кунду, Kunwari=Кунвари, Kuppayyar=Куппайяр, Kurup=Куруп, Kushwaha=Кушваха
   Kutty=Кутти, Labana=Лабана, Laha=Лаха, Lahiri=Лахири, Lahori=Лахори, Lahuri=Лахури
   Lakhnauti=Лахнаути, Lakkamma=Лаккамма, Lall=Лалл, Lamichhane=Ламичхане, Langah=Ланга, Laqa=Лака
-  Lashari=Лашари, Lashkar=Лашкар, Lauriston=Лористон, Law=Лоу, Laya=Лая, Leghari=Легари, Leur=Лёр
-  Licchavi=Личчави, Lier=Лир, Limbu=Лимбу, Limited=Лимитед, Lodhi=Лодхи, Lodi=Лоди, Lohana=Лохана
+  Lashari=Лашари, Lashkar=Лашкар, Lauriston=Лористон, Law=Лоу, Laya=Лая, Leghari=Легари
+  Licchavi=Личчави, Limbu=Лимбу, Lodhi=Лодхи, Lodi=Лоди, Lohana=Лохана
   Lokacharya=Локачарья, Mackintosh=Макинтош, Madabhushi=Мадабхуши, Magar=Магар, Magsi=Магси
   Mahajan=Махаджан, Mahaju=Махаджу, Mahal=Махал, Mahanta=Маханта, Mahapatra=Махапатра
   Mahaprabhu=Махапрабху, Maharaj=Махарадж, Maharjan=Махарджан, Mahato=Махато
@@ -604,10 +608,10 @@ export const surnames = dictionary(`
   Manandhar=Манандхар, Mandal=Мандал, Mandana=Мандана, Mandi=Манди, Mane=Мане, Maneri=Манери
   Manjhi=Манджхи, Mankeshwar=Манкешвар, Marar=Марар, Marehrawi=Марехрави, Masho=Машо
   Mathur=Матхур, Maurya=Маурья, Mazumdar=Мазумдар, Mehra=Мехра, Mehrotra=Мехротра, Mehta=Мехта
-  Memon=Мемон, Menon=Менон, Merchant=Мерчант, Mewar=Мевар, Mia=Миа, Miah=Миа, Mir=Мир
+  Memon=Мемон, Menon=Менон, Merchant=Мерчант, Mia=Миа, Miah=Миа, Mir=Мир
   Mishra=Мишра, Misra=Мишра, Mistry=Мистри, Mitra=Митра, Mittal=Миттал, Mitter=Миттер, Modi=Моди
   Mohanty=Моханти, Mohapatra=Мохапатра, Mohite=Мохите, Mohmand=Мохманд, Molla=Молла, Mollah=Молла
-  Mondal=Мондал, Moradabadi=Морадабади, Mossel=Моссел, Mridha=Мридха, Mudali=Мутали
+  Mondal=Мондал, Moradabadi=Морадабади, Mridha=Мридха, Mudali=Мутали
   Mukerji=Мукерджи, Mukherjee=Мукерджи, Mukhopadhyay=Мукхопадхьяй, Mulmi=Мулми, Multani=Мультани
   Munda=Мунда, Munivar=Мунивар, Munshi=Мунши, Murmu=Мурму, Murthy=Мурти, Musliyar=Муслияр
   Nadkarni=Надкарни, Nag=Наг, Naga=Нага, Nahrawali=Нахравали, Naidu=Найду, Naik=Найк, Nair=Наир
@@ -618,8 +622,8 @@ export const surnames = dictionary(`
   Nawaz=Наваз, Nayak=Наяк, Nayar=Наяр, Nazarekar=Назарекар, Nehru=Неру, Nepal=Непал
   Nepali=Непали, Neupane=Неупане, Niazi=Ниязи, Nihang=Ниханг, Nilame=Ниламе, Niranjana=Ниранджана
   Nirban=Нирбан, Nishtar=Ништар, Nitabandi=Нитабанди, Nona=Нона, Nowshehri=Наушехри
-  Nrisimhakavi=Нрисимхакави, Nyaypanchanan=Ньяяпанчанан, Ojha=Оджха, Oli=Оли
-  Organisors=Органайзорс, Padhi=Падхи, Pai=Пай, Pak=Пак, Pal=Пал, Pala=Пала, Palita=Палита
+  Nrisimhakavi=Нрисимхакави, Nun=Нун, Nyaypanchanan=Ньяяпанчанан, Ojha=Оджха, Oli=Оли
+  Padhi=Падхи, Pai=Пай, Pak=Пак, Pal=Пал, Pala=Пала, Palita=Палита
   Pallava=Паллава, Panda=Панда, Pande=Панде, Pandey=Пандей, Pandit=Пандит, Pandita=Пандита
   Panditaradhyudu=Пандитарадхьюду, Panditaraja=Пандитараджа, Pandya=Пандья, Pandyan=Пандьян
   Panicker=Паниккер, Panigrahi=Паниграхи, Panipati=Панипати, Pant=Пант, Panta=Панта
@@ -631,9 +635,9 @@ export const surnames = dictionary(`
   Pattnaik=Паттнайк, Patwardhan=Патвардхан, Patwari=Патвари, Patwary=Патвари, Paudel=Паудел
   Paudyal=Паудьял, Pawar=Павар, Peddana=Педдана, Peshawari=Пешавари, Peshwa=Пешва, Phukan=Пхукан
   Phula=Пхула, Phulani=Пхулани, Pinaveerabhadrudu=Пинавирабхадруду, Pingle=Пингле
-  Pirharvi=Пирхарви, Pirzada=Пирзада, Pisarati=Пишарати, Pit=Пит, Pokharel=Покхарел
+  Pirharvi=Пирхарви, Pirzada=Пирзада, Pisarati=Пишарати, Pokharel=Покхарел
   Pokhrel=Покхрел, Poudel=Поудел, Poudyal=Поудьял, Pradhan=Прадхан, Prakasar=Пракашар
-  Pratihara=Пратихара, Private=Прайвет, Prodhan=Продхан, Pujari=Пуджари, Pulavar=Пулавар
+  Pratihara=Пратихара, Prodhan=Продхан, Pujari=Пуджари, Pulavar=Пулавар
   Puri=Пури, Purohit=Пурохит, Qarshi=Карши, Qatil=Катил, Qizilbash=Кизилбаш, Rabbani=Раббани
   Raghoji=Рагходжи, Raheem=Рахим, Rai=Рай, Rajaguru=Раджагуру, Rajput=Раджпут
   Ramabhadrudu=Рамабхадруду, Ramakavi=Рамакави, Ramanakavi=Раманакави, Ramani=Рамани
@@ -641,12 +645,12 @@ export const surnames = dictionary(`
   Rasool=Расул, Rath=Ратх, Ratha=Ратха, Rathod=Ратход, Rathore=Ратхор, Raut=Раут, Rawal=Равал
   Ray=Рай, Rayalu=Раялу, Rayanna=Раянна, Raza=Раза, Razavi=Разави, Razzaque=Раззак, Reddy=Редди
   Regmi=Регми, Rehman=Рехман, Rijal=Риджал, Rimal=Римал, Rind=Ринд, Rizvi=Ризви, Rokaya=Рокая
-  Rout=Роут, Routray=Роутрай, Roy=Рой, Rudolphus=Рудольфус, Sabzwari=Сабзвари, Sadelijn=Саделейн
+  Rout=Роут, Routray=Роутрай, Roy=Рой, Sabzwari=Сабзвари
   Sadhani=Садхани, Safawi=Сафави, Sah=Сах, Saha=Саха, Sahni=Сахни, Sahoo=Саху, Sahu=Саху
   Saikia=Сайкия, Saini=Сайни, Salve=Салве, Samal=Самал, Samma=Самма, Samrat=Самрат, Sandhu=Сандху
-  Sanga=Санга, Sankavve=Санкавве, Sanyal=Саньял, Sapkota=Сапкота, Sarabhai=Сарабхай, Saraf=Сараф
+  Sanga=Санга, Sanyal=Саньял, Sapkota=Сапкота, Sarabhai=Сарабхай, Saraf=Сараф
   Saranankara=Сарананкара, Sarangi=Саранги, Sarfi=Сарфи, Sarkar=Саркар, Sarker=Саркер
-  Sarma=Сарма, Sarmast=Сармаст, Sastri=Шастри, Sastry=Шастри, Satara=Сатара, Satpathy=Сатпатхи
+  Sarma=Сарма, Sarmast=Сармаст, Sastri=Шастри, Sastry=Шастри, Satpathy=Сатпатхи
   Saxena=Саксена, Scindia=Синдия, Seal=Сил, Sehgal=Сехгал, Sen=Сен, Sena=Сена, Sengupta=Сенгупта
   Seth=Сетх, Sethi=Сетхи, Shah=Шах, Shahamirean=Шаамирян, Shahi=Шахи, Shahidullah=Шахидулла
   Shahnawaz=Шахнаваз, Shaikh=Шейх, Shakya=Шакья, Shaliyathi=Шалияти, Shan=Шан
@@ -657,13 +661,13 @@ export const surnames = dictionary(`
   Shustari=Шустари, Sial=Сиал, Sialkoti=Сиалкоти, Siddhanta=Сиддханта, Siddiqi=Сиддики
   Siddiqui=Сиддики, Sidhanta=Сидханта, Sidhwa=Сидхва, Sikdar=Сикдар, Sikder=Сикдер, Sindhi=Синдхи
   Singana=Сингана, Singha=Сингха, Singhania=Сингхания, Singhara=Сингхара, Sinha=Синха
-  Siraji=Сираджи, Sirhindi=Сирхинди, Siromani=Широмани, Sodha=Содха, Sodhi=Содхи, Sohsten=Сохстен
+  Siraji=Сираджи, Sirhindi=Сирхинди, Siromani=Широмани, Sodha=Содха, Sodhi=Содхи
   Solanki=Соланки, Somanatha=Соманатха, Somayaji=Сомаяджи, Soni=Сони, Soomro=Сумро, Soren=Сорен
-  Soysa=Сойса, Spanoghe=Спаноге, Srivastava=Сривастава, Suami=Свами, Subba=Субба, Subedi=Субеди
+  Soysa=Сойса, Srivastava=Сривастава, Suami=Свами, Subba=Субба, Subedi=Субеди
   Suhrawardy=Сухраварди, Sumra=Сумра, Sunargaoni=Сунаргаони, Sundara=Сундара, Surakavi=Суракави
   Suranna=Суранна, Swain=Свайн, Swami=Свами, Swamy=Свами, Swar=Свар, Tagore=Тагор, Talpur=Талпур
   Talukdar=Талукдар, Talukder=Талукдер, Tamang=Таманг, Tambat=Тамбат, Tambe=Тамбе, Tandon=Тандон
-  Tanoli=Таноли, Tarar=Тарар, Tarka=Тарка, Tarkabagish=Таркабагиш, Tarkalankaar=Таркаланкар
+  Tanoli=Таноли, Tarar=Тарар, Tarkabagish=Таркабагиш, Tarkalankaar=Таркаланкар
   Tarkalankar=Таркаланкар, Tarkapanchanan=Таркапанчанан, Tata=Тата, Taunsvi=Таунсви
   Tawwama=Таввама, Teertha=Тиртха, Telaganna=Телаганна, Thakkar=Тхаккар, Thakkura=Тхаккура
   Thakur=Тхакур, Thakura=Тхакура, Thakuri=Тхакури, Thampi=Тампи, Thanai=Танай, Thapa=Тхапа
@@ -673,7 +677,7 @@ export const surnames = dictionary(`
   Tuladhar=Туладхар, Tyagi=Тьяги, Uchchi=Уччи, Upadhyay=Упадхьяй, Upadhyaya=Упадхьяя
   Upreti=Упрети, Usmani=Усмани, Vaghela=Вагхела, Vagisa=Вагиша, Vaidya=Вайдья
   Vajracharya=Ваджрачарья, Varma=Варма, Varman=Варман, Vaswani=Васвани, Verma=Верма
-  Vidyalankar=Видьяланкар, Vinayaditya=Винаядитья, Viranavve=Виранавве, Vyas=Вьяс, Vyasa=Вьяса
-  Wahab=Ваххаб, Warrier=Варриер, Wazirabadi=Вазирабади, Wodeyar=Водеяр, Xah=Шах, Yadav=Ядав
-  Yadava=Ядава, Yousafzai=Юсуфзай, Yusufzai=Юсуфзай, Zaman=Заман, Zuberi=Зубери, ush=Уш
+  Vidyalankar=Видьяланкар, Vinayaditya=Винаядитья, Vyas=Вьяс, Vyasa=Вьяса
+  Wahab=Ваххаб, Warrier=Варриер, Wazirabadi=Вазирабади, Wodeyar=Водеяр, Yadav=Ядав
+  Yadava=Ядава, Yousafzai=Юсуфзай, Yusufzai=Юсуфзай, Zaman=Заман, Zuberi=Зубери
 `);

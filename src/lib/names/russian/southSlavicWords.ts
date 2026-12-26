@@ -39,7 +39,8 @@ export const given = dictionary(`
   Koloman=Коломан, Konstantin=Константин, Koriolan=Кориолан, Kosta=Коста
   Krešimir=Крешимир, Kristijan=Кристиян, Krištof=Криштоф, Krsto=Крсто, Ladislav=Ладислав
   Lajos=Лайош, Lan=Лан, Lavoslav=Лавослав, Lazar=Лазарь, Lenart=Ленарт, Leon=Леон
-  Liam=Лиам, Ljubiša=Любиша, Ljubo=Любо, Ljubomir=Любомир, Ljudevit=Людевит, Lojze=Лойзе
+  Leopoldina=Леопольдина, Liam=Лиам, Ljubiša=Любиша, Ljubo=Любо
+  Ljubomir=Любомир, Ljudevit=Людевит, Lojze=Лойзе
   Lovrenc=Ловренц, Lovro=Ловро, Lucijan=Лучиан, Ludovik=Людовик, Ludvik=Людвик
   Luigi=Луиджи, Lujo=Луйо, Luka=Лука, Lukež=Лукеж, Maks=Макс, Maksim=Максим
   Mardarije=Мардарий, Marijan=Мариян, Marin=Марин, Marino=Марино, Marjan=Марьян
@@ -95,25 +96,25 @@ export const given = dictionary(`
   Ivanka=Иванка, Ivona=Ивона, Jadranka=Ядранка, Jagoda=Ягода, Jana=Яна, Janja=Яня
   Jarmila=Ярмила, Jasmina=Ясмина, Jasna=Ясна, Jefimija=Ефимия, Jela=Ела, Jelena=Елена
   Jelisaveta=Елисавета, Jelka=Елка, Jerina=Ерина, Jerneja=Ернея, Jevdokija=Евдокия
-  Josie=Джози, Josipa=Йосипа, Josipina=Йосипина, Jovana=Йована, Jožefa=Йожефа
+  Josipa=Йосипа, Josipina=Йосипина, Jovana=Йована, Jožefa=Йожефа
   Jožica=Йожица, Julija=Юлия, Julijana=Юлияна, Julka=Юлька, Kaja=Кая, Karolina=Каролина
   Katarina=Катарина, Klaudija=Клаудия, Klementina=Клементина, Komnena=Комнина
-  Konstance=Констанция, Kornelija=Корнелия, Kosara=Косара, Krista=Криста
+  Kornelija=Корнелия, Kosara=Косара, Krista=Криста
   Kristina=Кристина, Ksenija=Ксения, Kujava=Куява, Lana=Лана, Lanka=Ланка, Lara=Лара
   Lea=Леа, Lenka=Ленка, Leontina=Леонтина, Lidija=Лидия, Lili=Лили, Lilijana=Лилиана
   Lina=Лина, Ljiljana=Лиляна, Ljubica=Любица, Lorena=Лорена, Lucija=Луция, Luiza=Луиза
   Magda=Магда, Maja=Майя, Manca=Манца, Mara=Мара, Margita=Маргита
-  Maria Francesca=Мария Франческа, Mariam=Мариам, Marietta=Мариетта, Marija=Мария
+  Marietta=Мариетта, Marija=Мария
   Marijana=Марияна, Marika=Марика, Marina=Марина, Marjana=Марьяна, Marjeta=Марьета
   Maruša=Маруша, Matea=Матеа, Mateja=Матея, Melita=Мелита, Metka=Метка, Mia=Миа
   Mihaela=Михаэла, Mila=Мила, Milena=Милена, Mileva=Милева, Milica=Милица, Milka=Милка
   Mina=Мина, Minka=Минка, Mira=Мира, Mirela=Мирела, Mirjana=Мирьяна, Mirka=Мирка
   Mirna=Мирна, Mojca=Мойца, Nada=Нада, Nasta=Наста, Natalija=Наталия, Nataša=Наташа
-  Neda=Неда, Nepomucena=Непомуцена, Nerea=Нереа, Nevena=Невена, Nevenka=Невенка
-  Neža=Нежа, Nika=Ника, Nina=Нина, Olga=Ольга, Olívia=Оливия, Olivera=Оливера, Otti=Отти
+  Neda=Неда, Nepomucena=Непомуцена, Nevena=Невена, Nevenka=Невенка
+  Neža=Нежа, Nika=Ника, Nina=Нина, Olga=Ольга, Olivera=Оливера, Otti=Отти
   Paola=Паола, Pavla=Павла, Pavlína=Павлина, Philomena=Филомена, Pia=Пия, Pierina=Пьерина
   Poleksija=Полексия, Polona=Полона, Radmila=Радмила, Radoslava=Радослава
-  Raineria=Райнерия, Renata=Рената, Resa=Реса, Roza=Роза, Rozalija=Розалия
+  Renata=Рената, Resa=Реса, Roza=Роза, Rozalija=Розалия
   Ruđina=Руджина, Ruza=Ружа, Sanda=Санда, Sandra=Сандра, Sanja=Саня, Sara=Сара
   Sidonija=Сидония, Silva=Сильва, Silvija=Сильвия, Simona=Симона, Slavica=Славица
   Slavka=Славка, Smiljana=Смиляна, Snežana=Снежана, Sofia=София, Sofija=София, Sonja=Соня
@@ -131,11 +132,15 @@ export const given = dictionary(`
 /** Фамилии трёх стран и отчества Сербии и Хорватии: они одного вида. */
 export const surnames = dictionary(`
   Adamović=Адамович, Aleksić=Алексич, Anastasijević=Анастасиевич, Andrejević=Андреевич
-  Antić=Антич, Avramović=Аврамович, Babić=Бабич, Belić=Белич, Bešević=Бешевич
+  Antić=Антич, Avramović=Аврамович, Babić=Бабич
+  Balšina=Балшина, Belić=Белич, Bešević=Бешевич
   Bogdanović=Богданович, Borovszky=Боровский/Боровская, Bošković=Бошкович, Csajághy=Чаяги
-  Cvetković=Цветкович, Deák=Деак, Déri=Дери, Deutsch=Дойч, Dimitrijević=Димитриевич
-  Đorđević=Джорджевич, Đukić=Джукич, Đurić=Джурич, Filipović=Филипович, Fischer=Фишер
-  Garay=Гараи, Gavrilović=Гаврилович, Ilić=Илич, Ivanić=Иванич, Ivanović=Иванович
+  Cvetković=Цветкович, Deák=Деак, Déri=Дери
+  Desina=Десина, Deutsch=Дойч, Dimitrijević=Димитриевич
+  Dragišina=Драгишина, Đorđević=Джорджевич, Đukić=Джукич
+  Đurić=Джурич, Filipović=Филипович, Fischer=Фишер
+  Garay=Гараи, Gavrilović=Гаврилович, Grdešina=Грдешина, Grubešina=Грубешина
+  Ilić=Илич, Ivanić=Иванич, Ivanović=Иванович
   Jakšić=Якшич, Janković=Янкович, Jelić=Елич, Jeremić=Еремич
   Jeszenszky=Есенский/Есенская, Jevtić=Евтич, Jovanović=Йованович, Jugović=Югович
   Karađorđević=Карагеоргиевич, Klein=Кляйн, Knežević=Кнежевич, Konjović=Конёвич
@@ -146,16 +151,21 @@ export const surnames = dictionary(`
   Milenković=Миленкович, Milićević=Миличевич, Milleker=Миллекер, Milojević=Милоевич
   Milosavljević=Милосавлевич, Milošević=Милошевич, Milovanović=Милованович
   Milutinović=Милутинович, Mitić=Митич, Mitrović=Митрович, Mladenović=Младенович
-  Nedeljković=Неделькович, Nedić=Недич, Nenadović=Ненадович, Nešić=Нешич, Nikolić=Николич
-  Nováček=Новачек, Novaković=Новакович, Obradović=Обрадович, Obrenović=Обренович
-  Pavlović=Павлович, Pešić=Пешич, Petković=Петкович, Petrović=Петрович, Pijade=Пияде
+  Nedeljković=Неделькович, Nedić=Недич, Nemanjina=Неманина
+  Nenadović=Ненадович, Nešić=Нешич, Nikolić=Николич
+  Nikolina=Николина, Nováček=Новачек, Novaković=Новакович
+  Obradović=Обрадович, Obrenović=Обренович
+  Ostojina=Остоина, Pavlović=Павлович, Pešić=Пешич
+  Petković=Петкович, Petrović=Петрович, Pijade=Пияде
   Popović=Попович, Prodanović=Проданович, Protić=Протич, Radić=Радич
   Radovanović=Радованович, Rakić=Ракич, Révész=Ревес, Ristić=Ристич, Ružić=Ружич
-  Savić=Савич, Simić=Симич, Simonović=Симонович, Smiljanić=Смилянич, Stanković=Станкович
+  Savić=Савич, Savina=Савина, Simić=Симич
+  Simonović=Симонович, Smiljanić=Смилянич, Stanković=Станкович
   Stanojević=Станоевич, Stefanović=Стефанович, Stevanović=Стеванович
   Stojadinović=Стоядинович, Stojanović=Стоянович, Stojković=Стойкович, Tadić=Тадич
   Todorović=Тодорович, Tomić=Томич, Topalović=Топалович, Valič=Валич, Veljković=Велькович
-  Vermes=Вермеш, Vujić=Вуич, Vukićević=Вукичевич, Živanović=Живанович, Živković=Живкович
+  Vermes=Вермеш, Vujić=Вуич, Vukićević=Вукичевич
+  Zavidina=Завидина, Živanović=Живанович, Živković=Живкович
   Žujović=Жуйович
 
   Vlastimirović=Властимирович, Mutimirović=Мутимирович, Strojimirović=Строимирович
@@ -184,14 +194,14 @@ export const surnames = dictionary(`
   Berislavić=Бериславич, Bersa=Берса, Blažević=Блажевич, Boban=Бобан, Bojničić=Бойничич
   Bošnjak=Бошняк, Božić=Божич, Brajša=Брайша, Brodarić=Бродарич, Broz=Броз
   Brozović=Брозович, Bubalo=Бубало, Budak=Будак, Budinić=Будинич, Bulat=Булат
-  Bunić=Бунич, Burić=Бурич, Buzan=Бузан, Cesarec=Цесарец, Cipiko=Ципико, Coburg=Кобург
+  Bunić=Бунич, Burić=Бурич, Buzan=Бузан, Cesarec=Цесарец, Cipiko=Ципико
   Ćopić=Чопич, Crijević=Цриевич, Cuvaj=Цувай, Delić=Делич, Desnica=Десница, Despot=Деспот
   Dežman=Дежман, Dimitrović=Димитрович, Divnić=Дивнич, Draskovich=Драшкович, Držić=Држич
   Dujšin=Дуйшин, Erceg=Эрцег, Erdődy=Эрдёди, Frankopan=Франкопан
-  Freudenreich=Фройденрайх, Gabrić=Габрич, Gapić=Гапич, Glavina=Главина, Gotha=Гота
+  Freudenreich=Фройденрайх, Gabrić=Габрич, Gapić=Гапич, Glavina=Главина
   Gregorić=Грегорич, Grgić=Гргич, Grubišić=Грубишич, Gubec=Губец
-  Habsburg-Lothringen=Габсбург-Лотринген, Hektorović=Хекторович, Horvat=Хорват
-  Horváth=Хорват, Hoyos=Ойос, Hranković=Хранкович, Ivančić=Иванчич, Iveković=Ивекович
+  Hektorović=Хекторович, Horvat=Хорват
+  Horváth=Хорват, Hranković=Хранкович, Ivančić=Иванчич, Iveković=Ивекович
   Jesih=Есих, Josipović=Йосипович, Jukić=Юкич, Jurić=Юрич, Juričić=Юричич, Jurišić=Юришич
   Jurkić=Юркич, Jurković=Юркович, Kalogjera=Калоджера, Karaman=Караман, Karlović=Карлович
   Karnarutić=Карнарутич, Katić=Катич, Keglević=Кеглевич, Klaić=Клаич, Kolar=Колар
@@ -208,8 +218,8 @@ export const surnames = dictionary(`
   Perić=Перич, Perica=Перица, Perković=Перкович, Petančić=Петанчич, Petranović=Петранович
   Pini-Corsi=Пини-Корси, Polić=Полич, Politeo=Политео, Poljak=Поляк, Pracat=Працат
   Pribojević=Прибоевич, Rački=Рачкий/Рачкая, Radetić=Радетич, Ramljak=Рамляк
-  Ranjina=Раньина, Rizzi=Рицци, Rosandić=Росандич, Rukavina=Рукавина, Sachsen=Заксен
-  Salis=Салис, Šarić=Шарич, Sasin=Сасин, Šenoa=Шеноа, Šimić=Шимич, Širola=Широла
+  Ranjina=Раньина, Rizzi=Рицци, Rosandić=Росандич, Rukavina=Рукавина
+  Šarić=Шарич, Sasin=Сасин, Šenoa=Шеноа, Šimić=Шимич, Širola=Широла
   Skalić=Скалич, Sladović=Сладович, Smareglia=Смарелья, Smičiklas=Смичиклас
   Solitro=Солитро, Starčević=Старчевич, Statilić=Статилич, Šubić=Шубич, Subotić=Суботич
   Talovac=Таловац, Tartaglia=Тарталья, Tavelić=Тавелич, Tesla=Тесла, Tomašević=Томашевич

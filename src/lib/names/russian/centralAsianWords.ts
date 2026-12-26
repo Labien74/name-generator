@@ -21,21 +21,21 @@ export const given = dictionary(`
   Agageldi=Агагельды, Ahmad=Ахмад, Ahmadjon=Ахмаджон, Ahmed=Ахмед, Ahmet=Ахмет, Aibas=Айбас
   Aibek=Айбек, Aida=Аида, Aidabol=Айдабол, Aidai=Айдай, Aidana=Айдана, Aidar=Айдар, Aidos=Айдос
   Aidyn=Айдын, Aiganym=Айганым, Aiganysh=Айганыш, Aigerim=Айгерим, Aigul=Айгуль, Aiman=Айман
-  Aina=Айна, Ainur=Айнур, Ainura=Айнура, Aipasha=Айпаша, Aiperi=Айпери, Aischa=Айша, Aisha=Айша
+  Aina=Айна, Ainur=Айнур, Ainura=Айнура, Aipasha=Айпаша, Aiperi=Айпери, Aisha=Айша
   Aisultan=Айсултан, Aisuluu=Айсулуу, Aiteke=Айтеке, Aizhan=Айжан, Ajjal=Аджал, Ajmal=Аджмал
-  Ajnur=Айнур, Akai=Акай, Akbar=Акбар, Akbayan=Акбаян, Akhmad=Ахмад, Akhmatbek=Ахматбек
+  Akai=Акай, Akbar=Акбар, Akbayan=Акбаян, Akhmad=Ахмад, Akhmatbek=Ахматбек
   Akhmetzhan=Ахметжан, Akhtam=Ахтам, Akim=Аким, Akja=Акджа, Akjemal=Акджемал, Akmal=Акмал
   Akmyrat=Акмырат, Aknur=Акнур, Akpan=Акпан, Akram=Акрам, Akrom=Акром, Aksoltan=Аксолтан
   Aktailak=Актайлак, Aktamberdi=Актамберди, Aktan=Актан, Ala=Ала, Alana=Алана, Albert=Альберт
-  Aldiyar=Алдияр, Alexander=Александр, Alexandr=Александр, Alfina=Альфина, Alghu=Алгу, Ali=Али
-  Aliaksiej=Алексей, Alibek=Алибек, Alik=Алик, Alikhan=Алихан, Alim=Алим, Alimbek=Алимбек
+  Aldiyar=Алдияр, Alexander=Александр, Alfina=Альфина, Alghu=Алгу, Ali=Али
+  Alibek=Алибек, Alik=Алик, Alikhan=Алихан, Alim=Алим, Alimbek=Алимбек
   Alimchan=Алимхан, Alinur=Алинур, Alisher=Алишер, Alixon=Алихон, Aliya=Алия, Almas=Алмас
   Almat=Алмат, Almaz=Алмаз, Almazbek=Алмазбек, Almen=Алмен, Almir=Альмир, Alp=Алп, Altan=Алтан
   Altun=Алтун, Altyn=Алтын, Altynai=Алтынай, Altynbek=Алтынбек, Amalia=Амалия, Aman=Аман
   Amanbek=Аманбек, Amandurdy=Амандурды, Amangeldy=Амангельды, Amangozel=Амангозель
   Amangul=Амангуль, Amanmyrat=Аманмырат, Amantur=Амантур, Amin=Амин, Amina=Амина, Amir=Амир
-  Amira=Амира, Amon=Амон, Amrullo=Амрулло, Anara=Анара, Anatol=Анатоль, Andrej=Андрей, Anel=Анель
-  Angelina=Ангелина, Angelique=Анжелика, Annabibi=Аннабиби, Annageldi=Аннагельды, Annagul=Аннагуль
+  Amira=Амира, Amon=Амон, Amrullo=Амрулло, Anara=Анара, Anatol=Анатоль, Anel=Анель
+  Angelina=Ангелина, Annabibi=Аннабиби, Annageldi=Аннагельды, Annagul=Аннагуль
   Annaguly=Аннагулы, Annasoltan=Аннасолтан, Anora=Анора, Anouar=Ануар, Anuar=Ануар, Anvar=Анвар
   Anwar=Анвар, Aqmaral=Акмарал, Arab=Араб, Aralbai=Аралбай, Ardaq=Ардак, Arman=Арман, Arna=Арна
   Arsalan=Арсалан, Arslan=Арслан, Arslanbek=Арсланбек, Arslanmyrat=Арсланмырат
@@ -73,7 +73,7 @@ export const given = dictionary(`
   Burul=Бурул, Buruljan=Бурулжан, Burunduk=Бурундук, Buzau=Бузау, Buzurgmehr=Бузургмехр
   Cansel=Джансель, Chapay=Чапай, Chary=Чары, Charymyrat=Чарымырат, Chasan=Хасан, Chin=Чин
   Chinar=Чинар, Chingiz=Чингиз, Cholpon=Чолпон, Cholponbek=Чолпонбек, Chorshanbe=Чоршанбе
-  Chulpan=Чулпан, Chupan=Чупан, Claude=Клод, Daler=Далер, Damesh=Дамеш, Damir=Дамир, Dana=Дана
+  Chulpan=Чулпан, Chupan=Чупан, Daler=Далер, Damesh=Дамеш, Damir=Дамир, Dana=Дана
   Dangatar=Дангатар, Daniar=Данияр, Daniel=Даниэль, Danil=Данил, Daniyal=Данияль, Daniyar=Данияр
   Danyal=Данияль, Dariga=Дарига, Dariia=Дария, Dastan=Дастан, Dat=Дат, Daulet=Даулет
   Dauren=Даурен, Davit=Давит, Davlat=Давлат, Davlatbek=Давлатбек, Davlatmand=Давлатманд
@@ -82,11 +82,11 @@ export const given = dictionary(`
   Dilbar=Дильбар, Dildora=Дильдора, Dilnoza=Дильноза, Dilorom=Дилором, Dilrabo=Дильрабо
   Dilshod=Дильшод, Dilyara=Диляра, Din=Дин, Dina=Дина, Dinara=Динара, Dinmukhamed=Динмухамед
   Dinmukhamet=Динмухамет, Divashtich=Диваштич, Diyora=Диёра, Djamila=Джамиля, Dmitriy=Дмитрий
-  Domalak=Домалак, Dosai=Досай, Dosmukhambet=Досмухамбет, Dost=Дост, Doszhan=Досжан
+  Dosai=Досай, Dosmukhambet=Досмухамбет, Dost=Дост, Doszhan=Досжан
   Dowletmyrat=Довлетмырат, Dowran=Довран, Dulat=Дулат, Dunyagozel=Дуньягозель, Durbek=Дурбек
   Durdy=Дурды, Durmish=Дурмиш, Durra=Дурра, Dursoltan=Дурсолтан, Dustmurod=Дустмурод, Duwa=Дува
-  Dzanat=Джанат, Dzhokhar=Джохар, Ebu=Эбу, Edem=Эдем, Edigu=Едигей, Edil=Едил, Elbek=Эльбек
-  Eldar=Эльдар, Eldor=Эльдор, Eliezer=Элиэзер, Elijah=Элайджа, Eljigidey=Эльджигидей
+  Dzanat=Джанат, Dzhokhar=Джохар, Edem=Эдем, Edigu=Едигей, Edil=Едил, Elbek=Эльбек
+  Eldar=Эльдар, Eldor=Эльдор, Eliezer=Элиэзер, Eljigidey=Эльджигидей
   Ellina=Эллина, Elmar=Эльмар, Elmir=Эльмир, Elmira=Эльмира, Elnur=Эльнур, Elnura=Эльнура
   Elubai=Елубай, Elvira=Эльвира, Emilbek=Эмильбек, Emir=Эмир, Emomali=Эмомали, Enejan=Энеджан
   Enver=Энвер, Erbolat=Ерболат, Erden=Ерден, Ergash=Эргаш, Erke=Ерке, Erkebulan=Еркебулан
@@ -95,7 +95,7 @@ export const given = dictionary(`
   Fakhr=Фахр, Fakhriddin=Фахриддин, Farahnoz=Фарахноз, Farangis=Фарангис, Farhad=Фархад
   Farhat=Фархат, Farhod=Фарход, Farid=Фарид, Farida=Фарида, Fariza=Фариза, Farkhod=Фарход
   Farogat=Фарогат, Farrukh=Фаррух, Faruk=Фарук, Farzona=Фарзона, Fasih=Фасих, Fathulla=Фатхулла
-  Fatima=Фатима, Fátima=Фатима, Fatkhullo=Фатхулло, Fayoziddin=Файозиддин, Fayzulla=Файзулла
+  Fatima=Фатима, Fatkhullo=Фатхулло, Fayoziddin=Файозиддин, Fayzulla=Файзулла
   Fereydun=Ферейдун, Feruz=Феруз, Firuz=Фируз, Firuza=Фируза, Fliura=Флюра, Fozil=Фозил, Fuat=Фуат
   Gabdulla=Габдулла, Gabit=Габит, Gafur=Гафур, Galiaskar=Галиаскар, Galiya=Галия, Galym=Галым
   Galymbek=Галымбек, Galymjan=Галымжан, Gani=Гани, Ganj=Гандж, Garifa=Гарифа, Gauhar=Гаухар
@@ -121,8 +121,8 @@ export const given = dictionary(`
   Ismatulloh=Исматулло, Ismet=Исмет, Ismoil=Исмоил, Iuri=Юрий, Izzat=Иззат, Jafar=Джафар
   Jahan=Джахан, Jahangir=Джахангир, Jahm=Джахм, Jahon=Джахон, Jahongirmirza=Джахонгирмирза
   Jamal=Джамаль, Jambul=Жамбыл, Jamila=Джамиля, Jamshed=Джамшед, Jamshid=Джамшид, Jan=Ян, Jana=Яна
-  Janelle=Жанель, Jani=Джани, Janibek=Джанибек, Jannat=Жаннат, Jasmina=Жасмина, Javohir=Джавохир
-  Jelena=Елена, Jemal=Джемал, Jennet=Дженнет, Jeren=Джерен, Jessica=Джессика, Joel=Жоэль
+  Jani=Джани, Janibek=Джанибек, Jannat=Жаннат, Jasmina=Жасмина, Javohir=Джавохир
+  Jelena=Елена, Jemal=Джемал, Jennet=Дженнет, Jeren=Джерен
   Jomart=Жомарт, Jora=Джура, Juff=Джуфф, Jumghur=Джумгур, Jurabek=Джурабек, Juwayriya=Джувайрия
   Jyldyz=Жылдыз, Jyrgalbek=Жыргалбек, Kabanbai=Кабанбай, Kadyr=Кадыр, Kadyrbek=Кадырбек
   Kadyrzhan=Кадыржан, Kaidu=Хайду, Kairat=Кайрат, Kairbek=Каирбек, Kaisar=Кайсар, Kakajan=Какаджан
@@ -130,7 +130,7 @@ export const given = dictionary(`
   Kamola=Камола, Kamran=Камран, Kanai=Канай, Kanat=Канат, Kanatbek=Канатбек, Kanybek=Каныбек
   Kanykei=Каныкей, Kapal=Капал, Kara=Кара, Karakul=Каракул, Karasai=Карасай, Karim=Карим
   Karima=Карима, Karomatullo=Кароматулло, Kasym=Касым, Kasymaly=Касымалы, Katerina=Катерина
-  Katharina=Катарина, Kayum=Каюм, Kazbek=Казбек, Kazy=Казы, Kazybek=Казыбек, Kebek=Кебек
+  Kayum=Каюм, Kazbek=Казбек, Kazy=Казы, Kazybek=Казыбек, Kebek=Кебек
   Keldi=Кельды, Kelimberdi=Келимберди, Kenes=Кенес, Kenesbay=Кенесбай, Kengirbai=Кенгирбай
   Kerim=Керим, Khabiba=Хабиба, Khabibullo=Хабибулло, Khadija=Хадиджа, Khaitmurat=Хаитмурат
   Khanzada=Ханзада, Khasan=Хасан, Khasram=Хасрам, Khawla=Хаула, Khaydhar=Хайзар
@@ -141,8 +141,8 @@ export const given = dictionary(`
   Kuchlug=Кучлук, Kulash=Кулаш, Kurban=Курбан, Kurbonali=Курбонали, Kurmanjan=Курманжан
   Kuttybai=Куттыбай, Kuttygai=Куттыгай, Kuttymbet=Куттымбет, Kyrbas=Кырбас, Lachyn=Лачын
   Laila=Лайла, Latif=Латиф, Latofat=Латофат, Layla=Лейла, Laylo=Лайло, Laziz=Лазиз, Lazzat=Лаззат
-  Leila=Лейла, Leyla=Лейла, Lianna=Лианна, Liya=Лия, Lola=Лола, Lubaba=Лубаба, Ludwik=Людвик
-  Luisa=Луиза, Luiza=Луиза, Lunara=Лунара, Lutfi=Лютфи, Lutfiya=Лутфия, Lutfulla=Лутфулла
+  Leila=Лейла, Leyla=Лейла, Lianna=Лианна, Liya=Лия, Lola=Лола, Lubaba=Лубаба
+  Luiza=Луиза, Lunara=Лунара, Lutfi=Лютфи, Lutfiya=Лутфия, Lutfulla=Лутфулла
   Lutfullah=Лутфулла, Lutfullo=Лутфулло, Madina=Мадина, Mädïna=Мадина, Magomet=Магомет
   Maham=Махам, Mahbuba=Махбуба, Mahkam=Махкам, Mahmadsaid=Махмадсаид, Mahmoud=Махмуд
   Mahmud=Махмуд, Mahmudjon=Махмуджон, Mahmut=Махмут, Mahri=Махри, Mahrijemal=Махриджемал
@@ -195,7 +195,7 @@ export const given = dictionary(`
   Ramiz=Рамиз, Ramla=Рамла, Ramzan=Рамзан, Rano=Рано, Ranohon=Ранохон, Rashid=Рашид, Rasim=Расим
   Rasul=Расул, Ratmir=Ратмир, Rauan=Рауан, Rauf=Рауф, Raul=Рауль, Ravil=Равиль, Ravshan=Равшан
   Ravshanbek=Равшанбек, Rayana=Раяна, Rayhana=Райхана, Raykhan=Райхан, Rena=Рена, Renat=Ренат
-  Rifat=Рифат, Rima=Рима, Rinat=Ринат, Robert=Роберт, Roger=Роджер, Rolan=Ролан, Rovshen=Ровшен
+  Rifat=Рифат, Rima=Рима, Rinat=Ринат, Robert=Роберт, Rolan=Ролан, Rovshen=Ровшен
   Roza=Роза, Rukhshona=Рухшона, Ruqayya=Рукайя, Ruslana=Руслана, Rustem=Рустем, Ruza=Руза
   Rysbai=Рысбай, Rysbek=Рысбек, Sabina=Сабина, Sabine=Сабина, Sabir=Сабир, Sabira=Сабира
   Sabit=Сабит, Sabrina=Сабрина, Sabuktigin=Себуктегин, Sabzali=Сабзали, Sadraddin=Садраддин
@@ -217,7 +217,7 @@ export const given = dictionary(`
   Shingar=Шингар, Shir=Шир, Shirin=Ширин, Shirkhan=Ширхан, Shith=Шис, Shodi=Шоди, Shogy=Шогы
   Shohrat=Шохрат, Shoira=Шоира, Sholpan=Шолпан, Shuhrat=Шухрат, Shuja=Шуджа, Shukhrat=Шухрат
   Shukur=Шукур, Shukurjon=Шукурджон, Shumayl=Шумайл, Shyngys=Шынгыс, Shyrdak=Шырдак
-  Siergiej=Сергей, Sirojiddin=Сироджиддин, Sita=Сита, Sitora=Ситора, Sobir=Собир, Sodiq=Содик
+  Sirojiddin=Сироджиддин, Sita=Сита, Sitora=Ситора, Sobir=Собир, Sodiq=Содик
   Sohib=Сохиб, Soli=Соли, Solih=Солих, Solmaz=Солмаз, Soltan=Солтан, Sona=Сона, Soslan=Сослан
   Sovetbek=Советбек, Soyurghatmish=Суюргатмыш, Spartak=Спартак, Subhan=Субхан, Sufiyan=Суфиян
   Suhrob=Сухроб, Suiindik=Суиндик, Sukhrob=Сухроб, Sulaymon=Сулаймон, Suleyman=Сулейман
@@ -232,13 +232,13 @@ export const given = dictionary(`
   Toleu=Толеу, Tolib=Толиб, Tolibjon=Толибджон, Tolqin=Тулкин, Tomyris=Томырис, Tora=Тура
   Tughlugh=Туглуг, Tughshada=Тугшада, Tuktubai=Туктубай, Turdi=Турди, Turgun=Тургун, Turgut=Тургут
   Tursun=Турсун, Tursunbek=Турсунбек, Tursunoy=Турсуной, Ualibaky=Уалибакы, Ubaydullah=Убайдулла
-  Uladzislau=Владислав, Ulan=Улан, Ulanbek=Уланбек, Ularbek=Уларбек, Ulmas=Улмас, Ulugbek=Улугбек
+  Ulan=Улан, Ulanbek=Уланбек, Ularbek=Уларбек, Ulmas=Улмас, Ulugbek=Улугбек
   Ulugh=Улуг, Ulukman=Улукман, Umama=Умама, Umar=Умар, Umbetei=Умбетей, Umed=Умед, Umid=Умид
   Umida=Умида, Umirzak=Умирзак, Umm Kulthum=Умм Кульсум, Usman=Усман, Usmon=Усмон, Utkir=Уткир
   Utkirbek=Уткирбек, Vagif=Вагиф, Vakhit=Вахит, Valeriya=Валерия, Vali=Вали, Venera=Венера
-  Vladislava=Владислава, Vohid=Вохид, Wadud=Вадуд, Wahyt=Вахыт, Waldemar=Вальдемар, Wali=Вали
-  Wasi=Васи, Witalij=Виталий, Xamdam=Хамдам, Yadgar=Ядгар, Yakub=Якуб, Yalangtush=Ялангтуш
-  Yana=Яна, Yannis=Яннис, Yanyl=Яныл, Yar=Яр, Yasaur=Ясаур, Yasmina=Ясмина, Yazdanbakhsh=Язданбахш
+  Vladislava=Владислава, Vohid=Вохид, Wadud=Вадуд, Wahyt=Вахыт, Wali=Вали
+  Wasi=Васи, Xamdam=Хамдам, Yadgar=Ядгар, Yakub=Якуб, Yalangtush=Ялангтуш
+  Yana=Яна, Yanyl=Яныл, Yar=Яр, Yasaur=Ясаур, Yasmina=Ясмина, Yazdanbakhsh=Язданбахш
   Yeldos=Ельдос, Yerbol=Ербол, Yerik=Ерик, Yerlan=Ерлан, Yerzhan=Ержан, Yesken=Ескен
   Yoldosh=Юлдош, Yryszhan=Ырысжан, Yukuk=Юкук, Yulduz=Юлдуз, Yunus=Юнус, Yusuf=Юсуф, Yusup=Юсуп
   Zabira=Забира, Zad=Зад, Zafar=Зафар, Zahir=Захир, Zakir=Закир, Zaman=Заман, Zamanbek=Заманбек
@@ -247,7 +247,7 @@ export const given = dictionary(`
   Zhanar=Жанар, Zhanat=Жанат, Zhanbyrshy=Жанбыршы, Zhangir=Жангир, Zhankisi=Жанкиси
   Zhankozha=Жанкожа, Zhansaya=Жансая, Zhanuzak=Жанузак, Zhanyl=Жаныл, Zharas=Жарас
   Zhaugash=Жаугаш, Zhazira=Жазира, Zhibek=Жибек, Zhiembet=Жиембет, Zhoomart=Жоомарт, Zhukei=Жукей
-  Zhumabek=Жумабек, Zhusip=Жусип, Zhylkyaman=Жылкыаман, Zita=Зита, Ziyouddin=Зиёуддин, Zohre=Зохре
+  Zhumabek=Жумабек, Zhusip=Жусип, Zhylkyaman=Жылкыаман, Ziyouddin=Зиёуддин, Zohre=Зохре
   Zoir=Зоир, Zubayda=Зубейда, Zulayho=Зулайхо, Zulaykho=Зулайхо, Zulfiya=Зульфия
 `);
 
@@ -282,32 +282,34 @@ export const surnames = dictionary(`
   Bakhti=Бахти, Baltaev=Балтаев, Banakati=Банакати, Baqirghani=Бакиргани, Baratov=Баратов
   Batalov=Баталов, Batkayev=Баткаев, Batyrov=Батыров, Batyrow=Батыров, Bayalinov=Баялинов
   Bayhanov=Байханов, Bayramov=Байрамов, Bayseyitov=Байсеитов, Bazarow=Базаров, Bazdawi=Баздави
-  Bechterew=Бехтерев, Begalijew=Бегалиев, Begalin=Бегалин, Begenjow=Бегенджов
-  Bekbolotov=Бекболотов, Bekirov=Бекиров, Beknazarov=Бекназаров, Bektaev=Бектаев
+  Begalin=Бегалин, Begaliyev=Бегалиев, Begenjow=Бегенджов
+  Bekbolotov=Бекболотов, Bekhterev=Бехтерев, Bekirov=Бекиров
+  Beknazarov=Бекназаров, Bektaev=Бектаев
   Bekzhanov=Бекжанов, Berdalin=Бердалин, Berdiev=Бердиев, Berdimuhamedow=Бердымухамедов
   Berdimurodov=Бердимуродов, Berdiyev=Бердиев, Berdiyew=Бердыев, Berezovsky=Березовский
-  Bestawtae=Беставтаэ, Beyshenaliyev=Бейшеналиев, Biruni=Бируни, Bizhanov=Бижанов, Boboev=Бобоев
+  Beyshenaliyev=Бейшеналиев, Biruni=Бируни, Bizhanov=Бижанов, Boboev=Бобоев
   Bobojonov=Бободжонов, Bobokalonov=Бобокалонов, Bocharov=Бочаров, Bodrov=Бодров, Boev=Боев
   Bogachyova=Богачёва, Boltaev=Болтаев, Bondarenko=Бондаренко, Bondarets=Бондарец, Borzov=Борзов
-  Bucher=Бухер, Bulatov=Булатов, Burhanzoda=Бурханзода, Burkhanov=Бурханов, Busti=Бусти
+  Bulatov=Булатов, Burhanzoda=Бурханзода, Burkhanov=Бурханов, Busti=Бусти
   Chagaev=Чагаев, Charyyew=Чарыев, Chatti=Чатти, Chertkov=Чертков, Chishti=Чишти, Chumakov=Чумаков
   Dabusi=Дабуси, Darazi=Дарази, Davronov=Давронов, Davronzoda=Давронзода, Dayibekova=Дайибекова
   Demyanenko=Демьяненко, Denisenko=Денисенко, Dizbari=Дизбари, Djuraev=Джураев, Dronin=Дронин
-  Duenas=Дуэньяс, Duisebaev=Дуйсебаев, Dulatov=Дулатов, Durdyyew=Дурдыев, Dusmatov=Дусматов
+  Duisebaev=Дуйсебаев, Dulatov=Дулатов, Durdyyew=Дурдыев, Dusmatov=Дусматов
   Dyatlov=Дятлов, Dzhalilov=Джалилов, Dzhanibekov=Джанибеков, Egamberdiyev=Эгамбердиев
   Egemberdiev=Эгембердиев, Egen=Эген, Egizbaev=Егизбаев, Eraliev=Эралиев, Ergaliev=Ергалиев
   Ergashev=Эргашев, Ergashzoda=Эргашзода, Erkinov=Эркинов, Ermekov=Ермеков, Erzhanov=Ержанов
   Esdaulet=Есдаулет, Esenow=Эсенов, Faghnawi=Фагнави, Fakhrutdinova=Фахрутдинова
   Fanakati=Фанакати, Faraby=Фараби, Farahi=Фарахи, Fatkulin=Фаткулин, Fayz=Файз, Fayziyev=Файзиев
-  Fayzullaev=Файзуллаев, Fedoseev=Федосеев, Fitz=Фиц, Folts=Фольц, Frank=Франк
+  Fayzullaev=Файзуллаев, Fedoseev=Федосеев, Folts=Фольц, Frank=Франк
   Gabdullin=Габдуллин, Gadoyev=Гадоев, Gafurov=Гафуров, Gafurzoda=Гафурзода, Galeyev=Галеев
   Galibov=Галибов, Galimov=Галимов, Ganiev=Ганиев, Ganiyev=Ганиев, Geldiyew=Гельдыев
   Gerasimenko=Герасименко, Gevorkyan=Геворкян, Ghijduvoni=Гиждувони, Ghijduwani=Гиждувани
-  Glickman=Гликман, Gokay=Гёкай, Gorbunov=Горбунов, Gouriev=Гурьев, Gulamov=Гуламов
-  Guliyev=Гулиев, Gurbanow=Гурбанов, Guseynov=Гусейнов, Habibi=Хабиби, Hajyyew=Хаджиев
+  Glickman=Гликман, Gorbunov=Горбунов, Gulamov=Гуламов
+  Guliyev=Гулиев, Gurbanow=Гурбанов, Guriev=Гурьев
+  Guseynov=Гусейнов, Habibi=Хабиби, Hajyyew=Хаджиев
   Hakimov=Хакимов, Hakimzoda=Хакимзода, Halvoi=Халвои, Halwani=Халвани, Hamidov=Хамидов
   Hamidzoda=Хамидзода, Hamroyev=Хамроев, Hasanov=Хасанов, Hasib=Хасиб, Hasiri=Хасири
-  Haydarov=Хайдаров, Herrera=Эррера, Hisori=Хисори, Hoshimov=Хошимов, Hujwiri=Худжвири
+  Haydarov=Хайдаров, Hisori=Хисори, Hoshimov=Хошимов, Hujwiri=Худжвири
   Ibraev=Ибраев, Ibragimov=Ибрагимов, Ibraguimov=Ибрагимов, Ibraimov=Ибраимов, Idrisov=Идрисов
   Ikhsangaliyev=Ихсангалиев, Ikramov=Икрамов, Ilyasov=Ильясов, Imamov=Имамов, Imanaliev=Иманалиев
   Imankulov=Иманкулов, Irismetov=Ирисметов, Isabekov=Исабеков, Isaev=Исаев, Isakov=Исаков
@@ -317,7 +319,7 @@ export const surnames = dictionary(`
   Issabayev=Исабаев, Istaravshani=Истаравшани, Istomin=Истомин, Iusupov=Юсупов
   Izmukhambetov=Измухамбетов, Izrailov=Израилов, Jabborov=Джабборов, Jaghmini=Джагмини
   Jalil=Джалил, Jalilov=Жалилов, Jamalov=Джамалов, Jandi=Джанди, Japarov=Жапаров, Jayhani=Джайхани
-  Jdanov=Жданов, Jeenbekov=Жээнбеков, Jorayev=Джураев, Jordan=Йордан, Jumabekov=Жумабеков
+  Jdanov=Жданов, Jeenbekov=Жээнбеков, Jorayev=Джураев, Jumabekov=Жумабеков
   Jumadilov=Жумадилов, Jumagulov=Жумагулов, Jumayew=Джумаев, Jurabekov=Джурабеков
   Juzajani=Джузаджани, Juzjani=Джузджани, Kabaeva=Кабаева, Kadirov=Кадиров, Kadyrbekov=Кадырбеков
   Kadyrkulov=Кадыркулов, Kadyrov=Кадыров, Kaimova=Каимова, Kalabadhi=Калабази, Kaliev=Калиев
@@ -333,21 +335,22 @@ export const surnames = dictionary(`
   Khiwaqi=Хиваки, Khojaev=Ходжаев, Khokhlov=Хохлов, Kholikov=Холиков, Kholov=Холов
   Khoqandi=Коканди, Khurshudyan=Хуршудян, Khusnutdinov=Хуснутдинов, Khuttali=Хуттали
   Khwarizmi=Хорезми, Kim=Ким, Klishin=Клишин, Knitel=Книтель, Knyazev=Князев, Kodirov=Кодиров
-  Kondratyuk=Кондратюк, Kopke=Копке, Kopzhanova=Копжанова, Korneychuk=Корнейчук, Korobkov=Коробков
+  Kondratyuk=Кондратюк, Kopzhanova=Копжанова, Korneychuk=Корнейчук, Korobkov=Коробков
   Kosmynin=Космынин, Kovalenko=Коваленко, Kozak=Козак, Kozlyuk=Козлюк, Kozubayev=Козубаев
   Krushelnitskiy=Крушельницкий, Kudermetov=Кудерметов, Kudryashov=Кудряшов, Kuinova=Куинова
   Kuliev=Кулиев, Kulmatov=Кулматов, Kulov=Кулов, Kurbanov=Курбанов, Kusainov=Кусаинов
   Kushumov=Кушумов, Kuskova=Кускова, Kutsenko=Куценко, Kuzhankulov=Кужанкулов, Kuzin=Кузин
-  Kuztaeva=Кузтаева, Kyjlybajew=Кыйлыбаев, Lapina=Лапина, Levchenko=Левченко, Li=Ли
+  Kuztaeva=Кузтаева, Kyilybayev=Кыйлыбаев, Lapina=Лапина, Levchenko=Левченко, Li=Ли
   Litvinenko=Литвиненко, Lobanov=Лобанов, Madaliyev=Мадалиев, Madumarov=Мадумаров
-  Magomedow=Магомедов, Mahkamov=Махкамов, Mahmudov=Махмудов, Mahmudzoda=Махмудзода
+  Magomedov=Магомедов, Magomedzoda=Магомедзода, Mahkamov=Махкамов
+  Mahmudov=Махмудов, Mahmudzoda=Махмудзода
   Mailybaev=Майлыбаев, Makhmudov=Махмудов, Makhsumov=Махсумов, Makiyev=Макиев, Malibekov=Малибеков
   Malikov=Маликов, Malikzoda=Маликзода, Malyshev=Малышев, Mamatkulov=Маматкулов, Mamatov=Маматов
   Mamatqulov=Маматкулов, Mambetaliyev=Мамбеталиев, Mambetov=Мамбетов, Mamedov=Мамедов
   Mamonov=Мамонов, Mamuni=Мамуни, Mamyrkhan=Мамырхан, Manasyan=Манасян, Mansurov=Мансуров
   Marghilani=Маргилани, Masaliev=Масалиев, Masharipov=Машарипов, Mashkevitch=Машкевич
   Matkarimov=Маткаримов, Maturidi=Матуриди, Maymandi=Майманди, Melikov=Меликов, Meredow=Мередов
-  Merk=Мерк, Messmer=Месмер, Mikheyev=Михеев, Milano=Милано, Mingazov=Мингазов
+  Merk=Мерк, Mikheyev=Михеев, Mingazov=Мингазов
   Miroshnychenko=Мирошниченко, Mirsaidov=Мирсаидов, Mirzaliev=Мирзалиев, Mirzayev=Мирзаев
   Mirziyoyeva=Мирзиёева, Mirzoev=Мирзоев, Mirzoyev=Мирзоев, Mirzozoda=Мирзозода
   Modzmanashvili=Модзманашвили, Moldazhanov=Молдажанов, Mozgovoy=Мозговой, Muhadow=Мухадов
@@ -366,7 +369,7 @@ export const surnames = dictionary(`
   Nurgaliyev=Нургалиев, Nurlybayev=Нурлыбаев, Nurmanbetov=Нурманбетов, Nurmanov=Нурманов
   Nurmatov=Нурматов, Nurmyradow=Нурмырадов, Nurov=Нуров, Nuryev=Нурыев, Odilov=Одилов
   Oktamov=Уктамов, Olimov=Олимов, Omarov=Омаров, Omuraliev=Омуралиев, Oqilov=Окилов
-  Orazalin=Оразалин, Orazbayev=Оразбаев, Osimí=Осими, Osmonaliev=Осмоналиев, Ospanov=Оспанов
+  Orazalin=Оразалин, Orazbayev=Оразбаев, Osimi=Осими, Osmonaliev=Осмоналиев, Ospanov=Оспанов
   Otpenov=Отпенов, Otunbayev=Отунбаев, Ovcharenko=Овчаренко, Panfilov=Панфилов
   Pushkaryov=Пушкарёв, Qafarov=Кафаров, Qaffal=Каффаль, Qaiyrbekov=Кайырбеков, Qalonisi=Калониси
   Qalymbetov=Калымбетов, Qarabaghi=Карабаги, Qasymov=Касымов, Qodirov=Кодиров
@@ -384,9 +387,10 @@ export const surnames = dictionary(`
   Saidov=Саидов, Saidzoda=Саидзода, Saifullin=Сайфуллин, Sain=Саин, Sakkaki=Саккаки
   Salamov=Саламов, Salikhov=Салихов, Salimov=Салимов, Salomov=Саломов, Samasi=Самаси
   Saodatov=Саодатов, Saparbekov=Сапарбеков, Saparov=Сапаров, Saparow=Сапаров, Sardarov=Сардаров
-  Sarkori=Саркори, Sattarov=Саттаров, Savchenko=Савченко, Sawitzki=Савицки, Sayfiev=Сайфиев
-  Sayfullayev=Сайфуллаев, Saygin=Сайгин, Saymardanef=Саймарданеф, Scharipow=Шарипов
-  Schlegel=Шлегель, Serdarow=Сердаров, Serikbai=Серикбай, Serikov=Сериков, Shajmini=Шаджмини
+  Sarkori=Саркори, Sattarov=Саттаров, Savchenko=Савченко, Savitsky=Савицки, Sayfiev=Сайфиев
+  Sayfullayev=Сайфуллаев, Saygin=Сайгин
+  Saymardanov=Саймарданов, Schlegel=Шлегель, Serdarow=Сердаров
+  Serikbai=Серикбай, Serikov=Сериков, Shajmini=Шаджмини
   Shakirov=Шакиров, Shamshetov=Шамшетов, Shamukhanov=Шамуханов, Shamuradov=Шамурадов
   Shamyradow=Шамырадов, Sharipov=Шарипов, Shashi=Шаши, Shayakhmetov=Шаяхметов, Shchukin=Щукин
   Shevchenko=Шевченко, Shomurodov=Шомуродов, Shoshi=Шоши, Shukurov=Шукуров, Sindarov=Синдаров
@@ -394,7 +398,7 @@ export const surnames = dictionary(`
   Solehov=Солехов, Spiridonov=Спиридонов, Stepanenko=Степаненко, Sughnaqi=Сугнаки
   Sukharev=Сухарев, Suleimenov=Сулейменов, Suleymanov=Сулейманов, Sultanbaev=Султанбаев
   Sultanbekov=Султанбеков, Sultangaziev=Султангазиев, Sultanov=Султанов, Suvonqulov=Сувонкулов
-  Sysoyev=Сысоев, Taftazani=Тафтазани, Tagaev=Тагаев, Tagoe=Тагоэ, Tahirov=Тахиров
+  Sysoyev=Сысоев, Taftazani=Тафтазани, Tagaev=Тагаев, Tahirov=Тахиров
   Tajibulaev=Тажибулаев, Talanov=Таланов, Talasbayev=Таласбаев, Tarabi=Тараби, Tashiev=Ташиев
   Tayganov=Тайганов, Temirbaev=Темирбаев, Temirov=Темиров, Tirmidhi=Тирмизи, Tleubaev=Тлеубаев
   Toshkandi=Тошканди, Toshmuhamedov=Тошмухамедов, Tsarnayev=Царнаев, Tsoi=Цой, Tugaeva=Тугаева

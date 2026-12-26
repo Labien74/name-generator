@@ -25,7 +25,7 @@ export const given = dictionary(`
   Petre=Петре, Petru=Петру, Radu=Раду, Rareș=Рареш, Raul=Рауль, Răzvan=Рэзван
   Robert=Роберт, Roman=Роман, Rudolf=Рудольф, Samuel=Самуэль, Sebastian=Себастьян
   Șerban=Шербан, Sergiu=Серджиу, Silviu=Сильвиу, Simion=Симион, Sorin=Сорин
-  Stefan=Штефан, Ștefan=Штефан, Teodor=Теодор, Teodosie=Теодосие, Theodor=Теодор
+  Ștefan=Штефан, Teodor=Теодор, Teodosie=Теодосие, Theodor=Теодор
   Traian=Траян, Tudor=Тудор, Udrea=Удря, Valentin=Валентин, Vasile=Василе, Victor=Виктор
   Vintilă=Винтилэ, Viorel=Виорел, Virgil=Вирджил, Vlad=Влад, Vladislav=Владислав
   Voicu=Войку
