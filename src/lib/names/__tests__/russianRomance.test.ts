@@ -16,7 +16,6 @@ import {
   cellsOf,
   extra,
   gaps,
-  NOT_A_NAME,
   RUSSIAN,
   say,
   secondsOf,
@@ -68,7 +67,6 @@ describe("русские формы полны", () => {
       includeTitle: true,
       includeNickname: true,
     })) {
-      if (made.parts?.given === NOT_A_NAME) continue;
       expect(russianName(made), made.name).toMatch(RUSSIAN);
     }
   });
@@ -83,9 +81,11 @@ describe("русские формы полны", () => {
     );
   });
 
-  it("испанское оскорбление остаётся латиницей", () => {
-    const cell = at("latin_america_20th_century", "CO");
-    expect(say(cell, { given: NOT_A_NAME })).toBeUndefined();
+  it("фамилии, которые по-русски читались бы не так", () => {
+    const surname = (culture: string, second: string) =>
+      say(at("latin_america_20th_century", culture), { given: "Carlos", second });
+    expect(surname("CO", "Moya")).toBe("Карлос Мойя");
+    expect(say(at("latin_america_1800_1900", "AR"), { given: "Carlos", second: "Bosch" })).toBe("Карлос Бош");
   });
 });
 

@@ -356,7 +356,7 @@ export const surnames = dictionary(`
   Bogarín=Богарин, Boggio=Боджо, Boglietti=Больетти, Boix=Бойш, Bolaños=Боланьос
   Bolognesi=Болоньези, Bolognini=Болоньини, Bona=Бона, Bonald=Бональд, Bonet=Бонет
   Bonifaz=Бонифас, Bonilla=Бонилья, Bonnet=Боннет, Borbón=Бурбон, Borda=Борда
-  Bordón=Бордон, Borges=Борхес, Borràs=Боррас, Borrero=Борреро, Bosch=Боск, Bosque=Боске
+  Bordón=Бордон, Borges=Борхес, Borràs=Боррас, Borrero=Борреро, Bosch=Бош, Bosque=Боске
   Botero=Ботеро, Bottaro=Боттаро, Bouchard=Бушар, Boza=Боса, Bozzano=Боццано, Brache=Браче
   Brandau=Брандау, Brandt=Брандт, Bravo=Браво, Bray=Брай, Brenes=Бренес, Briceño=Брисеньо
   Brito=Брито, Britos=Бритос, Brizuela=Брисуэла, Brown=Браун, Bruel=Брюэль
@@ -509,7 +509,7 @@ export const surnames = dictionary(`
   Montiel=Монтиэль, Montoya=Монтоя, Montt=Монт, Montúfar=Монтуфар, Moore=Мур, Mora=Мора
   Moraga=Морага, Morales=Моралес, Morán=Моран, Moratorio=Мораторио, Moreira=Морейра
   Morel=Морель, Moreno=Морено, Morillo=Морильо, Morínigo=Мориниго, Morla=Морла
-  Moscoso=Москосо, Mosqueira=Москейра, Mosquera=Москера, Mosso=Моссо, Mota=Мота, Moya=Моя
+  Moscoso=Москосо, Mosqueira=Москейра, Mosquera=Москера, Mosso=Моссо, Mota=Мота, Moya=Мойя
   Moyano=Мояно, Mujía=Мухия, Müller=Мюллер, Muñiz=Муньис, Muñoz=Муньос, Murillo=Мурильо
   Murua=Муруа, Mutis=Мутис, Nadal=Надаль, Naranjo=Наранхо, Nava=Нава, Navarrete=Наваррете
   Navarro=Наварро, Navas=Навас, Navia=Навия, Nazareno=Насарено, Nebel=Небель

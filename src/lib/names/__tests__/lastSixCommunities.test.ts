@@ -134,6 +134,14 @@ describe("чужие общины в последних шести страна�
       }
   });
 
+  it("испанское оскорбление убрано у всей Латинской Америки", () => {
+    for (const century of CENTURIES) {
+      const period = periodOf("latin_america", century);
+      for (const gender of ["male", "female", "neutral"] as const)
+        expect(realisticDataset[period][gender].map(({ name }) => name), period).not.toContain("pirobo hp");
+    }
+  });
+
   it("пакистанцы XX века получают имена своей страны", () => {
     for (const gender of GENDERS) {
       const own = new Set(namesOf("india_20th_century", gender, "PK"));

@@ -80,7 +80,7 @@ const GRID: Record<string, [number, number, number, number]> = {
   "north_america_1800_1900":           [597, 573, 447, 442],
   "latin_america_1300_1550":           [95, 36, 55, 55],
   "latin_america_1550_1800":           [330, 101, 370, 369],
-  "latin_america_1800_1900":           [1619, 793, 1267, 1260],
+  "latin_america_1800_1900":           [1614, 793, 1267, 1260],
   "mena_1800_1900":                    [1571, 863, 2058, 2049],
   "subsaharan_africa_1800_1900":       [764, 394, 1173, 1170],
   "india_1800_1900":                   [347, 182, 261, 260],
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(76036);
-    expect(names.size).toBe(22608);
+    expect(entries).toBe(76031);
+    expect(names.size).toBe(22607);
     expect(seconds.size).toBe(25240);
   });
 });

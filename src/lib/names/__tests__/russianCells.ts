@@ -16,12 +16,6 @@ import type { Gender, NameParts, NamePiece, RealisticPeriod } from "../types";
 export const GENDERS: Gender[] = ["male", "female", "neutral"];
 export const PERIODS = Object.keys(realisticDataset) as RealisticPeriod[];
 
-/**
- * Не имя, а испанское оскорбление, попавшее в данные из испорченной карточки
- * Wikidata. Русской формы у него нет намеренно: имя останется латинским.
- */
-export const NOT_A_NAME = "pirobo hp";
-
 export interface Cell {
   period: RealisticPeriod;
   culture: string;
@@ -121,9 +115,7 @@ export function gaps(cells: Cell[]): string[] {
     const seconds = secondsOf(cell);
     if (seconds.length === 0) bad.add(`${cell.period}, ${cell.culture}: нет второго элемента`);
     for (const given of cell.given) {
-      const name = say(cell, { ...seconds[0], given });
-      if (given !== NOT_A_NAME) check(given, name);
-      else if (name !== undefined) bad.add(`${given} → ${name}`);
+      check(given, say(cell, { ...seconds[0], given }));
     }
     for (const second of seconds) check(second.second, say(cell, second));
     for (const { text } of titlesFor(cell.period, cell.gender, cell.culture)) {

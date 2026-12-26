@@ -49,7 +49,10 @@ const here = (region: RealisticRegion, byCountry: ByCountry): ByCountry =>
 
 /** Слова, которые подсчёт принял за имя или фамилию: вандализм и целые подписи. */
 const MISREAD: Record<string, string[]> = {
-  UY: ["pirobo hp"],
+  // Одна испорченная карточка Wikidata разошлась по шести странам.
+  ...Object.fromEntries(
+    ["BR", "CR", "DO", "EC", "PE", "UY"].map((country) => [country, ["pirobo hp"]])
+  ),
   EG: ["makarona", "Al dawod", "khashba", "Ismahan Black", "Mostafa Al Wadrny"],
 };
 
