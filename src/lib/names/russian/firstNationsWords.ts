@@ -46,7 +46,7 @@ export const places = dictionary(`
   Meskwaki=Месквоки, Sauk=Сауков, Kickapoo=Кикапу, Miami=Майами, Illinois=Иллинойсов
   Penobscot=Пенобскотов, Maliseet=Малиситов
 
-  Mohawk=Мохоков, Oneida=Онайда, Onondaga=Онондага, Cayuga=Кайюга, Seneca=Сенека
+  Mohawk=Могавков, Oneida=Онайда, Onondaga=Онондага, Cayuga=Кайюга, Seneca=Сенека
   Tuscarora=Тускарора, Cherokee=Чероки, Wyandot=Вайандотов, Susquehannock=Саскуэханноков
   Erie=Эри, Petun=Петунов
 `);

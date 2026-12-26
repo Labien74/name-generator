@@ -251,7 +251,7 @@ export const surnames = dictionary(`
   Matemera=Матемера, Matsanura=Мацанура, Mavunga=Мавунга, McKillop=Маккиллоп, Mercer=Мерсер
   Mhlanga=Мхланга, Mlambo=Мламбо, Mlilo=Млило, Mlotshwa=Млочва, Mnangagwa=Мнангагва
   Mombeshora=Момбешора, Moyo=Мойо, Mpofu=Мпофу, Msika=Мсика, Mteki=Мтеки, Mtukudzi=Мтукудзи
-  Muchinguri=Мучингури, Mudariki=Мударики, Mudenda=Муденда, Mugabe=Мугабе, Mugeyi=Мугейи
+  Muchinguri=Мучингури, Mudariki=Мутарики, Mudenda=Муденда, Mugabe=Мугабе, Mugeyi=Мугейи
   Mujuru=Муджуру, Mukomberanwa=Мукомберанва, Mumbengegwi=Мумбенгегви, Mungoshi=Мунгоши
   Mupariwa=Мупарива, Musarurwa=Мусарурва, Muskwe=Мускве, Mutasa=Мутаса, Mutsvangwa=Муцвангва
   Mutumbami=Мутумбами, Mutyambizi=Мутьямбизи, Muzarabani=Музарабани, Muzenda=Музенда

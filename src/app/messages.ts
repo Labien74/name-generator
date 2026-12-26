@@ -40,7 +40,7 @@ export interface Messages {
   /** Письмо имён. Переключатель стоит только на русском экране. */
   nameScript: string;
   nameScripts: Record<NameScript, string>;
-  /** Где кириллицы ещё нет и где она есть у части имён. */
+  /** Словарь не загрузился, и имена пока латиницей. */
   cyrillicFailed: string;
   generate: string;
   newNames: string;
