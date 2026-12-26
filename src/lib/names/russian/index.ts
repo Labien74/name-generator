@@ -37,6 +37,20 @@ const loaders = {
   icelandic: () => import("./icelandic").then((module) => module.icelandic),
   finnish: () => import("./finnish").then((module) => module.finnish),
   maltese: () => import("./maltese").then((module) => module.maltese),
+  russian: () => import("./russian").then((module) => module.russian),
+  ukrainian: () => import("./ukrainian").then((module) => module.ukrainian),
+  bulgarian: () => import("./bulgarian").then((module) => module.bulgarian),
+  /** Сербский, хорватский и словенский. */
+  southSlavic: () => import("./southSlavic").then((module) => module.southSlavic),
+  /** Чешский и словацкий. */
+  czech: () => import("./czech").then((module) => module.czech),
+  polish: () => import("./polish").then((module) => module.polish),
+  hungarian: () => import("./hungarian").then((module) => module.hungarian),
+  romanian: () => import("./romanian").then((module) => module.romanian),
+  /** Греция, Кипр и Византия. */
+  greek: () => import("./greek").then((module) => module.greek),
+  albanian: () => import("./albanian").then((module) => module.albanian),
+  lithuanian: () => import("./lithuanian").then((module) => module.lithuanian),
 };
 export type Dictionary = keyof typeof loaders;
 /** Все готовые словари: экран догружает их в запас, чтобы имена работали без сети. */
@@ -77,6 +91,19 @@ const LANGUAGES = new Map<string, readonly Language[]>(
       [["nordic"], ["DK", "denmark", "NO", "norway", "SE", "sweden"]],
       [["icelandic"], ["IS", "iceland"]],
       [["finnish"], ["FI", "finland"]],
+      [["russian", "german"], ["RU", "rus"]],
+      [["ukrainian", "polish", "russian"], ["UA"]],
+      [["bulgarian"], ["BG"]],
+      [["southSlavic"], ["RS", "serbia"]],
+      [["southSlavic", "german"], ["HR", "SI"]],
+      [["czech", "german"], ["CZ", "bohemia"]],
+      [["czech", "hungarian", "german"], ["SK"]],
+      [["polish", "german"], ["PL", "poland"]],
+      [["hungarian", "german"], ["HU", "hungary"]],
+      [["romanian", "hungarian"], ["RO"]],
+      [["greek"], ["GR", "CY", "byzantium"]],
+      [["albanian"], ["AL", "albania"]],
+      [["lithuanian", "polish", "german"], ["LT"]],
     ] as const
   ).flatMap(([languages, cultures]) => cultures.map((culture) => [culture, languages] as const))
 );
@@ -132,7 +159,7 @@ function needed({ origin, parts }: Made): Dictionary[] {
 
 /**
  * Люди фэнтези — это ячейки реализма, и пишутся они теми же словарями. Открыты,
- * только когда готовы все их культуры: югу не хватает Византии.
+ * только когда готовы все их культуры.
  */
 function humanCultures(race: FantasyHumanCulture): string[] | undefined {
   const { periods, cultures } = fantasyHumanRegisters[race];

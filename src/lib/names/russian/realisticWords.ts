@@ -76,6 +76,8 @@ export const titles = dictionary(`
   Skald=Скальд, Rune Carver=Резчик Рун/Резчица Рун, Völva=Вёльва
   Nunna=Монахиня, Abbedissa=Аббатиса, Skipper=Шкипер
   Crofter=Арендатор/Арендаторша
+
+  Agronomist=Агроном, Ataman=Атаман, Batyushka=Батюшка, Starosta=Староста, Vojvoda=Воевода
 `);
 
 /** До 1550 года эти слова значили другое. */
@@ -101,6 +103,8 @@ export const epithets = dictionary(`
   Bear=Медведь/Медведица, Elk=Лось/Лосиха, Fox=Лис/Лисица, Wolf=Волк/Волчица
   Fisher=Рыбак/Рыбачка, Archer=Лучник/Лучница, Smith=Кузнец/Кузнечиха
   Ferryman=Паромщик/Паромщица, Singer=Певец/Певица, Hunter=Охотник/Охотница
+
+  Blessed=Благословенный, Proud=Гордый, Fearsome=Страшный, Stern=Суровый
 `);
 
 /**

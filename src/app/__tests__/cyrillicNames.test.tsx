@@ -117,9 +117,6 @@ describe("где кириллицы ещё нет", () => {
     }
     choose("Сеттинг", "fantasy");
     expect(screen.queryByText(HINT)).not.toBeInTheDocument();
-    choose("Раса", "human_south");
-    expect(scripts()).toHaveAccessibleDescription(HINT);
-    for (const span of spans()) expect(span.textContent).not.toMatch(/[А-яЁё]/);
   });
 
   it("при выбранной латинице объяснять нечего", async () => {
@@ -132,11 +129,11 @@ describe("где кириллицы ещё нет", () => {
   });
 });
 
-describe("люди севера в фэнтези", () => {
-  it("все кириллицей, с титулом и прозвищем", async () => {
+describe("люди севера и юга в фэнтези", () => {
+  it.each(["human_north", "human_south"])("все кириллицей, с титулом и прозвищем: %s", async (race) => {
     await open();
     choose("Сеттинг", "fantasy");
-    choose("Раса", "human_north");
+    choose("Раса", race);
     fireEvent.click(screen.getByLabelText("С титулом"));
     fireEvent.click(screen.getByLabelText("С прозвищем"));
     press("Сгенерировать");
@@ -146,7 +143,7 @@ describe("люди севера в фэнтези", () => {
 });
 
 describe("реализм", () => {
-  const PARTLY = /есть у Западной и Северной Европы и почти всей Америки, остальное латиницей/;
+  const PARTLY = /есть у Европы и почти всей Америки, остальное латиницей/;
 
   it.each([
     ["western_europe", "britain", "1100_1300"],
@@ -160,6 +157,10 @@ describe("реализм", () => {
     ["western_europe", "malta", "20th_century"],
     ["northern_europe", "iceland", "600_1100"],
     ["northern_europe", "finland", "1300_1550"],
+    ["eastern_europe", "russia", "1100_1300"],
+    ["eastern_europe", "greece", "600_1100"],
+    ["eastern_europe", "hungary", "1100_1300"],
+    ["eastern_europe", "lithuania", "20th_century"],
   ])("%s, %s, %s: всё кириллицей, объяснять нечего", async (region, country, century) => {
     await open();
     choose("Регион", region);

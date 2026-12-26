@@ -1715,6 +1715,35 @@ describe("derived feminine surnames", () => {
     expect(feminineForm("UA", "Shevchenko")).toBeUndefined();
   });
 
+  // Имя отца уже стоит в родительном падеже. «s» у дочери есть, только если она
+  // есть в самом падеже: Jóns + dóttir, но Bjarna + dóttir и Sigurðar + dóttir.
+  it.each([
+    ["Bjarnason", "Bjarnadóttir"], ["Gíslason", "Gísladóttir"], ["Árnason", "Árnadóttir"],
+    ["Sturluson", "Sturludóttir"], ["Ólason", "Óladóttir"], ["Sigurðarson", "Sigurðardóttir"],
+    ["Arnarson", "Arnardóttir"], ["Þórðarson", "Þórðardóttir"],
+    ["Jónsson", "Jónsdóttir"], ["Jónasson", "Jónasdóttir"], ["Birgisson", "Birgisdóttir"],
+    ["Ragnarsson", "Ragnarsdóttir"], ["Magnússon", "Magnúsdóttir"],
+    // Запись эмигрантов: «s» падежа потеряна, у дочери она на месте.
+    ["Eyolfson", "Eyolfsdóttir"], ["Thorsteinson", "Thorsteinsdóttir"], ["Bjornson", "Bjornsdóttir"],
+  ])("Исландия: %s — %s", (son, daughter) => {
+    expect(feminineForm("IS", son)).toBe(daughter);
+  });
+
+  it("Johnson в Исландии — фамилия, а не отчество, и подходит всем", () => {
+    expect(surnameGender("IS", "Johnson")).toBeUndefined();
+    expect(feminineForm("IS", "Johnson")).toBeUndefined();
+  });
+
+  it("в исландских пулах нет лишней «s» перед dóttir", () => {
+    const pools = [...Object.values(realisticSurnamesByCulture), ...Object.values(realisticPeriodSurnames)];
+    const wrong = pools.flatMap((pool) => pool.IS ?? []).filter((name) => {
+      const father = /^(.+)sdóttir$/.exec(name)?.[1];
+      return father && pools.some((pool) => pool.IS?.includes(`${father}son`)) &&
+        !pools.some((pool) => pool.IS?.includes(`${father}sson`)) && /(?:[aiu]|ar)$/.test(father);
+    });
+    expect(wrong).toEqual([]);
+  });
+
   it("never doubles the suffix", () => {
     // "Gallo" plus "ová" would give "Galloová" if the final vowel were kept.
     const index = buildSurnameGenderIndex(realisticSurnamesByCulture);

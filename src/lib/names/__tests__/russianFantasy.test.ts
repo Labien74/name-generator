@@ -130,7 +130,7 @@ it("лишних записей в словаре нет", () => {
 });
 
 describe("чего русским не пишем", () => {
-  // Людей пишут словари реализма, их проверяет `russianGermanic.test.ts`.
+  // Людей пишут словари реализма, их проверяют `russianGermanic` и `russianEastern`.
   it.each(["human_north", "human_south"] as const)("люди без своих словарей: %s", (culture) => {
     for (const made of generateNamesWithOrigin({
       setting: "fantasy",

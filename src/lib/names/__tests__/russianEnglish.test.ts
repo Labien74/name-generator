@@ -294,7 +294,10 @@ describe("загрузка", () => {
   it("настройкам экрана — тоже только свои", () => {
     const english = ["realistic", "english"];
     expect(russianCoverage({ race: "any" })).toEqual({ names: "all", dictionaries: ["fantasy"] });
-    expect(russianCoverage({ race: "human_south" })).toEqual({ names: "none", dictionaries: [] });
+    // Юг фэнтези — Италия, Испания, Португалия и Византия, и больше ничьи словари.
+    const south = russianCoverage({ race: "human_south" });
+    expect(south.names).toBe("all");
+    expect([...south.dictionaries].sort()).toEqual(["greek", "italian", "portuguese", "realistic", "spanish"]);
     const all = russianCoverage({});
     expect(all.names).toBe("some");
     expect([...all.dictionaries].sort()).toEqual(dictionaries.filter((one) => one !== "fantasy").sort());
@@ -305,7 +308,10 @@ describe("загрузка", () => {
     expect(russianCoverage({ region: "japan" })).toEqual({ names: "none", dictionaries: [] });
     const country = (id: string) => russianCoverage({ region: "western_europe", country: id }).names;
     expect(["britain", "ireland", "germany"].map(country)).toEqual(["all", "all", "all"]);
-    expect(russianCoverage({ region: "eastern_europe", country: "poland" }).names).toBe("none");
+    expect(russianCoverage({ region: "eastern_europe", country: "poland" })).toEqual({
+      names: "all",
+      dictionaries: ["realistic", "polish", "german"],
+    });
   });
 });
 
