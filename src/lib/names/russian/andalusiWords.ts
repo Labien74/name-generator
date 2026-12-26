@@ -14,7 +14,7 @@ export const given = dictionary(`
   Fatima=Фатима, Ghalib=Галиб, Hafs=Хафс, Hafsa=Хафса, Hasan=Хасан, Hazim=Хазим
   Hisham=Хишам, Ibrahim=Ибрахим, Idris=Идрис, Ismail=Исмаил, Jamila=Джамиля
   Khadija=Хадиджа, Lubb=Лубб, Lubna=Лубна, Maryam=Марьям, Muhammad=Мухаммад, Muhja=Мухджа
-  Mundhir=Мундир, Musa=Муса, Mutarrif=Мутарриф, Nasr=Наср, Nazhun=Назхун, Qasim=Касим
+  Mundhir=Мунзир, Musa=Муса, Mutarrif=Мутарриф, Nasr=Наср, Nazhun=Назхун, Qasim=Касим
   Rashid=Рашид, Said=Саид, Salih=Салих, Sara=Сара, Subh=Субх, Sulayman=Сулейман, Umar=Умар
   Umm al-Kiram=Умм аль-Кирам, Umm al-Sad=Умм ас-Сад, Wallada=Валлада, Yahya=Яхья
   Yusuf=Юсуф, Zayd=Зейд, Zaynab=Зейнаб
