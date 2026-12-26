@@ -47,10 +47,16 @@ const loaders = {
   polish: () => import("./polish").then((module) => module.polish),
   hungarian: () => import("./hungarian").then((module) => module.hungarian),
   romanian: () => import("./romanian").then((module) => module.romanian),
-  /** Греция, Кипр и Византия. */
+  /** Греция, Кипр, Византия и греки Анатолии. */
   greek: () => import("./greek").then((module) => module.greek),
   albanian: () => import("./albanian").then((module) => module.albanian),
   lithuanian: () => import("./lithuanian").then((module) => module.lithuanian),
+  arabic: () => import("./arabic").then((module) => module.arabic),
+  persian: () => import("./persian").then((module) => module.persian),
+  turkish: () => import("./turkish").then((module) => module.turkish),
+  hebrew: () => import("./hebrew").then((module) => module.hebrew),
+  /** Средняя Азия и степь: тюркские и таджикские имена. */
+  centralAsian: () => import("./centralAsian").then((module) => module.centralAsian),
 };
 export type Dictionary = keyof typeof loaders;
 /** Все готовые словари: экран догружает их в запас, чтобы имена работали без сети. */
@@ -101,9 +107,22 @@ const LANGUAGES = new Map<string, readonly Language[]>(
       [["polish", "german"], ["PL", "poland"]],
       [["hungarian", "german"], ["HU", "hungary"]],
       [["romanian", "hungarian"], ["RO"]],
-      [["greek"], ["GR", "CY", "byzantium"]],
+      [["greek"], ["GR", "CY", "byzantium", "anatolia_greek"]],
       [["albanian"], ["AL", "albania"]],
       [["lithuanian", "polish", "german"], ["LT"]],
+      [
+        ["arabic"],
+        [
+          ...["DZ", "BH", "EG", "IQ", "JO", "KW", "LB", "LY", "MA", "OM", "PS", "QA", "SA", "SD"],
+          ...["SY", "TN", "AE", "YE", "mena", "algeria", "egypt", "iraq", "lebanon", "morocco"],
+          ...["oman", "palestine", "hejaz", "syria", "tunisia", "yemen"],
+        ],
+      ],
+      [["persian", "arabic"], ["IR", "iran"]],
+      [["turkish", "arabic"], ["TR", "ottoman", "seljuk"]],
+      [["hebrew", "arabic"], ["IL"]],
+      [["centralAsian", "russian"], ["KZ", "KG", "TJ", "TM", "UZ", "SU", "steppe"]],
+      [["centralAsian", "persian", "arabic"], ["central_asia"]],
     ] as const
   ).flatMap(([languages, cultures]) => cultures.map((culture) => [culture, languages] as const))
 );

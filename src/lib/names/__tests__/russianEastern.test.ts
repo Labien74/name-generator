@@ -44,7 +44,7 @@ const LANGUAGES = {
   polish: ["PL", "poland"],
   hungarian: ["HU", "hungary"],
   romanian: ["RO"],
-  greek: ["GR", "CY", "byzantium"],
+  greek: ["GR", "CY", "byzantium", "anatolia_greek"],
   albanian: ["AL", "albania"],
   lithuanian: ["LT"],
 } as const;
@@ -86,7 +86,8 @@ beforeAll(() => Promise.all(dictionaries.map(loadDictionary)));
 describe("русские формы полны", () => {
   it("открыты все культуры региона", () => {
     const all = new Set(countriesByRegion.eastern_europe.flatMap(({ cultures }) => cultures));
-    expect([...CULTURES].sort()).toEqual([...all].sort());
+    // Греки Анатолии живут в другом регионе, а словарь у них греческий.
+    expect([...CULTURES].sort()).toEqual([...all, "anatolia_greek"].sort());
   });
 
   it.each(CULTURES)("%s", (culture) => {

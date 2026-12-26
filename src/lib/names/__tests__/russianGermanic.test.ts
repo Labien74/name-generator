@@ -113,8 +113,11 @@ it("страны, где кириллица есть целиком", () => {
       .filter(({ cultures }) => cultures.every(hasRussianSpelling))
       .map(({ id }) => `${region} ${id}`)
   );
-  // Четыре региона открыты целиком, в Северной Америке — без коренных народов.
-  const regions = ["western_europe", "northern_europe", "eastern_europe", "latin_america"] as const;
+  // Шесть регионов открыты целиком, в Северной Америке — без коренных народов.
+  const regions = [
+    ...(["western_europe", "northern_europe", "eastern_europe", "latin_america"] as const),
+    ...(["central_asia", "mena"] as const),
+  ];
   expect(full.sort()).toEqual(
     [
       ...regions.flatMap((region) => countriesByRegion[region].map(({ id }) => `${region} ${id}`)),
