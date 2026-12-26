@@ -6,7 +6,7 @@ import { NAME_SCRIPT_KEY } from "@/lib/useNameScript";
 import { SAVED_NAMES_KEY } from "@/lib/savedNames";
 import { dictionaries, loadDictionary } from "@/lib/names/russian";
 
-/** Имена кириллицей на русском экране: фэнтези без людей, английские и ирландские. */
+/** Имена кириллицей на русском экране. */
 const writeText = vi.fn<(text: string) => Promise<void>>();
 
 beforeEach(() => {
@@ -117,7 +117,7 @@ describe("где кириллицы ещё нет", () => {
     }
     choose("Сеттинг", "fantasy");
     expect(screen.queryByText(HINT)).not.toBeInTheDocument();
-    choose("Раса", "human_north");
+    choose("Раса", "human_south");
     expect(scripts()).toHaveAccessibleDescription(HINT);
     for (const span of spans()) expect(span.textContent).not.toMatch(/[А-яЁё]/);
   });
@@ -132,9 +132,21 @@ describe("где кириллицы ещё нет", () => {
   });
 });
 
+describe("люди севера в фэнтези", () => {
+  it("все кириллицей, с титулом и прозвищем", async () => {
+    await open();
+    choose("Сеттинг", "fantasy");
+    choose("Раса", "human_north");
+    fireEvent.click(screen.getByLabelText("С титулом"));
+    fireEvent.click(screen.getByLabelText("С прозвищем"));
+    press("Сгенерировать");
+    expect(scripts()).not.toHaveAccessibleDescription();
+    for (const span of spans()) expect(span.textContent).toMatch(/^[А-ЯЁа-яё' -]+$/);
+  });
+});
+
 describe("реализм", () => {
-  const PARTLY =
-    /есть у Британии, Ирландии, Франции, Италии, Испании, Португалии и почти всей Америки, остальное латиницей/;
+  const PARTLY = /есть у Западной и Северной Европы и почти всей Америки, остальное латиницей/;
 
   it.each([
     ["western_europe", "britain", "1100_1300"],
@@ -144,6 +156,10 @@ describe("реализм", () => {
     ["north_america", "canada_french", "1550_1800"],
     ["western_europe", "spain", "600_1100"],
     ["latin_america", "brazil", "20th_century"],
+    ["western_europe", "switzerland", "21st_century"],
+    ["western_europe", "malta", "20th_century"],
+    ["northern_europe", "iceland", "600_1100"],
+    ["northern_europe", "finland", "1300_1550"],
   ])("%s, %s, %s: всё кириллицей, объяснять нечего", async (region, country, century) => {
     await open();
     choose("Регион", region);
@@ -165,7 +181,11 @@ describe("реализм", () => {
     expect(scripts()).toHaveAccessibleDescription(PARTLY);
     choose("Регион", "north_america");
     expect(scripts()).toHaveAccessibleDescription(PARTLY);
-    choose("Регион", "western_europe");
+    for (const region of ["western_europe", "northern_europe"]) {
+      choose("Регион", region);
+      expect(scripts()).not.toHaveAccessibleDescription();
+    }
+    choose("Регион", "");
     expect(scripts()).toHaveAccessibleDescription(PARTLY);
     choose("Количество", "10");
     press("Сгенерировать");

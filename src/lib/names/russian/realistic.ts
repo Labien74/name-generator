@@ -1,7 +1,7 @@
 import { realisticPeriodMeta } from "../datasets/realistic";
 import type { NameParts, RealisticPeriod } from "../types";
 import { agree, type Form } from "./compose";
-import { epithets, medievalTitles, titles } from "./realisticWords";
+import { compoundBynames, epithets, medievalTitles, titles } from "./realisticWords";
 
 type Bearer = Extract<Form, "m" | "f">;
 
@@ -27,6 +27,30 @@ export interface RussianLanguage {
    * только здесь. Не ответил — титул ищется среди общих. `modern` — с 1800 года.
    */
   title?(latin: string, modern: boolean): string | undefined;
+  /** Титул языка-соседа: спрашивается последним, «месье» фламандцев и немцев Швейцарии. */
+  foreignTitle?(latin: string, modern: boolean): string | undefined;
+}
+
+/**
+ * Страна, где говорят на нескольких языках: слово ищется по очереди, и пишется
+ * оно так, как в первом, который его знает.
+ */
+export function oneOf([own, ...neighbours]: RussianLanguage[]): RussianLanguage {
+  if (neighbours.length === 0) return own;
+  const all = [own, ...neighbours];
+  const first = <T>(ask: (language: RussianLanguage) => T | undefined) => {
+    for (const language of all) {
+      const answer = ask(language);
+      if (answer !== undefined) return answer;
+    }
+  };
+  return {
+    given: (...word) => first((language) => language.given(...word)),
+    surname: (...word) => first((language) => language.surname(...word)),
+    byname: (...word) => first((language) => language.byname(...word)),
+    title: own.title,
+    foreignTitle: (...word) => first((language) => language.title?.(...word)),
+  };
 }
 
 /** Личное имя и второй элемент приходят со своим языком: сосед бывает чужим. */
@@ -45,13 +69,26 @@ function titleOf(
   return (
     language.title?.(latin, era === "modern") ??
     (medieval ? medievalTitles.get(latin) : undefined) ??
-    titles.get(latin)
+    titles.get(latin) ??
+    language.foreignTitle?.(latin, era === "modern")
   );
 }
 
 function epithetOf(latin: string, bearer: Bearer): string | undefined {
   const word = epithets.get(latin.replace(/^the /, ""));
   return word && agree(word, bearer);
+}
+
+/** `Bluetooth` — «Синезубый», `Bloodaxe` — «Кровавая Секира». */
+function compoundOf([stem, head]: readonly [string, string], bearer: Bearer): string | undefined {
+  const whole = compoundBynames.whole.get(`${stem} ${head}`);
+  if (whole) return agree(whole, bearer);
+  const [adjective, prefix] = compoundBynames.stems.get(stem)?.split("|") ?? [];
+  const thing = compoundBynames.heads.get(head);
+  if (!adjective || !thing) return undefined;
+  if (thing.startsWith("-")) return agree(prefix + thing.slice(1), bearer);
+  const [form, noun] = thing.split(":");
+  return `${agree(adjective, form as Form)} ${noun}`;
 }
 
 export function russianRealisticName(
@@ -67,7 +104,8 @@ export function russianRealisticName(
     typeof second === "string"
       ? other.language.surname(second, other.culture, bearer)
       : (other.language.byname(rule, second, other.culture, bearer) ??
-        (rule === "descriptive" ? epithetOf(second[1], bearer) : undefined));
+        (rule === "descriptive" ? epithetOf(second[1], bearer) : undefined) ??
+        (rule === "compound" ? compoundOf(second, bearer) : undefined));
   const titled = title && titleOf(title, period, own.language);
   const words = [
     ...(title ? [titled && agree(titled, bearer)] : []),

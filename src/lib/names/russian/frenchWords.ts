@@ -2,7 +2,8 @@ import { dictionary } from "./compose";
 
 /**
  * Французские имена, фамилии и места по-русски: Франция, франки, французская
- * Канада и Новая Франция.
+ * Канада и Новая Франция, а отдельным абзацем — то, что добавили Бельгия,
+ * Швейцария и Люксембург.
  *
  * - устоявшееся написание важнее побуквенного: Шарлотта, Генриетта, Дюма;
  * - франкские имена — как в русских книгах по истории: Хильдерик, Пипин;
@@ -172,6 +173,15 @@ export const given = dictionary(`
   Yannis=Яннис, Yassine=Ясин, Yoan=Йоан, Yoann=Йоанн, Yohan=Йоан, Yohann=Йоанн
   Yolande=Иоланда, Youssef=Юсеф, Yvan=Иван, Yves=Ив, Yvette=Иветта, Yvon=Ивон
   Yvonne=Ивонна, Zoé=Зоэ
+
+  Ambroise=Амбруаз, Angeline=Анжелина, Arsène=Арсен, Blaise=Блез, Cathie=Кати
+  Chrétien=Кретьен, Corneille=Корнель, Egide=Эжид, Euphrasie=Эфрази, Firmin=Фирмен
+  Gontier=Гонтье, Guerric=Геррик, Hilaire=Илер, Hugonette=Юганетта, Idelette=Иделетта
+  Jaquette=Жакетта, Jeannot=Жанно, Jerôme=Жером, Joelle=Жоэль, Joscelin=Жослен, Josse=Жосс
+  Maïté=Маите, Mariette=Мариетта, Mermette=Мерметта, Octavie=Октавия, Othon=Отон
+  Remi=Реми, Remy=Реми, Roberte=Роберта, Rolende=Роланда, Rolette=Ролетта, Rosine=Розина
+  Séraphine=Серафина, Sidonie=Сидони, Simonne=Симона, Urbain=Урбен, Valère=Валер
+  Zénon=Зенон
 `);
 
 /** Фамилии. Та, что пишется как такое же имя, берётся из `given`. */
@@ -245,6 +255,14 @@ export const surnames = dictionary(`
   Tremblay=Трамбле, Turcotte=Тюркотт, Turgeon=Тюржон, Vallée=Валле, Vasseur=Вассёр
   Verdier=Вердье, Vérendrye=Верандри, Vial=Вьяль, Vidal=Видаль, Viger=Виже
   Villeneuve=Вильнёв, Villiers=Вилье, Wagner=Вагнер, Weber=Вебер, Weill=Вейль
+
+  Bethune=Бетюн, Bodart=Бодар, Bodson=Бодсон, Borchgrave=Борхграве, Brasseur=Брассёр
+  Cambier=Камбье, Charlier=Шарлье, Close=Клос, Collard=Коллар, Couvreur=Куврёр
+  Delfosse=Дельфосс, Delvaux=Дельво, Deprez=Депре, Dethier=Детье, Evrard=Эврар, Frère=Фрер
+  Goffin=Гоффен, Hardy=Арди, Humblet=Эмбле, Jaspar=Жаспар, Lambotte=Ламботт, Ledoux=Леду
+  Libert=Либер, Ligne=Линь, Mansion=Мансьон, Maréchal=Марешаль, Massart=Массар
+  Mérode=Мерод, Michaux=Мишо, Mortier=Мортье, Neufville=Нёвиль, Nothomb=Нотомб
+  Parmentier=Парментье, Payen=Пайен, Servais=Серве, Tavernier=Тавернье, Thiry=Тири
 `);
 
 /** Франкские имена, которые в новой Франции читаются иначе. */

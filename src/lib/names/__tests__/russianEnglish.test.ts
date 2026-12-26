@@ -123,9 +123,10 @@ describe("два письма не смешиваются", () => {
 
   it("фамилия соседа без русской формы оставляет латинским всё имя", () => {
     expect(say(london, { given: "James", second: "Smith" })).toBe("Джеймс Смит");
-    const german = realisticSurnamesByCulture.western_europe.DE;
+    // В Западной Европе открыты все: чужую фамилию даёт Польша.
+    const polish = realisticSurnamesByCulture.eastern_europe.PL;
     const known = new Set(openCultures.flatMap((culture) => surnamesOf({ ...london, culture })));
-    const foreign = german.filter((surname) => !known.has(surname));
+    const foreign = polish.filter((surname) => !known.has(surname));
     expect(foreign.length).toBeGreaterThan(0);
     for (const second of foreign) expect(say(london, { given: "James", second })).toBeUndefined();
   });
@@ -303,7 +304,8 @@ describe("загрузка", () => {
     });
     expect(russianCoverage({ region: "japan" })).toEqual({ names: "none", dictionaries: [] });
     const country = (id: string) => russianCoverage({ region: "western_europe", country: id }).names;
-    expect(["britain", "ireland", "germany"].map(country)).toEqual(["all", "all", "none"]);
+    expect(["britain", "ireland", "germany"].map(country)).toEqual(["all", "all", "all"]);
+    expect(russianCoverage({ region: "eastern_europe", country: "poland" }).names).toBe("none");
   });
 });
 
