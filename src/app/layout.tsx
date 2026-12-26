@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { LANGUAGE_SCRIPT } from "@/lib/language";
 import { RegisterServiceWorker } from "./register-service-worker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic"],
 });
 
 const geistMono = Geist_Mono({
@@ -19,7 +20,7 @@ const geistMono = Geist_Mono({
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
-  title: "Name Generator",
+  // Заголовка здесь нет: он меняется с языком и живёт в page.tsx.
   description:
     "Names for tabletop characters: historical by period and region, or fantasy.",
   manifest: `${basePath}/manifest.json`,
@@ -42,8 +43,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Скрипт ниже меняет lang до гидратации, и это не расхождение.
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANGUAGE_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
         <RegisterServiceWorker />

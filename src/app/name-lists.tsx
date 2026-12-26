@@ -10,7 +10,9 @@ import {
   undoRemove,
   useSavedNames,
 } from "@/lib/savedNames";
+import type { Language } from "@/lib/language";
 import { originLabel } from "./labels";
+import { messages } from "./messages";
 
 const CARD =
   "rounded-xl border border-black/[.08] bg-white p-4 sm:p-6 dark:border-white/[.145] dark:bg-zinc-950";
@@ -31,26 +33,39 @@ const MESSAGE_MS = 2000;
 function NameButton({
   name,
   origin,
+  language,
   onCopy,
 }: {
   name: string;
   origin?: NameOrigin;
+  language: Language;
   onCopy: (name: string) => void;
 }) {
   const id = useId();
-  const label = originLabel(origin);
+  const label = originLabel(origin, language);
+  const [place, century] = label?.split(" · ") ?? [];
+  const t = messages[language];
   return (
     <button
       type="button"
-      aria-label={`Copy ${name}`}
+      aria-label={t.copy(name)}
       aria-describedby={label && id}
       className={NAME_BUTTON}
       onClick={() => onCopy(name)}
     >
-      <span className="max-w-full min-w-0 break-words">{name}</span>
+      <span lang={t.nameLang} className="max-w-full min-w-0 break-words">
+        {name}
+      </span>
       {label && (
         <span id={id} className={ORIGIN}>
-          {label}
+          {place}
+          {century && (
+            // Период не рвётся по тире, когда подпись занимает две строки.
+            <>
+              {" · "}
+              <span className="whitespace-nowrap">{century}</span>
+            </>
+          )}
         </span>
       )}
     </button>
@@ -60,13 +75,17 @@ function NameButton({
 /** Выданные и сохранённые имена. Касание имени в любом из списков копирует. */
 export function NameLists({
   names,
+  language,
   onMore,
 }: {
   names: GeneratedName[];
+  language: Language;
   onMore: () => void;
 }) {
   const { items, removed, persisted } = useSavedNames();
-  const [message, setMessage] = useState("");
+  const t = messages[language];
+  // Что случилось, а не готовая фраза: язык могут сменить, пока она на экране.
+  const [message, setMessage] = useState<{ copied?: string }>();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -92,9 +111,9 @@ export function NameLists({
 
   async function copy(name: string) {
     const copied = await copyText(name);
-    setMessage(copied ? `Copied: ${name}` : "Could not copy in this browser");
+    setMessage(copied ? { copied: name } : {});
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setMessage(""), MESSAGE_MS);
+    timer.current = setTimeout(() => setMessage(undefined), MESSAGE_MS);
   }
 
   return (
@@ -102,17 +121,17 @@ export function NameLists({
       {names.length > 0 && (
         <section className={CARD}>
           <p className="mb-2 text-sm text-zinc-500 dark:text-zinc-400">
-            Tap a name to copy it, the star to keep it.
+            {t.tapHint}
           </p>
-          <ul aria-label="Generated names" className="flex flex-col divide-y divide-black/[.06] dark:divide-white/[.1]">
+          <ul aria-label={t.generatedNames} className="flex flex-col divide-y divide-black/[.06] dark:divide-white/[.1]">
             {names.map(({ name, origin }, index) => {
               const isSaved = items.some((item) => item.name === name);
               return (
                 <li key={`${name}-${index}`} className="group flex items-center gap-2 py-1">
-                  <NameButton name={name} origin={origin} onCopy={copy} />
+                  <NameButton name={name} origin={origin} language={language} onCopy={copy} />
                   <button
                     type="button"
-                    aria-label={`${isSaved ? "Unsave" : "Save"} ${name}`}
+                    aria-label={isSaved ? t.unsave(name) : t.save(name)}
                     className={ICON_BUTTON}
                     onClick={() => (isSaved ? removeName(name) : saveName(name, origin))}
                   >
@@ -136,7 +155,7 @@ export function NameLists({
             className="mt-3 min-h-11 w-full rounded-full border border-black/20 px-5 font-medium text-black transition-colors hover:bg-black/[.05] lg:hidden dark:border-white/30 dark:text-zinc-50 dark:hover:bg-white/[.08]"
             onClick={onMore}
           >
-            New names
+            {t.newNames}
           </button>
         </section>
       )}
@@ -144,30 +163,28 @@ export function NameLists({
       {names.length === 0 && (
         // Только на широком экране: там справа от формы иначе пустое место.
         <p className="hidden rounded-xl border border-dashed border-black/20 p-6 text-sm text-zinc-500 lg:block dark:border-white/20 dark:text-zinc-400">
-          Names will appear here.
+          {t.empty}
         </p>
       )}
 
       {(items.length > 0 || removed) && (
         <section ref={savedSection} aria-labelledby="saved-names" className={`${CARD} flex flex-col gap-3`}>
           <h2 id="saved-names" className="text-lg font-semibold text-black dark:text-zinc-50">
-            Saved names
+            {t.savedNames}
           </h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            {persisted
-              ? "Kept only on this device. Clearing browser data erases the list."
-              : "This browser does not allow storage: the list lasts only until you reload the page."}
+            {persisted ? t.keptOnDevice : t.notKept}
           </p>
           {items.length > 0 && (
             <ul className="flex flex-col gap-3">
               {items.map(({ name, note, origin }) => (
                 <li key={name} className="flex flex-col gap-1">
                   <div className="group flex items-center gap-2">
-                    <NameButton name={name} origin={origin} onCopy={copy} />
+                    <NameButton name={name} origin={origin} language={language} onCopy={copy} />
                     <button
                       type="button"
                       data-remove={name}
-                      aria-label={`Remove ${name}`}
+                      aria-label={t.remove(name)}
                       className={ICON_BUTTON}
                       onClick={(event) => {
                         focusNext("[data-undo]", event);
@@ -188,8 +205,8 @@ export function NameLists({
                   {/* text-base: поле мельче 16px iOS при касании приближает. */}
                   <input
                     type="text"
-                    aria-label={`Who is ${name}`}
-                    placeholder="Who is it? e.g. innkeeper"
+                    aria-label={t.whoIs(name)}
+                    placeholder={t.notePlaceholder}
                     maxLength={200}
                     value={note}
                     onChange={(event) => setNote(name, event.target.value)}
@@ -201,7 +218,9 @@ export function NameLists({
           )}
           {removed && (
             <p className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
-              <span id="removed-name" className="min-w-0 break-words">Removed {removed.item.name}</span>
+              <span id="removed-name" className="min-w-0 break-words">
+                {t.removed} <span lang={t.nameLang}>{removed.item.name}</span>
+              </span>
               <button
                 type="button"
                 className="min-h-11 px-2 font-medium text-black underline dark:text-zinc-50"
@@ -212,7 +231,7 @@ export function NameLists({
                   undoRemove();
                 }}
               >
-                Undo
+                {t.undo}
               </button>
             </p>
           )}
@@ -220,8 +239,13 @@ export function NameLists({
       )}
 
       {/* Имена целиком, а не только число: одинаковую фразу диктор второй раз не читает. */}
-      <div aria-live="polite" data-testid="names-announcement" className="sr-only">
-        {names.length > 0 && `${names.length} ${names.length === 1 ? "name" : "names"}: ${names.map(({ name }) => name).join(", ")}`}
+      <div aria-live="polite" aria-atomic data-testid="names-announcement" className="sr-only">
+        {names.length > 0 && (
+          <>
+            {t.nameCount(names.length)}:{" "}
+            <span lang={t.nameLang}>{names.map(({ name }) => name).join(", ")}</span>
+          </>
+        )}
       </div>
 
       <div
@@ -232,7 +256,13 @@ export function NameLists({
             : "sr-only"
         }
       >
-        {message}
+        {message?.copied ? (
+          <>
+            {t.copied} <span lang={t.nameLang}>{message.copied}</span>
+          </>
+        ) : (
+          message && t.copyFailed
+        )}
       </div>
     </>
   );

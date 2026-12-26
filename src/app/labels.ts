@@ -1,65 +1,16 @@
-import { countriesByRegion } from "@/lib/names/datasets/countries";
+import type { Language } from "@/lib/language";
+import { countriesByRegion, type Country } from "@/lib/names/datasets/countries";
 import { realisticPeriodMeta } from "@/lib/names/datasets/realistic";
-import type {
-  FantasyCulture,
-  NameOrigin,
-  RealisticCentury,
-  RealisticRegion,
-} from "@/lib/names/types";
-
-// Фонетические регистры фэнтези. Названы все восемь, включая те, что порог
-// ещё не прошли и в список пока не попадают: фаза 3 открывает их, дописывая
-// слова, и название должно быть на месте заранее.
-//
-// Контрол показывается, только если порог прошёл хоть кто-то
-// (`offeredFantasyCultures`): список из одного «Any» — это контрол, который
-// ничего не выбирает, и он хуже, чем его отсутствие. В фазе 2 не прошёл
-// никто, в v0.30.0 его открыли два человеческих регистра, в v0.32.0
-// добавился гном — и каждый раз экран не правился, список считается из
-// данных.
-export const FANTASY_CULTURE_LABELS: Record<FantasyCulture, string> = {
-  elvish: "Elvish",
-  dwarvish: "Dwarvish",
-  orcish: "Orcish",
-  halfling: "Halfling",
-  draconic: "Draconic",
-  infernal: "Infernal",
-  human_north: "Human (north)",
-  human_south: "Human (south)",
-};
-
-export const REGIONS: { value: RealisticRegion | ""; label: string }[] = [
-  { value: "", label: "Any" },
-  { value: "western_europe", label: "Western Europe" },
-  { value: "eastern_europe", label: "Eastern Europe" },
-  { value: "northern_europe", label: "Northern Europe" },
-  { value: "north_america", label: "North America" },
-  { value: "latin_america", label: "Latin America" },
-  { value: "central_asia", label: "Central Asia" },
-  { value: "mena", label: "Middle East & North Africa" },
-  { value: "subsaharan_africa", label: "Sub-Saharan Africa" },
-  { value: "india", label: "India" },
-  { value: "japan", label: "Japan" },
-  { value: "china", label: "China" },
-];
-
-export const CENTURIES: { value: RealisticCentury | ""; label: string }[] = [
-  { value: "", label: "Any" },
-  { value: "600_1100", label: "600–1100" },
-  { value: "1100_1300", label: "1100–1300" },
-  { value: "1300_1550", label: "1300–1550" },
-  { value: "1550_1800", label: "1550–1800" },
-  { value: "1800_1900", label: "1800–1900" },
-  { value: "20th_century", label: "20th century" },
-  { value: "21st_century", label: "21st century" },
-];
+import type { NameOrigin, RealisticRegion } from "@/lib/names/types";
+import { messages } from "./messages";
+import { countriesRu, culturesRu } from "./places.ru";
 
 /**
  * Культуры, которым строка селекта не годится: она составная («Greece &
  * Byzantium») или их несколько — викинги стоят у четырёх стран. Остальные
  * называются своей строкой.
  */
-const CULTURE_LABELS: Record<string, string> = {
+const CULTURE_LABELS = {
   // Западная Европа
   anglo_saxon: "Anglo-Saxon England",
   england: "England",
@@ -100,6 +51,28 @@ const CULTURE_LABELS: Record<string, string> = {
   indus_hindu: "Sindh & Punjab",
   indus_muslim: "Sindh & Punjab",
 };
+export type CultureLabelKey = keyof typeof CULTURE_LABELS;
+
+const CULTURES: Record<Language, Record<CultureLabelKey, string>> = {
+  en: CULTURE_LABELS,
+  ru: culturesRu,
+};
+
+const countryLabel = ({ id, label }: Country, language: Language) =>
+  language === "ru" ? (countriesRu[id] ?? label) : label;
+
+const byRussianAlphabet = new Intl.Collator("ru");
+
+/** Строки селекта. Английские стоят в порядке данных, русские — по алфавиту. */
+export function countryOptions(region: RealisticRegion, language: Language) {
+  const options = countriesByRegion[region].map((country) => ({
+    value: country.id,
+    label: countryLabel(country, language),
+  }));
+  return language === "ru"
+    ? options.sort((a, b) => byRussianAlphabet.compare(a.label, b.label))
+    : options;
+}
 
 /** Своё свойство, а не `constructor`: ключ приходит и из хранилища браузера. */
 function own<T>(record: Record<string, T>, key: unknown): T | undefined {
@@ -110,20 +83,23 @@ function own<T>(record: Record<string, T>, key: unknown): T | undefined {
  * «Bohemia · 1300–1550». Говорит о личном имени: фамилия без фильтра страны
  * может прийти от соседа по региону. Чужая или старая запись — без подписи.
  */
-export function originLabel(origin: NameOrigin | undefined): string | undefined {
+export function originLabel(
+  origin: NameOrigin | undefined,
+  language: Language = "en"
+): string | undefined {
+  const t = messages[language];
   if (!origin || typeof origin !== "object") return undefined;
   if ("race" in origin) {
-    return origin.race === "any" ? "Fantasy" : own(FANTASY_CULTURE_LABELS, origin.race);
+    return origin.race === "any" ? t.settings.fantasy : own(t.races, origin.race);
   }
   const meta = own(realisticPeriodMeta, origin.period);
   if (!meta) return undefined;
   const { culture } = origin;
+  const country = countriesByRegion[meta.region].find(
+    ({ cultures }) => culture !== undefined && cultures.includes(culture)
+  );
   const place =
-    own(CULTURE_LABELS, culture) ??
-    countriesByRegion[meta.region].find(
-      ({ cultures }) => culture !== undefined && cultures.includes(culture)
-    )?.label ??
-    REGIONS.find(({ value }) => value === meta.region)?.label;
-  const century = CENTURIES.find(({ value }) => value === meta.century)?.label;
-  return `${place} · ${century}`;
+    own(CULTURES[language], culture) ??
+    (country ? countryLabel(country, language) : t.regions[meta.region]);
+  return `${place} · ${t.centuries[meta.century]}`;
 }

@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { CENTURIES, FANTASY_CULTURE_LABELS, REGIONS } from "./labels";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { countryOptions } from "./labels";
+import { LanguageSwitch } from "./language-switch";
+import { messages, type Messages } from "./messages";
 import { NameLists } from "./name-lists";
 import {
   generateNamesWithOrigin,
@@ -9,20 +11,21 @@ import {
   offeredFantasyCultures,
   realisticNameCount,
 } from "@/lib/names/generateNames";
-import { countriesByRegion, FEW_NAMES } from "@/lib/names/datasets/countries";
+import { FEW_NAMES } from "@/lib/names/datasets/countries";
+import { useLanguage } from "@/lib/useLanguage";
 import type {
   FantasyCulture,
-  GenderRequest,
   GeneratedName,
   RealisticCentury,
   RealisticRegion,
   Setting,
 } from "@/lib/names/types";
 
-const SETTINGS: { value: Setting; label: string }[] = [
-  { value: "fantasy", label: "Fantasy" },
-  { value: "realistic", label: "Realistic" },
-];
+// Порядок вариантов — порядок ключей словаря, он на обоих языках один.
+const keysOf = <K extends string>(labels: Record<K, string>) => Object.keys(labels) as K[];
+const SETTINGS = keysOf(messages.en.settings);
+const REGIONS = keysOf(messages.en.regions);
+const CENTURIES = keysOf(messages.en.centuries);
 
 // "Any" sits first, next to Any region and Any century, and means the same
 // thing they do: no filter. It replaces "Neutral", which promised something
@@ -30,11 +33,7 @@ const SETTINGS: { value: Setting; label: string }[] = [
 // cells — and which below the engine quietly meant "masculine, only without
 // a title": the patronymic took the male form and the surname filter merely
 // dropped the gendered surnames. Male stays the default.
-const GENDERS: { value: GenderRequest; label: string }[] = [
-  { value: "any", label: "Any" },
-  { value: "male", label: "Male" },
-  { value: "female", label: "Female" },
-];
+const GENDERS = keysOf(messages.en.genders);
 
 // How many names one press generates. A list rather than a number input: ten
 // discrete values need no typing, and on a phone a number input is unusable —
@@ -50,14 +49,19 @@ const FIELD =
   "flex min-w-0 flex-col gap-1 text-sm font-medium text-zinc-700 dark:text-zinc-300";
 // 44 пикселя в высоту, как у кнопок имён: меньше на телефоне пальцем не попасть.
 // Рамка не бледнее 3:1 к фону (WCAG 1.4.11).
+// На 320 px поля уже: с обычными «1800–1900» теряет последнюю цифру.
 const SELECT =
-  "min-h-11 w-full rounded-md border border-black/45 bg-white px-2 text-base text-black dark:border-white/40 dark:bg-black dark:text-zinc-50";
+  "min-h-11 w-full rounded-md border border-black/45 bg-white px-1 text-base min-[360px]:px-2 text-black dark:border-white/40 dark:bg-black dark:text-zinc-50";
+// Регион и страна во всю ширину, и длинное значение переносится на вторую строку:
+// «Доминиканская Республика (мало имён)» на телефоне иначе режется. Узким полям
+// перенос вреден: он рвёт «1800–1900» по тире.
+const WIDE_SELECT = `${SELECT} leading-5 whitespace-normal`;
 const CHECK =
   "flex min-h-11 items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300";
 
 interface Settings {
   setting: Setting;
-  gender: GenderRequest;
+  gender: keyof Messages["genders"];
   count: number;
   region: RealisticRegion | "";
   /** Строка из `countriesByRegion`, "" значит «любая». */
@@ -96,6 +100,8 @@ function namesFor({ region, country, century, culture, ...rest }: Settings): Gen
 }
 
 export default function Home() {
+  const language = useLanguage();
+  const t = messages[language];
   const [settings, setSettings] = useState(INITIAL);
   const [names, setNames] = useState<GeneratedName[]>([]);
   // Сколько раз нажали кнопку: по нему, а не по списку, решается прокрутка.
@@ -112,6 +118,14 @@ export default function Home() {
     includeTitle,
     includeNickname,
   } = settings;
+
+  // Страница собрана по-английски, и скрипт в head спрятал её, если нужен
+  // русский. Показать можно, когда он нарисован: гидратация начинает с английского.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.lang = language;
+    if (language === "ru") root.removeAttribute("data-language-pending");
+  }, [language]);
 
   /**
    * Показанный список всегда отвечает выбранным настройкам. Раньше смена
@@ -164,9 +178,16 @@ export default function Home() {
     list.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
   }, [presses]);
 
-  const regions = REGIONS.map((option) => ({
+  const regions = [
+    { value: "", label: t.any.region },
+    ...REGIONS.map((value) => ({ value, label: t.regions[value] })),
+  ].map((option) => ({
     ...option,
-    disabled: !hasRealisticPeriod(option.value || undefined, century || undefined, gender),
+    disabled: !hasRealisticPeriod(
+      (option.value as RealisticRegion) || undefined,
+      century || undefined,
+      gender
+    ),
   }));
   const inCountry = country || undefined;
   /**
@@ -176,9 +197,12 @@ export default function Home() {
   const withFewNames = (label: string, forCentury: string, forCountry: string) => {
     if (!region || !forCentury || !forCountry) return label;
     const total = realisticNameCount(region, forCentury as RealisticCentury, gender, forCountry);
-    return total > 0 && total < FEW_NAMES ? `${label} (few names)` : label;
+    return total > 0 && total < FEW_NAMES ? `${label} (${t.fewNames})` : label;
   };
-  const centuries = CENTURIES.map((option) => ({
+  const centuries = [
+    { value: "", label: t.any.century },
+    ...CENTURIES.map((value) => ({ value, label: t.centuries[value] })),
+  ].map((option) => ({
     ...option,
     // У выбранного века пометку несёт поле страны: в половине экрана она
     // обрезалась до «1300–1550 (fev».
@@ -188,17 +212,17 @@ export default function Home() {
         : withFewNames(option.label, option.value, country),
     disabled: !hasRealisticPeriod(
       region || undefined,
-      option.value || undefined,
+      (option.value as RealisticCentury) || undefined,
       gender,
       inCountry
     ),
   }));
-  const rows = region ? countriesByRegion[region] : [];
+  const rows = region ? countryOptions(region, language) : [];
   const countries = rows.length > 1
-    ? rows.map(({ id, label }) => ({
-        value: id,
-        label: withFewNames(label, century, id),
-        disabled: !hasRealisticPeriod(region || undefined, century || undefined, gender, id),
+    ? rows.map(({ value, label }) => ({
+        value,
+        label: withFewNames(label, century, value),
+        disabled: !hasRealisticPeriod(region || undefined, century || undefined, gender, value),
       }))
     : [];
   const hintId = [...regions, ...countries, ...centuries].some((option) => option.disabled)
@@ -207,14 +231,18 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-zinc-50 px-4 py-6 font-sans sm:px-6 lg:py-16 dark:bg-black">
+      {/* Здесь, а не в metadata: оттуда Next после загрузки возвращал бы
+          английский заголовок. В собранной странице он всё равно есть. */}
+      <title>{t.title}</title>
       <main className="grid w-full max-w-xl items-start gap-4 lg:max-w-5xl lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-8">
-        <h1 className="text-2xl font-semibold text-black lg:col-span-2 dark:text-zinc-50">
-          Name Generator
-        </h1>
+        <div className="flex items-center justify-between gap-2 lg:col-span-2">
+          <h1 className="min-w-0 text-2xl font-semibold text-black dark:text-zinc-50">{t.title}</h1>
+          <LanguageSwitch language={language} />
+        </div>
 
         <div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-xl border border-black/[.08] bg-white p-4 sm:p-6 dark:border-white/[.145] dark:bg-zinc-950">
           <label className={FIELD}>
-            Setting
+            {t.setting}
             <select
               className={SELECT}
               value={setting}
@@ -231,16 +259,16 @@ export default function Home() {
                 });
               }}
             >
-              {SETTINGS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
+              {SETTINGS.map((value) => (
+                <option key={value} value={value}>
+                  {t.settings[value]}
                 </option>
               ))}
             </select>
           </label>
 
           <label className={FIELD}>
-            Count
+            {t.count}
             <select
               className={SELECT}
               value={count}
@@ -254,9 +282,11 @@ export default function Home() {
             </select>
           </label>
 
+          {/* Список из одного «Any» хуже, чем никакого: поле есть, только если
+              порог прошла хоть одна раса. */}
           {setting === "fantasy" && offeredFantasyCultures.length > 0 && (
             <label className={`${FIELD} col-span-2`}>
-              Race
+              {t.race}
               <select
                 className={SELECT}
                 value={culture}
@@ -264,10 +294,10 @@ export default function Home() {
                   change({ culture: event.target.value as FantasyCulture | "" })
                 }
               >
-                <option value="">Any</option>
+                <option value="">{t.any.race}</option>
                 {offeredFantasyCultures.map((option) => (
                   <option key={option} value={option}>
-                    {FANTASY_CULTURE_LABELS[option]}
+                    {t.races[option]}
                   </option>
                 ))}
               </select>
@@ -277,9 +307,9 @@ export default function Home() {
           {setting === "realistic" && (
             <>
               <label className={`${FIELD} col-span-2`}>
-                Region
+                {t.region}
                 <select
-                  className={SELECT}
+                  className={WIDE_SELECT}
                   aria-describedby={hintId}
                   value={region}
                   onChange={(event) =>
@@ -296,14 +326,14 @@ export default function Home() {
 
               {countries.length > 0 && (
                 <label className={`${FIELD} col-span-2`}>
-                  Country
+                  {t.country}
                   <select
-                    className={SELECT}
+                    className={WIDE_SELECT}
                     aria-describedby={hintId}
                     value={country}
                     onChange={(event) => change({ country: event.target.value })}
                   >
-                    <option value="">Any</option>
+                    <option value="">{t.any.country}</option>
                     {countries.map((option) => (
                       <option key={option.value} value={option.value} disabled={option.disabled}>
                         {option.label}
@@ -314,7 +344,7 @@ export default function Home() {
               )}
 
               <label className={FIELD}>
-                Century
+                {t.century}
                 <select
                   className={SELECT}
                   aria-describedby={hintId}
@@ -334,18 +364,18 @@ export default function Home() {
           )}
 
           <label className={setting === "fantasy" ? `${FIELD} col-span-2` : FIELD}>
-            Gender
+            {t.gender}
             <select
               className={SELECT}
               value={gender}
               onChange={(event) =>
-                change({ gender: event.target.value as GenderRequest })
+                change({ gender: event.target.value as Settings["gender"] })
               }
             >
-              {GENDERS.map((option) => (
+              {GENDERS.map((value) => (
                 <option
-                  key={option.value}
-                  value={option.value}
+                  key={value}
+                  value={value}
                   // Only the realistic setting has cells that can be empty.
                   // Nine of them are — pre-modern North America, Latin
                   // America and sub-Saharan Africa — and there not even Any
@@ -355,12 +385,12 @@ export default function Home() {
                     !hasRealisticPeriod(
                       region || undefined,
                       century || undefined,
-                      option.value,
+                      value,
                       inCountry
                     )
                   }
                 >
-                  {option.label}
+                  {t.genders[value]}
                 </option>
               ))}
             </select>
@@ -368,7 +398,7 @@ export default function Home() {
 
           {setting === "realistic" && hintId && (
             <p id={hintId} className="col-span-2 text-sm text-zinc-500 dark:text-zinc-400">
-              Greyed-out options have no names for this combination.
+              {t.greyedOut}
             </p>
           )}
 
@@ -380,7 +410,7 @@ export default function Home() {
                 checked={includeTitle}
                 onChange={(event) => change({ includeTitle: event.target.checked })}
               />
-              Include title
+              {t.includeTitle}
             </label>
             <label className={CHECK}>
               <input
@@ -389,7 +419,7 @@ export default function Home() {
                 checked={includeNickname}
                 onChange={(event) => change({ includeNickname: event.target.checked })}
               />
-              Include nickname
+              {t.includeNickname}
             </label>
           </div>
 
@@ -397,12 +427,12 @@ export default function Home() {
             className="col-span-2 rounded-full bg-foreground px-5 py-3 font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
             onClick={generate}
           >
-            {names.length === 0 ? "Generate" : "New names"}
+            {names.length === 0 ? t.generate : t.newNames}
           </button>
         </div>
 
         <div ref={results} className="flex min-w-0 flex-col gap-4 *:scroll-mt-4 lg:gap-8">
-          <NameLists names={names} onMore={generate} />
+          <NameLists names={names} language={language} onMore={generate} />
         </div>
       </main>
     </div>
