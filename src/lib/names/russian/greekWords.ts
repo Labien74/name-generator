@@ -185,7 +185,8 @@ export const surnames = dictionary(`
   Marinakis=Маринакис, Maris=Марис, Markides=Маркидис, Markopoulos=Маркопулос
   Matsis=Мацис, Mavrides=Мавридис, Mavrogordato=Маврогордато, Mavrokordatos=Маврокордатос
   Mavromatis=Мавроматис, Mavromichalis=Мавромихалис, Mavronicolas=Маврониколас
-  Mavropoulos=Мавропулос, Mavroyiannis=Маврояннис, Melas=Мелас, Mercouris=Меркурис
+  Mavropoulos=Мавропулос, Mavroyiannis=Маврояннис, Mavrozomes=Маврозом, Mavrozomissa=Маврозомисса
+  Melas=Мелас, Mercouris=Меркурис
   Metaxas=Метаксас, Mexis=Мексис, Michaelides=Михаилидис, Michalopoulos=Михалопулос
   Mikellides=Микеллидис, Mina=Мина, Mindler=Миндлер, Mitropoulos=Митропулос
   Mitsopoulos=Мицопулос, Moushiouttas=Мушиуттас, Mouskos=Мускос, Mylonas=Милонас
@@ -248,7 +249,7 @@ export const surnames = dictionary(`
   Strategopoulina=Стратигопулина, Strategopoulos=Стратигопул, Tarchaneiotes=Тарханиот
   Tarchaneiotissa=Тарханиотисса, Taronites=Таронит, Taronitissa=Таронитисса
   Tornikes=Торник, Tornikina=Торникина, Tornikios=Торникий, Vatatzes=Ватац
-  Vatatzina=Ватацина
+  Vatatzaina=Ватацена, Vatatzina=Ватацина
 `);
 
 export const places = dictionary("");
