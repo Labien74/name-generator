@@ -217,16 +217,17 @@ export const easternEuropeHighBynames: Rules = {
       Szepes Pozsony
     `),
   ],
-  // Династия зовётся тем же способом: Неманичи — сыновья Немани.
+  // Династия зовётся тем же способом: Неманичи — сыновья Немани. Дочь зовётся по отцу
+  // притяжательным, как в 600–1100: Stefanova, а от имени на -a — Nemanjina.
   serbia: [
     patronymics({
-      "ović/ović": `
+      "ović/ova": `
         Stefan Vukan Dragutin Milutin Tihomir Rastko:Rastk Strez Dmitar:Dmitr Danilo:Danil
         Mladen
       `,
-      "ević/ević": "Uroš Đorđe:Đorđ",
-      "ljević/ljević": "Radoslav:Radosav Vladislav Miroslav Prvoslav",
-      "ić/ić": "Nemanja:Nemanj Zavida:Zavid Desa:Des Grubeša:Grubeš Sava:Sav Grdeša:Grdeš",
+      "ević/eva": "Uroš Đorđe:Đorđ",
+      "ljević/ljeva": "Radoslav:Radosav Vladislav Miroslav Prvoslav",
+      "ić/ina": "Nemanja:Nemanj Zavida:Zavid Desa:Des Grubeša:Grubeš Sava:Sav Grdeša:Grdeš",
     }),
     places("of", `
       Ras Zeta Hum Travunija Duklja Raška Kotor Prizren Peć Braničevo Studenica Mačva
@@ -280,13 +281,13 @@ export const easternEuropeLateBynames: Rules = {
   rus: [patronymics({ "/a": RUSSIAN_STEMS }), patronymics({ "ich/na": RUSSIAN_STEMS })],
   serbia: [
     patronymics({
-      "ović/ović": `
+      "ović/ova": `
         Stefan Jovan Ivan Vuk Vukašin Teodor Pavle:Pavl Mihailo:Mihail Stanko:Stank
         Branko:Brank Marko:Mark Tvrtko:Tvrtk Konstantin
       `,
-      "ević/ević": "Lazar Miloš Đurađ:Đurđ Đorđe:Đorđ Radič Ivaniš Grgur Hrvoje:Hrvoj",
-      "ljević/ljević": "Vladislav",
-      "ić/ić": "Nikola:Nikol Balša:Balš Ostoja:Ostoj Dragiša:Dragiš",
+      "ević/eva": "Lazar Miloš Đurađ:Đurđ Đorđe:Đorđ Radič Ivaniš Grgur Hrvoje:Hrvoj",
+      "ljević/ljeva": "Vladislav",
+      "ić/ina": "Nikola:Nikol Balša:Balš Ostoja:Ostoj Dragiša:Dragiš",
     }),
     places("of", `
       Zeta Raška Hum Braničevo Mačva Podrinje Smederevo Kruševac Prizren Kotor Kosovo

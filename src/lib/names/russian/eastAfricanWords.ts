@@ -7,18 +7,19 @@ import { dictionary } from "./compose";
  * **Добавил имя этим странам — добавь русскую форму**, иначе упадёт тест.
  */
 export const given = dictionary(`
-  Aden=Аден, Arap=Арап, Barnabas=Барнабас, Benson=Бенсон, Boaz=Боаз, Boniface=Бонифас
-  Catullo=Катулло, Collins=Коллинз, Dickson=Диксон, Eliud=Элиуд, Erick=Эрик, Evans=Эванс
-  Fredrick=Фредрик, Ismael=Исмаэль, Justus=Джастус, Kipyegon=Кипьегон, Laban=Лабан
+  Abdul=Абдул, Aden=Аден, Barnabas=Барнабас, Benson=Бенсон, Boaz=Боаз, Boniface=Бонифас
+  Collins=Коллинз, Dickson=Диксон, Eliud=Элиуд, Erick=Эрик, Evans=Эванс
+  Fredrick=Фредрик, Ismael=Исмаэль, Johnson=Джонсон
+  Justus=Джастус, Kipyegon=Кипьегон, Laban=Лабан
   Marius=Мариус, Pascal=Паскаль, Phanuel=Фануэль, Raphael=Рафаэль, Rodgers=Роджерс
   Samson=Самсон, Samwel=Самвел, Titus=Титус, Willy=Вилли, Wycliffe=Уиклифф
 
   Achieng=Ачиенг, Auma=Аума, Celestine=Селестина, Damaris=Дамарис, Edinah=Эдина
-  Elsebeth=Эльзебет, Evelyne=Эвелин, Everlyn=Эверлин, Fidelis=Фиделис, Francisca=Франсиска
+  Evelyne=Эвелин, Everlyn=Эверлин, Fidelis=Фиделис, Francisca=Франсиска
   Gaudencia=Гауденсия, Hellen=Хелен, Jacinta=Джасинта, Janeth=Джанет, Jasmin=Жасмин
-  Joannah=Джоанна, Justina=Джастина, Kalonzo=Калонзо, Kellen=Келлен, Lenah=Лена
+  Joannah=Джоанна, Justina=Джастина, Kellen=Келлен, Lenah=Лена
   Linet=Линет, Loice=Лойс, Mable=Мейбл, Magdalene=Магдалина, Makena=Макена, Milka=Милка
-  Mirella=Мирелла, Muringo=Муринго, Muthoni=Мутони, Naila=Наила, Oria=Ориа, Pamella=Памелла
+  Muringo=Муринго, Muthoni=Мутони, Naila=Наила, Oria=Ориа, Pamella=Памелла
   Pascaline=Паскалин, Philo=Фило, Priscah=Приска, Queen=Куин, Raychelle=Рейчел
   Rebeka=Ребека, Rehema=Рехема, Rhodia=Родия, Rosalyn=Розалин, Sabina=Сабина, Selina=Селина
   Seraphine=Серафина, Shamin=Шамин, Speranza=Сперанца, Tekla=Текла, Teresia=Терезия
@@ -38,7 +39,7 @@ export const given = dictionary(`
 /** Только то, чего нет среди личных имён или что фамилией пишется иначе. */
 export const surnames = dictionary(`
   Adan=Адан, Adema=Адема, Awori=Авори, Barasa=Бараса, Barsosio=Барсосио, Bett=Бетт
-  Biwott=Бивотт, Brunlehner=Брунленер, Chebet=Чебет, Chege=Чеге, Chelimo=Челимо
+  Biwott=Бивотт, Chebet=Чебет, Chege=Чеге, Chelimo=Челимо
   Chemtai=Чемтаи, Chemweno=Чемвено, Chepchumba=Чепчумба, Chepkirui=Чепкируи
   Chepkoech=Чепкоэч, Chepkwony=Чепквони, Chepng'etich=Чепнгетич, Chepngeno=Чепнгено
   Cherono=Чероно, Cherop=Чероп, Cheruiyot=Черуйот, Chesang=Чесанг, Chesire=Чесире
@@ -64,7 +65,7 @@ export const surnames = dictionary(`
   Oluoch=Олуоч, Omondi=Омонди, Omwenga=Омвенга, Onyango=Оньянго, Opondo=Опондо
   Origi=Ориги, Otieno=Отиено, Ouko=Оуко, Ouma=Оума, Owino=Овино, Owuor=Овуор, Rono=Роно
   Rotich=Ротич, Rudisha=Рудиша, Ruto=Руто, Shang=Шанг, Sharma=Шарма, Singh=Сингх, Tanui=Тануи, Too=Тоо
-  Trzebinski=Тшебиньский, Wafula=Вафула, Wahome=Вахоме, Wainaina=Вайнайна, Wako=Вако
+  Wafula=Вафула, Wahome=Вахоме, Wainaina=Вайнайна, Wako=Вако
   Wamalwa=Вамалва, Wambui=Вамбуи, Wanjiru=Ванджиру, Wanyama=Ваньяма, Wanyonyi=Ваньоньи
   Waweru=Ваверу, Were=Вере, Yego=Йего
 

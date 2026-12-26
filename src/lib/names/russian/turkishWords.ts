@@ -12,7 +12,7 @@ export const given = dictionary(`
   Abdulbaki=Абдулбаки, Abdulbasit=Абдулбасит, Abdulhamid=Абдулхамид, Abdulkadir=Абдулкадир
   Abdulkerim=Абдулкерим, Abdulmecid=Абдулмеджид, Abdurrahim=Абдуррахим, Abdurrezzak=Абдуррезак
   Abdussamed=Абдуссамед, Abide=Абиде, Abidin=Абидин, Adile=Адиле, Afife=Афифе
-  Ahmed-Pasha=Ахмед-Паша, Ahmet=Ахмет, Aise=Аише, Akile=Акиле, Aktimur=Актимур, Alaeddin=Алаэддин
+  Ahmet=Ахмет, Aise=Аише, Akile=Акиле, Aktimur=Актимур, Alaeddin=Алаэддин
   Alev=Алев, Aliye=Алие, Amine=Амине, Aram=Арам, Arda=Арда, Arshak=Аршак, Asiye=Асие, Asım=Асым
   Asli=Аслы, Atike=Атике, Atilla=Атилла, Atıf=Атыф, Avni=Авни, Ayas=Аяс, Aydin=Айдын, Ayhan=Айхан
   Ayla=Айла, Aylin=Айлин, Aynisah=Айнишах, Ayse=Айше, Ayşe=Айше, Aysegul=Айшегюль, Aysel=Айсель
@@ -48,10 +48,10 @@ export const given = dictionary(`
   Husameddin=Хюсамеддин, Huseyin=Хюсейн, Hüseyin=Хюсейн, Hüsnü=Хюсню, Husnusah=Хюснюшах
   Husrev=Хюсрев, Iakovos=Яковос, İbrahim=Ибрахим, Ilhan=Ильхан, Inci=Инджи, Ipek=Ипек
   Iqbal=Икбаль, Irem=Ирем, Isfendiyar=Исфендияр, Ishak=Исхак, Isik=Ышик, İsmail=Исмаил
-  Ismet=Исмет, Ismihan=Исмихан, Ivaz=Иваз, Izzet=Иззет, Kaan=Каан, Kalaylikoz=Калайлыкоз
+  Ismet=Исмет, Ismihan=Исмихан, Ivaz=Иваз, Izzet=Иззет, Kaan=Каан
   Kalender=Календер, Kamersah=Камершах, Karaca=Караджа, Karaman=Караман, Karapet=Карапет
   Karesi=Кареси, Karimeh=Кериме, Kasim=Касым, Kâzım=Кязым, Kemal=Кемаль, Kemaleddin=Кемаледдин
-  Kemankes=Кеманкеш, Kenan=Кенан, Keran=Керан, Kerem=Керем, Khachatur=Хачатур
+  Kenan=Кенан, Keran=Керан, Kerem=Керем, Khachatur=Хачатур
   Konstantinos=Константинос, Korkut=Коркут, Kose=Кёсе, Kosem=Кёсем, Kubra=Кюбра
   Kutbeddin=Кутбеддин, Lale=Лале, Latife=Латифе, Levon=Левон, Leyla=Лейла, Lutfi=Лютфи
   Mahfiruz=Махфируз, Mahidevran=Махидевран, Mahperi=Махпери, Mahtab=Махтаб, Makbule=Макбуле
@@ -60,7 +60,7 @@ export const given = dictionary(`
   Metin=Метин, Meylisah=Мейлишах, Mihri=Михри, Mihrimah=Михримах, Mihrisah=Михришах, Miklos=Миклош
   Mine=Мине, Mithat=Митхат, Muazzez=Муаззез, Mubarek=Мубарек, Müfide=Мюфиде, Muhammet=Мухаммет
   Muhtereme=Мухтереме, Muhyiddin=Мухиддин, Münire=Мюнире, Murat=Мурат, Murtaza=Муртаза
-  Musahip=Мусахип, Muslihuddin=Муслихуддин, Naci=Наджи, Naciye=Наджие, Naile=Наиле, Nakiye=Накие
+  Muslihuddin=Муслихуддин, Naci=Наджи, Naciye=Наджие, Naile=Наиле, Nakiye=Накие
   Naksidil=Накшидиль, Nasreddin=Насреддин, Nasuh=Насух, Nazim=Назым, Nazime=Назиме, Nazmi=Назми
   Nazperver=Назпервер, Necdet=Недждет, Nedim=Недим, Nedret=Недрет, Nefise=Нефисе, Nene=Нене
   Nergis=Нергис, Nergissah=Нергисшах, Neriman=Нериман, Nesrin=Несрин, Nezahat=Незахат
@@ -72,13 +72,13 @@ export const given = dictionary(`
   Raziye=Разие, Raziyye=Разие, Refik=Рефик, Reşat=Решат, Resid=Решид, Rifat=Рифат, Rıza=Рыза
   Rukiye=Рукие, Rukiyye=Рукие, Rumeysa=Румейса, Rustem=Рустем, Rüştü=Рюштю, Saban=Шабан
   Sabiha=Сабиха, Sacide=Саджиде, Sadreddin=Садреддин, Safiyye=Сафие, Sahin=Шахин, Sakir=Шакир
-  Şakir=Шакир, Samiye=Самие, Sanavber=Санавбер, Saniye=Сание, Sarhos=Сархош, Saruca=Саруджа
+  Şakir=Шакир, Samiye=Самие, Sanavber=Санавбер, Saniye=Сание, Saruca=Саруджа
   Savci=Савджи, Seda=Седа, Sefik=Шефик, Şefik=Шефик, Şefika=Шефика, Sehabeddin=Шехабеддин
   Seher=Сехер, Sehsuvar=Шехсувар, Şehsuvar=Шехсувар, Şekibe=Шекибе, Selahattin=Селахаттин
-  Selin=Селин, Semiz=Семиз, Semra=Семра, Semseddin=Шемседдин, Semsiruhsar=Шемсирухсар
+  Selin=Селин, Semra=Семра, Semseddin=Шемседдин, Semsiruhsar=Шемсирухсар
   Seniha=Сениха, Serafeddin=Шерафеддин, Serap=Серап, Serdar=Сердар, Seref=Шереф, Şerife=Шерифе
   Serkan=Серкан, Serpil=Серпиль, Servet=Сервет, Sevim=Севим, Şevket=Шевкет, Şevki=Шевки
-  Seyfeddin=Сейфеддин, Seytan=Шейтан, Shayesteh=Шайесте, Shirin=Ширин, Sibel=Сибель, Sinem=Синем
+  Seyfeddin=Сейфеддин, Shayesteh=Шайесте, Shirin=Ширин, Sibel=Сибель, Sinem=Синем
   Sirin=Ширин, Sittisah=Ситтишах, Sivekar=Шивекяр, Siyavus=Сиявуш, Sofu=Софу, Stefanos=Стефанос
   Şükrü=Шюкрю, Sukrullah=Шюкруллах, Şüküfe=Шюкюфе, Suleyman=Сулейман, Süleyman=Сулейман, Suna=Суна
   Sunbul=Сюнбюль, Sungur=Сунгур, Sungurtekin=Сунгуртекин, Sunullah=Сунуллах, Suphi=Супхи
@@ -94,7 +94,7 @@ export const given = dictionary(`
 
 /** Фамилии, которых нет среди имён или которые пишутся иначе. */
 export const surnames = dictionary(`
-  Abapus-I=Абапуши, Abdulvasi=Абдулваси, Acar=Аджар, Acemi=Аджеми, Ağaoğlu=Агаоглу, Agehi=Агехи
+  Abdulvasi=Абдулваси, Acar=Аджар, Acemi=Аджеми, Ağaoğlu=Агаоглу, Agehi=Агехи
   Ahdari=Ахдари, Ahi=Ахи, Ahlati=Ахлати, Ahmedi=Ахмеди, Ahmedli=Ахмедли, Ahteri=Ахтери
   Akdik=Акдик, Aker=Акер, Akin=Акын, Akkaya=Аккая, Aksarayi=Аксарайи, Aksoy=Аксой, Aksu=Аксу
   Aktas=Акташ, Akyürek=Акьюрек, Albayrak=Албайрак, Altay=Алтай, Ankaravi=Анкарави
@@ -103,22 +103,22 @@ export const surnames = dictionary(`
   Avci=Авджы, Ayasi=Аяси, Ayaşlı=Аяшлы, Aydini=Айдыни, Aydinli=Айдынлы, Aydın=Айдын, Aytaç=Айтач
   Baghishetsi=Багишеци, Bahsi=Бахши, Baki=Баки, Barlas=Барлас, Basiri=Басири, Basman=Басман
   Bateyi=Батейи, Bayar=Баяр, Bayburtlu=Байбуртлу, Baydar=Байдар, Bayındır=Байындыр
-  Bayraktar=Байрактар, Bayram-I=Байрами, Baysal=Байсал, Bekayi=Бекайи, Benli=Бенли, Berker=Беркер
-  Bey=Бей, Beyazidi=Беязиди, Bilgili=Бильгили, Bilgin=Бильгин, Birgivi=Биргиви, Bistami=Бистами
+  Bayraktar=Байрактар, Baysal=Байсал, Bekayi=Бекайи, Benli=Бенли, Berker=Беркер
+  Beyazidi=Беязиди, Bilgili=Бильгили, Bilgin=Бильгин, Birgivi=Биргиви, Bistami=Бистами
   Bitlisi=Битлиси, Biyikli=Быйыклы, Bosnevi=Босневи, Bozkurt=Бозкурт, Buhari=Бухари, Bulut=Булут
-  Bursali=Бурсалы, Burusawi=Бурусави, Bushati=Бушати, Cakir=Чакыр, Çakır=Чакыр, Candarli=Чандарлы
-  Catalcali=Чаталджалы, Cavli=Чавлы, Çelebi=Челеби, Celik=Челик, Çelik=Челик, Celili=Джелили
+  Bursali=Бурсалы, Burusawi=Бурусави, Bushati=Бушати, Çakır=Чакыр, Candarli=Чандарлы
+  Catalcali=Чаталджалы, Cavli=Чавлы, Çelebi=Челеби, Çelik=Челик, Celili=Джелили
   Cemali=Джемали, Cetin=Четин, Cetinkaya=Четинкая, Ceylan=Джейлан, Ceziri=Джезири, Çınar=Чынар
   Colak=Чолак, Congi=Чонги, Corlulu=Чорлулу, Coskun=Джошкун, Dai=Даи, Danismendli=Данишмендли
   Dasini=Дасини, Dede=Деде, Dehhani=Деххани, Demir=Демир, Demirel=Демирель, Demirtasi=Демирташи
   Dertli=Дертли, Dikmen=Дикмен, Dinç=Динч, Dino=Дино, Divrigi=Дивриги, Doğan=Доган
-  Dulkadirli=Дулкадирли, Duru=Дуру, Edirneli=Эдирнели, Efendi=Эфенди, Egridirli=Эгридирли
+  Dulkadirli=Дулкадирли, Duru=Дуру, Edirneli=Эдирнели, Egridirli=Эгридирли
   Eldem=Эльдем, Eleftheriou=Элефтериу, Emri=Эмри, Enveri=Энвери, Erdem=Эрдем, Erel=Эрель
   Erem=Эрем, Ergin=Эргин, Ergün=Эргюн, Ersoy=Эрсой, Ertuğrul=Эртугрул, Erzincani=Эрзинджани
   Erzurumi=Эрзуруми, Esen=Эсен, Eyüboğlu=Эюбоглу, Fakiri=Факири, Fehmi=Фехми, Fevri=Феври
   Feyzi=Фейзи, Figani=Фигани, Fırat=Фырат, Frashëri=Фрашери, Fuzuli=Физули, Gazzali=Газзали
   Gelibolulu=Гелиболулу, Geredeli=Гередели, Germiyanoglu=Гермияноглу, Ghazali=Газали
-  Gökmen=Гёкмен, Golemi=Големи, Gritti=Гритти, Guler=Гюлер, Güler=Гюлер, Guner=Гюнер
+  Gökmen=Гёкмен, Golemi=Големи, Gritti=Гритти, Güler=Гюлер, Guner=Гюнер
   Guneri=Гюнери, Güney=Гюней, Gungor=Гюнгёр, Gür=Гюр, Gurani=Гюрани, Gürsoy=Гюрсой, Guven=Гювен
   Habibi=Хабиби, Hadimi=Хадими, Hakiki=Хакики, Hakki=Хаккы, Halimi=Халими, Halveti=Халвети
   Hamshenci=Хамшенджи, Handali=Хандали, Harputi=Харпути, Haseki=Хасеки, Hayali=Хаяли
@@ -128,19 +128,19 @@ export const surnames = dictionary(`
   Karahisari=Карахисари, Karamani=Карамани, Karatas=Караташ, Karatheodori=Каратеодори
   Kastamonulu=Кастамонулу, Kastrioti=Кастриоти, Kaya=Кая, Kayseri=Кайсери, Kayserili=Кайсерили
   Kefevi=Кефеви, Keghi=Кеги, Kesteli=Кестели, Khatai=Хатаи, Khayali=Хаяли, Khlatetsi=Хлатеци
-  Kilic=Кылыч, Kirmasti=Кирмасти, Kirsehri=Киршехри, Kılıç=Кылыч, Koc=Коч, Konevi=Коневи
+  Kirmasti=Кирмасти, Kirsehri=Киршехри, Kılıç=Кылыч, Koc=Коч, Konevi=Коневи
   Koprulu=Кёпрюлю, Köprülü=Кёпрюлю, Korkmaz=Коркмаз, Kurt=Курт, Latifi=Латифи, Mahremi=Махреми
   Malatyali=Малатьялы, Malchi=Малхи, Manas=Манас, Marasi=Мараши, Meali=Меали, Melihi=Мелихи
   Memi=Меми, Mengucekli=Менгюджекли, Mentesevili=Ментешевили, Mesihi=Месихи, Mevlevi=Мевлеви
   Munsi=Мунши, Mustamsik=Мустамсик, Muvakkit=Муваккит, Naili=Наили, Nakhjavani=Нахджавани
   Nawi=Нави, Necati=Неджати, Nevsehirli=Невшехирли, Nigari=Нигяри, Nigdeli=Нигдели
-  Nimetullah-I=Ниметуллахи, Nizami=Низами, Okan=Окан, Okday=Окдай, Oktay=Октай, Öktem=Октем
+  Nizami=Низами, Okan=Окан, Okday=Окдай, Oktay=Октай, Öktem=Октем
   Okyay=Окьяй, Omeri=Омери, Onar=Онар, Onat=Онат, Onay=Онай, Öngören=Онгёрен, Oral=Орал, Oran=Оран
   Orbay=Орбай, Orhon=Орхон, Osmani=Османи, Osmanoğlu=Османоглу, Özalp=Озалп, Ozansoy=Озансой
-  Ozbek=Озбек, Ozcan=Озджан, Özdamar=Оздамар, Ozdemir=Оздемир, Özden=Озден, Ozer=Озер, Ozkan=Озкан
-  Öztekin=Озтекин, Ozturk=Озтюрк, Öztürk=Озтюрк, Pars=Парс, Pasha=Паша, Pektaş=Пекташ
+  Ozbek=Озбек, Ozcan=Озджан, Özdamar=Оздамар, Özden=Озден, Ozer=Озер, Ozkan=Озкан
+  Öztekin=Озтекин, Öztürk=Озтюрк, Pars=Парс, Pektaş=Пекташ
   Prizrenli=Призренли, Qaramani=Карамани, Qushji=Кушчи, Rahmi=Рахми, Ramazanoğlu=Рамазаноглу
-  Revani=Ревани, Rodoslu=Родослу, Rumuzi=Румузи, Saban-I=Шабани, Sadi=Сади, Sahkulu=Шахкулу
+  Revani=Ревани, Rodoslu=Родослу, Rumuzi=Румузи, Sadi=Сади, Sahkulu=Шахкулу
   Saltuklu=Салтуклу, Saqizli=Сакызлы, Saraçoğlu=Сарачоглу, Saruhanli=Саруханлы
   Sebastatsi=Себастаци, Sehabi=Шехаби, Sehi=Сехи, Selaniki=Селяники, Sen=Шен, Seyhi=Шейхи
   Shadgeldi=Шадгельди, Shirvani=Ширвани, Sikkini=Сиккини, Simsek=Шимшек, Sinobi=Синоби
@@ -152,7 +152,7 @@ export const surnames = dictionary(`
   Unal=Унал, Unsal=Унсал, Ural=Урал, Uskudari=Ускюдари, Uskudarli=Ускюдарлы, Ussaki=Ушшаки
   Ustajli=Устаджлы, Üstündağ=Устюндаг, Uysal=Уйсал, Uzun=Узун, Valihi=Валихи, Vankulu=Ванкулу
   Visali=Висали, Vlora=Влёра, Vusuli=Вусули, Xalvati=Халвати, Yalcin=Ялчын, Yazgan=Язган
-  Yazici=Языджы, Yazıcı=Языджы, Yetkin=Йеткин, Yildirim=Йылдырым, Yörük=Йорюк, Yucel=Юджель
+  Yazıcı=Языджы, Yetkin=Йеткин, Yildirim=Йылдырым, Yörük=Йорюк
   Yücel=Юджель, Yurdakul=Юрдакул, Zaifi=Заифи, Zaman=Заман, Zarifi=Зарифи, Zati=Зати
   Zenevisi=Зеневиси
 `);

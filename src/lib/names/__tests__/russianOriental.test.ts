@@ -213,7 +213,7 @@ describe("арабское имя собирается по правилам", (
 describe("написание привязано к культуре", () => {
   it.each([
     [NOW, "TR", "Mehmet", "Yilmaz", "Мехмет Йылмаз"],
-    [NOW, "TR", "Gokhan", "Celik", "Гёкхан Челик"],
+    [NOW, "TR", "Gokhan", "Çelik", "Гёкхан Челик"],
     [NOW, "IR", "Hossein", "Rezaei", "Хосейн Резаи"],
     [NOW, "IL", "Yitzhak", "Cohen", "Ицхак Коэн"],
     [NOW, "IL", "Moshe", "Friedman", "Моше Фридман"],

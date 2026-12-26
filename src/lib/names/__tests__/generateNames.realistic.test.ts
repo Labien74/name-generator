@@ -67,6 +67,16 @@ function firstNameOf(fullName: string): string {
   return spaceIndex === -1 ? fullName : fullName.slice(0, spaceIndex);
 }
 
+// Whether a full name opens with one of these given names. Matched on any
+// leading run of words, not on the first word alone: hundreds of given names
+// hold a space — the Spanish and Portuguese compounds (José María, Ana Maria),
+// the Arabic ones (Umm Kulthum, Abd al-Aziz) — and drawing one of those read
+// as "Umm" and failed, now and then, a test that was about something else.
+function opensWithOneOf(given: Set<string>, fullName: string): boolean {
+  const words = fullName.split(" ");
+  return words.some((_, index) => given.has(words.slice(0, index + 1).join(" ")));
+}
+
 function namesIn(pool: CulturedName[]): string[] {
   return pool.map((entry) => entry.name);
 }
@@ -228,19 +238,8 @@ describe("generateNames (realistic)", () => {
 
     const names = generateNames({ setting: "realistic", gender, count: 10 });
 
-    // Matched on any leading run of words, not on the first word alone. The
-    // dataset holds 876 given names that contain a space — the Spanish and
-    // Portuguese compounds (María Fernanda, Ana Maria), the Arabic ones
-    // (Umm Kulthum, Abd al-Aziz) — and firstNameOf returns one word, so
-    // drawing one of those read as "Umm" and failed a test that was about
-    // something else. It went red about one run in ten and had done since
-    // long before anything in this branch.
     for (const name of names) {
-      const words = name.split(" ");
-      const given = words.some((_, index) =>
-        validNames.has(words.slice(0, index + 1).join(" "))
-      );
-      expect(given, name).toBe(true);
+      expect(opensWithOneOf(validNames, name), name).toBe(true);
     }
   });
 
@@ -279,7 +278,7 @@ describe("generateNames (realistic)", () => {
 
     expect(names).toHaveLength(5);
     for (const name of names) {
-      expect(validNames.has(firstNameOf(name))).toBe(true);
+      expect(opensWithOneOf(validNames, name), name).toBe(true);
     }
   });
 
@@ -300,7 +299,7 @@ describe("generateNames (realistic)", () => {
 
     expect(names).toHaveLength(5);
     for (const name of names) {
-      expect(validNames.has(firstNameOf(name))).toBe(true);
+      expect(opensWithOneOf(validNames, name), name).toBe(true);
     }
   });
 
@@ -318,7 +317,7 @@ describe("generateNames (realistic)", () => {
 
     expect(names).toHaveLength(5);
     for (const name of names) {
-      expect(validNames.has(firstNameOf(name))).toBe(true);
+      expect(opensWithOneOf(validNames, name), name).toBe(true);
     }
   });
 
@@ -357,7 +356,7 @@ describe("generateNames (realistic)", () => {
 
     expect(names).toHaveLength(5);
     for (const name of names) {
-      expect(validNames.has(firstNameOf(name))).toBe(true);
+      expect(opensWithOneOf(validNames, name), name).toBe(true);
     }
   });
 
@@ -377,7 +376,7 @@ describe("generateNames (realistic)", () => {
 
     expect(names).toHaveLength(5);
     for (const name of names) {
-      expect(validNames.has(firstNameOf(name))).toBe(true);
+      expect(opensWithOneOf(validNames, name), name).toBe(true);
     }
   });
 
@@ -398,7 +397,7 @@ describe("generateNames (realistic)", () => {
 
     expect(names).toHaveLength(10);
     for (const name of names) {
-      expect(validNames.has(firstNameOf(name))).toBe(true);
+      expect(opensWithOneOf(validNames, name), name).toBe(true);
     }
   });
 
@@ -425,7 +424,7 @@ describe("generateNames (realistic)", () => {
     });
 
     for (const name of names) {
-      expect(validFirstNames.has(firstNameOf(name))).toBe(true);
+      expect(opensWithOneOf(validFirstNames, name), name).toBe(true);
       expect(validSurnames.has(surnameOf(name).toUpperCase())).toBe(true);
     }
   });
@@ -1042,7 +1041,7 @@ describe("neutral gender on pre-modern periods", () => {
 
     expect(names).toHaveLength(10);
     for (const name of names) {
-      expect(offered).toContain(firstNameOf(name));
+      expect(opensWithOneOf(offered, name), name).toBe(true);
     }
   });
 

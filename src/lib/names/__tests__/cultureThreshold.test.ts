@@ -66,12 +66,13 @@ describe("инвариант: порог отвечает на данные, а 
   it("человеческие регистры проходят с теми же долями, что записаны в фазе 5", () => {
     const north = fantasyCultureRepeatRates(fantasyCultureDepth("human_north"));
     const south = fantasyCultureRepeatRates(fantasyCultureDepth("human_south"));
-    // 533 различных женских имени у севера — 2,8%, 446 у юга — 3,3%. До
+    // 530 различных женских имён у севера — 2,8%, 444 у юга — 3,3%; до чистки
+    // мусора в v0.64.1 было 533 и 446. До
     // v0.55.0 у севера было 363: добавились имена 600–1800 по странам. У юга до
     // v0.48.0 было 279: добавились Италия, Испания и Португалия 1300–1800, а в
     // v0.49.0 — они же в 1100–1300, в v0.51.0 — византийские женщины.
-    expect(north.firstNames.female).toBeCloseTo(0.0278, 4);
-    expect(south.firstNames.female).toBeCloseTo(0.0332, 4);
+    expect(north.firstNames.female).toBeCloseTo(0.0280, 4);
+    expect(south.firstNames.female).toBeCloseTo(0.0334, 4);
     for (const rates of [north, south]) {
       for (const half of ["firstNames", "surnames"] as const) {
         for (const gender of ["male", "female"] as const) {

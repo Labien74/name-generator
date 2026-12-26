@@ -7,12 +7,12 @@ import { dictionary } from "./compose";
  * **Добавил имя Эфиопии — добавь русскую форму**, иначе упадёт тест.
  */
 export const given = dictionary(`
-  Abel=Абель, David=Давид, Michael=Микаэль, Samuel=Самуэль
-  
+  Abel=Абель, David=Давид, Michael=Микаэль, Moshe=Моше, Samuel=Самуэль
+
 
   Abadula=Абадула, Abay=Абай, Abayneh=Абайнех, Abdisa=Абдиса, Abdulkader=Абдулкадер
   Abdulkarim=Абдулкарим, Abe=Абе, Abebaw=Абебау, Abebe=Абебе, Abera=Абера, Aberra=Аберра
-  Abiye=Абийе, Abiyote=Абийоте, Abraha=Абраха, Abrham=Абрахам, Abune=Абуне, Acha=Ача
+  Abiye=Абийе, Abiyote=Абийоте, Abraha=Абраха, Abrham=Абрахам, Acha=Ача
   Adane=Адане, Addis=Аддис, Adinew=Адинеу, Adugna=Адугна, Afevork=Афеворк
   Agegnehu=Агенеху, Aklilu=Аклилу, Alefelege=Алефелеге, Alem=Алем, Alemayehu=Алемайеху
   Alemu=Алему, Alula=Алула, Aman=Аман, Amanuel=Амануэль, Ambaye=Амбайе, Amdework=Амдеворк
@@ -23,7 +23,7 @@ export const given = dictionary(`
   Bate=Бате, Bayelign=Байелинь, Behailu=Бехайлу, Bekana=Бекана, Bekele=Бекеле, Belay=Белай
   Belete=Белете, Berehanu=Берехану, Bereket=Берекет, Berhane=Берхане
   Berhaneyesus=Берханейесус, Berhanu=Берхану, Beseat=Бесеат, Besira=Бесира, Beyene=Бейене
-  Bhan=Бхан, Bineyam=Бинейям, Biniam=Биниам, Birhan=Бирхан, Birhanu=Бирхану, Biruk=Бирук
+  Bineyam=Бинейям, Biniam=Биниам, Birhan=Бирхан, Birhanu=Бирхану, Biruk=Бирук
   Boki=Боки, Bulcha=Бульча, Chala=Чала, Chernet=Чернет, Dabaya=Дабая, Dadi=Дади
   Damtew=Дамтеу, Daniachew=Даниачеу, Dasta=Даста, Dawit=Давит, Debebe=Дебебе
   Debretsion=Дебрецион, Dejen=Деджен, Dejene=Деджене, Demeke=Демеке, Demissie=Демиссие
@@ -41,24 +41,24 @@ export const given = dictionary(`
   Haddis=Хаддис, Haftamu=Хафтаму, Hagos=Хагос, Haile=Хайле, Hailemaryam=Хайлемарьям
   Haileye=Хайлейе, Haileyesus=Хайлейесус, Hailu=Хайлу, Haji=Хаджи, Hama=Хамма, Hayder=Хайдер
   Hayelom=Хайелом, Henok=Хенок, Heruy=Хируй, Hunde=Хунде, Imru=Имру, Iyassu=Иясу, Iyasu=Иясу
-  Jakoub=Якуб, Jemal=Джемаль, Jemberu=Джемберу, Jibril=Джибриль, Junedin=Джунедин
-  Kahsay=Кахсай, Kamuzu=Камузу, Kassa=Касса, Kassahun=Кассахун, Kebede=Кебеде, Kefla=Кефла
-  Kelifa=Келифа, Kenenisa=Кенениса, Ketema=Кетема, Kfir=Кфир, Kibrom=Кибром, Kidane=Кидане
+  Jemal=Джемаль, Jemberu=Джемберу, Jibril=Джибриль, Junedin=Джунедин
+  Kahsay=Кахсай, Kassa=Касса, Kassahun=Кассахун, Kebede=Кебеде, Kefla=Кефла
+  Kelifa=Келифа, Kenenisa=Кенениса, Ketema=Кетема, Kibrom=Кибром, Kidane=Кидане
   Kinfe=Кинфе, Kiros=Кирос, Kirubel=Кирубель, Kouflu=Куфлу, Kumela=Кумела, Laike=Лайке
   Lamecha=Ламеча, Legesse=Легессе, Lemi=Леми, Lemma=Лемма, Leul=Леуль, Madingo=Мадинго
   Mahay=Махай, Mahteme=Махтеме, Makonnen=Маконнен, Mamo=Мамо, Masresha=Масреша
   Matiyas=Матияс, Meareg=Меарег, Mehari=Мехари, Mekonnen=Меконнен, Melaku=Мелаку, Meles=Мелес
   Melese=Мелесе, Melkeneh=Мелькенех, Menelik=Менелик, Mengesha=Менгеша, Mengistu=Менгисту
   Merawi=Мерави, Merid=Мерид, Mesfin=Месфин, Metaferia=Метаферия, Mezgebu=Мезгебу
-  Mickael=Микаэль, Mignot=Миньот, Mikael=Микаэль, Milkesa=Милькеса, Million=Миллион
+  Mignot=Миньот, Mikael=Микаэль, Milkesa=Милькеса, Million=Миллион
   Minasse=Минассе, Minyahil=Миньяхиль, Mitiku=Митику, Moges=Могес, Mohamoud=Мохамуд
-  Mosche=Моше, Muktar=Муктар, Mulatu=Мулату, Mule=Муле, Mulu=Мулу, Mulualem=Мулуалем
+  Muktar=Муктар, Mulatu=Мулату, Mule=Муле, Mulu=Мулу, Mulualem=Мулуалем
   Mulugeta=Мулугета, Muluken=Мулукен, Nahom=Нахом, Nasibu=Насибу
   Nathnael=Натнаэль, Natnael=Натнаэль, Nebiy=Небий, Negari=Негари, Negash=Негаш
-  Negousse=Негуссе, Neway=Невай, Nigusse=Нигуссе, Omod=Омод, Onesimos=Онесимос, Prince=Принс
+  Negousse=Негуссе, Neway=Невай, Nigusse=Нигуссе, Omod=Омод, Onesimos=Онесимос
   Ramkel=Рамкель, Rissom=Риссом, Roba=Роба, Robel=Робель, Ruufoo=Руфо, Saladin=Саладин
-  Salahadin=Салахадин, Salomon=Саломон, Sancho=Санчо, Sebhat=Себхат, Sebsebe=Себсебе
-  Seifu=Сейфу, Senay=Сенай, Sergew=Сергеу, Seyoum=Сейюм, Seyum=Сейюм, Shantam=Шантам
+  Salahadin=Салахадин, Salomon=Саломон, Sebhat=Себхат, Sebsebe=Себсебе
+  Seifu=Сейфу, Senay=Сенай, Sergew=Сергеу, Seyoum=Сейюм, Seyum=Сейюм
   Shibrou=Шибру, Shiferaw=Шиферау, Shimelis=Шимелис, Shoangizaw=Шоангизау, Shume=Шуме
   Simretu=Симрету, Sisay=Сисай, Sisaye=Сисайе, Siyoum=Сийюм, Skunder=Скундер, Soresa=Сореса
   Stefanos=Стефанос, Sufian=Суфиан, Suleman=Сулеман, Surafel=Сурафель, Taamrat=Тамрат
@@ -81,7 +81,7 @@ export const given = dictionary(`
   Afwork=Афворк, Agitu=Агиту, Alemaddis=Алемаддис, Alemitu=Алемиту, Alemtsehay=Алемцехай
   Aleshign=Алешинь, Almaz=Алмаз, Amane=Амане, Amsale=Амсале, Anchinalu=Анчиналу
   Asayech=Асайеч, Askale=Аскале, Asmirach=Асмирач, Asnakech=Аснакеч, Asnaketch=Аснакеч
-  Aster=Астер, Astrid=Астрид, Atsede=Ацеде, Atsedeweine=Ацедевейне, Ayelech=Айелеч
+  Aster=Астер, Atsede=Ацеде, Atsedeweine=Ацедевейне, Ayelech=Айелеч
   Aynadis=Айнадис, Aynalem=Айналем, Azeb=Азеб, Azemra=Аземра, Banchayehu=Банчайеху
   Belaynesh=Белайнеш, Bersissa=Берсисса, Bertukan=Бертукан, Betelhem=Бетельхем
   Betlehem=Бетлехем, Betlheme=Бетлехем, Bezunesh=Безунеш, Billene=Биллене
@@ -89,21 +89,21 @@ export const given = dictionary(`
   Bogaletch=Богалеч, Buzunesh=Бузунеш, Dagmawit=Дагмавит, Debola=Дебола
   Debrework=Дебреворк, Demitu=Демиту, Derebe=Деребе, Dihininet=Дихининет, Dire=Дире
   Diribe=Дирибе, Ejegayehu=Эджегайеху, Elfenesh=Эльфенеш, Ellene=Эллене, Elleni=Эллени
-  Emahoy=Эмахой, Emebet=Эмебет, Erehima=Эрехима, Etenesh=Этенеш, Etiye=Этийе, Eyeru=Эйеру
+  Emebet=Эмебет, Erehima=Эрехима, Etenesh=Этенеш, Etiye=Этийе, Eyeru=Эйеру
   Eyerusalem=Эйерусалем, Fantaye=Фантайе, Fantu=Фанту, Fate=Фате, Fetlework=Фетлеворк
   Feven=Февен, Feyse=Фейсе, Firehiwot=Фирехивот, Firezewid=Фирезевид, Frehiwat=Фрехиват
   Frehiwot=Фрехивот, Freweini=Фревейни, Gadisi=Гадиси, Gelanesh=Геланеш, Gelila=Гелила
   Genet=Генет, Gete=Гете, Getenesh=Гетенеш, Goitetom=Гойтетом, Gotytom=Готитом
   Habben=Хаббен, Haftamnesh=Хафтамнеш, Hamelmal=Хамельмаль, Haven=Хавен, Hawi=Хави
-  Hibotep=Хиботеп, Hiroute=Хируте, Hirut=Хирут, Hiwot=Хивот, Ileni=Илени, Jember=Джембер
+  Hiroute=Хируте, Hirut=Хирут, Hiwot=Хивот, Ileni=Илени, Jember=Джембер
   Kalkidan=Калькидан, Kasanesh=Касанеш, Kebedech=Кебедеч, Khalisa=Халиса, Kidist=Кидист
   Konjit=Конджит, Korahubish=Корахубиш, Kore=Коре, Lemlem=Лемлем, Lidiya=Лидия
   Likina=Ликина, Liya=Лия, Loulou=Лулу, Lulit=Лулит, Machbuba=Махбуба, Mahisente=Махисенте
-  Mahlet=Махлет, Maigenet=Майгенет, Maji-da=Маджида, Mamitu=Мамиту, Mare=Маре, Meaza=Меаза
+  Mahlet=Махлет, Maigenet=Майгенет, Mamitu=Мамиту, Mare=Маре, Meaza=Меаза
   Medferiashwork=Медфериашворк, Medina=Медина, Mehret=Мехрет, Mekdes=Мекдес
   Mekides=Мекидес, Melknat=Мелькнат, Menen=Менен, Merima=Мерима, Meron=Мерон
   Meseret=Месерет, Meskerem=Мескерем, Mestawot=Меставот, Mihiret=Михирет, Mihret=Михрет
-  Mitike=Митике, Mizan=Мизан, Nardos=Нардос, Netsanet=Нецанет, Princess=Принцесс
+  Mitike=Митике, Mizan=Мизан, Nardos=Нардос, Netsanet=Нецанет
   Rabel=Рабель, Rahel=Рахель, Reeyot=Рийот, Robe=Робе, Roman=Роман
   Sahle-Work=Сахле-Ворк, Samrawit=Самравит, Seada=Сеада, Seble=Себле, Segenet=Сегенет
   Selam=Селам, Sembo=Сембо, Senait=Сенаит, Senbere=Сенбере, Senedu=Сенеду
@@ -112,7 +112,7 @@ export const given = dictionary(`
   Sinknesh=Синкнеш, Sossina=Соссина, Suhura=Сухура, Tadelech=Таделеч, Tadu=Таду, Taytu=Таиту
   Tejinesh=Теджинеш, Telela=Телела, Tereza=Тереза, Tigist=Тигист, Tiki=Тики, Tizita=Тизита
   Tsega=Цега, Tsehay=Цехай, Tsehaytu=Цехайту, Tsige=Циге, Wegahta=Вегахта
-  Werknesh=Веркнеш, Woizero=Войзеро, Wolete=Волете, Workenesh=Воркенеш, Workitu=Воркиту
+  Werknesh=Веркнеш, Wolete=Волете, Workenesh=Воркенеш, Workitu=Воркиту
   Worknesh=Воркнеш, Wude=Вуде, Yalemtsehay=Ялемцехай, Yeabsera=Йеабсера, Yemodish=Йемодиш
   Yenenesh=Йененеш, Yeshshiemebet=Йешиэмебет, Yetnayet=Йетнайет, Yodit=Йодит
   Youdith=Юдит, Zebider=Зебидер, Zemi=Земи, Zemzem=Земзем, Zewditu=Заудиту
@@ -125,7 +125,7 @@ export const surnames = dictionary(`
   Ashebir=Ашебир, Ashenafi=Ашенафи, Assefa=Асефа, Ayalew=Аялеу, Ayana=Аяна, Badhaso=Бадасо
   Bagibo=Багибо, Basilios=Басилиос, Bayabel=Байябель, Bayeh=Байех, Bedasso=Бедассо, Beka=Бека
   Bekere=Бекере, Belayneh=Белайнех, Benti=Бенти, Berhe=Берхе, Betul=Бетуль, Bikila=Бикила
-  Birra=Бирра, Birru=Бирру, Bishaw=Бишау, Bogale=Богале, Bohm=Бём, Butako=Бутако
+  Birra=Бирра, Birru=Бирру, Bishaw=Бишау, Bogale=Богале, Butako=Бутако
   Chaltu=Чалту, Daba=Даба, Dagnachew=Даньячеу, Debela=Дебела, Debele=Дебеле, Degefa=Дегефа
   Demeksa=Демекса, Demisse=Демиссе, Demsew=Демсеу, Desalegn=Десалень, Dida=Дида
   Dinka=Динка, Ejigu=Эджигу, Eisa=Эйса, Endelkachew=Эндалькачеу, Engida=Энгида, Eshete=Эшете
@@ -133,7 +133,7 @@ export const surnames = dictionary(`
   Mariyam=Марьям, Gebregiorgis=Гебрегиоргис, Gebremariam=Гебремариам
   Gebremeskel=Гебремескель, Gebremichael=Гебремикаэль, Gebresilase=Гебресиласе
   Gelana=Гелана, Gemeda=Гемеда, Geneti=Генети, Gerbaba=Гербаба, Gessesse=Гессессе
-  Getnet=Гетнет, Gezahegn=Гезахень, Ghevre=Гевре, Gidey=Гидей, Giyorgis=Гийоргис
+  Getnet=Гетнет, Gezahegn=Гезахень, Gidey=Гидей, Giyorgis=Гийоргис
   Gizaw=Гизау, Gobena=Гобена, Godana=Годана, Goshu=Гошу, Grmay=Гирмай, Gubegna=Губенья
   Gudeta=Гудета, Guta=Гута, Gwangul=Гвангуль, Haftu=Хафту, Hailay=Хайлай
   Hawariat=Хавариат, Haymanot=Хайманот, Heywet=Хейвет, Hundessa=Хундесса, Jaberti=Джаберти
@@ -148,7 +148,7 @@ export const surnames = dictionary(`
   Shubissa=Шубисса, Sime=Симе, Tadele=Таделе, Tamene=Тамене, Teki=Теки
   Teklehaimanot=Теклехайманот, Terffa=Терфа, Tesfay=Тесфай, Tiksa=Тикса, Tola=Тола
   Tolesa=Толеса, Tsegay=Цегай, Tsehai=Цехай, Tsehaye=Цехайе, Tufa=Туфа, Tune=Туне, Tura=Тура
-  Umer=Умэр, Urgessa=Ургесса, Vassallo=Вассалло, Wale=Вале, Wami=Вами, Wangel=Вангель
+  Umer=Умэр, Urgessa=Ургесса, Wale=Вале, Wami=Вами, Wangel=Вангель
   Weldu=Вельду, Welle=Велле, Wendimu=Вендиму, Wolde=Вольде, Woldemariam=Вольдемариам
   Woldu=Вольду, Wudneh=Вуднех, Yalew=Ялеу, Yeshaneh=Йешанех, Yifru=Йифру, Yimer=Йимер
   Yirdaw=Йирдау, Zakkaryas=Заккариас, Zeleke=Зелеке, Zenabu=Зенабу, Zeray=Зерай, Zeru=Зеру

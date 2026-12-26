@@ -14,17 +14,19 @@ export const given = dictionary(`
   Emanuil=Эмануил, Emil=Эмиль, Enravota=Энравота, Evtimiy=Евтимий, Ferdinand=Фердинанд
   Filip=Филип, Fruzhin=Фружин, Gavril=Гаврил, Gencho=Генчо, George=Георг, Georgi=Георги
   Georgios=Георгиос, Georgy=Георгий, Grigoriy=Григорий, Hilmi=Хилми, Hrelyo=Хрелё
-  Hristo=Христо, Ibrahim=Ибрагим, Ilija=Илия, Iliyan=Илиян, Ilya=Илья, İsmail=Исмаил
+  Hristo=Христо, Ibrahim=Ибрагим, Iliya=Илия, Iliyan=Илиян, Ilya=Илья, İsmail=Исмаил
   Ivan=Иван, Ivaylo=Ивайло, Ivo=Иво, Josef=Йозеф, Julian=Юлиан, Kalist=Калист
-  Kaloyan=Калоян, Karl=Карл, Kiprian=Киприан, Kiril=Кирил, Kirill=Кирилл, Kliment=Климент
+  Kaloyan=Калоян, Karl=Карл, Katya=Катя, Kiprian=Киприан
+  Kiril=Кирил, Kirill=Кирилл, Kliment=Климент
   Koloman=Коломан, Konstantin=Константин, Kormesiy=Кормесий, Kosta=Коста
   Kostadin=Костадин, Kozma=Козма, Krakra=Кракра, Krasimir=Красимир, Kristian=Кристиан
   Krum=Крум, Lachezar=Лачезар, Lasar=Лазар, Lazar=Лазар, Leontiy=Леонтий, Lubomir=Любомир
   Luka=Лука, Lyuben=Любен, Lyubomir=Любомир, Manol=Манол, Marin=Марин, Mario=Марио
   Marko=Марко, Martin=Мартин, Mehmed=Мехмед, Mehmet=Мехмет, Michael=Михаэль
   Michail=Михаил, Mihail=Михаил, Mikhail=Михаил, Milan=Милан, Mircho=Мирчо
-  Miroslav=Мирослав, Mitso=Мицо, Momchil=Момчил, Mostich=Мостич, Moysey=Моисей, Naum=Наум
-  Nedko=Недко, Nedyalko=Недялко, Nesho=Нешо, Nestor=Нестор, Nicholas=Николас
+  Miroslav=Мирослав, Mitso=Мицо, Momchil=Момчил, Mostich=Мостич
+  Moysey=Моисей, Nadya=Надя, Naum=Наум
+  Nedko=Недко, Nedyalko=Недялко, Nesho=Нешо, Nestor=Нестор
   Nicolas=Николас, Nikola=Никола, Nikolay=Николай, Nissim=Нисим, Ognyan=Огнян
   Omurtag=Омуртаг, Pagan=Паган, Panayot=Панайот, Pancho=Панчо, Pavel=Павел, Pencho=Пенчо
   Petar=Петр, Peter=Петер, Petko=Петко, Pimen=Пимен, Plenimir=Пленимир, Presian=Пресиан
@@ -32,7 +34,7 @@ export const given = dictionary(`
   Rumen=Румен, Samuil=Самуил, Sava=Сава, Shishman=Шишман, Shmuel=Шмуэль, Simeon=Симеон
   Slavcho=Славчо, Smilets=Смилец, Sofroniy=Софроний, Sotir=Сотир, Spas=Спас
   Sratsimir=Срацимир, Stamo=Стамо, Stanimir=Станимир, Stanislav=Станислав, Stefan=Стефан
-  Stoimen=Стоимен, Stojan=Стоян, Stoyan=Стоян, Stoyno=Стойно, Strashimir=Страшимир
+  Stoimen=Стоимен, Stoyan=Стоян, Stoyno=Стойно, Strashimir=Страшимир
   Svetlin=Светлин, Svetoslav=Светослав, Telets=Телец, Teodor=Теодор, Teofil=Теофил
   Theodor=Теодор, Tihon=Тихон, Tikhomir=Тихомир, Todor=Тодор, Trendafil=Трендафил
   Tsancho=Цанчо, Tsonyo=Цонё, Tsvetan=Цветан, Václav=Вацлав, Valentin=Валентин
@@ -50,19 +52,19 @@ export const given = dictionary(`
   Doroteya=Доротея, Dragana=Драгана, Efrosina=Ефросина, Ekaterina=Екатерина, Elena=Елена
   Elisabeth=Элизабет, Elitsa=Елица, Elizabeth=Элизабет, Emilia=Эмилия, Emiliya=Эмилия
   Eugenia=Евгения, Eva=Ева, Evdokiya=Евдокия, Evgenia=Евгения, Evpraksiya=Евпраксия
-  Filoteya=Филотея, Flore=Флора, Fotini=Фотини, Gabriela=Габриэла, Galina=Галина
+  Filoteya=Филотея, Fotini=Фотини, Gabriela=Габриэла, Galina=Галина
   Gergana=Гергана, Gina=Гина, Gyurga=Гюрга, Iliana=Илиана, Ina=Ина, Irina=Ирина
   Iskra=Искра, Iva=Ива, Ivana=Ивана, Ivanka=Иванка, Ivelina=Ивелина, Joanna=Йоанна
-  Kalina=Калина, Katia=Катя, Katja=Катя, Katrin=Катрин, Kera=Кера, Keratsa=Кераца
+  Kalina=Калина, Katia=Катя, Katrin=Катрин, Kera=Кера, Keratsa=Кераца
   Kina=Кина, Kira=Кира, Klementine=Клементина, Kleoniki=Клеоники, Klio=Клио
   Kristina=Кристина, Kseniya=Ксения, Lidiya=Лидия, Lilia=Лилия, Lilyana=Лиляна
   Liuba=Люба, Lora=Лора, Luise=Луиза, Lydia=Лидия, Lyudmila=Людмила, Magda=Магда
-  Magdalena=Магдалена, Majella=Майелла, Manja=Маня, Manya=Маня, Mara=Мара
-  Margarita=Маргарита, Maria=Мария, Maria Pia=Мария Пия, Mariana=Мариана, Marie=Мари
+  Magdalena=Магдалена, Manya=Маня, Mara=Мара
+  Margarita=Маргарита, Maria=Мария, Mariana=Мариана, Marie=Мари
   Marika=Марика, Marina=Марина, Mariya=Мария, Marta=Марта, Martina=Мартина, Mary=Мэри
   Maya=Майя, Melanie=Мелани, Mihaela=Михаэла, Mila=Мила, Milena=Милена, Milka=Милка
-  Mina=Мина, Mira=Мира, Miroslava=Мирослава, Monika=Моника, Nadejda=Надежда
-  Nadezhda=Надежда, Nadja=Надя, Natalia=Наталия, nerea=Нереа, Nevena=Невена, Nikol=Николь
+  Mina=Мина, Mira=Мира, Miroslava=Мирослава, Monika=Моника
+  Nadezhda=Надежда, Natalia=Наталия, Nevena=Невена, Nikol=Николь
   Nikoleta=Николета, Nina=Нина, Olga=Ольга, Pavlina=Павлина, Penka=Пенка, Petka=Петка
   Petritsa=Петрица, Petya=Петя, Prokopiya=Прокопия, Rachel=Рахиль, Rada=Рада, Radka=Радка
   Radostina=Радостина, Raina=Райна, Ralitsa=Ралица, Ralya=Раля, Raya=Рая, Rosa=Роза
@@ -73,7 +75,7 @@ export const given = dictionary(`
   Tonka=Тонка, Tsvetanka=Цветанка, Tsvetelina=Цветелина, Valentina=Валентина
   Vangeliya=Вангелия, Vania=Ваня, Vasilisa=Василиса, Vela=Вела, Vera=Вера, Vesela=Весела
   Victoria=Виктория, Viktoria=Виктория, Viktoriya=Виктория, Viola=Виола, Violeta=Виолета
-  Yana=Яна, Yevdokiya=Евдокия, Yoana=Йоана, Yonne=Йонне, Yordanka=Йорданка, Yuliya=Юлия
+  Yana=Яна, Yevdokiya=Евдокия, Yoana=Йоана, Yordanka=Йорданка, Yuliya=Юлия
   Zhanna=Жанна, Zoya=Зоя
 `);
 
@@ -85,8 +87,8 @@ export const surnames = dictionary(`
   Bogdanov=Богданов, Bogoev=Богоев, Bonchev=Бончев, Borisov=Борисов, Botev=Ботев
   Boyadzhiev=Бояджиев, Boychev=Бойчев, Bozhinov=Божинов, Braykov=Брайков, Budinov=Будинов
   Chalakov=Чалаков, Chervenivanov=Червениванов, Cheshmedzhiev=Чешмеджиев
-  Chuchulain=Чучулайн, Dachev=Дачев, Danailov=Данаилов, Dančov=Данчов, Danev=Данев
-  Danowski=Дановский, Debelyanov=Дебелянов, Dechev=Дечев, Denev=Денев, Dimitrov=Димитров
+  Dachev=Дачев, Danailov=Данаилов, Danchov=Данчов, Danev=Данев
+  Danovski=Дановский, Debelyanov=Дебелянов, Dechev=Дечев, Denev=Денев, Dimitrov=Димитров
   Dimov=Димов, Dobrev=Добрев, Dogramadzhiev=Дограмаджиев, Drumokharski=Друмохарский
   Dzhelebov=Джелебов, Enev=Энев, Georgiev=Георгиев, Gerchev=Герчев, Gerov=Геров
   Grekov=Греков, Grudov=Грудов, Hristov=Христов, Ikonomov=Икономов, Ilchev=Илчев
@@ -100,17 +102,18 @@ export const surnames = dictionary(`
   Minkov=Минков, Mitov=Митов, Momchilov=Момчилов, Mustakov=Мустаков, Nachev=Начев
   Nakov=Наков, Naumov=Наумов, Naydenov=Найденов, Nedyalkov=Недялков, Neshev=Нешев
   Neykov=Нейков, Nicolaides=Николаидес, Nikiforov=Никифоров, Nikolayev=Николаев
-  Nikolov=Николов, Nikolow=Николов/Николова, Nochev=Ночев, Ognyanov=Огнянов
+  Nikolov=Николов, Nochev=Ночев, Ognyanov=Огнянов
   Panchev=Панчев, Panov=Панов, Pavlov=Павлов, Pavlović=Павлович, Peev=Пеев
   Pehlivan=Пехливан, Penchev=Пенчев, Petkov=Петков, Petrov=Петров, Peykov=Пейков
   Popov=Попов, Popović=Попович, Pramatarov=Праматаров, Radev=Радев, Radkov=Радков
-  Radoslavov=Радославов, Radulov=Радулов, Raev=Раев, Rajtschew=Райчев/Райчева
-  Rakovsky=Раковский/Раковская, Romano=Романо, Rumenov=Руменов, Rusev=Русев
+  Radoslavov=Радославов, Radulov=Радулов, Raev=Раев
+  Rakovsky=Раковский/Раковская, Raychev=Райчев/Райчева, Romano=Романо
+  Rumenov=Руменов, Rusev=Русев
   Ruskov=Русков, Sarafov=Сарафов, Savov=Савов, Shishkov=Шишков, Shulev=Шулев
   Simeonov=Симеонов, Škorpil=Шкорпил, Slaveykov=Славейков, Sokolov=Соколов, Spasov=Спасов
   Stanchev=Станчев, Stefanov=Стефанов, Stoilov=Стоилов, Stoyanov=Стоянов
   Stoychev=Стойчев, Tanev=Танев, Tapchileshtov=Тапчилештов, Todorov=Тодоров
-  Tranka=Транка, Tsvetkov=Цветков, Tumangelov=Тумангелов, Vasilev=Василев, Vazov=Вазов
+  Tsvetkov=Цветков, Tumangelov=Тумангелов, Vasilev=Василев, Vazov=Вазов
   Velchev=Велчев, Venedikov=Венедиков, Yankov=Янков, Yordanov=Йорданов
   Zagorski=Загорский, Zhekov=Жеков, Zhostov=Жостов
 

@@ -9,26 +9,35 @@ import { dictionary } from "./compose";
  */
 export const given = dictionary(`
   Ababacar=Абабакар, Abass=Абасс, Abdoul=Абдул, Abdoulaye=Абдулай, Abdourahmane=Абдурахман
-  Ablaye=Аблай, Aboubacar=Абубакар, Aboubakar=Абубакар, Adama=Адама, Ahmadou=Ахмаду
+  Ablaye=Аблай, Abou=Абу, Aboubacar=Абубакар
+  Aboubakar=Абубакар, Adama=Адама, Ahmadou=Ахмаду
   Alassane=Алассан, Alboury=Альбури, Aliou=Алиу, Alioune=Алиун, Alpha=Альфа, Amadou=Амаду
-  Amara=Амара, Amath=Амат, Arona=Арона, Assane=Ассан, Babacar=Бабакар, Badara=Бадара
+  Amara=Амара, Amath=Амат, Andre=Андре, Arona=Арона
+  Assane=Ассан, Babacar=Бабакар, Badara=Бадара
   Badou=Баду, Bakary=Бакари, Balla=Балла, Bamba=Бамба, Barthelemy=Бартелеми, Basile=Базиль
   Bassirou=Бассиру, Baye=Байе, Benoit=Бенуа, Birago=Бираго, Birame=Бирам, Bocar=Бокар
-  Boubacar=Бубакар, Bouna=Буна, Cheikh=Шейх, Cheick=Шейх, Cheikhou=Шейху, Coumba=Кумба
-  Dame=Даме, Daouda=Дауда, Demba=Демба, Diery=Дьери, Djibril=Джибриль, Dutty=Дютти
-  Elhadj=Эльхадж, Elhadji=Эльхаджи, Elimane=Элиман, Farba=Фарба, Felix=Феликс, Fode=Фоде
-  Francois=Франсуа, Gora=Горра, Hamidou=Хамиду, Iba=Иба, Ibou=Ибу, Idrissa=Идрисса
-  Insa=Инса, Ismaila=Исмаила, Kader=Кадер, Kara=Кара, Khadim=Хадим, Landing=Ландинг
+  Boubacar=Бубакар, Bouna=Буна, Cheikh=Шейх, Cheick=Шейх
+  Cheikhou=Шейху, Clement=Клеман, Coumba=Кумба
+  Dame=Даме, Daouda=Дауда, Demba=Демба, Diery=Дьери, Djibril=Джибриль
+  Elhadj=Эльхадж, Elhadji=Эльхаджи, Elimane=Элиман, Etienne=Этьен
+  Farba=Фарба, Felix=Феликс, Fode=Фоде
+  Francois=Франсуа, Frederic=Фредерик, Genevieve=Женевьева, Gora=Горра, Hamidou=Хамиду
+  Iba=Иба, Ibou=Ибу, Idrissa=Идрисса
+  Insa=Инса, Ismaila=Исмаила, Jerome=Жером, Joelle=Жоэль, Kader=Кадер
+  Kara=Кара, Khadim=Хадим, Landing=Ландинг
   Lassana=Лассана, Latyr=Латир, Leopold=Леопольд, Maba=Маба, Mademba=Мадемба
   Madior=Мадиор, Magatte=Магатт, Maguette=Магетт, Makhtar=Махтар, Malamine=Маламин
   Malang=Маланг, Malick=Малик, Mame=Маме, Maodo=Маодо, Massaer=Массаэр
-  Massamba=Массамба, Mbacke=Мбаке, Mbaye=Мбайе, Medoune=Медун, Meissa=Мейсса, Modou=Моду
+  Massamba=Массамба, Mbacke=Мбаке, Mbaye=Мбайе, Medoune=Медун
+  Meissa=Мейсса, Mickael=Микаэль, Modou=Моду
   Momar=Момар, Mouhamadou=Мухамаду, Mouhamed=Мухамед, Moustapha=Мустафа, Ndiaga=Ндиага
   Ngalandou=Нгаланду, Ngor=Нгор, Oumar=Умар, Ousmane=Усман, Ousseynou=Уссейну, Papa=Папа
   Pape=Папе, Pathe=Пате, Salif=Салиф, Saliou=Салиу, Samba=Самба, Sangone=Сангоне
-  Sekou=Секу, Serigne=Серинь, Seydina=Сейдина, Seydou=Сейду, Sidy=Сиди
-  Sylvestre=Сильвестр, Talla=Талла, Tamba=Тамба, Theodore=Теодор, Thierno=Тьерно
-  Tidiane=Тиджан, Yamar=Ямар, Yatma=Ятма, Yerim=Йерим, Yoro=Йоро, Youssou=Юссу
+  Sebastien=Себастьен, Sekou=Секу, Serigne=Серинь, Seydina=Сейдина, Seydou=Сейду, Sidy=Сиди
+  Stephane=Стефан, Sylvestre=Сильвестр, Talla=Талла
+  Tamba=Тамба, Theodore=Теодор, Thierno=Тьерно
+  Tidiane=Тиджан, Veronique=Вероник, Yamar=Ямар, Yatma=Ятма
+  Yerim=Йерим, Yoro=Йоро, Youssou=Юссу
   Youssoupha=Юссуфа, Bara=Бара, Issa=Исса, Hassan=Хассан, Abdou=Абду, Elie=Эли
 
   Adja=Аджа, Aissa=Айсса, Aissata=Айссата, Aissatou=Айссату, Aminata=Амината
@@ -37,8 +46,8 @@ export const given = dictionary(`
   Fama=Фама, Fanta=Фанта, Fatimata=Фатимата, Fatou=Фату, Fatoumata=Фатумата
   Francoise=Франсуаза, Innocence=Инносанс, Kankou=Канку, Katy=Кати, Khadidiatou=Хадидиату
   Khady=Хади, Khar=Хар, Khoudia=Худиа, Kine=Кине, Lena=Лена, Lilyan=Лилиан
-  Madjiguene=Маджигене, Maimouna=Маймуна, Majken=Майкен, Mama=Мамма, Mamy=Мами
-  Manolita=Манолита, Mareme=Марем, Mariama=Мариама, Mariame=Мариам, Marie-Jose=Мари-Жозе
+  Madjiguene=Маджигене, Maimouna=Маймуна, Mama=Мамма, Mamy=Мами
+  Mareme=Марем, Mariama=Мариама, Mariame=Мариам, Marie-Jose=Мари-Жозе
   Marieme=Марием, Marietou=Мариету, Masseida=Массейда, Maty=Мати, Mbarika=Мбарика
   Mbissine=Мбиссин, N'Gone=Нгоне, Nafissatou=Нафиссату, Ndate=Ндате, Ndeye=Ндейе
   Ndioro=Ндиоро, Njembot=Нджембот, Oulimata=Улимата, Oumou=Уму, Oumy=Уми, Penda=Пенда
@@ -110,7 +119,8 @@ export const surnames = dictionary(`
   Fofana=Фофана, Gadji=Гаджи, Gassama=Гассама, Gaye=Гайе, Gomis=Гомис, Gueye=Гейе
   Guirassy=Гирасси, Guisse=Гиссе, Hane=Хане, Kama=Кама, Kamara=Камара, Kandji=Канджи
   Kane=Кан, Kante=Канте, Kebe=Кебе, Keita=Кейта, Koita=Койта, Konate=Конате, Laye=Лайе
-  Lopez=Лопес, Lopy=Лопи, Magassa=Магасса, Mane=Мане, Manel=Манель, Maurel=Морель
+  Lopez=Лопес, Lopy=Лопи, Lualua=Луалуа, Magassa=Магасса
+  Mane=Мане, Manel=Манель, Maurel=Морель
   Mbengue=Мбенг, Mbodj=Мбодж, Mbodji=Мбоджи, Mboup=Мбуп, Mbow=Мбоу, Mendy=Менди, Molo=Моло
   N'Diaye=Ндиайе, N'Doye=Ндойе, Ndaw=Ндау, Ndiaye=Ндиайе, Ndione=Ндион, Ndir=Ндир, Ndom=Ндом
   Ndong=Ндонг, Ndour=Ндур, Ndoye=Ндойе, Ngom=Нгом, Niane=Ниан, Niang=Ньянг, Niasse=Ньясс
@@ -163,7 +173,7 @@ export const surnames = dictionary(`
   Kadima=Кадима, Kalemba=Калемба, Kalenga=Каленга, Kalonji=Калонжи, Kalulu=Калулу
   Kamanda=Каманда, Kamba=Камба, Kanjinga=Канжинга, Kanyinda=Каньинда, Kapela=Капела
   Kasa=Каса, Kashama=Кашама, Kasongo=Касонго, Kayembe=Кайембе, Kazadi=Казади
-  Kumbela=Кумбела, Lema=Лема, Lombe=Ломбе, Loubaki=Лубаки, LuaLua=Луалуа, Lufile=Луфиле
+  Kumbela=Кумбела, Lema=Лема, Lombe=Ломбе, Loubaki=Лубаки, Lufile=Луфиле
   Luhaka=Лухака, Lumumba=Лумумба, Lusamba=Лусамба, Mafuta=Мафута, Maghoma=Магома
   Makengo=Макенго, Malu=Малу, Mandanda=Манданда, Matondo=Матондо, Mbemba=Мбемба
   Mboyo=Мбойо, Mbuyi=Мбуйи, Mpela=Мпела, Mukendi=Мукенди, Mukoko=Мукоко, Mulamba=Муламба

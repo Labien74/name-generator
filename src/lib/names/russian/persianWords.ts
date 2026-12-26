@@ -52,8 +52,8 @@ export const given = dictionary(`
 
 /** Фамилии, которых нет среди имён или которые пишутся иначе. */
 export const surnames = dictionary(`
-  Abdollahi=Абдоллахи, Abhari=Абхари, Adamkiewicz=Адамкевич, Adl=Адль, Afshar=Афшар, Aghaei=Агаи
-  Aharoni=Аарони, Akbari=Акбари, Alizadeh=Ализаде, Alpiger=Альпигер, Amini=Амини, Amoli=Амоли
+  Abdollahi=Абдоллахи, Abhari=Абхари, Adl=Адль, Afshar=Афшар, Aghaei=Агаи
+  Aharoni=Аарони, Akbari=Акбари, Alizadeh=Ализаде, Amini=Амини, Amoli=Амоли
   Arbab=Арбаб, Ardalan=Ардалан, Ardestani=Ардестани, Artimani=Артимани, Asgari=Асгари
   Ashtiani=Аштиани, Aslani=Аслани, Azad=Азад, Azizi=Азизи, Bafqi=Бафки, Bagheri=Багери
   Bahmani=Бахмани, Bahrami=Бахрами, Bakharzi=Бахарзи, Bakhtiar=Бахтияр, Bakhtiari=Бахтиари
@@ -65,22 +65,22 @@ export const surnames = dictionary(`
   Fateh=Фатех, Fendereski=Фендерески, Foroughi=Форуги, Fumani=Фумани, Garmrudi=Гармруди
   Garrusi=Гарруси, Ghaffari=Гаффари, Ghanizadeh=Ганизаде, Gharavi=Гарави, Ghasemi=Гасеми
   Ghazali=Газали, Ghazanfari=Газанфари, Ghaznavi=Газневи, Gholami=Голами, Ghorbani=Горбани
-  Golestaneh=Голестане, Gonabadi=Гонабади, Gorji=Горджи, Goudarzi=Гударзи, Groseclose=Гроусклоуз
+  Golestaneh=Голестане, Gonabadi=Гонабади, Gorji=Горджи, Goudarzi=Гударзи
   Habibi=Хабиби, Haeri=Хаери, Hakimi=Хакими, Hayati=Хаяти, Hedayat=Хедаят, Heidari=Хейдари
   Hekmat=Хекмат, Heydari=Хейдари, Hosseini=Хосейни, Hosseinpoor=Хосейнпур, Iji=Иджи, Ilaqi=Илаки
   Istarabadhi=Астарабади, Jafari=Джафари, Jajarmi=Джаджарми, Jamshidi=Джамшиди, Jandaghi=Джандаги
-  Javadi=Джавади, Kalhor=Калхор, Kargareteli=Каргаретели, Karimi=Карими, Kaveh=Каве, Kazemi=Каземи
+  Javadi=Джавади, Kalhor=Калхор, Karimi=Карими, Kaveh=Каве, Kazemi=Каземи
   Kazeruni=Казеруни, Kazzazi=Каззази, Kermanshahi=Керманшахи, Khafri=Хафри, Khamenei=Хаменеи
-  Khansari=Хансари, Khanum=Ханум, Khatami=Хатами, Khayro=Хайро, Khiabani=Хиабани, Khonsari=Хонсари
+  Khansari=Хансари, Khatami=Хатами, Khayro=Хайро, Khiabani=Хиабани, Khonsari=Хонсари
   Khosravi=Хосрави, Khunaji=Хунаджи, Kiani=Киани, Kulayni=Кулайни, Lali=Лали, Lari=Лари
-  MacIvor=Макайвор, Mahmoudi=Махмуди, Maleki=Малеки, Malekzadeh=Малекзаде, Maraghai=Марагаи
-  Maraghi=Мараги, Massoudi=Масуди, Maybudi=Мейбуди, Minassjan=Минасян, Mirzadeh=Мирзаде
+  Mahmoudi=Махмуди, Maleki=Малеки, Malekzadeh=Малекзаде, Maraghai=Марагаи
+  Maraghi=Мараги, Massoudi=Масуди, Maybudi=Мейбуди, Minassian=Минасян, Mirzadeh=Мирзаде
   Moghadam=Могадам, Moghaddam=Могаддам, Mohammadi=Мохаммади, Moradi=Моради, Moshiri=Мошири
   Mostafavi=Мостафави, Motazedi=Мотазеди, Nahavandi=Нахаванди, Nahawandi=Нахаванди, Naini=Наини
   Najmabadi=Наджмабади, Namazi=Намази, Naraqi=Нараки, Nasrabadi=Насрабади, Natanzi=Натанзи
   Navab=Наваб, Nayrizi=Найризи, Nazari=Назари, Nikpey=Никпей, Nishaburi=Нишабури, Norouzi=Норузи
-  Pahlavi=Пехлеви, Panahi=Панахи, Qacar=Каджар, Qaeni=Каени, Qaini=Каини, Qajar=Каджар
-  Qaraguzlu=Карагезлу, Qazıyeva=Казыева, Qomi=Куми, Quhi=Кухи, Quhistani=Кухистани, Rad=Рад
+  Pahlavi=Пехлеви, Panahi=Панахи, Qaeni=Каени, Qaini=Каини, Qajar=Каджар
+  Qaraguzlu=Карагезлу, Qomi=Куми, Quhi=Кухи, Quhistani=Кухистани, Rad=Рад
   Rafat=Рафат, Rafiee=Рафии, Rahimi=Рахими, Rajabi=Раджаби, Ramezani=Рамезани, Rashti=Рашти
   Rasouli=Расули, Rezaee=Резаи, Rezaei=Резаи, Rostami=Ростами, Rouhani=Рухани, Rumlu=Румлу
   Sadeghi=Садеги, Sadri=Садри, Saffari=Саффари, Sajjadi=Саджади, Salehi=Салехи, Sanati=Санати

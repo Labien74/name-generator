@@ -1,3 +1,4 @@
+import { cleaned } from "./cleanup";
 import type { RealisticRegion } from "../types";
 import importedSurnames from "../data-import/imported-surnames.json";
 import { japaneseSurnames } from "./japaneseSurnames";
@@ -283,6 +284,14 @@ for (const region of [
   const byCountry = surnamesByCultureRaw[region];
   for (const country of Object.keys(byCountry)) {
     byCountry[country] = capCommunitySurnames(country, byCountry[country]);
+  }
+}
+
+// Мусор уходит после потолка общин и до производных форм: таджикских на -zoda и
+// женских. Решения и причины — в cleanup.ts.
+for (const byCountry of Object.values(surnamesByCultureRaw)) {
+  for (const country of Object.keys(byCountry)) {
+    byCountry[country] = cleaned(country, "surnames", byCountry[country]);
   }
 }
 

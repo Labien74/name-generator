@@ -60,7 +60,7 @@ export const given = dictionary(`
   Breda=Брида, Brenda=Бренда, Brendan=Брендан, Brent=Брент, Brett=Бретт
   Brian=Брайан, Briana=Брианна, Brianna=Брианна, Bridget=Бриджет, Bridie=Брайди
   Brigid=Бриджид, Brittany=Бриттани, Brittney=Бриттни, Brock=Брок, Brooke=Брук
-  Brooklyn=Бруклин, Brown=Браун, Bruce=Брюс, Bryan=Брайан, Bryant=Брайант
+  Brooklyn=Бруклин, Bruce=Брюс, Bryan=Брайан, Bryant=Брайант
   Bryce=Брайс, Bríd=Брид, Buck=Бак, Bud=Бад, Buddy=Бадди, Burton=Бёртон, Butch=Бутч
   Byron=Байрон
   Caitlin=Кейтлин, Caitriona=Катриона, Caitríona=Катриона, Calbhach=Калвах
@@ -155,7 +155,7 @@ export const given = dictionary(`
   Gertrude=Гертруда, Gideon=Гидеон, Gil=Гил, Gilbert=Гилберт, Giles=Джайлс
   Gillian=Джиллиан, Gina=Джина, Gladys=Глэдис, Glen=Глен, Glenn=Гленн
   Gloria=Глория, Glyn=Глин, Godfrey=Годфри, Gordon=Гордон, Grace=Грейс
-  Graeme=Грэм, Graham=Грэм, Grant=Грант, Gray=Грей, Grayson=Грейсон, Greg=Грег
+  Graeme=Грэм, Graham=Грэм, Grant=Грант, Grayson=Грейсон, Greg=Грег
   Gregg=Грегг, Gregory=Грегори, Greta=Грета, Gretchen=Гретхен, Griffith=Гриффит
   Grover=Гровер, Gráinne=Грания, Gus=Гас, Gustav=Густав, Gustave=Гюстав
   Gustavus=Густавус, Guy=Гай, Gwen=Гвен, Gwendolyn=Гвендолин
@@ -165,7 +165,7 @@ export const given = dictionary(`
   Harriette=Гарриет, Harris=Харрис, Harrison=Гаррисон, Harry=Гарри, Harvey=Харви
   Hattie=Хэтти, Hayley=Хейли, Hazel=Хейзел, Heather=Хезер, Hector=Гектор
   Heidi=Хайди, Heinrich=Генрих, Helen=Хелен, Helena=Хелена, Helene=Хелен
-  Hendrietta=Хендриетта, Henri=Анри, Henrietta=Генриетта, Henriette=Генриетта
+  Henri=Анри, Henrietta=Генриетта, Henriette=Генриетта
   Henry=Генри, Hepzibah=Хепзиба, Herb=Херб, Herbert=Герберт, Herman=Герман
   Hermann=Герман, Hester=Эстер, Hettie=Хетти, Hezekiah=Хезекайя, Hilary=Хилари
   Hilda=Хильда, Hildegarde=Хильдегарда, Hillary=Хиллари, Hilletje=Хиллетье
@@ -176,7 +176,7 @@ export const given = dictionary(`
   Iain=Иэн, Ian=Иэн, Ichabod=Икабод, Ida=Ида, Imelda=Имельда, Imogen=Имоджен
   Ina=Ина, Increase=Инкрис, Inez=Инес, Ingrid=Ингрид, Iona=Айона, Ione=Айони
   Ira=Айра, Irene=Айрин, Iris=Айрис, Irma=Ирма, Irving=Ирвинг, Irwin=Ирвин
-  Isaac=Айзек, Isabel=Изабель, Isabela=Исабела, Isabella=Изабелла
+  Isaac=Айзек, Isabel=Изабель, Isabella=Изабелла
   Isabelle=Изабель, Isaiah=Исайя, Isla=Айла, Isobel=Изобель, Israel=Израэль
   Iva=Айва, Ivan=Айван, Ivor=Айвор, Ivy=Айви
   Jabez=Джейбез, Jack=Джек, Jackie=Джеки, Jackson=Джексон, Jaclyn=Джаклин
@@ -196,7 +196,7 @@ export const given = dictionary(`
   Joanne=Джоанн, Job=Джоб, Jocelyn=Джослин, Jock=Джок, Jodie=Джоди, Jody=Джоди
   Joe=Джо, Joel=Джоэл, Joey=Джоуи, Johann=Иоганн, Johanna=Джоанна
   Johannes=Йоханнес, John=Джон, John Paul=Джон Пол, Johnny=Джонни
-  Johnson=Джонсон, Joice=Джойс, Jon=Джон, Jonas=Джонас, Jonathan=Джонатан
+  Joice=Джойс, Jon=Джон, Jonas=Джонас, Jonathan=Джонатан
   Jonny=Джонни, Jordan=Джордан, Jorge=Хорхе, Josef=Йозеф, Joseph=Джозеф
   Josephine=Джозефина, Josh=Джош, Joshua=Джошуа, Josiah=Джосайя, Josie=Джози
   José=Хосе, Joy=Джой, Joyce=Джойс, Juan=Хуан, Juanita=Хуанита, Judith=Джудит
@@ -330,7 +330,7 @@ export const given = dictionary(`
   Terri=Терри, Terry=Терри, Tess=Тесс, Tessa=Тесса, Thaddeus=Таддеус
   Thankful=Тэнкфул, Thelma=Тельма, Theo=Тео, Theodora=Теодора, Theodore=Теодор
   Theodosia=Теодосия, Theophilus=Теофилус, Theresa=Тереза, Therese=Тереза
-  Thomas=Томас, Thompson=Томпсон, Tia=Тиа, Tiffany=Тиффани, Tim=Тим, Timmy=Тимми
+  Thomas=Томас, Tia=Тиа, Tiffany=Тиффани, Tim=Тим, Timmy=Тимми
   Timothy=Тимоти, Tina=Тина, Tobias=Тобиас, Toby=Тоби, Todd=Тодд, Tom=Том, Tomas=Томас
   Tommy=Томми, Tomás=Томас, Toni=Тони, Tony=Тони, Tori=Тори, Tracey=Трейси, Tracy=Трейси
   Travis=Трэвис, Tre=Трей, Trent=Трент, Trevor=Тревор, Trey=Трей, Tricia=Триша
@@ -347,7 +347,7 @@ export const given = dictionary(`
   Watson=Уотсон, Wayne=Уэйн, Webster=Уэбстер, Wendell=Уэнделл, Wendy=Венди, Wes=Уэс
   Wesley=Уэсли, Whitney=Уитни, Wilbur=Уилбур, Wilfred=Уилфред, Wilfrid=Уилфрид
   Wilhelm=Вильгельм, Wilhelmina=Вильгельмина, Wilhelmine=Вильгельмина, Will=Уилл
-  Willa=Уилла, Willard=Уиллард, William=Уильям, Williams=Уильямс, Willie=Уилли
+  Willa=Уилла, Willard=Уиллард, William=Уильям, Willie=Уилли
   Willis=Уиллис, Willow=Уиллоу, Wilma=Вильма, Wilson=Уилсон, Winfield=Уинфилд
   Winifred=Уинифред, Winona=Вайнона, Winston=Уинстон, Winthrop=Уинтроп, Wyatt=Уайатт
   Xavier=Ксавье, Yasmin=Ясмин, Yvette=Иветт, Yvonne=Ивонн
@@ -430,7 +430,7 @@ export const surnames = dictionary(`
   Bishop=Бишоп, Black=Блэк, Blair=Блэр, Bliss=Блисс, Boland=Боланд, Bond=Бонд
   Booth=Бут, Bourke=Бёрк, Bowen=Боуэн, Bowman=Боуман, Boylan=Бойлан, Boyle=Бойл
   Bradford=Брэдфорд, Breathnach=Бранах, Brennan=Бреннан, Breslin=Бреслин
-  Brewer=Брюэр, Briggs=Бриггс, Brooks=Брукс, Browne=Браун, Buchanan=Бьюкенен
+  Brewer=Брюэр, Briggs=Бриггс, Brooks=Брукс, Brown=Браун, Browne=Браун, Buchanan=Бьюкенен
   Buckley=Бакли, Burgess=Бёрджесс, Burke=Бёрк, Burnell=Бёрнелл, Burns=Бёрнс, Bush=Буш
   Butler=Батлер, Buxton=Бакстон, Byrne=Бирн
   Caffrey=Каффри, Cahill=Кэхилл, Caldwell=Колдуэлл, Campbell=Кэмпбелл, Cannon=Кэннон
@@ -459,11 +459,11 @@ export const surnames = dictionary(`
   Flynn=Флинн, Foley=Фоули, Foote=Фут, Forbes=Форбс, Ford=Форд, Fowler=Фаулер, Fox=Фокс
   Frazier=Фрейзер, Freeman=Фримен, French=Френч, Friedman=Фридман, Frost=Фрост
   Fuller=Фуллер, Furlong=Ферлонг
-  Gallagher=Галлахер, Galvin=Гэлвин, Garcia=Гарсия, García=Гарсия, Gardiner=Гардинер
+  Gallagher=Галлахер, Galvin=Гэлвин, Garcia=Гарсия, Gardiner=Гардинер
   Gates=Гейтс, Gibbs=Гиббс, Gibson=Гибсон, Gill=Гилл, Gleason=Глисон, Gleeson=Глисон
   Goddard=Годдард, Goldberg=Голдберг, Goldstein=Голдстайн, Gomez=Гомес
   Gonzalez=Гонсалес, Good=Гуд, Goodman=Гудман, Goodrich=Гудрич, Goodwin=Гудвин
-  Gorman=Горман, Gould=Гулд, Graves=Грейвс, Green=Грин, Greene=Грин
+  Gorman=Горман, Gould=Гулд, Graves=Грейвс, Gray=Грей, Green=Грин, Greene=Грин
   Greenwood=Гринвуд, Griffin=Гриффин, Griffiths=Гриффитс, Gross=Гросс
   Guinness=Гиннесс, Gutierrez=Гутьеррес, Gwynn=Гвинн
   Hackett=Хэкетт, Hale=Хейл, Hammond=Хэммонд, Hansen=Хансен, Hanson=Хэнсон
@@ -478,7 +478,7 @@ export const surnames = dictionary(`
   Huntington=Хантингтон, Hutchinson=Хатчинсон, Hyde=Хайд
   Inge=Индж
   Jacobs=Джейкобс, Jenkins=Дженкинс, Jennings=Дженнингс, Jensen=Дженсен
-  Johnston=Джонстон, Jones=Джонс
+  Johnson=Джонсон, Johnston=Джонстон, Jones=Джонс
   Kane=Кейн, Kaplan=Каплан, Katz=Кац, Kavanagh=Кавана, Keane=Кин, Kearney=Карни
   Kearns=Кернс, Keating=Китинг, Kelleher=Келлехер, Keller=Келлер, Kellogg=Келлогг
   Keogh=Кио, Kerr=Керр, Khan=Хан, Kiely=Кили, Kiernan=Кирнан, Kimball=Кимболл
@@ -538,12 +538,14 @@ export const surnames = dictionary(`
   Stevens=Стивенс, Stevenson=Стивенсон, Stockton=Стоктон, Stokes=Стоукс, Stone=Стоун
   Stoney=Стоуни, Strong=Стронг, Sullivan=Салливан, Sutherland=Сазерленд, Sutton=Саттон
   Sweeney=Суини, Swift=Свифт
-  Thayer=Тейер, Thomson=Томсон, Thornton=Торнтон, Torres=Торрес, Townsend=Таунсенд
+  Thayer=Тейер, Thompson=Томпсон, Thomson=Томсон
+  Thornton=Торнтон, Torres=Торрес, Townsend=Таунсенд
   Treacy=Трейси, Tucker=Такер, Turner=Тёрнер, Twomey=Туми
   Wade=Уэйд, Wagner=Вагнер, Wall=Уолл, Walsh=Уолш, Walton=Уолтон, Washburn=Уошберн
   Watkins=Уоткинс, Watts=Уоттс, Weaver=Уивер, Webb=Уэбб, Weber=Вебер, Weiss=Вайс
   Welch=Уэлч, Wells=Уэллс, West=Уэст, Wheeler=Уилер, Whelan=Уилан, White=Уайт
-  Wilcox=Уилкокс, Wilkinson=Уилкинсон, Williamson=Уильямсон, Winslow=Уинслоу
+  Wilcox=Уилкокс, Wilkinson=Уилкинсон, Williams=Уильямс
+  Williamson=Уильямсон, Winslow=Уинслоу
   Wolf=Вулф, Wolfe=Вулф, Wood=Вуд, Woodlock=Вудлок, Woodruff=Вудрафф, Woods=Вудс
   Woodward=Вудворд, Wright=Райт
   Young=Янг, Zimmerman=Циммерман, de Valera=де Валера

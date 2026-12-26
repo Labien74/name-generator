@@ -59,10 +59,11 @@ const draw = (id: Id, band: NeighbourBand, gender: G, includeTitle = false) =>
   });
 
 /** Было до v0.53.0, муж/жен. */
+// У Пакистана XIX века было 90: в v0.64.1 ушёл обломок `Uddin`.
 const BEFORE: Partial<Record<Id, Partial<Record<NeighbourBand, [number, number]>>>> = {
   bangladesh: { "1800_1900": [36, 5], "21st_century": [10, 0] },
   nepal: { "1800_1900": [12, 0], "21st_century": [10, 10] },
-  pakistan: { "1800_1900": [90, 47], "20th_century": [65, 60], "21st_century": [63, 61] },
+  pakistan: { "1800_1900": [89, 47], "20th_century": [65, 60], "21st_century": [63, 61] },
   taiwan: { "1800_1900": [27, 0], "21st_century": [10, 10] },
 };
 

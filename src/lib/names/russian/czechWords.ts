@@ -43,7 +43,7 @@ export const given = dictionary(`
   Adéla=Адела, Adléta=Адлета, Alena=Алена, Alica=Алица, Aloisie=Алоизия, Alžběta=Альжбета
   Alžbeta=Альжбета, Amálie=Амалия, Aneta=Анета, Anežka=Анежка
 
-  Apolena=Аполена, Arnoštka=Арноштка, Augusta=Августа, Barbora=Барбора, Beata=Беата
+  Apolena=Аполена, Arnoštka=Арноштка, Augusta=Августа, Barbora=Барбора
   Beáta=Беата, Bedřiška=Бедржишка, Blanka=Бланка, Bohunka=Богунка, Bohuslava=Богуслава
   Božena=Божена, Božislava=Божислава, Chava=Хава, Denisa=Дениса, Dobrava=Добрава
   Dominika=Доминика, Dorota=Дорота, Doubravka=Доубравка, Drahomíra=Драгомира, Edita=Эдита
@@ -52,7 +52,7 @@ export const given = dictionary(`
   Helena=Гелена, Henrieta=Генриетта, Hermína=Гермина, Hilda=Гильда, Irena=Ирена, Iva=Ива
   Ivana=Ивана, Iveta=Ивета, Izabela=Изабела, Jarmila=Ярмила, Jaroslava=Ярослава
   Jiřina=Иржина, Jitka=Йитка, Johana=Йогана, Josefina=Йозефина, Jozefa=Йозефа
-  Jozefina=Йозефина, Judita=Юдита, Kamila=Камила, Karolina=Каролина, Karolína=Каролина
+  Jozefina=Йозефина, Judita=Юдита, Kamila=Камила, Karolína=Каролина
   Katarína=Катарина, Kateřina=Катержина, Kazi=Кази, Klára=Клара, Klaudia=Клаудия
   Konstancie=Констанция, Kristína=Кристина, Kristýna=Кристина, Kunhuta=Кунгута
   Květa=Квета, Lenka=Ленка, Libuše=Либуше, Lidmila=Лидмила, Ľuba=Люба, Ľubica=Любица

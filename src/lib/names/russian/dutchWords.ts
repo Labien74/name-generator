@@ -19,7 +19,7 @@ export const given = dictionary(`
   Alfons=Альфонс, Alfred=Альфред, Alger=Альгер, Ali=Али, Alice=Алиса, Alida=Алида
   Alijt=Алейт, Allard=Аллард, Aloïs=Алоис, Aloysius=Алоизиус, Alpaida=Альпаида
   Alphonsus=Альфонсус, Amalberga=Амальберга, Amalia=Амалия, Amber=Амбер, Amelia=Амелия
-  Amelie=Амели, Amy=Эми, An=Ан, André=Андре, Andrea=Андреа, Andreas=Андреас
+  Amy=Эми, An=Ан, André=Андре, Andrea=Андреа, Andreas=Андреас
   Andries=Андрис, Angela=Ангела, Angelina=Анджелина, Aniek=Аник, Anita=Анита, Anja=Аня
   Anke=Анке, Ann=Анн, Anna=Анна, Anne=Анна, Anneke=Аннеке, Anneleen=Аннелен
   Annelien=Аннелин, Annelies=Аннелис, Annemarie=Аннемари, Annemie=Аннеми, Annemiek=Аннемик
@@ -42,7 +42,7 @@ export const given = dictionary(`
   Calleken=Каллекен, Calvin=Калвин, Carel=Карел, Carl=Карл, Carla=Карла, Carlijn=Карлейн
   Carlo=Карло, Carmen=Кармен, Carolien=Каролин, Carolina=Каролина, Caroline=Каролина
   Carolus=Каролус, Caspar=Каспар, Casper=Каспер, Catelijne=Кателейне, Catharina=Катарина
-  Catheline=Кателина, Catherine=Катрин, Cecile=Сесиль, Cecilia=Цецилия, Cees=Кес
+  Catheline=Кателина, Catherine=Катрин, Cecilia=Цецилия, Cees=Кес
   Celina=Селина, Celine=Селин, Chantal=Шанталь, Charles=Шарль, Charlotte=Шарлотта
   Chris=Крис, Christiaan=Христиан, Christian=Кристиан, Christina=Кристина
   Christine=Кристина, Christoffel=Кристоффел, Chrodegang=Хродеганг, Cimburga=Цимбурга
@@ -60,16 +60,16 @@ export const given = dictionary(`
   Dries=Дрис, Dylan=Дилан, Dymme=Димме, Dyveke=Дивеке, Ed=Эд, Eddy=Эдди, Edgard=Эдгар
   Edith=Эдит, Eduard=Эдуард, Eduardus=Эдуардус, Edward=Эдвард, Edwin=Эдвин, Eefje=Эфье
   Eelco=Элко, Eelko=Элко, Egbert=Эгберт, Elburg=Элбург, Elena=Елена, Eleonora=Элеонора
-  Eliane=Элиана, Elias=Элиас, Elien=Элин, Eline=Элине, Elisabet=Элизабет
+  Elias=Элиас, Elien=Элин, Eline=Элине, Elisabet=Элизабет
   Elisabeth=Элизабет, Elise=Элиза, Elizabeth=Элизабет, Elke=Элке, Ella=Элла, Ellen=Эллен
   Elly=Элли, Els=Элс, Else=Элсе, Elsebe=Элсебе, Elza=Эльза, Emiel=Эмиль, Emile=Эмиль
   Emilie=Эмилия, Emilius=Эмилиус, Emily=Эмили, Emma=Эмма, Emmy=Эмми, Emo=Эмо
   Engelbert=Энгельберт, Engelina=Энгелина, Eoban=Эобан, Erard=Эрард, Erckenraedt=Эркенрад
   Eric=Эрик, Erica=Эрика, Erik=Эрик, Erika=Эрика, Erluin=Эрлуин, Ermesinde=Эрмезинда
   Ermpje=Эрмпье, Erna=Эрна, Ernst=Эрнст, Erwin=Эрвин, Esmee=Эсме, Esther=Эстер
-  Eugeen=Эжен, Eugenia=Евгения, Eugenie=Эжени, Eulalie=Элали, Eva=Ева, Evelien=Эвелин
+  Eugeen=Эжен, Eugenia=Евгения, Eulalie=Элали, Eva=Ева, Evelien=Эвелин
   Eveline=Эвелина, Evermode=Эвермод, Evert=Эверт, Evi=Эви, Evy=Эви, Fabian=Фабиан
-  Fabio=Фабио, Fastraad=Фастрада, Febe=Фебе, Felix=Феликс, Femke=Фемке
+  Fabio=Фабио, Febe=Фебе, Felix=Феликс, Femke=Фемке
   Ferdinand=Фердинанд, Ferry=Ферри, Fien=Фин, Filip=Филип, Filippa=Филиппа, Filips=Филипс
   Finn=Финн, Fleur=Флёр, Floor=Флор, Floris=Флорис, Folcmar=Фолкмар, Fons=Фонс
   Francesca=Франческа, Francesco=Франческо, Francina=Франсина, Francisca=Франциска

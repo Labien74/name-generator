@@ -11,9 +11,9 @@ import { dictionary } from "./compose";
  * Слова записаны без артикля и женского рода, их добавляют правила в `oriental.ts`.
  */
 export const given = dictionary(`
-  Aban=Абан, Abbad=Аббад, Abbas=Аббас, Abbasa=Аббаса, Abbes=Аббас, Abd=Абд, Abd Allah=Абдаллах
-  Abd Almumin=Абд аль-Мумин, Abd Alwahid=Абд аль-Вахид, Abd-Allah=Абдаллах, Abda=Абда
-  Abdalla=Абдалла, Abdallah=Абдаллах, Abdallahi=Абдаллахи, Abdel=Абдель, Abdelaziz=Абдель-Азиз
+  Aban=Абан, Abbad=Аббад, Abbas=Аббас, Abbasa=Аббаса, Abbes=Аббас, Abd=Абд
+  Abda=Абда
+  Abdalla=Абдалла, Abdallah=Абдаллах, Abdallahi=Абдаллахи, Abdelaziz=Абдель-Азиз
   Abdelghani=Абдель-Гани, Abdelhadi=Абдель-Хади, Abdelhafid=Абдель-Хафиз, Abdelhak=Абдель-Хак
   Abdelhalim=Абдель-Халим, Abdelhamid=Абдель-Хамид, Abdelhay=Абдель-Хай, Abdeljelil=Абдель-Джалиль
   Abdelkader=Абдель-Кадер, Abdelkarim=Абдель-Карим, Abdelkebir=Абдель-Кебир
@@ -23,18 +23,18 @@ export const given = dictionary(`
   Abdelwahab=Абдель-Ваххаб, Abdelwaheb=Абдель-Ваххаб, Abderrahim=Абдеррахим
   Abderrahman=Абдеррахман, Abderrahmane=Абдеррахман, Abderrazak=Абдерраззак, Abdeslam=Абдессалам
   Abdessalam=Абдессалам, Abdessalem=Абдессалам, Abdesselam=Абдессалам, Abdi=Абди, Abdou=Абду
-  Abdul=Абдул, Abdulaziz=Абдул-Азиз, Abdulbasit=Абдул-Басит, Abdulelah=Абдул-Илах
+  Abdulaziz=Абдул-Азиз, Abdulbasit=Абдул-Басит, Abdulelah=Абдул-Илах
   Abdulhadi=Абдул-Хади, Abdulhamid=Абдул-Хамид, Abduljalil=Абдул-Джалиль, Abdülkadir=Абдулкадир
   Abdulla=Абдулла, Abdullah=Абдулла, Abdullatif=Абдул-Латиф, Abdulmajeed=Абдул-Маджид
   Abdulqawi=Абдул-Кави, Abdulrahman=Абдул-Рахман, Abdulwahab=Абдул-Ваххаб, Abdur=Абдур
-  Abdurahman=Абдуррахман, Abdurrahman=Абдуррахман, Abeer=Абир, Abi=Аби, Abid=Абид
-  Abil-Saj=Абу ас-Садж, Abir=Абир, Abla=Абла, Abolhassan=Абольхасан, Abood=Абуд, Abou=Абу, Abu=Абу
-  Abu Aljaysh=Абу аль-Джайш, Abu-L-Hassan=Абу аль-Хасан, Abubaker=Абу Бакр
-  Abul-Qasim=Абу аль-Касим, Abw=Абу, Acacius=Акакий, Achour=Ашур, Achraf=Ашраф, Adam=Адам
+  Abdurahman=Абдуррахман, Abdurrahman=Абдуррахман, Abeer=Абир, Abid=Абид
+  Abir=Абир, Abla=Абла, Abolhassan=Абольхасан, Abood=Абуд, Abu=Абу
+  Abu al-Saj=Абу ас-Садж, Abubaker=Абу Бакр
+  Abul-Qasim=Абу аль-Касим, Acacius=Акакий, Achour=Ашур, Achraf=Ашраф, Adam=Адам
   Addai=Аддай, Addi=Адди, Adeeb=Адиб, Adel=Адиль, Adham=Адхам, Adhra=Азра, Adi=Ади, Adib=Адиб
   Adiba=Адиба, Adil=Адиль, Adila=Адила, Adma=Адма, Adnan=Аднан, Afaf=Афаф, Afdal=Афдаль, Afif=Афиф
   Afifa=Афифа, Afifah=Афифа, Afiyah=Афия, Aflah=Афлах, Afnan=Афнан, Afra=Афра, Afrah=Афрах
-  Aftimios=Афтимиос, Agag=Агаг, Aghlab=Аглаб, Aguila=Агила, Ahad=Ахад, Ahed=Ахед, Ahlaam=Ахлам
+  Aftimios=Афтимиос, Aghlab=Аглаб, Aguila=Агила, Ahad=Ахад, Ahed=Ахед, Ahlaam=Ахлам
   Ahlam=Ахлам, Ahlem=Ахлам, Ahmad=Ахмад, Ahmed=Ахмед, Aicha=Аиша, Aida=Аида, Aidarus=Айдарус
   Aidh=Аид, Aisha=Аиша, Aïssa=Иса, Aja=Аджа, Ajlan=Аджлан, Akhfash=Ахфаш, Akila=Акила, Akram=Акрам
   Ala=Ала, Alaa=Алаа, Alam=Алам, Alanood=Алануд, Alanoud=Алануд, Alawi=Алави, Aldjia=Альджия
@@ -42,19 +42,19 @@ export const given = dictionary(`
   Aliya=Алия, Aliyah=Алия, Allal=Аллаль, Allaoua=Аллава, Allel=Аллаль, Altinbugha=Алтынбуга
   Aly=Али, Alya=Алья, Amal=Амаль, Amale=Амаль, Amani=Амани, Amar=Амар, Amat=Амат
   Amat Allah=Амат Аллах, Ameer=Амир, Ameera=Амира, Amel=Амаль, Amer=Амер, Amin=Амин, Amina=Амина
-  Amīna=Амина, Aminah=Амина, Aminatou=Аминату, Amine=Амин, Amir=Амир, Amira=Амира, Amjad=Амджад
+  Aminah=Амина, Aminatou=Аминату, Amine=Амин, Amir=Амир, Amira=Амира, Amjad=Амджад
   Ammar=Аммар, Amna=Амна, Amor=Амор, Amr=Амр, Amra=Амра, Amrah=Амра, Amram=Амрам, Amran=Амран
-  Amrw=Амр, Anas=Анас, Anbasa=Анбаса, Anfal=Анфаль, Anhar=Анхар, Anis=Анис, Anisa=Аниса
-  Anissa=Аниса, Anthony=Энтони, Antoine=Антуан, Anushtakin=Ануштегин, Anwar=Анвар, Aqa=Ага
+  Anas=Анас, Anbasa=Анбаса, Anfal=Анфаль, Anhar=Анхар, Anis=Анис, Anisa=Аниса
+  Anissa=Аниса, Anthony=Энтони, Antoine=Антуан, Anushtakin=Ануштегин, Anwar=Анвар
   Aqil=Акиль, Arabi=Араби, Arabshah=Арабшах, Arafah=Арафа, Ardashir=Ардашир, Areej=Аридж
   Aref=Ариф, Arezki=Арезки, Arib=Ариб, Ariel=Ариэль, Arif=Ариф, Arou=Ару, Aroussia=Арусия
   Arqam=Аркам, Arslan=Арслан, Artah=Арта, Arus=Арус, Arwa=Арва, As=Ас, Asaad=Асаад, Asad=Асад
   Asakir=Асакир, Asalbay=Асалбай, Asbagh=Асбаг, Aseel=Асиль, Asfandyar=Асфандьяр, Asha=Аша
   Ashour=Ашур, Ashraf=Ашраф, Ashras=Ашрас, Ashwaq=Ашвак, Asia=Асия, Asid=Асид, Asila=Асила
-  Asim=Асим, Asima=Асима, Asis=Асис, Asiya=Асия, Askar=Аскар, Aslam=Аслам, Asma=Асма, Asmaa=Асма
+  Asim=Асим, Asima=Асима, Asiya=Асия, Askar=Аскар, Aslam=Аслам, Asma=Асма, Asmaa=Асма
   Asmae=Асма, Asmahan=Асмахан, Asrar=Асрар, Assaad=Асаад, Assia=Асия, Assou=Ассу, Aswad=Асвад
   Ata=Ата, Ataullah=Атаулла, Atf=Атф, Athir=Асир, Atika=Атика, Atiq=Атик, Atiqa=Атика, Atiyah=Атия
-  Atta=Атта, Attab=Аттаб, Attallah=Атталла, Attash=Атташ, Atuf=Атуф, Auda=Ауда, Auguste=Огюст
+  Atta=Атта, Attab=Аттаб, Attallah=Атталла, Attash=Атташ, Atuf=Атуф, Auda=Ауда
   Auguste-Jules=Огюст-Жюль, Awad=Авад, Awadh=Авад, Awadiya=Авадия, Awatef=Аватиф, Awf=Ауф
   Awhad=Аухад, Awn=Аун, Awni=Ауни, Aws=Аус, Aya=Ая, Ayad=Аяд, Ayah=Ая, Ayat=Аят, Aybak=Айбак
   Ayesha=Аиша, Ayman=Айман, Aymen=Айман, Ayn=Айн, Ayoub=Айюб, Aysha=Аиша, Ayub=Айюб, Ayyash=Айяш
@@ -74,17 +74,18 @@ export const given = dictionary(`
   Bayan=Баян, Baybars=Байбарс, Bchira=Башира, Bedour=Бодур, Behçet=Бехчет, Behnam=Бехнам
   Belaid=Белаид, Belal=Билаль, Belkacem=Белькасем, Belkassem=Белькасем, Ben=Бен, Benali=Бенали
   Bensalem=Бенсалем, Bernardo=Бернардо, Beshara=Бишара, Betoule=Батуль, Beya=Бея, Bibi=Биби
-  Bilal=Билаль, Bilarab=Билараб, Bilel=Билаль, Bilqis=Билькис, Bishr=Бишр, Blasem=Бласем
-  Bodour=Бодур, Boghos=Погос, Bol=Бол, Boran=Боран, Boualem=Буалем, Boubaker=Абу Бакр
+  Bilal=Билаль, Bilarab=Билараб, Bilel=Билаль, Bilqis=Билькис, Bishr=Бишр
+  Bistam=Бистам, Blasim=Бласим, Bodour=Бодур, Boghos=Погос, Bol=Бол
+  Boran=Боран, Boualem=Буалем, Boubaker=Абу Бакр
   Boubakr=Абу Бакр, Boubker=Абу Бакр, Bouchaib=Бушаиб, Bouchra=Бушра, Boudjemaa=Буджемаа
   Boujemaa=Буджемаа, Boulos=Булос, Bouraouia=Буравия, Bouthayna=Бутайна, Boutros=Бутрос
-  Brahim=Брахим, Bstam=Бистам, Budaq=Будак, Budayr=Будайр, Bugha=Буга, Bukayr=Букайр
+  Brahim=Брахим, Budaq=Будак, Budayr=Будайр, Bugha=Буга, Bukayr=Букайр
   Bülent=Бюлент, Buluggin=Бологгин, Buran=Буран, Burd=Бурд, Burhan=Бурхан, Burhanettin=Бурханеттин
   Bushra=Бушра, Busr=Буср, Busra=Бусра, Buthaina=Бутайна, Buthina=Бутайна, Butrus=Бутрус
   Butti=Бутти, Camille=Камиль, Carla=Карла, Carmen=Кармен, Carole=Кароль, Caroline=Каролин
   Celalettin=Джелалеттин, Celia=Селия, Celine=Селин, Cemal=Джемаль, Cemil=Джемиль, Cenap=Дженап
   Cevat=Джеват, Chadlia=Шадлия, Chafia=Шафия, Chafika=Шафика, Chaibia=Шаибия, Chaima=Шайма
-  Chakib=Шакиб, Chalifa=Халифа, Chama=Шама, Charbel=Шарбель, Cheba=Шеба, Chedli=Шадли
+  Chakib=Шакиб, Chama=Шама, Charbel=Шарбель, Chedli=Шадли
   Chedly=Шадли, Cherif=Шериф, Chérif=Шериф, Cherifa=Шерифа, Chibli=Шибли, Chokri=Шукри
   Christian=Кристиан, Christina=Кристина, Cynthia=Синтия, Daad=Даад, Dafallah=Дафалла
   Daghfal=Дагфаль, Dahbia=Дахбия, Dahhak=Даххак, Dahmane=Дахман, Daho=Дахо, Dakhil=Дахиль
@@ -92,21 +93,22 @@ export const given = dictionary(`
   Daniel=Даниэль, Danya=Дания, Daoud=Дауд, Daqiq=Дакик, Dardiri=Дардири, Darwish=Дарвиш
   Dasayn=Дасайн, Daud=Дауд, Dawlat=Давлат, Dawood=Дауд, Dawud=Дауд, Dayfa=Дайфа, Deng=Денг
   Dhiyab=Зияб, Dhuayb=Зуайб, Diana=Диана, Dihya=Дихья, Dilaram=Диларам, Dildar=Дильдар
-  Dilshad=Дильшад, Dima=Дима, Din=Дин, Dīn=Дин, Dina=Дина, Dinar=Динар, Dirar=Дирар
+  Dilshad=Дильшад, Dima=Дима, Din=Дин, Dina=Дина, Dinar=Динар, Dirar=Дирар
   Dirgham=Диргам, Diya=Дия, Djamel=Джамаль, Djamila=Джамиля, Djaouher=Джаухар, Djelloul=Джеллуль
   Djida=Джида, Djilali=Джилали, Djoher=Джохар, Doaa=Доаа, Donia=Дуния, Doria=Дория, Dorra=Дорра
   Doudja=Дуджа, Dounia=Дуния, Driss=Идрис, Duaa=Дуаа, Duaij=Дуайдж, Dubays=Дубайс, Dunya=Дунья
   Durrah=Дурра, Ebrahim=Эбрахим, Ebtesam=Ибтисам, Ebtisam=Ибтисам, Egizio=Эджицио, Ehsan=Эхсан
-  Eḥsan=Эхсан, Eiman=Иман, Elham=Ильхам, Elia=Илия, Elias=Элиас, Elie=Эли, Elissa=Элиса, Eman=Иман
+  Eiman=Иман, Elham=Ильхам, Elia=Илия, Elias=Элиас, Elie=Эли, Elissa=Элиса, Eman=Иман
   Emily=Эмили, Emna=Амна, Emrullah=Эмрулла, Emtithal=Имтисаль, Entisar=Интисар, Esma=Эсма
-  Esraa=Исраа, Essa=Иса, Essam=Исам, Etem=Этем, Eunice=Юнис, Euthymius=Евфимий, Eya=Эя, Ezer=Эзер
+  Esraa=Исраа, Essa=Иса, Essam=Исам, Etem=Этем
+  Eunice=Юнис, Euthymius=Евфимий, Eya=Эя, Ezer=Эзер
   Fadda=Фадда, Fadel=Фадиль, Fadela=Фадила, Fadhel=Фадиль, Fadhil=Фадиль, Fadhila=Фадила
   Fadhma=Фадма, Fadi=Фади, Fadia=Фадия, Fadila=Фадила, Fadl=Фадль, Fadl Allah=Фадлалла
   Fadwa=Фадва, Faeqa=Фаика, Fahad=Фахд, Fahd=Фахд, Fahda=Фахда, Fahed=Фахд, Fahmi=Фахми
   Faidi=Файди, Faiqa=Фаика, Faisal=Фейсал, Faisel=Фейсал, Faiz=Фаиз, Faiza=Фаиза, Fajer=Фаджр
   Fakhitah=Фахита, Fakhr=Фахр, Fakhri=Фахри, Falah=Фалах, Falak=Фалак, Faleh=Фалех, Fallah=Фаллах
-  Fannu=Фанну, Faouzi=Фаузи, Farah=Фарах, Faraḥ=Фарах, Faraj=Фарадж, Fares=Фарис, Farhah=Фарха
-  farhan=Фархан, Farhan=Фархан, Farhat=Фархат, Farhun=Фархун, Farid=Фарид, Farida=Фарида
+  Fannu=Фанну, Faouzi=Фаузи, Farah=Фарах, Faraj=Фарадж, Fares=Фарис, Farhah=Фарха
+  Farhan=Фархан, Farhat=Фархат, Farhun=Фархун, Farid=Фарид, Farida=Фарида
   Faridah=Фарида, Fariha=Фариха, Faris=Фарис, Farouk=Фарук, Faruk=Фарук, Farwa=Фарва, Farwah=Фарва
   Fatema=Фатима, Fatemeh=Фатеме, Faten=Фатин, Fath=Фатх, Fathallah=Фатхалла, Fathi=Фатхи
   Fathia=Фатхия, Fatiha=Фатиха, Fatik=Фатик, Fatima=Фатима, Fatimah=Фатима, Fatma=Фатма
@@ -114,7 +116,7 @@ export const given = dictionary(`
   Fawkiah=Фаукия, Fawzi=Фаузи, Fawzia=Фаузия, Fay=Фай, Fayez=Фаиз, Fayhan=Файхан, Fayruz=Файруз
   Faysal=Фейсал, Fayza=Фаиза, Fazil=Фазиль, Feras=Фирас, Ferhat=Ферхат, Feriel=Ферьяль
   Ferit=Ферит, Ferjani=Ферджани, Fethi=Фетхи, Fethia=Фетхия, Fethullah=Фетхулла, Fettouma=Феттума
-  Firas=Фирас, Fityan=Фитьян, Flaviano=Флавиано, Floris=Флорис, Fotios=Фотиос, Fouad=Фуад
+  Firas=Фирас, Fityan=Фитьян, Floris=Флорис, Fotios=Фотиос, Fouad=Фуад
   Fouz=Фауз, Fouzan=Фаузан, Fouzia=Фузия, Fradji=Фараджи, Fraïm=Фраим, Fredj=Фарадж
   Friedrich=Фридрих, Fuad=Фуад, Fuat=Фуат, Fudayl=Фудайль, Furaykh=Фурайх, Futaym=Футайм
   Gamal=Гамаль, Gamalat=Гамалат, Gamil=Гамиль, Gamila=Гамиля, Gawhar=Гаухар, Gebran=Джебран
@@ -124,13 +126,13 @@ export const given = dictionary(`
   Ghanima=Ганима, Ghaniya=Гания, Ghanm=Ганм, Ghannam=Ганнам, Ghasem=Касем, Ghassan=Гассан
   Ghaylan=Гайлан, Ghazaal=Газаль, Ghazala=Газала, Ghazalah=Газала, Ghazi=Гази, Ghazia=Газия
   Ghazlan=Газлан, Ghazwan=Газван, Ghita=Гита, Ghiyath=Гияс, Ghulam=Гулам, Ghunaym=Гунайм
-  Ghusun=Гусун, Gibrán=Джебран, Gibril=Джибриль, Giovanni=Джованни, Giuma=Джума, Gohar=Гохар
+  Ghusun=Гусун, Gibran=Джебран, Gibril=Джибриль, Giovanni=Джованни, Giuma=Джума, Gohar=Гохар
   Goharshad=Гаухаршад, Gokbori=Гёкбори, Gorgi=Горги, Gulnar=Гюльнар, Gumana=Гумана, Gunduz=Гюндюз
-  Ḥabbubah=Хаббуба, Habbus=Хаббус, Habib=Хабиб, Habiba=Хабиба, Habibah=Хабиба
+  Habbubah=Хаббуба, Habbus=Хаббус, Habib=Хабиб, Habiba=Хабиба, Habibah=Хабиба
   Habibullah=Хабибулла, Habis=Хабис, Hacène=Хасан, Hachemi=Хашеми, Hadda=Хадда, Haddou=Хадду
   Haddu=Хадду, Hadeel=Хадиль, Hadel=Хадиль, Hadi=Хади, Hadj=Хадж, Hafida=Хафиза, Hafiz=Хафиз
   Hafız=Хафыз, Hafs=Хафс, Hafsa=Хафса, Hagar=Хагар, Hai=Хай, Haidar=Хайдар, Haider=Хайдар
-  Haifa=Хайфа, Haitham=Хайсам, Hajar=Хаджар, Hajer=Хаджар, Hajib=Хаджиб, Hajir=Хаджир, Hajj=Хадж
+  Haifa=Хайфа, Haitham=Хайсам, Hajar=Хаджар, Hajer=Хаджар, Hajir=Хаджир, Hajj=Хадж
   Hajja=Хаджа, Hajjaj=Хадджадж, Hakam=Хакам, Hakim=Хаким, Hakima=Хакима, Hala=Хала, Halim=Халим
   Halima=Халима, Halimah=Халима, Halime=Халиме, Hamad=Хамад, Hamada=Хамада, Hamadi=Хамади
   Hamda=Хамда, Hamdan=Хамдан, Hamdi=Хамди, Hamdun=Хамдун, Hamed=Хамид, Hameed=Хамид, Hamid=Хамид
@@ -144,7 +146,8 @@ export const given = dictionary(`
   Haşim=Хашим, Hasna=Хасна, Hasnaa=Хаснаа, Hassa=Хасса, Hassan=Хасан, Hassanein=Хасанейн
   Hassen=Хасан, Hassiba=Хасиба, Hassine=Хусейн, Hassouna=Хассуна, Hassun=Хасун, Hatem=Хатим
   Hatim=Хатим, Hawa=Хава, Haya=Хая, Hayat=Хаят, Haydar=Хайдар, Hayet=Хаят, Haytham=Хайсам
-  Haythem=Хайсам, Haywa=Хайва, Hayy=Хайи, Hazem=Хазим, Hazim=Хазим, Hazza=Хаззаа, Heba=Хиба
+  Haythem=Хайсам, Haywa=Хайва, Haywayh=Хайвайх, Hayy=Хайи
+  Hazem=Хазим, Hazim=Хазим, Hazza=Хаззаа, Heba=Хиба
   Hedi=Хеди, Hédi=Хеди, Hekmat=Хикмат, Hela=Хела, Henda=Хенда, Hennou=Хенну, Hesham=Хишам
   Hessa=Хесса, Hiba=Хиба, Hibat Allah=Хибаталла, Hibatullah=Хибатулла, Hicham=Хишам, Hichem=Хишам
   Hidaya=Хидая, Hidiya=Хидия, Hikmat=Хикмат, Hilal=Хилаль, Hilda=Хильда, Hilmi=Хильми
@@ -156,31 +159,32 @@ export const given = dictionary(`
   Hudhafah=Хузафа, Hudhayfah=Хузайфа, Hugh=Гуго, Hujaymah=Худжайма, Hujr=Худжр, Hukm=Хукм
   Humaid=Хумайд, Humayd=Хумайд, Hunaina=Хунайна, Hunayf=Хунайф, Hunayn=Хунайн, Hurr=Хурр
   Hurrah=Хурра, Husain=Хусейн, Husam=Хусам, Husayn=Хусейн, Hushur=Хушур, Husni=Хусни
-  Hussain=Хусейн, Hussam=Хусам, Hussein=Хусейн, Huzaima=Хузайма, Huzama=Хузама, Hywyh=Хавия
-  Iannis=Яннис, Ibn=Ибн, Ibrahim=Ибрахим, Ibtesam=Ибтисам, Ibtihal=Ибтихаль, Ibtisam=Ибтисам
+  Hussain=Хусейн, Hussam=Хусам, Hussein=Хусейн, Huzaima=Хузайма, Huzama=Хузама
+  Iannis=Яннис, Ibrahim=Ибрахим, Ibtesam=Ибтисам, Ibtihal=Ибтихаль, Ibtisam=Ибтисам
   Ibtissam=Ибтисам, Idris=Идрис, Idriss=Идрис, Idrus=Идрус, Iffat=Иффат, Ihab=Ихаб, Ihsan=Ихсан
   Ikram=Икрам, Ikrima=Икрима, Ilham=Ильхам, Ilyas=Ильяс, Imad=Имад, Iman=Иман, Imane=Иман
   Imbarek=Мбарек, Imene=Имен, Imran=Имран, Inal=Инал, Inan=Инан, Inaya=Иная, Ines=Инес
   Intisar=Интисар, Intissar=Интисар, Isa=Иса, Ishaq=Исхак, Ishraga=Ишрака, Ishraq=Ишрак
   Iskandar=Искандар, Islam=Ислам, Islem=Ислам, Isma=Исма, Ismail=Исмаил, Ismat=Исмат
-  Ispand=Испанд, Issa=Иса, Issam=Исам, Istiqlal=Истиклаль, Iusf=Юсуф, Iyad=Ияд, Iyas=Ияс, Izz=Изз
+  Ispand=Испанд, Issa=Иса, Issam=Исам, Istiqlal=Истиклаль, Iyad=Ияд, Iyas=Ияс, Izz=Изз
   Izza=Изза, Izzat=Иззат, Izzeldin=Иззеддин, İzzet=Иззет, Ja'far=Джафар, Jabalah=Джабала
   Jabbar=Джаббар, Jaber=Джабир, Jabir=Джабир, Jabor=Джабор, Jacqueline=Жаклин, Jad=Джад
-  Jadallah=Джадалла, Jafar=Джафар, Jahan=Джахан, Jahbal=Джахбаль, Jahsh=Джахш, Jalajil=Джаладжиль
+  Jadallah=Джадалла, Jafar=Джафар, Jahan=Джахан, Jahbal=Джахбаль
+  Jahir=Джахир, Jahsh=Джахш, Jalajil=Джаладжиль
   Jalal=Джалал, Jalil=Джалиль, Jalila=Джалила, Jalloul=Джеллуль, Jamal=Джамаль, Jameela=Джамиля
   Jamel=Джамаль, James=Джеймс, Jamil=Джамиль, Jamila=Джамиля, Jamilah=Джамиля, Jamileh=Джамиле
-  Jamshid=Джамшид, Jana=Джана, Jaqmaq=Джакмак, Jarir=Джарир, Jarrah=Джаррах, Jaryr=Джарир
+  Jamshid=Джамшид, Jana=Джана, Jaqmaq=Джакмак, Jarir=Джарир, Jarrah=Джаррах
   Jasem=Джасим, Jasim=Джасим, Jassem=Джасим, Jassim=Джасим, Jawad=Джавад, Jawaher=Джавахир
   Jawhara=Джаухара, Jaysh=Джайш, Jean=Жан, Jehan=Джехан, Jeneina=Дженейна, Jessica=Джессика
-  Jhyr=Джухайр, Jidawia=Джидавия, Jihad=Джихад, Jihan=Джихан, Jilali=Джилали, Jilani=Джилани
+  Jidawia=Джидавия, Jihad=Джихад, Jihan=Джихан, Jilali=Джилали, Jilani=Джилани
   Jiluwi=Джилюви, Jirjis=Джирджис, Jocelyne=Жослин, Joe=Джо, Joelle=Жоэль, Johar=Джохар
-  Jokha=Джоха, Joscelin=Жослен, José Elías=Хосе Элиас, Joseph=Джозеф, Josephine=Жозефина
-  Joudia=Джудия, Joumana=Джумана, Jubayr=Джубайр, Jubrān=Джубран, Julia=Джулия, Juma=Джума
+  Jokha=Джоха, Joscelin=Жослен, Joseph=Джозеф, Josephine=Жозефина
+  Joudia=Джудия, Joumana=Джумана, Jubayr=Джубайр, Jubran=Джубран, Julia=Джулия, Juma=Джума
   Jumana=Джумана, Jumhur=Джумхур, Junayd=Джунайд, Jussuf=Юсуф, Juwayriya=Джувайрия, Jwan=Джуан
   Kab=Кааб, Kacem=Касим, Kaci=Каси, Kaddour=Каддур, Kadri=Кадри, Kadria=Кадрия, Kahina=Кахина
   Kahlan=Кахлан, Kaltham=Кальсам, Kalthoum=Кальсум, Kamal=Камаль, Kamala=Камала, Kamaliyya=Камалия
   Kamaluddin=Камалуддин, Kamel=Камиль, Kami=Ками, Kamil=Камиль, Kanan=Канан, Kanzah=Канза
-  Kaouther=Каусар, Kareem=Карим, Karema=Карима, Karen=Карен, Karim=Карим, Karīm=Карим
+  Kaouther=Каусар, Kareem=Карим, Karema=Карима, Karen=Карен, Karim=Карим
   Karima=Карима, Karl=Карл, Karrar=Каррар, Kassim=Касим, Kathir=Касир, Katia=Катя, Kawthar=Каусар
   Kawus=Кавус, Kaydar=Кайдар, Kayed=Каид, Kaykhusraw=Кей-Хосров, Kaysan=Кайсан, Kazem=Казим
   Kenza=Кенза, Khader=Хадир, Khadidja=Хадиджа, Khadiga=Хадига, Khadija=Хадиджа, Khadijah=Хадиджа
@@ -197,8 +201,8 @@ export const given = dictionary(`
   Lahoussine=Лахусин, Laila=Лейла, Laith=Лейс, Lajin=Ладжин, Lakhdar=Лахдар, Lalla=Лалла
   Lama=Ляма, Lamar=Ламар, Lamia=Ламия, Lamine=Ламин, Lamya=Ламия, Lara=Лара, Larbi=Ларби
   Latif=Латиф, Latifa=Латифа, Laure=Лора, Layachi=Лаяши, Layal=Лаяль, Layan=Лаян, Layla=Лейла
-  Layyah=Лайя, Lazhar=Лазхар, Lea=Леа, Leila=Лейла, Leïla=Лейла, Leïlah=Лейла, Letard=Летар
-  Lhadj=Хадж, Lina=Лина, Linda=Линда, Lla=Лалла, Lolwa=Лулва, Lotf=Лутф, Lotfi=Лутфи
+  Layyah=Лайя, Lazhar=Лазхар, Lea=Леа, Leila=Лейла, Leïla=Лейла, Letard=Летар
+  Lhadj=Хадж, Lina=Лина, Linda=Линда, Lolwa=Лулва, Lotf=Лутф, Lotfi=Лутфи
   Lotfia=Лутфия, Loubna=Лубна, Louiza=Луиза, Loujain=Луджайн, Lubaba=Лубаба, Lubabah=Лубаба
   Lubana=Лубана, Lubna=Лубна, Lujaina=Луджайна, Lulah=Лула, Lulwa=Лулва, Lulwah=Лулва, Luna=Луна
   Luqman=Лукман, Lutf=Лутф, Lutf Allah=Лутфалла, Lutfallah=Лутфалла, Lutfi=Лутфи, Lütfi=Лютфи
@@ -206,8 +210,8 @@ export const given = dictionary(`
   Maazuza=Маазуза, Mabad=Маабад, Mabrouka=Мабрука, Mabruk=Мабрук, Madan=Мадан, Madani=Мадани
   Madawi=Мадави, Madeleine=Мадлен, Madiha=Мадиха, Madinah=Мадина, Madyan=Мадьян, Magda=Магда
   Magdi=Магди, Maha=Маха, Mahalli=Махалли, Mahasin=Махасин, Mahbuba=Махбуба, Mahdi=Махди
-  Mahdī=Махди, Maher=Махер, Mahfoud=Махфуз, Mahfoudh=Махфуз
-  Mahieddine Bachtarzi=Махиеддин Баштарзи, Mahinbanu=Махинбану, Mahjoub=Махджуб, Mahjub=Махджуб
+  Maher=Махер, Mahfoud=Махфуз, Mahfoudh=Махфуз
+  Mahinbanu=Махинбану, Mahjoub=Махджуб, Mahjub=Махджуб
   Mahmood=Махмуд, Mahmoud=Махмуд, Mahmud=Махмуд, Mahmut=Махмут, Mahra=Махра, Mahriya=Махрия
   Mai=Май, Maisoon=Майсун, Maisun=Майсун, Maitha=Майса, Majd=Маджд, Majda=Маджда, Majed=Маджид
   Majeed=Маджид, Majid=Маджид, Majida=Маджида, Makhlad=Махлад, Makhluf=Махлуф, Makhul=Махуль
@@ -223,14 +227,15 @@ export const given = dictionary(`
   Marzouq=Марзук, Marzuq=Марзук, Mashael=Машаиль, Mashish=Машиш, Masih=Масих, Maslama=Маслама
   Maslamah=Маслама, Masoud=Масуд, Masouma=Масума, Massoud=Масуд, Massouma=Масума, Masturah=Мастура
   Masud=Масуд, Masuda=Масуда, Masum=Масум, Matar=Матар, Matiel=Матиэль, Matityahu=Матитьяху
-  Maurice=Морис, Mawdud=Мавдуд, Mawhub=Маухуб, Mawlūd=Маулуд, Maximos=Максимос, May=Мэй, Maya=Майя
+  Maurice=Морис, Mawdud=Мавдуд, Mawhub=Маухуб, Mawlud=Маулуд
+  Maximos=Максимос, May=Мэй, Maya=Майя
   Mayada=Маяда, Maymun=Маймун, Maymuna=Маймуна, Maymunah=Маймуна, Mays=Майс, Maysaloun=Мейсалун
   Maysoon=Майсун, Maysoun=Майсун, Mayyar=Майяр, Mazen=Мазин, Mazhar=Мазхар, Mazin=Мазин
   Mazoon=Мазун, Mazun=Мазун, Mbarka=Мбарка, Mebarek=Мебарек, Meera=Мира, Mehdi=Мехди
   Meherzia=Мехерзия, Melia=Мелия, Melih=Мелих, Melissa=Мелиса, Memia=Мемия, Menashe=Менаше
   Menna=Менна, Mennana=Меннана, Meriem=Марьям, Mervat=Мерват, Meryem=Мерьем, Mesbah=Месбах
   Meshaal=Мишааль, Meshal=Мишаль, Messaoud=Мессауд, Messaouda=Мессауда, Mesut=Месут, Mhamed=Мхамед
-  Mhand=Моханд, Michel=Мишель, Miftah=Мифтах, Mihera=Михера, Mihran=Михран, Mikel=Микель
+  Mhand=Моханд, Michel=Мишель, Miftah=Мифтах, Mihera=Михера, Mihran=Михран
   Mikhail=Михаил, Miloud=Милуд, Mimount=Мимунт, Mina=Мина, Mira=Мира, Mireille=Мирей
   Miriam=Мириам, Misbah=Мисбах, Misfer=Мисфер, Mishari=Мишари, Mishary=Мишари, Missoum=Миссум
   Mitri=Митри, Moamel=Муаммаль, Moataz=Моатаз, Moez=Моэз, Moha=Моха, Mohamad=Мохамад
@@ -279,7 +284,7 @@ export const given = dictionary(`
   Odeh=Оде, Odette=Одетта, Odo=Одо, Ohoud=Охуд, Ola=Ола, Olfa=Ольфа, Omaima=Умайма, Omar=Омар
   Omer=Омер, Omnia=Омния, Omran=Омран, Ons=Онс, Osama=Осама, Osman=Осман, Othman=Осман
   Othmane=Осман, Ouarda=Варда, Ouardia=Вардия, Ourida=Варида, Ousha=Уша, Oussama=Усама, Pari=Пари
-  Parikhan=Парихан, Paul=Поль, Perla=Перла, Peter=Питер, Philippe-Jacques=Филипп-Жак, Pierre=Пьер
+  Parikhan=Парихан, Paul=Поль, Perla=Перла, Peter=Питер, Pierre=Пьер
   Qabiha=Кабиха, Qabisah=Кабиса, Qabool=Кабуль, Qaboos=Кабус, Qaddur=Каддур, Qadi=Кади
   Qadir=Кадир, Qadri=Кадри, Qahtaba=Кахтаба, Qais=Кайс, Qaitbay=Кайтбай, Qalaqis=Калакис
   Qalawun=Калаун, Qamar=Камар, Qara=Кара, Qaratis=Каратис, Qasim=Касим, Qatada=Катада, Qatr=Катр
@@ -323,7 +328,7 @@ export const given = dictionary(`
   Samih=Самих, Samiha=Самиха, Şamil=Шамиль, Samir=Самир, Samira=Самира, Samy=Сами, Sana=Сана
   Sanaa=Санаа, Sanad=Санад, Sanae=Санаа, Sandra=Сандра, Sania=Сания, Sanjar=Санджар
   Sanussi=Сануси, Saoud=Сауд, Saqer=Сакр, Saqr=Сакр, Sara=Сара, Sarah=Сара, Sari=Сари
-  Sarmad=Сармад, Sarra=Сарра, Saru=Сару, Sasra=Сасра, Sassi=Саси, Satomi=Сатоми, Sattar=Саттар
+  Sarmad=Сармад, Sarra=Сарра, Saru=Сару, Sasra=Сасра, Sassi=Саси, Sattar=Саттар
   Satti=Сатти, Saud=Сауд, Sawda=Сауда, Sawsan=Саусан, Sayed=Сайед, Sayf=Сейф, Sayida=Сайида
   Sayyid=Сайид, Seeta=Сита, Seferiye=Сеферие, Seghir=Сагир, Seham=Сихам, Seifeddine=Сейфеддин
   Selcan=Сельджан, Selim=Селим, Selma=Сельма, Sema=Сема, Senussi=Сенуси, Şerif=Шериф, Sewar=Севар
@@ -334,11 +339,11 @@ export const given = dictionary(`
   Shaklah=Шакла, Sham=Шам, Shamaa=Шамаа, Shamma=Шамма, Shams=Шамс, Shamsa=Шамса, Shapur=Шапур
   Shaqrun=Шакрун, Sharaf=Шараф, Sharhabil=Шархабиль, Sharif=Шариф, Sharifa=Шарифа, Sharik=Шерик
   Shariyah=Шария, Shatha=Шаза, Shavkat=Шавкат, Shawar=Шавар, Shayba=Шайба, Shaybah=Шайба
-  Shayban=Шайбан, Shaykh=Шейх, Shaykhan=Шейхан, Shefa=Шифа, Sheikh=Шейх, Shemtob=Шемтов
+  Shayban=Шайбан, Shaykhan=Шейхан, Shefa=Шифа, Sheikh=Шейх, Shemtob=Шемтов
   Sherif=Шериф, Sherifa=Шерифа, Shihab=Шихаб, Shinoona=Шинуна, Shion=Шион, Shirkuh=Ширкух
   Shiroug=Шурук, Shmuel=Шмуэль, Shouq=Шаук, Shuayb=Шуайб, Shuba=Шууба, Shubah=Шууба, Shubar=Шубар
   Shuhda=Шухда, Shuja=Шуджа, Shukr=Шукр, Shukri=Шукри, Shurahbil=Шурахбиль, Sibt=Сибт, Sid=Сид
-  Siddiq=Сиддик, Siddons=Сиддонс, Sidi=Сиди, Sidiga=Сиддика, Sidqī=Сидки, Siham=Сихам, Sihem=Сихам
+  Siddiq=Сиддик, Sidi=Сиди, Sidiga=Сиддика, Sidqi=Сидки, Siham=Сихам, Sihem=Сихам
   Simon=Симон, Simone=Симона, Sinan=Синан, Siraj=Сирадж, Sirin=Сирин, Sita=Сита, Sitouna=Ситуна
   Sitt=Ситт, Sitt al-Arab=Ситт аль-Араб, Skander=Искандер, Slaheddine=Салахеддин, Slim=Слим
   Sliman=Слиман, Slimane=Слиман, Smail=Смаил, Soad=Суад, Sofia=София, Sofiane=Суфьян
@@ -352,7 +357,7 @@ export const given = dictionary(`
   Sutaytah=Сутайта, Suwayd=Сувайд, Syrine=Сирин, Taghreed=Тагрид, Taha=Таха, Tahani=Тахани
   Tahar=Тахар, Taher=Тахир, Tahia=Тахия, Tahir=Тахир, Tahman=Тахман, Tahmasp=Тахмасп
   Tahnoon=Тахнун, Tahnoun=Тахнун, Taiba=Тайиба, Taibah=Тайиба, Taieb=Тайеб, Taïeb=Тайеб
-  Taimur=Таймур, Taj=Тадж, Tāj=Тадж, Tajanni=Таджанни, Tajlu=Таджлу, Takwa=Таква, Tala=Тала
+  Taimur=Таймур, Taj=Тадж, Tajanni=Таджанни, Tajlu=Таджлу, Takwa=Таква, Tala=Тала
   Talal=Талал, Talbia=Тальбия, Talha=Тальха, Talhah=Тальха, Talib=Талиб, Tamam=Тамам, Tamar=Тамар
   Tamara=Тамара, Tameem=Тамим, Tamer=Тамер, Tamim=Тамим, Tamima=Тамима, Tammam=Таммам, Tania=Таня
   Tankiz=Танкиз, Tantawi=Тантави, Taos=Таос, Taougrat=Тауграт, Taous=Таус, Taqi=Таки, Taqiya=Такия
@@ -365,7 +370,7 @@ export const given = dictionary(`
   Théogène=Теожен, Thouria=Сурая, Thunayyan=Сунайян, Thuraya=Сурая, Thuriya=Сурая
   Thuwaibah=Сувайба, Thuwaini=Сувайни, Thuwaybah=Сувайба, Tia=Тия, Tirad=Тирад, Tirimmah=Тириммах
   Toghrul=Тогрул, Tohami=Тохами, Touda=Туда, Toufik=Тауфик, Toujan=Туджан, Touria=Сурая
-  Troughton=Траутон, Tufayl=Туфейль, Tughj=Тугдж, Tughtakin=Тугтегин, Tulun=Тулун, Tumadir=Тумадир
+  Tufayl=Туфейль, Tughj=Тугдж, Tughtakin=Тугтегин, Tulun=Тулун, Tumadir=Тумадир
   Tuman=Туман, Tunshuq=Туншук, Turan-Shah=Туран-Шах, Turghud=Тургуд, Turki=Турки, Turkia=Туркия
   Ubadah=Убада, Ubay=Убай, Ubayd=Убайд, Ubayd Allah=Убайдаллах, Ubayda=Убайда, Ubaydah=Убайда
   Ubaydallah=Убайдаллах, Ulayya=Улайя, Ulu=Улу, Um=Умм, Umaima=Умайма, Umama=Умама, Umar=Умар
@@ -376,7 +381,7 @@ export const given = dictionary(`
   Wahb=Вахб, Wahban=Вахбан, Waheeba=Вахиба, Waheed=Вахид, Wahhab=Ваххаб, Wahid=Вахид, Wail=Ваиль
   Wajdi=Ваджди, Wajih=Ваджих, Wajihah=Ваджиха, Waki=Ваки, Walaa=Валаа, Waleed=Валид, Walid=Валид
   Walter=Вальтер, Wanis=Ванис, Waqqas=Ваккас, Waraqa=Варака, Warda=Варда, Wardah=Варда
-  Wàrith=Варис, Wasif=Васиф, Wasil=Васил, Wassila=Васила, Wassim=Васим, Wasul=Васуль
+  Warith=Варис, Wasif=Васиф, Wasil=Васил, Wassila=Васила, Wassim=Васим, Wasul=Васуль
   Wathila=Васила, Wedad=Видад, Widad=Видад, Wijdan=Виджан, Wissam=Висам, Wissem=Висам
   Wuzara=Вузара, Ya'qub=Якуб, Yacine=Ясин, Yacob=Якоб, Yacoub=Якуб, Yafur=Яафур
   Yaghmurasan=Ягморасан, Yahia=Яхья, Yahya=Яхья, Yaish=Яиш, Yakoub=Якуб, Yakub=Якуб, Yala=Яля
@@ -385,9 +390,9 @@ export const given = dictionary(`
   Yasmine=Ясмин, Yasser=Ясир, Yassin=Ясин, Yassine=Ясин, Yassir=Ясир, Yazan=Язан, Yazid=Язид
   Yedidia=Едидия, Yehudah=Иехуда, Yoel=Йоэль, Yom Tov=Йом Тов, Yosra=Юсра, Youcef=Юсеф
   Younes=Юнес, Youness=Юнес, Younis=Юнис, Yousef=Юсеф, Yousif=Юсиф, Yousra=Юсра, Youssef=Юсеф
-  Yuhanna=Юханна, Yūḥannā=Юханна, Yunus=Юнус, Yusef=Юсеф, Yusf=Юсуф, Yusra=Юсра, Yusuf=Юсуф
+  Yuhanna=Юханна, Yunus=Юнус, Yusef=Юсеф, Yusra=Юсра, Yusuf=Юсуф
   Yusufa=Юсуфа, Zabyah=Забья, Zafir=Зафир, Zaher=Захир, Zahia=Захия, Zahid=Захид, Zahida=Захида
-  Zahir=Захир, Zahira=Захира, Zahiya=Захия, Zahr=Захр, Zahra=Захра, Zahraa=Захра, Zahrah=Захра
+  Zahir=Захир, Zahira=Захира, Zahiya=Захия, Zahr=Захр, Zahra=Захра, Zahraa=Захра
   Zahran=Захран, Zaid=Зейд, Zaina=Зейна, Zainab=Зейнаб, Zakaria=Закария, Zakariya=Закария
   Zaki=Заки, Zakia=Закия, Zakieh=Закие, Zakiyah=Закия, Zamil=Замиль, Zamzam=Замзам, Zaven=Завен
   Zawi=Зави, Zayd=Зейд, Zaydan=Зейдан, Zayed=Заид, Zayn=Зейн, Zaynab=Зейнаб, Zein=Зейн
@@ -406,9 +411,9 @@ export const surnames = dictionary(`
   Aamri=Аамри, Ababneh=Абабне, Abadi=Абади, Abaza=Абаза, Abbasher=Аббашер, Abbasi=Аббаси
   Abbo=Аббо, Abbou=Аббу, Abboud=Аббуд, Abboushi=Аббуши, Abdallat=Абдаллат, Abdari=Абдари
   Abdelaal=Абдель-Ааль, Abdelgadir=Абдель-Кадир, Abdellaoui=Абделлави, Abdelrahim=Абдель-Рахим
-  Abdo=Абдо, Abdulkadir=Абдул-Кадир, Abdulkarim=Абдул-Карим, Abed=Абед, Abeid=Абейд, Abel=Абель
-  Abidin=Абидин, Abili=Абили, Abkāriyūs=Абкариус, Aboud=Абуд, Aboulker=Абулькер, Abri=Абри
-  Absi=Абси, Abū=Абу, Abu-Saab=Абу Сааб, Abuarrah=Абу Арра, Abuhatzeira=Абухацейра
+  Abdo=Абдо, Abdulkadir=Абдул-Кадир, Abdulkarim=Абдул-Карим, Abed=Абед, Abeid=Абейд
+  Abili=Абили, Abkariyus=Абкариус, Aboud=Абуд, Aboulker=Абулькер, Abri=Абри
+  Absi=Абси, Abu-Saab=Абу Сааб, Abuarrah=Абу Арра, Abuhatzeira=Абухацейра
   Abuissa=Абу Иса, Abujbara=Абу Джбара, Abulafia=Абулафия, Abushagur=Абу Шагур, Abyad=Абьяд
   Achahbar=Ашахбар, Ache=Аш, Achkar=Ашкар, Adani=Адани, Adasani=Адасани, Adawi=Адави, Adès=Адес
   Adhrui=Азруи, Adlerblum=Адлерблум, Adwan=Адван, Adwani=Адвани, Adwok=Адвок, Afifi=Афифи
@@ -427,7 +432,7 @@ export const surnames = dictionary(`
   Anabtawi=Анабтави, Anadoli=Анадоли, Anbari=Анбари, Anchad=Аншад, Andalusi=Андалуси
   Angari=Ангари, Ani=Ани, Anja=Анджа, Annab=Аннаб, Annabi=Аннаби, Ansari=Ансари, Ansi=Анси
   Antaki=Антаки, Antar=Антар, Antébi=Антеби, Antoun=Антун, Anzoor=Анзур, Aouad=Авад, Aoun=Аун
-  Appuhn=Аппун, Aqeel=Акиль, Aqfahsi=Акфахси, Aqili=Акили, Aqta=Акта, Aquli=Акули
+  Aqeel=Акиль, Aqfahsi=Акфахси, Aqili=Акили, Aqta=Акта, Aquli=Акули
   Arabiyat=Арабият, Arafa=Арафа, Arafat=Арафат, Araji=Араджи, Araki=Араки, Arbi=Арби
   Ardabili=Ардабили, Arebi=Ареби, Arfaoui=Арфави, Arheemah=Архима, Arian=Ариан, Arifi=Арифи
   Arifin=Арифин, Armanazi=Арманази, Arnaoot=Арнаут, Arop=Ароп, Arslani=Арслани, Arusi=Аруси
@@ -459,7 +464,7 @@ export const surnames = dictionary(`
   Basha=Баша, Baslamah=Баслама, Basri=Басри, Bassan=Бассан, Bassou=Бассу, Bataihi=Батаихи
   Battashi=Батташи, Battikha=Баттиха, Bauni=Бауни, Bawab=Бавваб, Bawazir=Бавазир, Bayati=Баяти
   Bayazid=Баязид, Baydhaq=Байдак, Bayhaqi=Бейхаки, Bayles=Бейлз, Bayoud=Баюд, Bayoumi=Баюми
-  Bayram=Байрам, Bayruti=Байрути, Bayṭār=Байтар, Bazam=Базам, Bazama=Базама, Bdour=Бдур
+  Bayram=Байрам, Bayruti=Байрути, Baytar=Байтар, Bazam=Базам, Bazama=Базама, Bdour=Бдур
   Bechor=Бехор, Bedirhan=Бедирхан, Béguet=Беге, Bejaoui=Беджави, Belaïd=Белаид, Belgacem=Белькасем
   Belgasem=Белькасем, Belge=Бельге, Belhadj=Бельхадж, Belhaj=Бельхадж, Belimbau=Белимбау
   Belkhair=Бельхайр, Belkheir=Бельхейр, Belkhodja=Бельходжа, Bellaiche=Беллаиш, Belmondo=Бельмондо
@@ -475,7 +480,7 @@ export const surnames = dictionary(`
   Bin Sulayem=бин Сулаим, Binali=Бин Али, Binetti=Бинетти, Binshatwan=Бин Шатван, Biqai=Бикаи
   Birmawi=Бирмави, Birzali=Бирзали, Bisati=Бисати, Bishara=Бишара, Bisharat=Бишарат
   Bishari=Бишари, Bishi=Биши, Bisisu=Бисису, Biskri=Бискри, Bismuth=Бисмут, Bitan=Битан
-  Bitar=Битар, Biton=Битон, Bizarti=Бизерти, blacksmith=Хаддад, Blanchenay=Бланшне, Bloc=Блок
+  Bitar=Битар, Biton=Битон, Bizarti=Бизерти, Blanchenay=Бланшне, Bloc=Блок
   Blooshi=Блуши, Bloushi=Блуши, Boccara=Боккара, Boirac=Буарак, Bondis=Бондис, Bonello=Бонелло
   Borgeaud=Боржо, Borgel=Боржель, Borra=Борра, Bouanani=Буанани, Bouazzaoui=Буаззави
   Boucetta=Бусетта, Boucherle=Бушерль, Bouchoucha=Бушуша, Bouhageb=Бухагеб, Boujendar=Буджендар
@@ -489,20 +494,20 @@ export const surnames = dictionary(`
   Buraiki=Бурайки, Burhanpuri=Бурханпури, Burini=Бурини, Burla=Бурла, Burqawi=Буркави
   Burzuli=Бурзули, Busaidi=Бусаиди, Bushehri=Бушехри, Bushnak=Бушнак, Busiri=Бусири
   Buzgaiya=Бузгая, Cadi=Кади, Cammeo=Каммео, Canaan=Канаан, Cardahi=Кардахи, Carim=Карим
-  Catalanotti=Каталанотти, Cattan=Каттан, Cazès=Казес, çelebi=Челеби, Chaabane=Шаабан
+  Catalanotti=Каталанотти, Cattan=Каттан, Cazès=Казес, Chaabane=Шаабан
   Chaïbi=Шаиби, Chakir=Шакир, Chalabi=Шалаби, Chami=Шами, Chamoun=Шамун, Charbit=Шарбит
   Charef=Шареф, Charlap=Шарлап, Charobim=Харобим, Chebbi=Шебби, Chehab=Шехаб, Chelly=Шелли
   Chemla=Шемла, Chenik=Шеник, Cherifi=Шерифи, Cherkaoui=Шеркави, Chiguer=Шигер, Chiha=Шиха
   Chihab=Шихаб, Chikhi=Шихи, Chikli=Шикли, Chimenti=Кименти, Choueiri=Шуэйри, Chouikha=Шуйха
   Chraibi=Шрайби, Chuot=Чуот, Cicurel=Сикюрель, Corm=Корм, Crookshank=Крукшенк, Dabbas=Даббас
-  Dabbās=Даббас, Dabbashi=Даббаши, Dabbi=Дабби, Daccache=Даккаш, Daghbaji=Дагбаджи, Dagher=Дагер
+  Dabbashi=Даббаши, Dabbi=Дабби, Daccache=Даккаш, Daghbaji=Дагбаджи, Dagher=Дагер
   Dahdouh=Дахдух, Daher=Дахер, Dahlan=Дахлан, Dahman=Дахман, Dahmani=Дахмани, Daihani=Дайхани
   Daihi=Дайхи, Dailami=Дейлами, Dajani=Даджани, Dajjani=Дадджани, Dallal=Даллаль, Damadi=Дамади
   Damaj=Дамадж, Damamini=Дамамини, Damanhuri=Даманхури, Dandan=Дандан, Dangoor=Дангур, Danon=Данон
   Daoudi=Дауди, Daouk=Даук, Dari=Дари, Darimi=Дарими, Darjini=Дарджини, Darqawi=Даркави
   Darwaza=Дарваза, Darwich=Дарвиш, Dashtaki=Даштаки, Dashti=Дашти, Dasuqi=Дасуки
-  Dawalibi=Давалиби, Dawlah=Даула, Dawsi=Дауси, Daylami=Дейлами, Dayri=Дайри, Debbagh=Деббаг
-  Deeb=Диб, Deen=Дин, Deghayes=Дегаис, Dehlavi=Дехлави, Delaquis=Делаки, Demnati=Демнати
+  Dawalibi=Давалиби, Dawsi=Дауси, Daylami=Дейлами, Dayri=Дайри, Debbagh=Деббаг
+  Deeb=Диб, Deghayes=Дегаис, Dehlavi=Дехлави, Delaquis=Делаки, Demnati=Демнати
   Derazi=Дерази, Derché=Дерше, Deriche=Дериш, Derviş=Дервиш, Deschizeaux=Дешизо, Devrim=Деврим
   Dhahabi=Захаби, Dhaheri=Захери, Dhanhani=Занхани, Dhaouadi=Давади, Dhib=Зиб, Diab=Дияб, Dib=Диб
   Digna=Дигна, Dilai=Дилаи, Dimashqi=Димашки, Dimashqiya=Димашкия, Dimyati=Димьяти
@@ -513,7 +518,7 @@ export const surnames = dictionary(`
   Dulaymi=Дулайми, Duwaish=Дувейш, Dweck=Двек, Ebeid=Эбейд, Ebheri=Абхари, Edde=Эдде, Eddé=Эдде
   Edrei=Эдреи, Eid=Ид, Eisa=Иса, Eissa=Иса, Elamin=аль-Амин, Elbagir=аль-Бакир, Elbaz=Эльбаз
   Elhouni=аль-Хуни, Elmaleh=Эльмалех, Elmiladi=аль-Милади, Elsayed=ас-Сайед, Emad=Имад
-  Emadi=Эмади, Enad=Инад, Enezi=Энези, Engros=Энгрос, Ennaifer=Эннайфер, Ensour=Энсур
+  Emadi=Эмади, Enad=Инад, Enezi=Энези, Ennaifer=Эннайфер, Ensour=Энсур
   Erbil=Эрбиль, Erekat=Эрекат, Eryani=Эрьяни, Esfahani=Эсфахани, Eshtewi=Эштеви, Eskell=Эскелл
   Essid=Эссид, Ezzat=Эззат, Fadhli=Фадли, Fadil=Фадиль, Fadlallah=Фадлалла, Fagih=Факих
   Fahal=Фахаль, Fahmy=Фахми, Faihani=Файхани, Failakawi=Файлакави, Fakhiri=Фахири, Fakhouri=Фахури
@@ -539,7 +544,7 @@ export const surnames = dictionary(`
   Ghoga=Гога, Ghosn=Госн, Ghoul=Гуль, Ghoussein=Гусейн, Ghubrini=Губрини, Ghudda=Гудда
   Ghuloom=Гулум, Ghuloum=Гулум, Ghumari=Гумари, Ghunaim=Гунайм, Ghurair=Гурайр, Ghuri=Гури
   Giffen=Гиффен, Gilani=Гилани, Glaoui=Глави, Gohl=Голь, Gomaa=Гомаа, Gorgani=Горгани
-  Gosaibi=Госайби, Goundafi=Гундафи, Gourdji=Гурджи, Graeber=Гребер, Greenewalt=Гринуолт
+  Gosaibi=Госайби, Goundafi=Гундафи, Gourdji=Гурджи
   Gubara=Губара, Guebbas=Геббас, Guellaty=Геллати, Guennoun=Геннун, Guez=Гез, Guiga=Гига
   Gulsehri=Гюльшехри, Guraieb=Гурайеб, Habachy=Хабаши, Habash=Хабаш, Habshi=Хабши, Habsi=Хабси
   Habtoor=Хабтур, Hachem=Хашем, Hachimi=Хашими, Hacohen=Хакоэн, Haddad=Хаддад, Haddadin=Хаддадин
@@ -558,12 +563,12 @@ export const surnames = dictionary(`
   Hassoun=Хассун, Hatmi=Хатми, Hattab=Хаттаб, Hattar=Хаттар, Hawsawi=Хаусави, Hawwari=Хаввари
   Hawwat=Хавват, Hayek=Хайек, Haykal=Хайкаль, Haytami=Хайтами, Hayun=Хаюн, Hazazi=Хазази
   Hazboun=Хазбун, Hedaya=Хедая, Hegazi=Хегази, Hegazy=Хегази, Helal=Хилаль, Helmy=Хельми
-  Helou=Хелу, Heravi=Херави, Hesso=Хесо, Hewes=Хьюз, Hifzi=Хифзи, Hihi=Хейхи, Hijazi=Хиджази
+  Helou=Хелу, Heravi=Херави, Hesso=Хесо, Hifzi=Хифзи, Hihi=Хейхи, Hijazi=Хиджази
   Hijjawi=Хидджави, Hijleh=Хиджле, Hilali=Хилали, Hilli=Хилли, Himsi=Химси, Himyari=Химьяри
   Hinai=Хинаи, Hinawi=Хинави, Hindawi=Хиндави, Hindi=Хинди, Hintati=Хинтати, Hisni=Хисни
   Hiti=Хити, Hitti=Хитти, Hoayek=Хувайек, Homsi=Хомси, Hosani=Хосани, Hotaki=Хотаки
   Hourani=Хурани, Houri=Хури, Hout=Хут, Houthi=Хуси, Hubaishi=Хубайши, Hudhali=Хузали
-  Hulwani=Хулвани, Humaydi=Хумайди, Hünersdorff=Хюнерсдорф, Husaini=Хусейни, Husayni=Хусейни
+  Hulwani=Хулвани, Humaydi=Хумайди, Husaini=Хусейни, Husayni=Хусейни
   Husri=Хусри, Husseini=Хусейни, Ibrahimi=Ибрахими, Ibrashi=Ибраши, Ibri=Ибри, Ibyani=Ибьяни
   Idrissi=Идриси, Ifrani=Ифрани, Ihaddaden=Ихаддаден, Ijli=Иджли, Imache=Имаш, Imadi=Имади
   Iraqi=Ираки, Irbili=Ирбили, Iryani=Ирьяни, Isfahani=Исфахани, Isfarayini=Исфараини, Ishag=Исхак
@@ -574,8 +579,9 @@ export const surnames = dictionary(`
   Jallad=Джаллад, Jalloud=Джаллуд, Jamali=Джамали, Jameel=Джамиль, Jammaili=Джаммайли
   Jamri=Джамри, Jamshir=Джамшир, Janadi=Джанади, Jannabi=Джаннаби, Jaradat=Джарадат
   Jarallah=Джаралла, Jarba=Джарба, Jariri=Джарири, Jarmi=Джарми, Jarrar=Джаррар, Jasmi=Джасми
-  Jasser=Джасер, Jawhar=Джаухар, Jawhari=Джаухари, Jawharīyah=Джаухария, Jawshan=Джаушан
-  Jawzi=Джаузи, Jayousi=Джаюси, Jayyusi=Джаюси, Jazairi=Джазаири, Jazari=Джазари
+  Jasser=Джасер, Jawhar=Джаухар, Jawhari=Джаухари
+  Jawhariyyeh=Джаухария, Jawzi=Джаузи, Jayousi=Джаюси
+  Jayyusi=Джаюси, Jazairi=Джазаири, Jazari=Джазари
   Jazayeri=Джазаири, Jazayiri=Джазаири, Jaziri=Джазири, Jaznai=Джазнаи, Jazouli=Джазули
   Jazuli=Джазули, Jazzar=Джаззар, Jebali=Джебали, Jelassi=Джеласи, Jeraiwi=Джрейви, Jerbi=Джерби
   Jibli=Джибли, Jifri=Джифри, Jili=Джили, Jiraii=Джирааи, Jirari=Джирари, Jishi=Джиши
@@ -592,7 +598,7 @@ export const surnames = dictionary(`
   Karbalai=Карбалаи, Kardari=Кардари, Karkhi=Кархи, Karman=Карман, Karmani=Кармани, Karmi=Карми
   Karoui=Каруи, Kasdaglis=Касдаглис, Kashani=Кашани, Kashef=Кашиф, Kashi=Каши, Kashshab=Кашшаб
   Kasm=Касм, Kaspi=Каспи, Kassab=Кассаб, Kassem=Касим, Kassis=Кассис, Kasti=Касти
-  Katerji=Катерджи, Kathiri=Касири, Kattani=Каттани, Kattānī=Каттани, Kavafis=Кавафис, Kawar=Кавар
+  Katerji=Катерджи, Kathiri=Касири, Kattani=Каттани, Kavafis=Кавафис, Kawar=Кавар
   Kawkabani=Каукабани, Kayyal=Кайяль, Kayyali=Кайяли, Kazaruni=Казаруни, Kazim=Казим
   Kazimi=Казими, Kefi=Кефи, Keib=Киб, Kermani=Кермани, Kerwash=Керваш, Kessous=Кессус, Ketbi=Кетби
   Kettani=Кеттани, Khabbaz=Хаббаз, Khadher=Хадир, Khadim=Хадим, Khafaji=Хафаджи, Khafi=Хафи
@@ -608,8 +614,8 @@ export const surnames = dictionary(`
   Khouri=Хури, Khoury=Хури, Khouzam=Хузам, Khudair=Худейр, Khudri=Худри, Khujandi=Худжанди
   Khulaifi=Хулейфи, Khurasani=Хурасани, Khushani=Хушани, Khuzai=Хузаи, Khvafi=Хвафи
   Khwarazmi=Хорезми, Kikhia=Кихия, Kikli=Кикли, Kilabi=Килаби, Kilani=Килани, Kimhi=Кимхи
-  Kinani=Кинани, Kindi=Кинди, Kinetic=Кинетик, Kirmani=Кирмани, Kiwan=Киван, Kırdar=Кырдар
-  Klibi=Клиби, Kliewer=Кливер, Knobel=Кнобель, Koloğlu=Кологлу, Kooheji=Кухеджи, Korbi=Корби
+  Kinani=Кинани, Kindi=Кинди, Kirmani=Кирмани, Kiwan=Киван, Kırdar=Кырдар
+  Klibi=Клиби, Knobel=Кнобель, Koloğlu=Кологлу, Kooheji=Кухеджи, Korbi=Корби
   Kordofani=Кордофани, Koussa=Куса, Kozanoğlu=Козаноглу, Ksentini=Ксентини, Kubaisi=Кубейси
   Kubar=Кубар, Kufayri=Куфайри, Kufi=Куфи, Kumi=Куми, Kuni=Кауни, Kunti=Кунти, Kurani=Курани
   Kurd=Курд, Kurdi=Курди, Kutami=Кутами, Kuwaiti=Кувейти, Kuwari=Кувари, Kuzbari=Кузбари
@@ -627,21 +633,21 @@ export const surnames = dictionary(`
   Makarem=Макарим, Makhlafi=Махлафи, Makhlouf=Махлуф, Makhloufi=Махлуфи, Makhzumi=Махзуми
   Makk=Макк, Maksour=Максур, Malallah=Малалла, Malhas=Мальхас, Maliki=Малики, Malkawi=Малкави
   Malki=Малки, Mallah=Маллах, Mallat=Маллат, Malluhi=Маллухи, Malouf=Маалуф, Maluf=Маалуф
-  Mamalek=Мамалик, Mamari=Маамари, Mammeri=Маммери, Manai=Манаи, Manbiji=Манбиджи, Mandasi=Мендаси
+  Mamari=Маамари, Mammeri=Маммери, Manai=Манаи, Manbiji=Манбиджи, Mandasi=Мендаси
   Mangoush=Мангуш, Manini=Манини, Manjur=Манджур, Mannai=Маннаи, Mansoori=Мансури
   Mansouri=Мансури, Mansuri=Мансури, Manufi=Мануфи, Maouche=Мауш, Maqdisi=Макдиси
   Maqdissi=Макдиси, Maqqari=Маккари, Maqrizi=Макризи, Marashi=Мараши, Mardawi=Мардави
-  Mardawiya=Мардавия, Mardini=Мардини, Marghinani=Маргинани, Marhoon=Мархун, Marini=Марини
+  Mardini=Мардини, Marghinani=Маргинани, Marhoon=Мархун, Marini=Марини
   Marjani=Марджани, Marrakushi=Марракуши, Marri=Марри, Martini=Мартини, Marwarrudhi=Марваррузи
   Marwazi=Марвази, Marzooqi=Марзуки, Marzouki=Марзуки, Marzubani=Марзубани, Masalati=Масалати
   Mascari=Маскари, Mascia=Маша, Mashaddali=Машаддали, Mashani=Машани, Mashari=Машари
   Mashhadani=Машхадани, Mashhadi=Машхади, Mashri=Машри, Masili=Масили, Maskari=Маскари
   Maskary=Маскари, Maskati=Маскати, Masmari=Масмари, Masmudi=Масмуди, Maso=Масо, Masri=Масри
   Massad=Масаад, Massini=Массини, Massuh=Масух, Matalqa=Маталка, Materi=Матери, Mathlouthi=Маслуси
-  Matoub=Матуб, Matrooshi=Матруши, Mattmüller=Маттмюллер, Mawsili=Маусили, Maysi=Майси
+  Matoub=Матуб, Matrooshi=Матруши, Mawsili=Маусили, Maysi=Майси
   Mazandarani=Мазандарани, Mazini=Мазини, Maziq=Мазик, Mazroui=Мазруи, Mazuni=Мазуни, Mazuz=Мазуз
   Mbarek=Мбарек, Mebarki=Мебарки, Mechkarini=Мешкарини, Meddad=Меддад, Meddeb=Меддеб
-  Medjahed=Меджахед, Medjaoui=Меджави, Meer=Мир, Megglé=Мегле, Megrahi=Меграхи, Mejri=Меджри
+  Medjahed=Меджахед, Medjaoui=Меджави, Meer=Мир, Megrahi=Меграхи, Mejri=Меджри
   Mekouar=Меквар, Menemencioğlu=Менеменджиоглу, Menfi=Менфи, Menhali=Менхали, Meni=Мени
   Merabet=Мерабет, Merghani=Мергани, Merza=Мирза, Meshari=Мешари, Mesk=Меск, Messaoudi=Мессауди
   Meziane=Мезиан, Meziani=Мезиани, Mhassani=Мхасани, Mheiri=Мхейри, Midfa=Мидфа, Miitig=Митиг
@@ -671,9 +677,9 @@ export const surnames = dictionary(`
   Nassar=Нассар, Nataf=Натаф, Nathanson=Натансон, Navon=Навон, Nawaji=Наваджи, Nayed=Наид
   Nayem=Наим, Nazih=Назих, Ndao=Ндао, Neffati=Неффати, Nefzi=Нефзи, Nehme=Нехме, Nekkache=Наккаш
   Nesf=Несф, Neyadi=Неяди, Neyshabouri=Нейшабури, Nida=Нида, Nili=Нили, Nimah=Нима
-  Nimeiry=Нимейри, Nisa=Ниса, Nisaburi=Нисабури, Nishapuri=Нишапури, Nizwani=Низвани, Njeim=Нджейм
-  Noaimi=Нуайми, Nonoo=Нону, Nuaimi=Нуайми, Nuaymi=Нуайми, Numayri=Нумайри, Nun=Нун
-  Nuqrashi=Нукраши, Nuwayri=Нувайри, nwyhḍ=Нувайхид, Obaidi=Обейди, Obaidly=Обейдли
+  Nimeiry=Нимейри, Nisaburi=Нисабури, Nishapuri=Нишапури, Nizwani=Низвани, Njeim=Нджейм
+  Noaimi=Нуайми, Nonoo=Нону, Nuaimi=Нуайми, Nuaymi=Нуайми, Numayri=Нумайри
+  Nuqrashi=Нукраши, Nuwayhid=Нувайхид, Nuwayri=Нувайри, Obaidi=Обейди, Obaidly=Обейдли
   Obeidat=Обейдат, Obeidi=Обейди, Ofiesh=Офиш, Ojjeh=Одже, Okasha=Окаша, Okby=Окби, Omair=Омейр
   Omari=Омари, Orabi=Ораби, Orosdi=Оросди, Osaimi=Осейми, Otaiba=Отейба, Otaibi=Отейби
   Ouadah=Вадда, Ouahabi=Вахаби, Ouahioune=Вахиун, Ouaknine=Вакнин, Ouali=Вали, Ouazzani=Ваззани
@@ -681,8 +687,9 @@ export const surnames = dictionary(`
   Owaisi=Увейси, Özdemir=Оздемир, Panayiotou=Панайоту, Périchon=Перишон, Polat=Полат
   Pollonera=Поллонера, Qabbani=Каббани, Qabisi=Кабиси, Qaddal=Каддаль, Qaddumi=Каддуми, Qadhi=Кади
   Qadiri=Кадири, Qafsi=Кафси, Qahtan=Кахтан, Qahtani=Кахтани, Qaim=Каим, Qaisi=Кайси
-  Qalanisi=Каланиси, Qali=Кали, Qallaf=Каллаф, Qalqashandi=Калькашанди, Qalqīlī=Калькили
-  Qalyubi=Кальюби, Qarafi=Карафи, Qardaei=Кардаи, Qari=Кари, Qarmati=Кармати, Qarni=Карни
+  Qalanisi=Каланиси, Qali=Кали, Qallaf=Каллаф, Qalqashandi=Калькашанди
+  Qalqili=Калькили, Qalyubi=Кальюби, Qarafi=Карафи, Qardaei=Кардаи
+  Qari=Кари, Qarmati=Кармати, Qarni=Карни
   Qasabi=Касаби, Qasem=Касем, Qasimi=Касими, Qasri=Касри, Qassas=Касас, Qassimi=Касими
   Qastallani=Касталлани, Qatifi=Катифи, Qato=Като, Qattan=Каттан, Qayrawani=Кайравани
   Qaysarani=Кайсарани, Qaysi=Кайси, Qazvini=Казвини, Qazwini=Казвини, Qifti=Кифти, Qirati=Кирати
@@ -697,7 +704,7 @@ export const surnames = dictionary(`
   Rawaf=Раваф, Rawahi=Равахи, Rawandi=Раванди, Rawashdeh=Равашде, Rawi=Рави, Raymi=Райми
   Rayyis=Раис, Rebai=Ребаи, Regragui=Реграги, Remadni=Ремадни, Remaoun=Ремаун, Riahi=Рияхи
   Ricoux=Рику, Rifai=Рифаи, Rihani=Рейхани, Rimawi=Римави, Rivlin=Ривлин, Riyahi=Рияхи
-  Riyami=Риями, Rizgalla=Ризгалла, Rizk=Ризк, Rohold=Рохолд, Romaihi=Румайхи, Romdhane=Ромдан
+  Riyami=Риями, Rizgalla=Ризгалла, Rizk=Ризк, Romaihi=Румайхи, Romdhane=Ромдан
   Rouabah=Руаба, Roudhan=Рудан, Rousan=Русан, Rowaiei=Рувайи, Rsmouki=Рсмуки, Ruayni=Руайни
   Rubaie=Рубаи, Rubaye=Рубаи, Rudani=Рудани, Rugibani=Ругибани, Ruhuni=Рухуни, Rumaithi=Румайси
   Rumayyan=Румайян, Rumeau=Рюмо, Rumhy=Румхи, Rumi=Руми, Rundi=Рунди, Rushaidi=Рушейди
@@ -710,15 +717,15 @@ export const surnames = dictionary(`
   Sahli=Сахли, Sahlieh=Сахлие, Sahmi=Сахми, Sahnoune=Сахнун, Sahraoui=Сахрави, Saidam=Сайдам
   Saidi=Саиди, Saig=Саиг, Sakakini=Сакакини, Sakhawi=Сахави, Sakka=Сакка, Sakuni=Сакуни
   Salame=Саламе, Salameh=Саламе, Saleeby=Салиби, Salhi=Салхи, Saliba=Салиба, Salihi=Салихи
-  Salihiya=Салихия, Salimi=Салими, Sallabi=Саллаби, Salloum=Саллум, Samaha=Самаха
+  Salimi=Салими, Sallabi=Саллаби, Salloum=Саллум, Samaha=Самаха
   Samaheeji=Самахиджи, Samaili=Самаили, Samama=Самама, Samani=Самани, Samara=Самара
   Samarqandi=Самарканди, Samarrai=Самарраи, Samawi=Самави, Samhudi=Самхуди, Samman=Самман
   Sana=Санаа, Sanani=Санаани, Sandubi=Сандуби, Sanhaji=Санхаджи, Sanhuri=Санхури, Sanini=Санини
   Sanusi=Сануси, Saqqaf=Саккаф, Sarakhsi=Сарахси, Sarkis=Саркис, Sarmi=Сарми, Sarori=Сарори
   Sarraf=Сарраф, Sarraj=Саррадж, Sarsari=Сарсари, Sasbo=Сасбо, Sasson=Сассон, Saumagne=Сомань
   Sawafta=Савафта, Sawalha=Савальха, Sawaya=Савая, Sayani=Саяни, Sayegh=Сайег, Sayigh=Сайиг
-  Saymari=Саймари, Sayrafi=Сайрафи, Sbai=Сбаи, Sbihi=Сбихи, Scalesi=Скалези, Schauffler=Шауффлер
-  Scher=Шер, Schinazi=Скинази, Sebti=Себти, Sebzali=Себзали, Sedira=Седира, Sefrioui=Сефриви
+  Saymari=Саймари, Sayrafi=Сайрафи, Sbai=Сбаи, Sbihi=Сбихи, Scalesi=Скалези
+  Schinazi=Скинази, Sebti=Себти, Sebzali=Себзали, Sedira=Седира, Sefrioui=Сефриви
   Serdaroğlu=Сердароглу, Seriati=Сериати, Sfaqusi=Сфакуси, Sfar=Сфар, Sfeir=Сфейр, Sfindja=Сфинджа
   Sghaier=Сгайер, Shaabi=Шааби, Shaalan=Шаалан, Shaath=Шаас, Shabbi=Шабби, Shabrawi=Шабрави
   Shadhili=Шазили, Shafii=Шафии, Shafique=Шафик, Shaghuri=Шагури, Shah=Шах, Shahari=Шахари
@@ -726,7 +733,8 @@ export const surnames = dictionary(`
   Shahrestani=Шахрестани, Shaibani=Шайбани, Shaio=Шайо, Shajari=Шаджари, Shakhs=Шахс, Shakur=Шакур
   Shalabi=Шалаби, Shalgham=Шалгам, Shalmani=Шалмани, Shamani=Шамани, Shambih=Шамбих, Shami=Шами
   Shamlan=Шамлан, Shammakhi=Шаммахи, Shammam=Шаммам, Shammari=Шаммари, Shammeri=Шаммери
-  Shamrani=Шамрани, Shamsi=Шамси, Shanfari=Шанфари, Shanqiti=Шанкити, Shaqrā=Шакра, Sharafi=Шарафи
+  Shamrani=Шамрани, Shamsi=Шамси, Shanfari=Шанфари
+  Shanqiti=Шанкити, Shaqra=Шакра, Sharafi=Шарафи
   Sharahili=Шарахили, Sharairi=Шараири, Sharji=Шарджи, Sharqawi=Шаркави, Sharqi=Шарки
   Shartouni=Шартуни, Shartuni=Шартуни, Shataranji=Шатаранджи, Shatat=Шатат, Shatibi=Шатиби
   Shatti=Шатти, Shawa=Шава, Shawaf=Шаваф, Shawi=Шави, Shawish=Шавиш, Shawkani=Шаукани
@@ -736,13 +744,13 @@ export const surnames = dictionary(`
   Shihabi=Шихаби, Shihhi=Шиххи, Shilli=Шилли, Shinnawi=Шиннави, Shirazi=Ширази, Shirbini=Ширбини
   Shiyyab=Шийяб, Shmeh=Шмех, Shoman=Шоман, Shubayb=Шубайб, Shubayli=Шубайли, Shubeilat=Шубейлат
   Shuqayr=Шукайр, Shurayqi=Шурайки, Shuwayki=Шувайки, Siala=Сияла, Sibai=Сибаи, Sidawi=Сидави
-  Siddig=Сиддик, Sidqi=Сидки, Sifaw=Сифау, Sijilmasi=Сиджилмаси, Sijistani=Сиджистани
+  Siddig=Сиддик, Sifaw=Сифау, Sijilmasi=Сиджилмаси, Sijistani=Сиджистани
   Sijzi=Сиджзи, Simaika=Симайка, Sinaceur=Сенасер, Sinadino=Синадино, Sinani=Синани, Sindi=Синди
   Sinjari=Синджари, Siqilli=Сикилли, Sirafi=Сирафи, Sitri=Ситри, Siyabi=Сияби, Skalli=Скалли
   Skirej=Скиредж, Slama=Слама, Slaoui=Слави, Slawi=Слави, Sleiman=Слейман, Slimani=Слимани
   Smadi=Смади, Snoussi=Снуси, Sobhi=Собхи, Soğukoğlu=Согукоглу, Solh=Сольх, Sonnino=Соннино
-  Soua=Суа, Soubra=Субра, Soudani=Судани, Souissi=Суиси, Speich=Шпайх, Suarès=Суарес, Subaie=Субаи
-  Subaihi=Субейхи, Subaiy=Субаи, Subki=Субки, Sud=Сууд, Sudairi=Судейри, Sudani=Судани, Sufi=Суфи
+  Soua=Суа, Soubra=Субра, Soudani=Судани, Souissi=Суиси, Suarès=Суарес, Subaie=Субаи
+  Subaihi=Субейхи, Subaiy=Субаи, Subki=Субки, Sudairi=Судейри, Sudani=Судани, Sufi=Суфи
   Sufyani=Суфьяни, Suhari=Сохари, Suheimat=Сухеймат, Suhrawardi=Сухраварди, Sukhtian=Сухтиян
   Sulaim=Сулейм, Sulaiti=Сулейти, Sulami=Сулами, Sulayhi=Сулейхи, Suli=Сули, Suliman=Сулейман
   Sunbul=Сунбуль, Suri=Сури, Suroor=Сурур, Sursock=Сурсок, Susi=Суси, Suwaidi=Сувейди
@@ -758,15 +766,15 @@ export const surnames = dictionary(`
   Tarsusi=Тарсуси, Tarzi=Тарзи, Tashko=Ташко, Tawati=Тавати, Tawwam=Таввам, Tayalisi=Таялиси
   Tayer=Тайер, Taymi=Тайми, Tazerout=Тазерут, Tazi=Тази, Tbessi=Тбеси, Tebib=Тебиб
   Tehrani=Техрани, Terbil=Тербиль, Thaalbi=Саальби, Thaalibi=Саалиби, Thalabi=Саалаби
-  Thalith=Салис, Thamali=Самали, Thamini=Самини, Thaqafi=Сакафи, Thawabteh=Савабте, Thawadi=Савади
-  Thunayan=Сунаян, Tibnini=Тибнини, Tietjen=Титьен, Tifashi=Тифаши, Tijani=Тиджани
+  Thamali=Самали, Thamini=Самини, Thaqafi=Сакафи, Thawabteh=Савабте, Thawadi=Савади
+  Thunayan=Сунаян, Tibnini=Тибнини, Tifashi=Тифаши, Tijani=Тиджани
   Tikriti=Тикрити, Tilimsani=Тлемсани, Tillisi=Тиллиси, Tinnisi=Тинниси, Titwani=Титвани
   Tlass=Тласс, Tlatli=Тлатли, Tlili=Тлили, Tobi=Тоби, Torshizi=Торшизи, Toson=Тусон, Totah=Тота
   Touati=Туати, Toubal=Тубаль, Toukan=Тукан, Toumi=Туми, Tounsi=Тунси, Touzani=Тузани
   Trabelsi=Трабельси, Trad=Трад, Treki=Треки, Triki=Трики, Tubni=Тубни, Tuğsavul=Тугсавул
   Tujibi=Туджиби, Tukan=Тукан, Tumi=Туми, Tunbul=Тунбуль, Tunisi=Туниси, Turabi=Тураби
   Turayhi=Турайхи, Turjman=Турджман, Turk=Турк, Turkumani=Туркмани, Tusi=Туси, Tuwaijri=Тувайджри
-  Twal=Твал, Ubbi=Убби, Udfuwi=Удфуви, Uhry=Ухри, Ujhuri=Уджхури, Ukbari=Укбари, Ulama=Улама
+  Twal=Твал, Ubbi=Убби, Udfuwi=Удфуви, Uhry=Ухри, Ujhuri=Уджхури, Ukbari=Укбари
   Ulunay=Улунай, Umani=Умани, Umari=Умари, Umawi=Умави, Ungaretti=Унгаретти, Unsi=Унси
   Uqayli=Укайли, Uqbani=Укбани, Uraibi=Урайби, Urayyid=Урайид, Ürgüplü=Ургюплю, Urmavi=Урмави
   Urmawi=Урмави, Ushari=Ушари, Ushmuni=Ушмуни, Ushnandani=Ушнандани, Usta=Уста, Ustuwani=Устувани
@@ -774,14 +782,14 @@ export const surnames = dictionary(`
   Wafai=Вафаи, Waghlisi=Ваглиси, Wahaibi=Вахейби, Wahba=Вахба, Wahbah=Вахба, Wahbi=Вахби
   Wahby=Вахби, Wahrani=Вахрани, Wakim=Ваким, Wali=Вали, Wannan=Ваннан, Wansharisi=Ваншариси
   Warghi=Варги, Warglani=Варглани, Warraq=Варрак, Wartatani=Вартатани, Warthilani=Варсилани
-  Wartmann=Вартман, Waryaghli=Варьягли, Wasii=Васии, Wasiti=Васити, Wattasi=Ваттаси, Wazir=Вазир
-  Weissfisch=Вайсфиш, Werfalli=Верфалли, Wildenbruch=Вильденбрух, Wissa=Висса, Wuhayshi=Вухайши
+  Waryaghli=Варьягли, Wasii=Васии, Wasiti=Васити, Wattasi=Ваттаси, Wazir=Вазир
+  Weissfisch=Вайсфиш, Werfalli=Верфалли, Wissa=Висса, Wuhayshi=Вухайши
   Yafaee=Яфии, Yafei=Яфии, Yafi=Яфи, Yafii=Яфии, Yahiaoui=Яхьяви, Yahri=Яхри, Yahyouh=Яхьюх
   Yak=Як, Yaman=Яман, Yamani=Ямани, Yami=Ями, Yaqoubi=Якуби, Yarimi=Ярими, Yarubi=Яруби
   Yaseen=Ясин, Yasiri=Ясири, Yassi=Яси, Yazar=Язар, Yazdi=Йезди, Yazeedi=Язиди, Yazidi=Язиди
   Yaziji=Язиджи, Yedid=Едид, Yelin=Елин, Yellin=Еллин, Yemeni=Йемени, Yücesoy=Юджесой
   Yunini=Юнини, Zaabi=Зааби, Zabarah=Забара, Zabidi=Забиди, Zaghloul=Заглуль, Zaghouani=Загвани
-  Zaglam=Заглам, Zaguri=Загури, Zahawi=Захави, Zahāwī=Захави, Zahiri=Захири, Zahrani=Захрани
+  Zaglam=Заглам, Zaguri=Загури, Zahawi=Захави, Zahiri=Захири, Zahrani=Захрани
   Zahrawi=Захрави, Zahri=Захри, Zaidi=Зейди, Zainal=Зейнал, Zaiter=Зайтер, Zakkur=Заккур
   Zamzami=Замзами, Zanati=Занати, Zangar=Зангар, Zanjani=Занджани, Zaouche=Зауш, Zaqout=Закут
   Zaqqaq=Заккак, Zarhuni=Зархуни, Zarkashi=Заркаши, Zarnuji=Зарнуджи, Zarouni=Заруни
@@ -790,6 +798,6 @@ export const surnames = dictionary(`
   Zenkawi=Зенкави, Zerhouni=Зерхуни, Zerouali=Зеруали, Zeyoudi=Зеюди, Ziane=Зиан, Ziani=Зиани
   Zidane=Зидан, Zikri=Зикри, Zindani=Зиндани, Zitouni=Зитуни, Ziwar=Зивар, Zmerli=Змерли
   Zniber=Знибер, Zogbé=Зогбе, Zouari=Зуари, Zoubi=Зуби, Zreik=Зрейк, Zuaiter=Зуайтер
-  Zubaidi=Зубейди, Zubairi=Зубейри, Zubayri=Зубейри, Zuhayri=Зухайри, Zuhdī=Зухди, Zuhri=Зухри
+  Zubaidi=Зубейди, Zubairi=Зубейри, Zubayri=Зубейри, Zuhayri=Зухайри, Zuhri=Зухри
   Zulfikar=Зульфикар, Zurayqi=Зурайки, Zureikat=Зурейкат, Zurqani=Зуркани, Zwawi=Завави
 `);

@@ -36,7 +36,7 @@ export const given = dictionary(`
   Basil=Базиль, Bastian=Бастиан, Batty=Батти, Beat=Беат, Beate=Беата, Beatrice=Беатриче
   Beatrix=Беатрикс, Béla=Бела, Belinda=Белинда, Ben=Бен, Benedikt=Бенедикт
   Benedikta=Бенедикта, Benigna=Бенигна, Benjamin=Беньямин, Benno=Бенно, Benny=Бенни
-  Bernadette=Бернадетта, Bernard=Бернард, Bernardina=Бернардина, Bernd=Бернд
+  Bernadette=Бернадетта, Bernard=Бернард, Bernd=Бернд
   Bernhard=Бернхард, Bernold=Бернольд, Bert=Берт, Berta=Берта, Bertha=Берта
   Berthold=Бертольд, Bertrand=Бертран, Bettina=Беттина, Betty=Бетти, Bianca=Бьянка
   Bilhildis=Бильхильда, Birgit=Биргит, Björn=Бьорн, Bob=Боб, Bodo=Бодо, Bojan=Боян
@@ -74,7 +74,7 @@ export const given = dictionary(`
   Engelbert=Энгельберт, Engelhard=Энгельхард, Enrico=Энрико, Erasmus=Эразм
   Erdmuthe=Эрдмута, Erentrudis=Эрентруда, Erhard=Эрхард, Eric=Эрик, Erich=Эрих, Erik=Эрик
   Erika=Эрика, Erna=Эрна, Ernest=Эрнест, Ernestine=Эрнестина, Ernst=Эрнст, Erny=Эрни
-  Erwin=Эрвин, Esther=Эстер, Eugen=Ойген, Eugenie=Евгения, Eulália=Эулалия
+  Erwin=Эрвин, Esther=Эстер, Eugen=Ойген, Eugenie=Евгения
   Euphemia=Евфемия, Eva=Ева, Eveline=Эвелина, Evelyn=Эвелин, Ewald=Эвальд, Fabian=Фабиан
   Fabienne=Фабьенн, Fabio=Фабио, Falk=Фальк, Fanny=Фанни, Fastrada=Фастрада
   Felicitas=Фелицитас, Felix=Феликс, Ferd=Ферд, Ferdinand=Фердинанд, Ferenc=Ференц
@@ -91,7 +91,7 @@ export const given = dictionary(`
   Gerhart=Герхарт, Gerlach=Герлах, Gerlinde=Герлинда, Gernot=Гернот, Gero=Геро
   Gerold=Герольд, Gerrit=Геррит, Gert=Герт, Gerti=Герти, Gertraud=Гертрауд
   Gertrud=Гертруда, Gertrude=Гертруда, Gesine=Гезина, Gilbert=Гилберт, Gina=Джина
-  Gisela=Гизела, Gonzaga=Гонзага, Goran=Горан, Gordon=Гордон, Gottfried=Готфрид
+  Gisela=Гизела, Goran=Горан, Gordon=Гордон, Gottfried=Готфрид
   Gotthard=Готхард, Gottlieb=Готлиб, Gottlob=Готлоб, Gottschalk=Готшальк, Götz=Гёц
   Gozbert=Гоцберт, Gregor=Грегор, Gret=Грет, Greta=Грета, Grete=Грета, Grimald=Гримальд
   Gudrun=Гудрун, Guido=Гвидо, Gunnar=Гуннар, Gunter=Гунтер, Günter=Гюнтер, Gunther=Гунтер
@@ -107,14 +107,14 @@ export const given = dictionary(`
   Heinrich=Генрих, Heinz=Хайнц, Helen=Хелен, Helena=Елена, Helene=Хелена, Helga=Хельга
   Helge=Хельге, Hella=Хелла, Hellmut=Хельмут, Hellmuth=Хельмут, Helmut=Хельмут
   Helmuth=Хельмут, Hemma=Гемма, Hendrik=Хендрик, Henning=Хеннинг, Henny=Хенни
-  Henriette=Генриетта, Henrik=Хенрик, Henrique=Энрике, Henry=Генри, Herbert=Герберт
+  Henriette=Генриетта, Henrik=Хенрик, Henry=Генри, Herbert=Герберт
   Heribert=Гериберт, Heriburg=Герибурга, Herluka=Герлука, Herma=Герма, Hermann=Герман
   Hermine=Гермина, Herta=Герта, Hertha=Герта, Herwig=Гервиг, Hesso=Хессо
   Hieronymus=Иероним, Hilda=Хильда, Hildburg=Хильдбурга, Hilde=Хильда
   Hildegard=Хильдегарда, Hildegund=Хильдегунда, Hiltbold=Хильтбольд, Hinrich=Хинрих
   Holger=Хольгер, Horst=Хорст, Hortensia=Гортензия, Hrotsvit=Хротсвита, Hubert=Хуберт
   Hubertus=Хубертус, Hugo=Хуго, Ian=Иэн, Ida=Ида, Ignaz=Игнац, Ilona=Илона, Ilse=Ильза
-  Imagina=Имагина, Ina=Ина, Inácia=Инасия, Ines=Инес, Inês=Инеш, Inga=Инга, Inge=Инге
+  Imagina=Имагина, Ina=Ина, Ines=Инес, Inga=Инга, Inge=Инге
   Ingeborg=Ингеборга, Ingo=Инго, Ingrid=Ингрид, Irene=Ирена, Irina=Ирина, Iris=Ирис
   Irma=Ирма, Irmgard=Ирмгард, Irmina=Ирмина, Isaac=Исаак, Isabel=Изабель, Isabell=Изабель
   Isabella=Изабелла, Isabelle=Изабель, Isengard=Изенгарда, Isidor=Исидор
@@ -124,7 +124,7 @@ export const given = dictionary(`
   Jasper=Яспер, Jayson=Джейсон, Jean=Жан, Jeanette=Жанетта, Jeannine=Жаннин, Jeff=Джефф
   Jelena=Елена, Jemp=Жемп, Jennifer=Дженнифер, Jenny=Дженни, Jens=Йенс, Jeremias=Иеремиас
   Jerry=Джерри, Jessica=Джессика, Jil=Джил, Jill=Джилл, Jim=Джим, Joachim=Иоахим
-  Joana=Жоана, Joanne=Джоанна, João=Жуан, Jochen=Йохен, Joe=Джо, Joé=Жоэ, Joel=Йоэль
+  Joanne=Джоанна, João=Жуан, Jochen=Йохен, Joe=Джо, Joé=Жоэ, Joel=Йоэль
   Johann=Иоганн, Johanna=Иоганна, Johanne=Иоганна, Johannes=Иоганнес, John=Джон
   Johnny=Джонни, Johny=Джонни, Jonas=Йонас, Jonathan=Йонатан, Jörg=Йорг, Jörn=Йорн
   Jos=Йос, Josef=Йозеф, Josefa=Йозефа, Josefine=Йозефина, Joseph=Йозеф, Josepha=Йозефа
@@ -143,7 +143,7 @@ export const given = dictionary(`
   Lara=Лара, Larissa=Лариса, Lars=Ларс, Lasse=Лассе, László=Ласло, Laura=Лаура
   Laurenz=Лауренц, Laurin=Лаурин, Laury=Лори, Lea=Леа, Leandra=Леандра, Lena=Лена
   Leni=Лени, Lennart=Леннарт, Leo=Лео, Leon=Леон, Leonard=Леонард, Leonardo=Леонардо
-  Leonhard=Леонхард, Leonie=Леони, Leopold=Леопольд, Leopoldina=Леопольдина
+  Leonhard=Леонхард, Leonie=Леони, Leopold=Леопольд
   Leopoldine=Леопольдина, Lex=Лекс, Lia=Лия, Lian=Лиан, Liane=Лиана, Lieselotte=Лизелотта
   Lilli=Лилли, Lilly=Лилли, Lilo=Лило, Lina=Лина, Linda=Линда, Linus=Линус, Lis=Лиз
   Lisa=Лиза, Lisbeth=Лисбет, Liselotte=Лизелотта, Lisi=Лизи, Liutgard=Лиутгарда
@@ -153,12 +153,12 @@ export const given = dictionary(`
   Luisa=Луиза, Luise=Луиза, Luitgard=Луитгарда, Luka=Лука, Lukardis=Лукарда, Lukas=Лукас
   Lupold=Лупольд, Lutgert=Лутгерт, Lüthold=Лютольд, Lutz=Лутц, Lydia=Лидия, Lynn=Линн
   Madeleine=Мадлен, Mady=Мади, Magdalena=Магдалена, Maggy=Мэгги, Magnus=Магнус, Maik=Майк
-  Maike=Майке, Maja=Майя, Malou=Малу, Malte=Мальте, Malvine=Мальвина, Malvīne=Мальвина
+  Maike=Майке, Maja=Майя, Malou=Малу, Malte=Мальте, Malvine=Мальвина
   Mandy=Мэнди, Manegold=Манегольд, Manfred=Манфред, Manuel=Мануэль, Manuela=Мануэла
   Mara=Мара, Marc=Марк, Marcel=Марсель, Marco=Марко, Marcus=Маркус, Mareike=Марайке
   Maren=Марен, Marga=Марга, Margareta=Маргарета, Margarete=Маргарета, Margaretha=Маргарета
   Margarethe=Маргарета, Margit=Маргит, Margot=Марго, Margret=Маргрет, Margrit=Маргрит
-  Maria=Мария, Mária=Мария, Maria Ana do Carmo=Мария Ана ду Карму, Marian=Мариан
+  Maria=Мария, Mária=Мария, Marian=Мариан
   Marianna=Марианна, Marianne=Марианна, Marie=Мари, Mariella=Мариэлла, Marina=Марина
   Mario=Марио, Marion=Марион, Marita=Марита, Marius=Мариус, Mark=Марк, Marko=Марко
   Markus=Маркус, Markward=Марквард, Marlene=Марлена, Marlies=Марлиз, Marlis=Марлис
@@ -169,7 +169,7 @@ export const given = dictionary(`
   Mechthild=Мехтильда, Mechtild=Мехтильда, Meginhard=Мегинхард, Meike=Майке
   Meinhard=Мейнхард, Meinrad=Майнрад, Melanie=Мелани, Melchior=Мельхиор, Melina=Мелина
   Melissa=Мелисса, Melitta=Мелитта, Mercedes=Мерседес, Meret=Мерет, Merle=Мерле, Meta=Мета
-  Mette=Метте, Mia=Мия, Micaela=Микаэла, Micha=Миха, Michael=Михаэль, Michaela=Михаэла
+  Mette=Метте, Mia=Мия, Micha=Миха, Michael=Михаэль, Michaela=Михаэла
   Michel=Мишель, Michelle=Мишель, Mika=Мика, Mike=Майк, Mila=Мила, Milan=Милан
   Milena=Милена, Milly=Милли, Miloš=Милош, Minna=Минна, Mira=Мира, Miriam=Мириам
   Mirjam=Мирьям, Mirko=Мирко, Mischa=Миша, Mohamed=Мохамед, Mohammad=Мохаммад, Mona=Мона
@@ -186,7 +186,7 @@ export const given = dictionary(`
   Paulina=Паулина, Pauline=Паулина, Paulus=Паулус, Perrissone=Перриссоне, Petar=Петар
   Peter=Петер, Petermann=Петерман, Petra=Петра, Petronilla=Петронилла, Petrus=Петрус
   Philip=Филип, Philipp=Филипп, Pia=Пиа, Pierre=Пьер, Pit=Пит, Pitt=Питт, Pitty=Питти
-  Pol=Поль, Poppo=Поппон, Radegund=Радегунда, Rafael=Рафаэль, Rafaela=Рафаэла
+  Pol=Поль, Poppo=Поппон, Radegund=Радегунда, Rafael=Рафаэль
   Rahel=Рахель, Raimund=Раймунд, Rainer=Райнер, Ralf=Ральф, Ralph=Ральф, Ramon=Рамон
   Ramona=Рамона, Raoul=Рауль, Raphael=Рафаэль, Raphaela=Рафаэла, Ratpert=Ратперт
   Raul=Рауль, Ray=Рэй, Rebecca=Ребекка, Rebekka=Ребекка, Regelinda=Регелинда
@@ -272,7 +272,8 @@ export const surnames = dictionary(`
   Bullinger=Буллингер, Burckhardt=Буркхардт, Burger=Бургер, Bürgi=Бюрги
   Burkhardt=Буркхардт, Bürki=Бюрки, Burri=Бурри, Busch=Буш, Buser=Бузер, Busse=Буссе
   Büttner=Бюттнер, Calmes=Кальмес, Casella=Казелла, Christen=Кристен, Clasen=Класен
-  Clees=Клес, Cohen=Коэн, Cohn=Кон, Collart=Коллар, Colling=Коллинг, Conzemius=Конземиус
+  Clees=Клес, Clement=Клеман, Cohen=Коэн, Cohn=Кон
+  Collart=Коллар, Colling=Коллинг, Conzemius=Конземиус
   Cravatte=Краватт, d'Ansembourg=д'Ансамбур, Daleiden=Далайден, Darbellay=Дарбелле
   Daubenfeld=Даубенфельд, de Luxembourg=де Люксембур, de Muyser=де Мюйзер
   de Tornaco=де Торнако, Decker=Деккер, Dentzer=Денцер, Deutsch=Дойч, Diederich=Дидерих

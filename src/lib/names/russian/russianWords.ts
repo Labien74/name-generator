@@ -27,10 +27,10 @@ export const given = dictionary(`
   Maksim=Максим, Marat=Марат, Martiry=Мартирий, Matvey=Матвей, Michail=Михаил
   Mikhail=Михаил, Mikhalko=Михалко, Mitrofan=Митрофан, Mstislav=Мстислав, Mykola=Микола
   Nestor=Нестор, Nikifor=Никифор, Nikita=Никита, Nikodim=Никодим, Nikolai=Николай
-  Nikolaj=Николай, Nikolay=Николай, Nikon=Никон, Nil=Нил, Oleg=Олег, Onfim=Онфим
+  Nikolay=Николай, Nikon=Никон, Nil=Нил, Oleg=Олег, Onfim=Онфим
   Ostafy=Остафий, Pakhomy=Пахомий, Pavel=Павел, Petr=Пётр, Platon=Платон
   Prokofy=Прокофий, Protasy=Протасий, Putyata=Путята, Pyotr=Пётр, Ratibor=Ратибор
-  Richard=Ричард, Roman=Роман, Rostislav=Ростислав, Rudolf=Рудольф, Rurik=Рюрик
+  Roman=Роман, Rostislav=Ростислав, Rudolf=Рудольф, Rurik=Рюрик
   Ruslan=Руслан, Rustam=Рустам, Samuel=Самуил, Savva=Савва, Savvaty=Савватий
   Semyon=Семён, Serapion=Серапион, Sergei=Сергей, Sergey=Сергей, Simeon=Симеон
   Sineus=Синеус, Solomon=Соломон, Stanislav=Станислав, Stanisław=Станислав, Stefan=Стефан
@@ -58,7 +58,7 @@ export const given = dictionary(`
   Katya=Катя, Klavdiya=Клавдия, Kristina=Кристина, Ksenia=Ксения, Kseniya=Ксения
   Larisa=Лариса, Lidia=Лидия, Lidiya=Лидия, Liliya=Лилия, Lydia=Лидия, Lyubov=Любовь
   Lyudmila=Людмила, Malfrida=Малфрида, Malusha=Малуша, Marfa=Марфа, Margarita=Маргарита
-  Maria=Мария, Mariam=Мариам, Marianna=Марианна, Mariia=Мария, Marija=Мария
+  Maria=Мария, Mariam=Мариам, Marianna=Марианна, Mariia=Мария
   Marina=Марина, Mariya=Мария, Marta=Марта, Matryona=Матрёна, Maura=Мавра, Milana=Милана
   Mstislava=Мстислава, Nadezhda=Надежда, Natalia=Наталья, Nataliia=Наталья
   Nataliya=Наталья, Nelli=Нелли, Nimfodora=Нимфодора, Nina=Нина, Oksana=Оксана
@@ -88,18 +88,18 @@ export const surnames = dictionary(`
   Fyodorov=Фёдоров, Gagarin=Гагарин, Gavrilov=Гаврилов, Gerasimov=Герасимов
   Glebov=Глебов, Golitsyn=Голицын, Golovin=Головин, Golubev=Голубев, Grigoryev=Григорьев
   Gromov=Громов, Gusev=Гусев, Hörschelmann=Гёршельман, Ignatyev=Игнатьев, Ilyin=Ильин
-  Ivanov=Иванов, Ivanovsky=Ивановский, Janowski=Яновский/Яновская, Kamensky=Каменский
+  Ivanov=Иванов, Ivanovsky=Ивановский, Kamensky=Каменский
   Karpov=Карпов, Kiselyov=Киселёв, Kolesnikov=Колесников, Komarov=Комаров
   Kondratyev=Кондратьев, Kovalyov=Ковалёв, Kozhevnikov=Кожевников, Kozlov=Козлов
   Krylov=Крылов, Kryukov=Крюков, Kudryavtsev=Кудрявцев, Kuzmin=Кузьмин
   Kuznetsov=Кузнецов, Lavrov=Лавров, Lazarev=Лазарев, Lebedev=Лебедев, Leontyev=Леонтьев
   Levin=Левин, Levytskyi=Левицкий/Левицкая, Litvinov=Литвинов
-  Magomedow=Магомедов/Магомедова, Makarov=Макаров, Mamontov=Мамонтов, Markov=Марков
+  Magomedov=Магомедов/Магомедова, Makarov=Макаров, Mamontov=Мамонтов, Markov=Марков
   Martynov=Мартынов, Maslov=Маслов, Matveyev=Матвеев, Medvedev=Медведев
   Melnikov=Мельников, Meyer=Мейер, Mikhaylov=Михайлов, Mironov=Миронов, Morozov=Морозов
   Naumov=Наумов, Nechayev=Нечаев, Nekrasov=Некрасов, Nikiforov=Никифоров, Nikitin=Никитин
   Nikolayev=Николаев, Nikolsky=Никольский, Novikov=Новиков, Nowicki=Новицкий/Новицкая
-  Obolenski=Оболенский/Оболенская, Orlov=Орлов, Osipov=Осипов, Pavlov=Павлов
+  Obolensky=Оболенский/Оболенская, Orlov=Орлов, Osipov=Осипов, Pavlov=Павлов
   Pavlovsky=Павловский, Petrov=Петров, Petrovsky=Петровский, Pokrovsky=Покровский
   Polyakov=Поляков, Ponomaryov=Пономарёв, Popov=Попов, Preobrazhensky=Преображенский
   Rodionov=Родионов, Romanov=Романов, Rosen=Розен, Rostovtsev=Ростовцев, Rozanov=Розанов
@@ -110,8 +110,9 @@ export const surnames = dictionary(`
   Struve=Струве, Tarasov=Тарасов, Tikhomirov=Тихомиров, Timofeyev=Тимофеев, Titov=Титов
   Tolstoy=Толстой, Trubetskoy=Трубецкой, Tsvetkov=Цветков, Uspensky=Успенский
   Vasilyev=Васильев, Vinogradov=Виноградов, Volkov=Волков, Vorobyov=Воробьёв
-  Voskresensky=Воскресенский, Vvedenski=Введенский/Введенская, Yakovlev=Яковлев
-  Yegorov=Егоров, Yershov=Ершов, Yudin=Юдин, Zakharov=Захаров, Zaytsev=Зайцев
+  Voskresensky=Воскресенский, Vvedensky=Введенский/Введенская, Yakovlev=Яковлев
+  Yanovsky=Яновский/Яновская, Yegorov=Егоров, Yershov=Ершов
+  Yudin=Юдин, Zakharov=Захаров, Zaytsev=Зайцев
   Zhdanov=Жданов, Zhukov=Жуков, Zhukovsky=Жуковский, Zinovyev=Зиновьев, Zvorykin=Зворыкин
 
   Vladimirovich=Владимирович, Glebovich=Глебович, Borisovich=Борисович

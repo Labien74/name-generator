@@ -24,9 +24,7 @@ const LONG: Record<string, string> = { ā: "a", ī: "i", ū: "u", ē: "e", ō: "
 const exceptions = dictionary(`
   Baien=Байэн, Shunei=Сюнъэй, Umakai=Умакаи, Ushikai=Усикаи
   Ai=Аи, Mai=Маи, Maika=Маика, Ei=Эи
-  Honinbo=Хонъимбо, Reizei=Рэйдзэй, Rai=Рай, Kugai=Кугай, Fūgai=Фугай, Teisai=Тэйсай
-  Adams=Адамс, James=Джеймс, Mancio=Мансио, Buyeo=Пуё, Seongwang=Сонван
-  Xuanjian=Сюаньцзянь
+  Honinbo=Хонъимбо, Reizei=Рэйдзэй, Rai=Рай, Kugai=Кугай
 `);
 
 function polivanov(latin: string, family: boolean): string | undefined {

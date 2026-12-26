@@ -19,11 +19,11 @@ export const given = dictionary(`
   Aþena=Атена, Baldur=Бальдур, Baldvin=Бальдвин, Bárður=Бард, Benedikt=Бенедикт
   Bergdís=Бергдис, Berglind=Берглинд, Bergljót=Бергльот, Bergur=Берг|Бергур
   Bergþóra=Бергтора, Birgir=Биргир, Birgitta=Биргитта, Birkir=Биркир, Birna=Бирна
-  Bjarki=Бьярки, Bjarni=Бьярни, Björg=Бьёрг, Bjørg=Бьёрг, Björgúlfur=Бьёргульфур
+  Bjarki=Бьярки, Bjarni=Бьярни, Björg=Бьёрг, Björgúlfur=Бьёргульфур
   Björgvin=Бьёргвин, Björk=Бьёрк, Björn=Бьёрн, Böðvar=Бёдвар, Bogi=Боги, Bragi=Браги
   Brandur=Бранд, Bríet=Бриет, Bryndís=Бриндис, Brynjar=Бриньяр, Brynjólfur=Бриньольфур
   Brynjúlfur=Бриньюльфур, Camilla=Камилла, Cecilía=Цецилия, Christian=Кристиан
-  Christopher=Кристофер, Daníel=Даниэль, Davíð=Давид, Dora=Дора, Dóra=Доура
+  Christopher=Кристофер, Daníel=Даниэль, Davíð=Давид, Dóra=Доура
   Dorothea=Доротеа, Edda=Эдда, Efemía=Эфемия, Eggert=Эггерт, Egill=Эгиль, Eilífur=Эйлив
   Einar=Эйнар, Eiríkur=Эйрик|Эйрикур, Eleanor=Элеонора, Elín=Элин, Elínborg=Элинборг
   Elísa=Элиса, Elísabet=Элисабет, Elisabeth=Элисабет, Ellen=Эллен, Elmar=Эльмар
@@ -50,16 +50,16 @@ export const given = dictionary(`
   Ingibjörg=Ингибьёрг, Ingimar=Ингимар, Ingimundur=Ингимунд|Ингимундур, Ingólfur=Ингольв
   Ingunn=Ингунн, Irma=Ирма, Ísleifur=Ислейфур, Ísólfur=Исольфур, Jakob=Якоб
   Jakobína=Якобина, Jochum=Йохум, Jófríður=Йофрид, Johan=Йохан, Jóhann=Йоханн
-  Jóhanna=Йоханна, Johannes=Йоханнес, Jóhannes=Йоханнес, John=Джон, Jökull=Йёкуль, Jón=Йон
+  Jóhanna=Йоханна, Jóhannes=Йоханнес, John=Джон, Jökull=Йёкуль, Jón=Йон
   Jóna=Йона, Jónas=Йонас, Jónína=Йонина, Jóreiður=Йорейд, Jörundur=Йорунд|Йорундур
-  Jórunn=Йорунн, Jósefína=Йозефина, Juliana=Юлиана, Júlíana=Юлиана, Júlíus=Юлиус
-  Karen=Карен, Kári=Кари, Karl=Карл, Karólína=Каролина, Katla=Катла, Katrin=Катрин
+  Jórunn=Йорунн, Jósefína=Йозефина, Júlíana=Юлиана, Júlíus=Юлиус
+  Karen=Карен, Kári=Кари, Karl=Карл, Karólína=Каролина, Katla=Катла
   Katrín=Катрин, Ketill=Кетиль, Kjartan=Кьяртан, Klængur=Клэнг, Klemens=Клеменс, Knud=Кнуд
   Kolbeinn=Кольбейн, Kolfinna=Кольфинна, Konráð=Конрад, Kristín=Кристин, Kristinn=Кристинн
   Kristján=Кристьян, Kristjana=Кристьяна, Kristófer=Кристофер, Kristrún=Криструн
   Lára=Лара, Lárus=Ларус, Laufey=Лауфей, Leifur=Лейв, Lilja=Лилья, Linda=Линда
   Ljótur=Льот, Loftur=Лофт|Лофтур, Logi=Логи, Louisa=Луиза, Magdalena=Магдалена
-  Magnus=Магнус, Magnús=Магнус, Máni=Мани, Már=Мар, Margrét=Маргрет, María=Мария
+  Magnús=Магнус, Máni=Мани, Már=Мар, Margrét=Маргрет, María=Мария
   Markús=Маркус, Marta=Марта, Marteinn=Мартейн, Martin=Мартин, Matthías=Маттиас
   Matthildur=Маттхильдур, Mikael=Микаэль, Narfi=Нарви, Nicoline=Николине, Niels=Нильс
   Níels=Ниэльс, Nikulás=Никулас, Nina=Нина, Oddný=Оддню|Оддни, Oddur=Одд|Оддур
@@ -71,7 +71,7 @@ export const given = dictionary(`
   Sandra=Сандра, Sara=Сара, Sigfús=Сигфус, Sighvatur=Сигват, Sigmundur=Сигмунд
   Signý=Сигню, Sigríður=Сигрид|Сигридур, Sigrún=Сигрун, Sigtryggur=Сигтриггур
   Sigurður=Сигурд|Сигурдур, Sigurjón=Сигурйон, Sigurrós=Сигуррос, Sigvaldi=Сигвальди
-  Skapti=Скафти, Skuli=Скули, Skúli=Скули, Snæbjörn=Снэбьёрн, Snorri=Снорри, Soffía=София
+  Skapti=Скафти, Skúli=Скули, Snæbjörn=Снэбьёрн, Snorri=Снорри, Soffía=София
   Sólborg=Сольборг, Sóley=Солей, Sólveig=Сольвейг, Sölvi=Сёльви, Stefán=Стефан
   Stefania=Стефания, Steingrímur=Стейнгримур, Steinn=Стейн, Steinunn=Стейнунн
   Steinvör=Стейнвёр, Stephan=Стефан, Sturla=Стурла, Styrmir=Стюрмир, Sunna=Сунна
@@ -92,14 +92,14 @@ export const given = dictionary(`
 
 export const surnames = dictionary(`
   Andersen=Андерсен, Arnalds=Арнальдс, Bergmann=Бергман, Berndsen=Берндсен
-  Blöndal=Блёндаль, Briem=Брим, Cahill=Кэхилл, Eldjárn=Эльдьярн, Eydal=Эйдаль
-  Fjeldsted=Фьельдстед, Forberg=Форберг, Frede=Фреде, Gaetz=Гетц, Geirdal=Гейрдаль
+  Blöndal=Блёндаль, Briem=Брим, Eldjárn=Эльдьярн, Eydal=Эйдаль
+  Fjeldsted=Фьельдстед, Geirdal=Гейрдаль
   Guðjohnsen=Гудьонсен, Hafstein=Хафстейн, Hansen=Хансен, Hjaltalín=Хьяльталин
-  Jensen=Йенсен, Johannessen=Йоханнессен, Johnsen=Йонсен, Johnson=Джонсон, Julius=Юлиус
-  Köcher=Кёхер, Kvaran=Кваран, Melsted=Мельстед, Meulenberg=Мёленберг, Möller=Мёллер
-  Morini=Морини, Morthens=Мортенс, Nielsen=Нильсен, Nordal=Нордаль, Norðdahl=Норддаль
+  Jensen=Йенсен, Johannessen=Йоханнессен, Johnsen=Йонсен, Johnson=Джонсон
+  Kvaran=Кваран, Melsted=Мельстед, Möller=Мёллер
+  Morthens=Мортенс, Nielsen=Нильсен, Nordal=Нордаль, Norðdahl=Норддаль
   Olsen=Ольсен, Ólsen=Ольсен, Petersen=Петерсен, Scheving=Скевинг, Stephensen=Стефенсен
-  Strada=Страда, Thorarensen=Тораренсен, Thorlacius=Торлациус, Thoroddsen=Тороддсен
+  Thorarensen=Тораренсен, Thorlacius=Торлациус, Thoroddsen=Тороддсен
   Thors=Торс, Waage=Воге, Zimsen=Симсен, Zoëga=Соэга
 `);
 
@@ -108,12 +108,12 @@ export const fathers = dictionary(`
   Arnar=Арнар, Arngríms=Арнгримс, Arnórs=Арнорс, Arons=Аронс, Ásbjarnar=Асбьярнар
   Ásgeirs=Асгейрс, Ásmundar=Асмундар, Atla=Атла, Auðuns=Аудунс, Baldurs=Бальдурс
   Baldvins=Бальдвинс, Bárðar=Бардар, Benedikts=Бенедиктс, Bergs=Бергс, Birgis=Биргис
-  Bjarna=Бьярна, Bjorn=Бьёрн, Bjorns=Бьёрнс, Björns=Бьёрнс, Böðvars=Бёдварс, Braga=Брага
+  Bjarna=Бьярна, Björns=Бьёрнс, Böðvars=Бёдварс, Braga=Брага
   Brands=Брандс, Brynjólfs=Бриньольфс, Davíðs=Давидс, Eðvalds=Эдвальдс, Eggerts=Эггертс
   Egils=Эгильс, Eilífs=Эйлифс, Einars=Эйнарс, Eiríks=Эйрикс, Erlings=Эрлингс, Eyjólfs=Эйольфс
-  Eyolf=Эйольф, Eyolfs=Эйольфс, Eysteins=Эйстейнс, Eyvindar=Эйвиндар, Finns=Финнс, Flóka=Флока
+  Eysteins=Эйстейнс, Eyvindar=Эйвиндар, Finns=Финнс, Flóka=Флока
   Friðjóns=Фридйонс, Friðriks=Фридрикс, Garðars=Гардарс, Geirmundar=Гейрмундар, Geirs=Гейрс
-  Gests=Гестс, Gisla=Гисла, Gísla=Гисла, Gissurar=Гицурар, Gottskálks=Готтскалькс, Gríms=Гримс
+  Gests=Гестс, Gísla=Гисла, Gissurar=Гицурар, Gottskálks=Готтскалькс, Gríms=Гримс
   Guðbrands=Гудбрандс, Guðjóns=Гудйонс, Guðlaugs=Гудлаугс, Guðmunds=Гудмундс, Guðna=Гудна
   Gunnars=Гуннарс, Gunnlaugs=Гуннлаугс, Gylfa=Гильфа, Hafliða=Хафлида, Hafsteins=Хафстейнс
   Hálfdanar=Хальфданар, Halldórs=Халльдорс, Hallgríms=Халльгримс, Halls=Халльс
@@ -122,18 +122,18 @@ export const fathers = dictionary(`
   Hjartar=Хьяртар, Höskulds=Хёскульдс, Hrafns=Храфнс, Hrólfs=Хрольфс, Illuga=Иллуга, Inga=Инга
   Ingimundar=Ингимундар, Ingólfs=Ингольфс, Ingvars=Ингварс, Ísleifs=Ислейфс, Ísólfs=Исольфс
   Jakobs=Якобс, Jens=Йенс, Jóhannes=Йоханнес, Jóhanns=Йоханнс, Jónas=Йонас, Jóns=Йонс
-  Jörundar=Йорундар, Josefs=Йозефс, Karls=Карлс, Ketils=Кетильс, Kjartans=Кьяртанс
-  Klængs=Клэнгс, Kolbeins=Кольбейнс, Kristins=Кристинс, Kristjans=Кристьянс
+  Jörundar=Йорундар, Jósefs=Йоусефс, Karls=Карлс, Ketils=Кетильс, Kjartans=Кьяртанс
+  Klængs=Клэнгс, Kolbeins=Кольбейнс, Kristins=Кристинс
   Kristjáns=Кристьянс, Leifs=Лейфс, Ljóts=Льотс, Lofts=Лофтс, Magnús=Магнус, Mána=Мана
   Margeirs=Маргейрс, Markús=Маркус, Marteins=Мартейнс, Más=Мас, Narfa=Нарва, Nikulás=Никулас
-  Odds=Оддс, Ögmunds=Эгмундс, Óla=Ола, Olafs=Олафс, Ólafs=Олафс, Ómars=Омарс, Önundar=Энундар
-  Örlygs=Эрлюгс, Orms=Ормс, Oskars=Оскарс, Óskars=Оскарс, Pálma=Пальма, Páls=Палльс
+  Odds=Оддс, Ögmunds=Эгмундс, Óla=Ола, Ólafs=Олафс, Ómars=Омарс, Önundar=Энундар
+  Örlygs=Эрлюгс, Orms=Ормс, Óskars=Оскарс, Pálma=Пальма, Páls=Палльс
   Péturs=Петурс, Ragnars=Рагнарс, Sæmundar=Сэмундар, Samúels=Самуэльс, Sighvats=Сигватс
   Sigmundar=Сигмундар, Sigurbjörns=Сигурбьёрнс, Sigurðar=Сигурдар, Sigurðs=Сигурдс
   Sigurjóns=Сигурйонс, Skúla=Скула, Snæbjarnar=Снэбьярнар, Snorra=Снорра, Stefáns=Стефанс
   Steingríms=Стейнгримс, Steins=Стейнс, Stephans=Стефанс, Sturlu=Стурлу, Styrmis=Стюрмис
   Svavars=Сваварс, Sveinbjarnar=Свейнбьярнар, Sveins=Свейнс, Sverris=Сверрис, Teits=Тейтс
-  Thorleifs=Торлейфс, Thorstein=Торстейн, Thorsteins=Торстейнс, Tómas=Томас, Torfa=Торфа
+  Thorleifs=Торлейфс, Thorsteins=Торстейнс, Tómas=Томас, Torfa=Торфа
   Trausta=Трауста, Tryggva=Триггва, Úlfs=Ульфс, Vals=Вальс, Viðars=Видарс, Vigfús=Вигфус
   Vilhjálms=Вильхьяльмс, Þórarins=Тораринс, Þorbjörns=Торбьёрнс, Þórðar=Тордар
   Þorgeirs=Торгейрс, Þorgils=Торгильс, Þorgríms=Торгримс, Þóris=Торис, Þorkels=Торкельс
