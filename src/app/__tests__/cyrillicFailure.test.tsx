@@ -66,15 +66,21 @@ it.each([
       choose("Страна", "britain");
     }
     fireEvent.click(screen.getByRole("button", { name: "Сгенерировать" }));
-    // Не паузой, а ожиданием: первый импорт словаря в тесте небыстрый.
-    await waitFor(() =>
-      expect(screen.getByRole("group", { name: "Имена" })).toHaveAccessibleDescription(/не загрузилась/)
+    // Не паузой, а ожиданием: первый импорт словаря в тесте небыстрый, а рядом с
+    // полным прогоном он дольше обычной секунды.
+    const slow = { timeout: 4000 };
+    await waitFor(
+      () =>
+        expect(screen.getByRole("group", { name: "Имена" })).toHaveAccessibleDescription(
+          /не загрузилась/
+        ),
+      slow
     );
     expect(first()).toHaveAttribute("lang", "und-Latn");
 
     network.broken = false;
     fireEvent.click(screen.getAllByRole("button", { name: "Новые имена" })[0]);
-    await waitFor(() => expect(first()).toHaveAttribute("lang", "ru"));
+    await waitFor(() => expect(first()).toHaveAttribute("lang", "ru"), slow);
     expect(screen.queryByText(/не загрузилась/)).not.toBeInTheDocument();
     // Второй сеттинг за компанию не грузится.
     expect(new Set(network.asked)).toEqual(new Set([dictionary]));
