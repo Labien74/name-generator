@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { generateNamesWithOrigin } from "../generateNames";
-import { dictionaries, dictionariesFor, loadDictionary, russianCoverage, russianName } from "../russian";
+import { dictionaries, dictionariesFor, loadDictionary, russianName } from "../russian";
 import * as albanian from "../russian/albanianWords";
 import * as bulgarian from "../russian/bulgarianWords";
 import * as czech from "../russian/czechWords";
@@ -100,7 +100,6 @@ describe("русские формы полны", () => {
     "у выбранной страны кириллицей пишется каждое имя: %s",
     (country) => {
       const place = { region: "eastern_europe", country } as const;
-      expect(russianCoverage(place).names).toBe("all");
       for (const made of generateNamesWithOrigin({
         setting: "realistic",
         ...place,
@@ -117,7 +116,6 @@ describe("русские формы полны", () => {
 
 describe("люди юга в фэнтези", () => {
   it("кириллицей пишется каждое имя, с титулом и прозвищем", () => {
-    expect(russianCoverage({ race: "human_south" }).names).toBe("all");
     for (const made of generateNamesWithOrigin({
       setting: "fantasy",
       culture: "human_south",

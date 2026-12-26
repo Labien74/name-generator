@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { generateNamesWithOrigin } from "../generateNames";
-import { dictionaries, dictionariesFor, hasRussianSpelling, loadDictionary, russianCoverage, russianName } from "../russian";
+import { dictionaries, dictionariesFor, loadDictionary, dictionariesForRequest, russianName } from "../russian";
 import * as dutch from "../russian/dutchWords";
 import * as finnish from "../russian/finnishWords";
 import * as german from "../russian/germanWords";
@@ -8,7 +8,6 @@ import * as icelandic from "../russian/icelandicWords";
 import * as maltese from "../russian/malteseWords";
 import * as nordic from "../russian/nordicWords";
 import { compoundBynames } from "../russian/realisticWords";
-import { countriesByRegion } from "../datasets/countries";
 import { fantasyHumanRegisters } from "../datasets/fantasyHumanRegisters";
 import { realisticBynames } from "../datasets/realisticBynames";
 import { realisticDataset } from "../datasets/realistic";
@@ -71,7 +70,6 @@ describe("русские формы полны", () => {
   });
 
   it.each(COUNTRIES)("у выбранной страны кириллицей пишется каждое имя: %s, %s", (region, country) => {
-    expect(russianCoverage({ region, country }).names).toBe("all");
     for (const made of generateNamesWithOrigin({
       setting: "realistic",
       region,
@@ -107,28 +105,8 @@ it("соседская фамилия пишется кириллицей из �
   // Перебор растёт с каждым этапом: рядом с полным прогоном пяти секунд уже мало.
 }, 20_000);
 
-it("страны, где кириллица есть целиком", () => {
-  const full = Object.entries(countriesByRegion).flatMap(([region, countries]) =>
-    countries
-      .filter(({ cultures }) => cultures.every(hasRussianSpelling))
-      .map(({ id }) => `${region} ${id}`)
-  );
-  // Девять регионов открыты целиком, в Северной Америке — без коренных народов.
-  const regions = [
-    ...(["western_europe", "northern_europe", "eastern_europe", "latin_america"] as const),
-    ...(["central_asia", "mena", "india", "china", "japan"] as const),
-  ];
-  expect(full.sort()).toEqual(
-    [
-      ...regions.flatMap((region) => countriesByRegion[region].map(({ id }) => `${region} ${id}`)),
-      ...["united_states", "canada_english", "canada_french"].map((id) => `north_america ${id}`),
-    ].sort()
-  );
-});
-
 describe("люди севера в фэнтези", () => {
   it("кириллицей пишется каждое имя", () => {
-    expect(russianCoverage({ race: "human_north" }).names).toBe("all");
     for (const made of generateNamesWithOrigin({
       setting: "fantasy",
       culture: "human_north",
@@ -151,8 +129,8 @@ describe("люди севера в фэнтези", () => {
       )
     );
     expect([...cultures].filter((one) => !(CULTURES as readonly string[]).includes(one ?? ""))).toEqual([]);
-    const { dictionaries } = russianCoverage({ race: "human_north" });
-    expect([...dictionaries].sort()).toEqual(["finnish", "icelandic", "nordic", "realistic"]);
+    const needed = dictionariesForRequest({ race: "human_north" });
+    expect([...needed].sort()).toEqual(["finnish", "icelandic", "nordic", "realistic"]);
   });
 });
 

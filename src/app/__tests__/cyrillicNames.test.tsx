@@ -105,33 +105,6 @@ describe("показ", () => {
   });
 });
 
-describe("где кириллицы ещё нет", () => {
-  const HINT = "Здесь пока есть только латиница.";
-
-  it("имя целиком латиницей, и экран это объясняет", async () => {
-    await open();
-    choose("Регион", "subsaharan_africa");
-    expect(scripts()).toHaveAccessibleDescription(HINT);
-    fireEvent.click(screen.getByLabelText("С титулом"));
-    press("Сгенерировать");
-    for (const span of spans()) {
-      expect(span).toHaveAttribute("lang", "und-Latn");
-      expect(span.textContent).not.toMatch(/[А-яЁё]/);
-    }
-    choose("Сеттинг", "fantasy");
-    expect(screen.queryByText(HINT)).not.toBeInTheDocument();
-  });
-
-  it("при выбранной латинице объяснять нечего", async () => {
-    await open();
-    choose("Регион", "subsaharan_africa");
-    expect(screen.getByText(HINT)).toBeInTheDocument();
-    press("Латиница");
-    expect(screen.queryByText(HINT)).not.toBeInTheDocument();
-    press("Кириллица");
-  });
-});
-
 describe("люди севера и юга в фэнтези", () => {
   it.each(["human_north", "human_south"])("все кириллицей, с титулом и прозвищем: %s", async (race) => {
     await open();
@@ -146,8 +119,6 @@ describe("люди севера и юга в фэнтези", () => {
 });
 
 describe("реализм", () => {
-  const PARTLY = /Латиницей пока Африка южнее Сахары/;
-
   it.each([
     ["western_europe", "britain", "1100_1300"],
     ["western_europe", "ireland", "600_1100"],
@@ -167,6 +138,9 @@ describe("реализм", () => {
     ["india", "pakistan", "1550_1800"],
     ["china", "taiwan", "1800_1900"],
     ["japan", "", "600_1100"],
+    ["subsaharan_africa", "ethiopia", "1800_1900"],
+    ["subsaharan_africa", "south_africa", "21st_century"],
+    ["north_america", "iroquoian", "1550_1800"],
   ])("%s, %s, %s: всё кириллицей, объяснять нечего", async (region, country, century) => {
     await open();
     choose("Регион", region);
@@ -184,29 +158,18 @@ describe("реализм", () => {
     }
   });
 
-  it("любой регион: письма вперемешку, но не внутри имени, и это объяснено", async () => {
+  it("любой регион: всё кириллицей, объяснять нечего", async () => {
     await open();
-    expect(scripts()).toHaveAccessibleDescription(PARTLY);
-    choose("Регион", "north_america");
-    expect(scripts()).toHaveAccessibleDescription(PARTLY);
-    for (const region of ["western_europe", "northern_europe"]) {
-      choose("Регион", region);
-      expect(scripts()).not.toHaveAccessibleDescription();
-    }
-    choose("Регион", "");
-    expect(scripts()).toHaveAccessibleDescription(PARTLY);
     choose("Количество", "10");
     press("Сгенерировать");
-    const seen = new Set<string | null>();
-    for (let round = 0; round < 40 && seen.size < 2; round++) {
+    for (let round = 0; round < 20; round++) {
+      expect(scripts()).not.toHaveAccessibleDescription();
       for (const span of spans()) {
-        seen.add(span.getAttribute("lang"));
-        const both = /[А-яЁё]/.test(span.textContent!) && /[A-Za-z]/.test(span.textContent!);
-        expect(both, span.textContent!).toBe(false);
+        expect(span).toHaveAttribute("lang", "ru");
+        expect(span.textContent).toMatch(/^[А-ЯЁа-яё' -]+$/);
       }
       fireEvent.click(screen.getAllByRole("button", { name: "Новые имена" })[0]);
     }
-    expect([...seen].sort()).toEqual(["ru", "und-Latn"]);
   });
 
   it("сохранённое до этого этапа получает кириллицу", async () => {

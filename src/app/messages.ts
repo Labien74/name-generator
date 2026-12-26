@@ -41,8 +41,6 @@ export interface Messages {
   nameScript: string;
   nameScripts: Record<NameScript, string>;
   /** Где кириллицы ещё нет и где она есть у части имён. */
-  onlyLatin: string;
-  partlyLatin: string;
   cyrillicFailed: string;
   generate: string;
   newNames: string;
@@ -123,8 +121,6 @@ const en: Messages = {
   includeNickname: "Include nickname",
   nameScript: "Names",
   nameScripts: { cyrillic: "Cyrillic", latin: "Latin" },
-  onlyLatin: "These names come in Latin letters only for now.",
-  partlyLatin: "Still in Latin letters: sub-Saharan Africa, Algonquians and Iroquois.",
   cyrillicFailed: "Cyrillic did not load: names are in Latin letters for now.",
   generate: "Generate",
   newNames: "New names",
@@ -202,8 +198,6 @@ const ru: Messages = {
   includeNickname: "С прозвищем",
   nameScript: "Имена",
   nameScripts: { cyrillic: "Кириллица", latin: "Латиница" },
-  onlyLatin: "Здесь пока есть только латиница.",
-  partlyLatin: "Латиницей пока Африка южнее Сахары, алгонкины и ирокезы.",
   cyrillicFailed: "Кириллица не загрузилась: имена пока латиницей.",
   generate: "Сгенерировать",
   newNames: "Новые имена",

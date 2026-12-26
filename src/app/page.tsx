@@ -13,7 +13,7 @@ import {
   realisticNameCount,
 } from "@/lib/names/generateNames";
 import { FEW_NAMES } from "@/lib/names/datasets/countries";
-import { russianCoverage } from "@/lib/names/russian";
+import { dictionariesForRequest } from "@/lib/names/russian";
 import { useLanguage } from "@/lib/useLanguage";
 import { NAME_SCRIPTS, setNameScript, useNameScript } from "@/lib/useNameScript";
 import { useRussianNames, useSpareRussianNames } from "@/lib/useRussianNames";
@@ -125,14 +125,14 @@ export default function Home() {
     includeNickname,
   } = settings;
 
-  const coverage = russianCoverage(
+  const needed = dictionariesForRequest(
     setting === "fantasy"
       ? { race: culture || "any" }
       : { region: region || undefined, country: country || undefined }
   );
   // Заранее, до первого нажатия: выбрал фэнтези — имена сразу выйдут по-русски.
   const { failed: cyrillicFailed } = useRussianNames(
-    cyrillic ? coverage.dictionaries : [],
+    cyrillic ? needed : [],
     names
   );
   useSpareRussianNames(cyrillic);
@@ -247,15 +247,7 @@ export default function Home() {
     ? "greyed-out-hint"
     : undefined;
 
-  const scriptHint = !cyrillic
-    ? undefined
-    : coverage.names === "none"
-      ? t.onlyLatin
-      : cyrillicFailed
-        ? t.cyrillicFailed
-        : coverage.names === "some"
-          ? t.partlyLatin
-          : undefined;
+  const scriptHint = cyrillic && cyrillicFailed ? t.cyrillicFailed : undefined;
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-zinc-50 px-4 py-6 font-sans sm:px-6 lg:py-16 dark:bg-black">

@@ -63,6 +63,17 @@ const loaders = {
   chinese: () => import("./chinese").then((module) => module.chinese),
   /** Те же китайские слова в записи Уэйда — Джайлза. */
   taiwanese: () => import("./taiwanese").then((module) => module.taiwanese),
+  /** Сенегал, Кот-д'Ивуар, Камерун и Конго: запись там французская. */
+  frenchAfrican: () => import("./frenchAfrican").then((module) => module.frenchAfrican),
+  /** Гана и Нигерия. */
+  westAfrican: () => import("./westAfrican").then((module) => module.westAfrican),
+  /** Кения и Уганда. */
+  eastAfrican: () => import("./eastAfrican").then((module) => module.eastAfrican),
+  /** ЮАР и Зимбабве. */
+  southernAfrican: () => import("./southernAfrican").then((module) => module.southernAfrican),
+  ethiopian: () => import("./ethiopian").then((module) => module.ethiopian),
+  /** Алгонкины и ирокезы. */
+  firstNations: () => import("./firstNations").then((module) => module.firstNations),
 };
 export type Dictionary = keyof typeof loaders;
 /** Все готовые словари: экран догружает их в запас, чтобы имена работали без сети. */
@@ -73,8 +84,9 @@ type Language = {
 }[Dictionary];
 
 /**
- * Чьим словарём пишется культура. Нет в списке — кириллицы ещё нет. Где говорят
- * на нескольких языках, словарей несколько: слово ищется по очереди, свой первым.
+ * Чьим словарём пишется культура. Здесь есть все культуры реализма, и это держит
+ * тест: новой без записи остаться латиницей не даст. Где говорят на нескольких
+ * языках, словарей несколько: слово ищется по очереди, свой первым.
  */
 const LANGUAGES = new Map<string, readonly Language[]>(
   (
@@ -136,6 +148,14 @@ const LANGUAGES = new Map<string, readonly Language[]>(
       [["japanese"], ["JP", "japan"]],
       [["chinese"], ["CN", "china"]],
       [["taiwanese"], ["TW", "taiwan"]],
+      [["frenchAfrican", "french", "arabic"], ["SN", "CI"]],
+      [["frenchAfrican", "french", "english"], ["CM", "CD"]],
+      [["westAfrican", "english", "arabic"], ["GH", "NG"]],
+      [["eastAfrican", "english", "arabic"], ["KE", "UG"]],
+      [["southernAfrican", "english", "dutch"], ["ZA"]],
+      [["southernAfrican", "english"], ["ZW"]],
+      [["ethiopian", "arabic", "english"], ["ET"]],
+      [["firstNations"], ["algonquian", "iroquoian"]],
     ] as const
   ).flatMap(([languages, cultures]) => cultures.map((culture) => [culture, languages] as const))
 );
@@ -166,7 +186,7 @@ function surnameCulture(surname: string, { period, culture }: NonNullable<NamePa
     realisticPeriodSurnames[period] ??
     realisticSurnamesByCulture[realisticPeriodMeta[period].region];
   const holders = Object.keys(pools).filter((one) => pools[one].includes(surname));
-  return holders.find((one) => one === culture) ?? holders.find(hasRussianSpelling);
+  return holders.find((one) => one === culture) ?? holders[0];
 }
 
 /** Культуры личного имени и второго элемента, если русские формы есть у обеих. */
@@ -181,25 +201,19 @@ function realisticCultures(parts: NameParts): [string, string] | undefined {
 
 function needed({ origin, parts }: Made): Dictionary[] {
   if (!origin || !parts) return [];
-  if ("race" in origin) {
-    if (!isFantasyHumanCulture(origin.race)) return ["fantasy"];
-    if (!humanCultures(origin.race)) return [];
-  }
+  if ("race" in origin && !isFantasyHumanCulture(origin.race)) return ["fantasy"];
   const cultures = realisticCultures(parts);
   return cultures ? dictionariesOf(cultures) : [];
 }
 
-/**
- * Люди фэнтези — это ячейки реализма, и пишутся они теми же словарями. Открыты,
- * только когда готовы все их культуры.
- */
-function humanCultures(race: FantasyHumanCulture): string[] | undefined {
+/** Люди фэнтези — это ячейки реализма, и пишутся они теми же словарями. */
+function humanCultures(race: FantasyHumanCulture): string[] {
   const { periods, cultures } = fantasyHumanRegisters[race];
   const regions = new Set(periods.map((period) => realisticPeriodMeta[period].region));
-  const all =
+  return (
     cultures ??
-    [...regions].flatMap((region) => countriesByRegion[region].flatMap((one) => one.cultures));
-  return all.every(hasRussianSpelling) ? all : undefined;
+    [...regions].flatMap((region) => countriesByRegion[region].flatMap((one) => one.cultures))
+  );
 }
 
 /** Какие словари нужны имени. Пусто — оно останется латинским. */
@@ -216,32 +230,20 @@ export type RussianRequest =
   | { race: FantasyCultureRequest }
   | { region?: RealisticRegion; country?: string };
 
-/**
- * Сколько имён с такими настройками выйдет кириллицей и какие словари для этого
- * нужны. Экран говорит по этому ответу правду, а не держит свой список стран.
- */
-export function russianCoverage(request: RussianRequest): {
-  names: "all" | "some" | "none";
-  dictionaries: Dictionary[];
-} {
+/** Какие словари нужны именам с такими настройками: экран грузит их заранее. */
+export function dictionariesForRequest(request: RussianRequest): Dictionary[] {
   if ("race" in request) {
-    if (!isFantasyHumanCulture(request.race)) return { names: "all", dictionaries: ["fantasy"] };
-    const cultures = humanCultures(request.race);
-    return cultures
-      ? { names: "all", dictionaries: dictionariesOf(cultures) }
-      : { names: "none", dictionaries: [] };
+    return isFantasyHumanCulture(request.race)
+      ? dictionariesOf(humanCultures(request.race))
+      : ["fantasy"];
   }
   const { region, country } = request;
   const countries = region ? countriesByRegion[region] : Object.values(countriesByRegion).flat();
-  const cultures = countries
-    .filter(({ id }) => !region || !country || id === country)
-    .flatMap((one) => one.cultures);
-  const spelled = cultures.filter(hasRussianSpelling);
-  if (spelled.length === 0) return { names: "none", dictionaries: [] };
-  return {
-    names: spelled.length === cultures.length ? "all" : "some",
-    dictionaries: dictionariesOf(spelled),
-  };
+  return dictionariesOf(
+    countries
+      .filter(({ id }) => !region || !country || id === country)
+      .flatMap((one) => one.cultures)
+  );
 }
 
 /**
@@ -253,9 +255,8 @@ export function russianName(made: Made): string | undefined {
   const { origin, parts } = made;
   if (!origin || !parts) return undefined;
   try {
-    if ("race" in origin) {
-      if (!isFantasyHumanCulture(origin.race)) return loaded.fantasy?.(origin.race, parts);
-      if (!humanCultures(origin.race)) return undefined;
+    if ("race" in origin && !isFantasyHumanCulture(origin.race)) {
+      return loaded.fantasy?.(origin.race, parts);
     }
     const cultures = realisticCultures(parts);
     if (!cultures || !loaded.realistic) return undefined;

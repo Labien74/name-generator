@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { LANGUAGE_KEY } from "@/lib/language";
-import { russianCoverage } from "@/lib/names/russian";
+import { dictionariesForRequest } from "@/lib/names/russian";
 import { NAME_SCRIPT_KEY } from "@/lib/useNameScript";
 
 /**
@@ -23,7 +23,7 @@ vi.mock("@/lib/names/russian", async (importOriginal) => ({
 }));
 
 /** Чего ждёт первый экран: на нём реализм без выбранного места, то есть все его языки. */
-const NEEDED = russianCoverage({}).dictionaries;
+const NEEDED = dictionariesForRequest({});
 
 let idle: (() => void)[] = [];
 const flush = () => act(async () => void (await new Promise((done) => setTimeout(done, 0))));

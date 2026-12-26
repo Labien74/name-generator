@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { generateNamesWithOrigin } from "../generateNames";
-import { dictionariesFor, dictionaries, loadDictionary, russianCoverage, russianName } from "../russian";
+import { dictionariesFor, dictionariesForRequest, dictionaries, loadDictionary, russianName } from "../russian";
 import * as english from "../russian/englishWords";
 import { epithets, medievalTitles, titles } from "../russian/realisticWords";
 import { epithets as fantasyEpithets, titles as fantasyTitles } from "../russian/fantasyBynames";
@@ -284,7 +284,7 @@ describe("загрузка", () => {
     expect(realistic("US")).toEqual(["realistic", "english"]);
     // Франкоканадец с соседской фамилией: нужны оба словаря.
     expect(realistic("canada_fr")).toEqual(["realistic", "french", "english"]);
-    expect(realistic("algonquian")).toEqual([]);
+    expect(realistic("algonquian")).toEqual(["realistic", "firstNations", "english"]);
     expect(dictionariesFor({ origin: { race: "elvish" }, parts })).toEqual(["fantasy"]);
     expect(dictionariesFor({ origin: { race: "human_north" }, parts })).toEqual([]);
     expect(dictionariesFor({ origin: { race: "elvish" } })).toEqual([]);
@@ -292,26 +292,23 @@ describe("загрузка", () => {
   });
 
   it("настройкам экрана — тоже только свои", () => {
-    const english = ["realistic", "english"];
-    expect(russianCoverage({ race: "any" })).toEqual({ names: "all", dictionaries: ["fantasy"] });
+    expect(dictionariesForRequest({ race: "any" })).toEqual(["fantasy"]);
     // Юг фэнтези — Италия, Испания, Португалия и Византия, и больше ничьи словари.
-    const south = russianCoverage({ race: "human_south" });
-    expect(south.names).toBe("all");
-    expect([...south.dictionaries].sort()).toEqual(["greek", "italian", "portuguese", "realistic", "spanish"]);
-    const all = russianCoverage({});
-    expect(all.names).toBe("some");
-    expect([...all.dictionaries].sort()).toEqual(dictionaries.filter((one) => one !== "fantasy").sort());
-    expect(russianCoverage({ region: "north_america" })).toEqual({
-      names: "some",
-      dictionaries: [...english, "french"],
-    });
-    expect(russianCoverage({ region: "subsaharan_africa" })).toEqual({ names: "none", dictionaries: [] });
-    const country = (id: string) => russianCoverage({ region: "western_europe", country: id }).names;
-    expect(["britain", "ireland", "germany"].map(country)).toEqual(["all", "all", "all"]);
-    expect(russianCoverage({ region: "eastern_europe", country: "poland" })).toEqual({
-      names: "all",
-      dictionaries: ["realistic", "polish", "german"],
-    });
+    const south = dictionariesForRequest({ race: "human_south" });
+    expect([...south].sort()).toEqual(["greek", "italian", "portuguese", "realistic", "spanish"]);
+    const all = dictionariesForRequest({});
+    expect([...all].sort()).toEqual(dictionaries.filter((one) => one !== "fantasy").sort());
+    expect(dictionariesForRequest({ region: "north_america" })).toEqual([
+      "realistic",
+      "english",
+      "french",
+      "firstNations",
+    ]);
+    expect(dictionariesForRequest({ region: "eastern_europe", country: "poland" })).toEqual([
+      "realistic",
+      "polish",
+      "german",
+    ]);
   });
 });
 

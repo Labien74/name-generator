@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { generateNamesWithOrigin } from "../generateNames";
-import { dictionaries, dictionariesFor, loadDictionary, russianCoverage, russianName } from "../russian";
+import { dictionaries, dictionariesFor, loadDictionary, russianName } from "../russian";
 import * as andalusi from "../russian/andalusiWords";
 import * as french from "../russian/frenchWords";
 import * as italian from "../russian/italianWords";
@@ -58,7 +58,6 @@ describe("русские формы полны", () => {
   });
 
   it.each(COUNTRIES)("у выбранной страны кириллицей пишется каждое имя: %s, %s", (region, country) => {
-    expect(russianCoverage({ region, country }).names).toBe("all");
     for (const made of generateNamesWithOrigin({
       setting: "realistic",
       region,
