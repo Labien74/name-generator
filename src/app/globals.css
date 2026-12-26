@@ -33,3 +33,15 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Русский экран ждёт гидратации невидимым (см. LANGUAGE_SCRIPT), но не вечно:
+   если код не загрузился, английский текст лучше пустой страницы. */
+[data-language-pending] body {
+  animation: language-pending 2s step-end;
+}
+
+@keyframes language-pending {
+  from {
+    visibility: hidden;
+  }
+}
