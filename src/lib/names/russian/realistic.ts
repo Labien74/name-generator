@@ -10,6 +10,8 @@ type Bearer = Extract<Form, "m" | "f">;
  * латинским. `bearer` — род носителя.
  */
 export interface RussianLanguage {
+  /** Фамилия стоит перед именем: «Мао Цзэдун». Титул тогда перед фамилией. */
+  familyFirst?: true;
   given(latin: string, culture: string, bearer: Bearer): string | undefined;
   surname(latin: string, culture: string, bearer: Bearer): string | undefined;
   /**
@@ -45,6 +47,7 @@ export function oneOf([own, ...neighbours]: RussianLanguage[]): RussianLanguage 
     }
   };
   return {
+    familyFirst: own.familyFirst,
     given: (...word) => first((language) => language.given(...word)),
     surname: (...word) => first((language) => language.surname(...word)),
     byname: (...word) => first((language) => language.byname(...word)),
@@ -107,10 +110,10 @@ export function russianRealisticName(
         (rule === "descriptive" ? epithetOf(second[1], bearer) : undefined) ??
         (rule === "compound" ? compoundOf(second, bearer) : undefined));
   const titled = title && titleOf(title, period, own.language);
+  const name = [own.language.given(given, own.culture, bearer), secondElement];
   const words = [
     ...(title ? [titled && agree(titled, bearer)] : []),
-    own.language.given(given, own.culture, bearer),
-    secondElement,
+    ...(own.language.familyFirst ? name.reverse() : name),
     ...(nickname ? [epithetOf(nickname as string, bearer)] : []),
   ];
   // Одно неизвестное слово — и всё имя остаётся латинским.

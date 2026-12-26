@@ -305,7 +305,7 @@ describe("загрузка", () => {
       names: "some",
       dictionaries: [...english, "french"],
     });
-    expect(russianCoverage({ region: "japan" })).toEqual({ names: "none", dictionaries: [] });
+    expect(russianCoverage({ region: "subsaharan_africa" })).toEqual({ names: "none", dictionaries: [] });
     const country = (id: string) => russianCoverage({ region: "western_europe", country: id }).names;
     expect(["britain", "ireland", "germany"].map(country)).toEqual(["all", "all", "all"]);
     expect(russianCoverage({ region: "eastern_europe", country: "poland" })).toEqual({
