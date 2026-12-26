@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import Home from "../page";
 import { LANGUAGE_KEY } from "@/lib/language";
@@ -8,6 +8,9 @@ import { dictionaries, loadDictionary } from "@/lib/names/russian";
 
 /** Имена кириллицей на русском экране. */
 const writeText = vi.fn<(text: string) => Promise<void>>();
+
+// Первая загрузка всех словарей рядом с полным прогоном не укладывается в пять секунд теста.
+beforeAll(async () => void (await Promise.all(dictionaries.map(loadDictionary))), 30_000);
 
 beforeEach(() => {
   localStorage.clear();
@@ -107,7 +110,7 @@ describe("где кириллицы ещё нет", () => {
 
   it("имя целиком латиницей, и экран это объясняет", async () => {
     await open();
-    choose("Регион", "japan");
+    choose("Регион", "subsaharan_africa");
     expect(scripts()).toHaveAccessibleDescription(HINT);
     fireEvent.click(screen.getByLabelText("С титулом"));
     press("Сгенерировать");
@@ -121,7 +124,7 @@ describe("где кириллицы ещё нет", () => {
 
   it("при выбранной латинице объяснять нечего", async () => {
     await open();
-    choose("Регион", "japan");
+    choose("Регион", "subsaharan_africa");
     expect(screen.getByText(HINT)).toBeInTheDocument();
     press("Латиница");
     expect(screen.queryByText(HINT)).not.toBeInTheDocument();
@@ -143,7 +146,7 @@ describe("люди севера и юга в фэнтези", () => {
 });
 
 describe("реализм", () => {
-  const PARTLY = /Латиницей пока Южная и Восточная Азия, Африка южнее Сахары/;
+  const PARTLY = /Латиницей пока Африка южнее Сахары/;
 
   it.each([
     ["western_europe", "britain", "1100_1300"],
@@ -161,10 +164,14 @@ describe("реализм", () => {
     ["eastern_europe", "greece", "600_1100"],
     ["eastern_europe", "hungary", "1100_1300"],
     ["eastern_europe", "lithuania", "20th_century"],
+    ["india", "pakistan", "1550_1800"],
+    ["china", "taiwan", "1800_1900"],
+    ["japan", "", "600_1100"],
   ])("%s, %s, %s: всё кириллицей, объяснять нечего", async (region, country, century) => {
     await open();
     choose("Регион", region);
-    choose("Страна", country);
+    // У Японии страна одна, выбирать её не из чего.
+    if (country) choose("Страна", country);
     choose("Период", century);
     fireEvent.click(screen.getByLabelText("С титулом"));
     fireEvent.click(screen.getByLabelText("С прозвищем"));

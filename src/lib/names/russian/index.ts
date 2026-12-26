@@ -57,6 +57,12 @@ const loaders = {
   hebrew: () => import("./hebrew").then((module) => module.hebrew),
   /** Средняя Азия и степь: тюркские и таджикские имена. */
   centralAsian: () => import("./centralAsian").then((module) => module.centralAsian),
+  /** Индия, Пакистан, Бангладеш и Непал. */
+  indian: () => import("./indian").then((module) => module.indian),
+  japanese: () => import("./japanese").then((module) => module.japanese),
+  chinese: () => import("./chinese").then((module) => module.chinese),
+  /** Те же китайские слова в записи Уэйда — Джайлза. */
+  taiwanese: () => import("./taiwanese").then((module) => module.taiwanese),
 };
 export type Dictionary = keyof typeof loaders;
 /** Все готовые словари: экран догружает их в запас, чтобы имена работали без сети. */
@@ -123,6 +129,13 @@ const LANGUAGES = new Map<string, readonly Language[]>(
       [["hebrew", "arabic"], ["IL"]],
       [["centralAsian", "russian"], ["KZ", "KG", "TJ", "TM", "UZ", "SU", "steppe"]],
       [["centralAsian", "persian", "arabic"], ["central_asia"]],
+      [["indian", "arabic", "persian", "english", "portuguese"], ["IN"]],
+      [["indian", "arabic", "persian", "english"], ["india"]],
+      [["indian", "arabic", "persian"], ["PK", "BD", "indus_muslim", "bengal_muslim"]],
+      [["indian"], ["NP", "nepal", "bengal_hindu", "indus_hindu"]],
+      [["japanese"], ["JP", "japan"]],
+      [["chinese"], ["CN", "china"]],
+      [["taiwanese"], ["TW", "taiwan"]],
     ] as const
   ).flatMap(([languages, cultures]) => cultures.map((culture) => [culture, languages] as const))
 );
