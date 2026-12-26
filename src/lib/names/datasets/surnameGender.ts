@@ -110,7 +110,8 @@ const RULES: Record<string, GenderRule> = {
 
   // Icelandic patronymics: X-sson for a son, X-sdóttir for a daughter. Still
   // live, which is why Iceland shows up this way in the Wikidata counts.
-  IS: { female: /dóttir$/i, male: /s?son$/i },
+  // Johnson is a family name there, not a patronymic: nobody's father is a John.
+  IS: { female: /dóttir$/i, male: /son$/i, invariant: /^Johnson$/ },
 
   // East and South Slavic: the feminine adds -a, and the adjectival ones
   // swap -y/-i for -aya/-a.
@@ -206,7 +207,10 @@ const MODERN_GREEK_FEMININE: Array<[RegExp, string]> = [
 const FEMININE: Record<string, Array<[RegExp, string]>> = {
   GR: MODERN_GREEK_FEMININE,
   CY: MODERN_GREEK_FEMININE,
-  IS: [[/sson$/i, "sdóttir"], [/son$/i, "sdóttir"]],
+  // The father already stands in the genitive, and the daughter keeps it as it
+  // is: Jóns-son and Jóns-dóttir, but Bjarna-son and Bjarna-dóttir. Only the
+  // emigrants' spellings (Eyolfson, Bjornson) dropped a genitive s to restore.
+  IS: [[/sson$/i, "sdóttir"], [/([aiu]|ar)son$/i, "$1dóttir"], [/son$/i, "sdóttir"]],
   RU: [
     [/skiy$/i, "skaya"], [/sky$/i, "skaya"], [/tsky$/i, "tskaya"],
     [/ov$/i, "ova"], [/ev$/i, "eva"], [/in$/i, "ina"], [/yn$/i, "yna"],

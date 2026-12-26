@@ -104,47 +104,41 @@ export const surnames = dictionary(`
 `);
 
 export const fathers = dictionary(`
-  Aðalsteins=Адальстейнс, Agnars=Агнарс, Alexanders=Александерс, Ara=Ара, Aras=Арас
-  Árna=Арна, Arnar=Арнар, Arnars=Арнарс, Árnas=Арнас, Arngríms=Арнгримс, Arnórs=Арнорс
-  Arons=Аронс, Ásbjarnar=Асбьярнар, Ásgeirs=Асгейрс, Ásmundar=Асмундар, Atla=Атла
-  Atlas=Атлас, Auðuns=Аудунс, Baldurs=Бальдурс, Baldvins=Бальдвинс, Bárðar=Бардар
-  Benedikts=Бенедиктс, Bergs=Бергс, Birgis=Биргис, Bjarna=Бьярна, Bjarnas=Бьярнас
-  Bjorn=Бьёрн, Bjorns=Бьёрнс, Björns=Бьёрнс, Böðvars=Бёдварс, Braga=Брага, Bragas=Брагас
+  Aðalsteins=Адальстейнс, Agnars=Агнарс, Alexanders=Александерс, Ara=Ара, Árna=Арна
+  Arnar=Арнар, Arngríms=Арнгримс, Arnórs=Арнорс, Arons=Аронс, Ásbjarnar=Асбьярнар
+  Ásgeirs=Асгейрс, Ásmundar=Асмундар, Atla=Атла, Auðuns=Аудунс, Baldurs=Бальдурс
+  Baldvins=Бальдвинс, Bárðar=Бардар, Benedikts=Бенедиктс, Bergs=Бергс, Birgis=Биргис
+  Bjarna=Бьярна, Bjorn=Бьёрн, Bjorns=Бьёрнс, Björns=Бьёрнс, Böðvars=Бёдварс, Braga=Брага
   Brands=Брандс, Brynjólfs=Бриньольфс, Davíðs=Давидс, Eðvalds=Эдвальдс, Eggerts=Эггертс
-  Egils=Эгильс, Eilífs=Эйлифс, Einars=Эйнарс, Eiríks=Эйрикс, Erlings=Эрлингс
-  Eyjólfs=Эйольфс, Eyolf=Эйольф, Eyolfs=Эйольфс, Eysteins=Эйстейнс, Eyvindar=Эйвиндар
-  Finns=Финнс, Flóka=Флока, Friðjóns=Фридйонс, Friðriks=Фридрикс, Garðars=Гардарс
-  Geirmundar=Гейрмундар, Geirs=Гейрс, Gests=Гестс, Gisla=Гисла, Gísla=Гисла, Gislas=Гислас
-  Gíslas=Гислас, Gissurar=Гицурар, Gottskálks=Готтскалькс, Gríms=Гримс
+  Egils=Эгильс, Eilífs=Эйлифс, Einars=Эйнарс, Eiríks=Эйрикс, Erlings=Эрлингс, Eyjólfs=Эйольфс
+  Eyolf=Эйольф, Eyolfs=Эйольфс, Eysteins=Эйстейнс, Eyvindar=Эйвиндар, Finns=Финнс, Flóka=Флока
+  Friðjóns=Фридйонс, Friðriks=Фридрикс, Garðars=Гардарс, Geirmundar=Гейрмундар, Geirs=Гейрс
+  Gests=Гестс, Gisla=Гисла, Gísla=Гисла, Gissurar=Гицурар, Gottskálks=Готтскалькс, Gríms=Гримс
   Guðbrands=Гудбрандс, Guðjóns=Гудйонс, Guðlaugs=Гудлаугс, Guðmunds=Гудмундс, Guðna=Гудна
-  Guðnas=Гуднас, Gunnars=Гуннарс, Gunnlaugs=Гуннлаугс, Gylfa=Гильфа, Gylfas=Гильфас
-  Hafliða=Хафлида, Hafsteins=Хафстейнс, Hálfdanar=Хальфданар, Halldórs=Халльдорс
-  Hallgríms=Халльгримс, Halls=Халльс, Hámundar=Хамундар, Hannesar=Ханнесар
-  Haralds=Харальдс, Harðar=Хардар, Harðars=Хардарс, Hauks=Хаукс, Helga=Хельга
-  Helgas=Хельгас, Herjólfs=Херьольфс, Hermanns=Германнс, Hilmars=Хильмарс
-  Hjálmars=Хьяльмарс, Hjartar=Хьяртар, Hjartars=Хьяртарс, Höskulds=Хёскульдс
-  Hrafns=Храфнс, Hrólfs=Хрольфс, Illuga=Иллуга, Inga=Инга, Ingas=Ингас
-  Ingimundar=Ингимундар, Ingólfs=Ингольфс, Ingvars=Ингварс, Ísleifs=Ислейфс
-  Ísólfs=Исольфс, Jakobs=Якобс, Jens=Йенс, Jóhannes=Йоханнес, Jóhanns=Йоханнс, Johns=Йонс
-  Jónas=Йонас, Jóns=Йонс, Jörundar=Йорундар, Josefs=Йозефс, Karls=Карлс, Ketils=Кетильс
-  Kjartans=Кьяртанс, Klængs=Клэнгс, Kolbeins=Кольбейнс, Kristins=Кристинс
-  Kristjans=Кристьянс, Kristjáns=Кристьянс, Leifs=Лейфс, Ljóts=Льотс, Lofts=Лофтс
-  Magnús=Магнус, Mána=Мана, Margeirs=Маргейрс, Markús=Маркус, Marteins=Мартейнс, Más=Мас
-  Narfa=Нарва, Nikulás=Никулас, Odds=Оддс, Ögmunds=Эгмундс, Óla=Ола, Olafs=Олафс
-  Ólafs=Олафс, Ólas=Олас, Ómars=Омарс, Önundar=Энундар, Örlygs=Эрлюгс, Orms=Ормс
-  Oskars=Оскарс, Óskars=Оскарс, Pálma=Пальма, Pálmas=Пальмас, Páls=Палльс, Péturs=Петурс
-  Ragnars=Рагнарс, Sæmundar=Сэмундар, Samúels=Самуэльс, Sighvats=Сигватс
-  Sigmundar=Сигмундар, Sigurbjörns=Сигурбьёрнс, Sigurðar=Сигурдар, Sigurðars=Сигурдарс
-  Sigurðs=Сигурдс, Sigurjóns=Сигурйонс, Skúla=Скула, Snæbjarnar=Снэбьярнар, Snorra=Снорра
-  Stefáns=Стефанс, Steingríms=Стейнгримс, Steins=Стейнс, Stephans=Стефанс, Sturlu=Стурлу
-  Sturlus=Стурлус, Styrmis=Стюрмис, Svavars=Сваварс, Sveinbjarnar=Свейнбьярнар
-  Sveins=Свейнс, Sverris=Сверрис, Teits=Тейтс, Thorleifs=Торлейфс, Thorstein=Торстейн
-  Thorsteins=Торстейнс, Tómas=Томас, Torfa=Торфа, Trausta=Трауста, Traustas=Траустас
-  Tryggva=Триггва, Tryggvas=Триггвас, Úlfs=Ульфс, Vals=Вальс, Viðars=Видарс, Vigfús=Вигфус
+  Gunnars=Гуннарс, Gunnlaugs=Гуннлаугс, Gylfa=Гильфа, Hafliða=Хафлида, Hafsteins=Хафстейнс
+  Hálfdanar=Хальфданар, Halldórs=Халльдорс, Hallgríms=Халльгримс, Halls=Халльс
+  Hámundar=Хамундар, Hannesar=Ханнесар, Haralds=Харальдс, Harðar=Хардар, Hauks=Хаукс
+  Helga=Хельга, Herjólfs=Херьольфс, Hermanns=Германнс, Hilmars=Хильмарс, Hjálmars=Хьяльмарс
+  Hjartar=Хьяртар, Höskulds=Хёскульдс, Hrafns=Храфнс, Hrólfs=Хрольфс, Illuga=Иллуга, Inga=Инга
+  Ingimundar=Ингимундар, Ingólfs=Ингольфс, Ingvars=Ингварс, Ísleifs=Ислейфс, Ísólfs=Исольфс
+  Jakobs=Якобс, Jens=Йенс, Jóhannes=Йоханнес, Jóhanns=Йоханнс, Jónas=Йонас, Jóns=Йонс
+  Jörundar=Йорундар, Josefs=Йозефс, Karls=Карлс, Ketils=Кетильс, Kjartans=Кьяртанс
+  Klængs=Клэнгс, Kolbeins=Кольбейнс, Kristins=Кристинс, Kristjans=Кристьянс
+  Kristjáns=Кристьянс, Leifs=Лейфс, Ljóts=Льотс, Lofts=Лофтс, Magnús=Магнус, Mána=Мана
+  Margeirs=Маргейрс, Markús=Маркус, Marteins=Мартейнс, Más=Мас, Narfa=Нарва, Nikulás=Никулас
+  Odds=Оддс, Ögmunds=Эгмундс, Óla=Ола, Olafs=Олафс, Ólafs=Олафс, Ómars=Омарс, Önundar=Энундар
+  Örlygs=Эрлюгс, Orms=Ормс, Oskars=Оскарс, Óskars=Оскарс, Pálma=Пальма, Páls=Палльс
+  Péturs=Петурс, Ragnars=Рагнарс, Sæmundar=Сэмундар, Samúels=Самуэльс, Sighvats=Сигватс
+  Sigmundar=Сигмундар, Sigurbjörns=Сигурбьёрнс, Sigurðar=Сигурдар, Sigurðs=Сигурдс
+  Sigurjóns=Сигурйонс, Skúla=Скула, Snæbjarnar=Снэбьярнар, Snorra=Снорра, Stefáns=Стефанс
+  Steingríms=Стейнгримс, Steins=Стейнс, Stephans=Стефанс, Sturlu=Стурлу, Styrmis=Стюрмис
+  Svavars=Сваварс, Sveinbjarnar=Свейнбьярнар, Sveins=Свейнс, Sverris=Сверрис, Teits=Тейтс
+  Thorleifs=Торлейфс, Thorstein=Торстейн, Thorsteins=Торстейнс, Tómas=Томас, Torfa=Торфа
+  Trausta=Трауста, Tryggva=Триггва, Úlfs=Ульфс, Vals=Вальс, Viðars=Видарс, Vigfús=Вигфус
   Vilhjálms=Вильхьяльмс, Þórarins=Тораринс, Þorbjörns=Торбьёрнс, Þórðar=Тордар
-  Þórðars=Тордарс, Þorgeirs=Торгейрс, Þorgils=Торгильс, Þorgríms=Торгримс, Þóris=Торис
-  Þorkels=Торкельс, Þorláks=Торлакс, Þorleifs=Торлейфс, Þormóðs=Тормодс, Þórólfs=Торольфс
-  Þorsteins=Торстейнс, Þorvalds=Торвальдс, Þorvarðar=Торвардар
+  Þorgeirs=Торгейрс, Þorgils=Торгильс, Þorgríms=Торгримс, Þóris=Торис, Þorkels=Торкельс
+  Þorláks=Торлакс, Þorleifs=Торлейфс, Þormóðs=Тормодс, Þórólfs=Торольфс, Þorsteins=Торстейнс
+  Þorvalds=Торвальдс, Þorvarðar=Торвардар
 `);
 
 export const places = dictionary(`
