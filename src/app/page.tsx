@@ -13,10 +13,10 @@ import {
   realisticNameCount,
 } from "@/lib/names/generateNames";
 import { FEW_NAMES } from "@/lib/names/datasets/countries";
-import { isFantasyHumanCulture } from "@/lib/names/datasets/fantasyHumanRegisters";
+import { russianCoverage } from "@/lib/names/russian";
 import { useLanguage } from "@/lib/useLanguage";
 import { NAME_SCRIPTS, setNameScript, useNameScript } from "@/lib/useNameScript";
-import { useRussianNames } from "@/lib/useRussianNames";
+import { useRussianNames, useSpareRussianNames } from "@/lib/useRussianNames";
 import type {
   FantasyCulture,
   GeneratedName,
@@ -113,7 +113,6 @@ export default function Home() {
   const results = useRef<HTMLDivElement>(null);
   const script = useNameScript();
   const cyrillic = language === "ru" && script === "cyrillic";
-  const russian = useRussianNames(cyrillic, names);
   const {
     setting,
     gender,
@@ -125,6 +124,18 @@ export default function Home() {
     includeTitle,
     includeNickname,
   } = settings;
+
+  const coverage = russianCoverage(
+    setting === "fantasy"
+      ? { race: culture || "any" }
+      : { region: region || undefined, country: country || undefined }
+  );
+  // Заранее, до первого нажатия: выбрал фэнтези — имена сразу выйдут по-русски.
+  const { failed: cyrillicFailed } = useRussianNames(
+    cyrillic ? coverage.dictionaries : [],
+    names
+  );
+  useSpareRussianNames(cyrillic);
 
   // Страница собрана по-английски, и скрипт в head спрятал её, если нужен
   // русский. Показать можно, когда он нарисован: гидратация начинает с английского.
@@ -236,14 +247,15 @@ export default function Home() {
     ? "greyed-out-hint"
     : undefined;
 
-  const hasCyrillic = setting === "fantasy" && !isFantasyHumanCulture(culture);
   const scriptHint = !cyrillic
     ? undefined
-    : !hasCyrillic
+    : coverage.names === "none"
       ? t.onlyLatin
-      : russian.failed
+      : cyrillicFailed
         ? t.cyrillicFailed
-        : undefined;
+        : coverage.names === "some"
+          ? t.partlyLatin
+          : undefined;
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-zinc-50 px-4 py-6 font-sans sm:px-6 lg:py-16 dark:bg-black">
@@ -472,7 +484,6 @@ export default function Home() {
             names={names}
             language={language}
             cyrillic={cyrillic}
-            spell={russian.spell}
             onMore={generate}
           />
         </div>

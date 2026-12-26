@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { generateNamesWithOrigin } from "../generateNames";
-import { russianName } from "../russian";
+import { loadDictionary, russianName } from "../russian";
 import { agree, joinRussian } from "../russian/compose";
 import { compounds, epithets as russianEpithets, titles as russianTitles, wholeNicknames } from "../russian/fantasyBynames";
 import { pieces, words } from "../russian/fantasyWords";
@@ -58,6 +58,8 @@ const say = (race: FantasyCultureRequest, parts: Partial<NameParts>) =>
     origin: { race },
     parts: { gender: "male", given: "Robin", second: "Brom", ...parts },
   });
+
+beforeAll(() => loadDictionary("fantasy"));
 
 describe.each(RACES)("русские формы полны: %s", (race) => {
   it("имена и фамилии", () => {
@@ -141,7 +143,7 @@ describe("чего русским не пишем", () => {
     }
   });
 
-  it("реализм тоже", () => {
+  it("реализм без своего словаря тоже", () => {
     for (const made of generateNamesWithOrigin({ setting: "realistic", gender: "any", count: 200 })) {
       expect(russianName(made)).toBeUndefined();
     }

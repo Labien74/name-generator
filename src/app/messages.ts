@@ -40,7 +40,9 @@ export interface Messages {
   /** Письмо имён. Переключатель стоит только на русском экране. */
   nameScript: string;
   nameScripts: Record<NameScript, string>;
+  /** Где кириллицы ещё нет и где она есть у части имён. */
   onlyLatin: string;
+  partlyLatin: string;
   cyrillicFailed: string;
   generate: string;
   newNames: string;
@@ -121,7 +123,8 @@ const en: Messages = {
   includeNickname: "Include nickname",
   nameScript: "Names",
   nameScripts: { cyrillic: "Cyrillic", latin: "Latin" },
-  onlyLatin: "Realistic and human names come in Latin letters only for now.",
+  onlyLatin: "These names come in Latin letters only for now.",
+  partlyLatin: "Cyrillic covers Britain, Ireland, the USA and English Canada so far.",
   cyrillicFailed: "Cyrillic did not load: names are in Latin letters for now.",
   generate: "Generate",
   newNames: "New names",
@@ -199,7 +202,8 @@ const ru: Messages = {
   includeNickname: "С прозвищем",
   nameScript: "Имена",
   nameScripts: { cyrillic: "Кириллица", latin: "Латиница" },
-  onlyLatin: "Для реализма и людей пока есть только латиница.",
+  onlyLatin: "Здесь пока есть только латиница.",
+  partlyLatin: "Кириллица пока есть у Британии, Ирландии, США и английской Канады, остальное латиницей.",
   cyrillicFailed: "Кириллица не загрузилась: имена пока латиницей.",
   generate: "Сгенерировать",
   newNames: "Новые имена",

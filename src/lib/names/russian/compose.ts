@@ -75,3 +75,13 @@ export function agree(phrase: string, form: Form): string {
   if (feminine) return form === "f" ? feminine : masculine;
   return masculine.includes(" ") ? masculine : adjective(masculine, form);
 }
+
+/** Мужское имя в родительном падеже: «сын Уильяма». Хью и Джеффри не меняются. */
+export function genitive(name: string): string {
+  const last = name.at(-1)!;
+  const stem = name.slice(0, -1);
+  if (last === "а") return stem + (/[гкхжшчщ]$/.test(stem) ? "и" : "ы");
+  if (last === "я") return `${stem}и`;
+  if (last === "й" || last === "ь") return `${stem}я`;
+  return isVowel(last) ? name : `${name}а`;
+}

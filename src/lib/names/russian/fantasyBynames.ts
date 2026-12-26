@@ -191,7 +191,7 @@ export const epithets = dictionary(`
   Barefoot=Босой, Bald=Лысый, Crooked=Кривой, Freckled=Веснушчатый
   Long-Legged=Длинноногий, Left-Handed=Леворукий, Silver-Tongued=Сладкоречивый
 
-  Unlucky=Невезучий, Unready=Неготовый, Exiled=Изгнанный, Landless=Безземельный
+  Unlucky=Невезучий, Unready=Неразумный, Exiled=Изгнанный, Landless=Безземельный
   Lost=Потерянный, Forgotten=Забытый, Forsaken=Покинутый, Betrayed=Обманутый
   Twice-Born=Рождённый Дважды/Рождённая Дважды, Undying=Неумирающий, Unbroken=Несломленный
   Unburnt=Неопалимый, Oathbreaker=Клятвопреступник/Клятвопреступница
