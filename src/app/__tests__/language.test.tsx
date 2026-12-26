@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { act } from "react";
 import Home from "../page";
+import { loadDictionary } from "@/lib/names/russian";
 import { originLabel } from "../labels";
 import { messages } from "../messages";
 import { countriesRu } from "../places.ru";
@@ -281,7 +282,7 @@ it.each(["realistic", "fantasy"])("на русском экране не ост�
   });
   render(<Home />);
   // Словарь имён грузится отдельно: дождаться, чтобы имена не сменились посреди теста.
-  await act(async () => void (await import("@/lib/names/russian")));
+  await act(async () => void (await Promise.all((["fantasy", "realistic", "english"] as const).map(loadDictionary))));
   expect(latinLeftovers([])).toEqual([]);
   choose("Сеттинг", setting);
   if (setting === "realistic") choose("Регион", "north_america");

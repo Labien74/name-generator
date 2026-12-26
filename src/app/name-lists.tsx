@@ -12,7 +12,8 @@ import {
   useSavedNames,
   type SavedName,
 } from "@/lib/savedNames";
-import type { SpellInRussian } from "@/lib/useRussianNames";
+import { dictionariesFor } from "@/lib/names/russian";
+import { useRussianNames } from "@/lib/useRussianNames";
 import type { Language } from "@/lib/language";
 import { originLabel } from "./labels";
 import { messages } from "./messages";
@@ -108,18 +109,21 @@ export function NameLists({
   names,
   language,
   cyrillic,
-  spell,
   onMore,
 }: {
   names: GeneratedName[];
   language: Language;
   /** Просят ли имена кириллицей: русский экран и выбранное письмо. */
   cyrillic: boolean;
-  /** Нет, пока словарь не загрузился. */
-  spell?: SpellInRussian;
   onMore: () => void;
 }) {
   const { items, removed, persisted } = useSavedNames();
+  // Избранному нужен свой словарь, не по настройкам: его сохраняют и на
+  // английском экране. Пока словаря нет, русской формы у имени тоже нет.
+  const wanted = cyrillic
+    ? items.flatMap((item) => (item.cyrillic ? [] : dictionariesFor(item)))
+    : [];
+  const { spell } = useRussianNames([...new Set(wanted)], names);
   const t = messages[language];
   // Что случилось, а не готовая фраза: язык могут сменить, пока она на экране.
   const [message, setMessage] = useState<{ copied?: Written }>();
@@ -128,13 +132,13 @@ export function NameLists({
   useEffect(() => () => clearTimeout(timer.current), []);
 
   useEffect(() => {
-    if (spell) addCyrillic(spell);
+    addCyrillic(spell);
   }, [items, spell]);
 
   /** Без русской формы имя целиком латинское: два письма не смешиваются. */
   function write(made: GeneratedName | SavedName): Written {
     const russian = cyrillic
-      ? (("cyrillic" in made ? made.cyrillic : undefined) ?? spell?.(made))
+      ? (("cyrillic" in made ? made.cyrillic : undefined) ?? spell(made))
       : undefined;
     return russian
       ? { text: russian, lang: "ru", latin: made.name }

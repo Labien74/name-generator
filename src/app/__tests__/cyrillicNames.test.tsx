@@ -4,8 +4,9 @@ import Home from "../page";
 import { LANGUAGE_KEY } from "@/lib/language";
 import { NAME_SCRIPT_KEY } from "@/lib/useNameScript";
 import { SAVED_NAMES_KEY } from "@/lib/savedNames";
+import { loadDictionary } from "@/lib/names/russian";
 
-/** Имена кириллицей на русском экране: этап 1, фэнтези без людей. */
+/** Имена кириллицей на русском экране: фэнтези без людей, английские и ирландские. */
 const writeText = vi.fn<(text: string) => Promise<void>>();
 
 beforeEach(() => {
@@ -21,7 +22,7 @@ const choose = (label: string, value: string) =>
 /** Словарь приходит отдельным файлом, экран ждать его не должен. */
 const open = async () => {
   render(<Home />);
-  await act(async () => void (await import("@/lib/names/russian")));
+  await act(async () => void (await Promise.all((["fantasy", "realistic", "english"] as const).map(loadDictionary))));
 };
 const buttons = (list = 0) =>
   within(screen.getAllByRole("list")[list])
@@ -102,10 +103,11 @@ describe("показ", () => {
 });
 
 describe("где кириллицы ещё нет", () => {
-  const HINT = /реализма и людей .* латиница/i;
+  const HINT = "Здесь пока есть только латиница.";
 
   it("имя целиком латиницей, и экран это объясняет", async () => {
     await open();
+    choose("Регион", "japan");
     expect(scripts()).toHaveAccessibleDescription(HINT);
     fireEvent.click(screen.getByLabelText("С титулом"));
     press("Сгенерировать");
@@ -122,9 +124,67 @@ describe("где кириллицы ещё нет", () => {
 
   it("при выбранной латинице объяснять нечего", async () => {
     await open();
+    choose("Регион", "japan");
+    expect(screen.getByText(HINT)).toBeInTheDocument();
     press("Латиница");
     expect(screen.queryByText(HINT)).not.toBeInTheDocument();
     press("Кириллица");
+  });
+});
+
+describe("реализм", () => {
+  const PARTLY = /есть у Британии, Ирландии, США и английской Канады, остальное латиницей/;
+
+  it.each([
+    ["western_europe", "britain", "1100_1300"],
+    ["western_europe", "ireland", "600_1100"],
+    ["north_america", "united_states", "20th_century"],
+    ["north_america", "canada_english", "1800_1900"],
+  ])("%s, %s, %s: всё кириллицей, объяснять нечего", async (region, country, century) => {
+    await open();
+    choose("Регион", region);
+    choose("Страна", country);
+    choose("Период", century);
+    fireEvent.click(screen.getByLabelText("С титулом"));
+    fireEvent.click(screen.getByLabelText("С прозвищем"));
+    press("Сгенерировать");
+    expect(scripts()).not.toHaveAccessibleDescription();
+    for (const button of buttons()) {
+      expect(button.querySelector("span")).toHaveAttribute("lang", "ru");
+      expect(button.querySelector("span")!.textContent).toMatch(/^[А-ЯЁа-яё' -]+$/);
+      expect(latin(button)).not.toMatch(/[А-яЁё]/);
+    }
+  });
+
+  it("любой регион: письма вперемешку, но не внутри имени, и это объяснено", async () => {
+    await open();
+    expect(scripts()).toHaveAccessibleDescription(PARTLY);
+    choose("Регион", "north_america");
+    expect(scripts()).toHaveAccessibleDescription(PARTLY);
+    choose("Количество", "10");
+    press("Сгенерировать");
+    const seen = new Set<string | null>();
+    for (let round = 0; round < 40 && seen.size < 2; round++) {
+      for (const span of spans()) {
+        seen.add(span.getAttribute("lang"));
+        const both = /[А-яЁё]/.test(span.textContent!) && /[A-Za-z]/.test(span.textContent!);
+        expect(both, span.textContent!).toBe(false);
+      }
+      fireEvent.click(screen.getAllByRole("button", { name: "Новые имена" })[0]);
+    }
+    expect([...seen].sort()).toEqual(["ru", "und-Latn"]);
+  });
+
+  it("сохранённое до этого этапа получает кириллицу", async () => {
+    const period = "western_europe_20th_century";
+    const parts = { gender: "male", given: "James", second: "Smith", cell: { period, culture: "GB" } };
+    localStorage.setItem(
+      SAVED_NAMES_KEY,
+      JSON.stringify([{ name: "James Smith", note: "кучер", origin: { period, culture: "GB" }, parts }])
+    );
+    await open();
+    expect(saved().getByRole("button", { name: "Скопировать Джеймс Смит" })).toBeInTheDocument();
+    expect(stored()).toMatchObject([{ name: "James Smith", cyrillic: "Джеймс Смит", note: "кучер" }]);
   });
 });
 
