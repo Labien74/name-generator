@@ -1,5 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
-import { generateNames, hasRealisticPeriod, patronymicOf } from "../generateNames";
+import {
+  generateNames,
+  generateNamesWithOrigin,
+  hasRealisticPeriod,
+  patronymicOf,
+} from "../generateNames";
 import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticSurnames, realisticSurnamesByCulture } from "../datasets/realisticSurnames";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
@@ -745,7 +750,7 @@ describe("culture tagging", () => {
     // central_asia keeps surnames only for KZ, india only for BD/IN/NP — the
     // rest have to fall back to the regional pool rather than come up empty.
     for (const region of ["central_asia", "india"] as const) {
-      const names = generateNames({
+      const names = generateNamesWithOrigin({
         setting: "realistic",
         gender: "male",
         count: 10,
@@ -754,8 +759,13 @@ describe("culture tagging", () => {
       });
 
       expect(names).toHaveLength(10);
-      for (const name of names) {
-        expect(realisticSurnames[region]).toContain(surnameOf(name));
+      // The surname comes from the engine's own parts: "Abdul Malek" is one
+      // given name, so cutting the text at its first space would hand back
+      // "Malek Khandaker", which is nobody's surname.
+      for (const { name, parts } of names) {
+        const { given, second } = parts!;
+        expect(realisticSurnames[region], name).toContain(second);
+        expect(name).toBe(`${given} ${second}`);
       }
     }
   });

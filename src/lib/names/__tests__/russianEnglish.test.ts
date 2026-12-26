@@ -1,125 +1,47 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { generateNamesWithOrigin, titlesFor } from "../generateNames";
-import {
-  dictionariesFor,
-  hasRussianSpelling,
-  loadDictionary,
-  russianCoverage,
-  russianName,
-} from "../russian";
+import { generateNamesWithOrigin } from "../generateNames";
+import { dictionariesFor, dictionaries, loadDictionary, russianCoverage, russianName } from "../russian";
 import * as english from "../russian/englishWords";
 import { epithets, medievalTitles, titles } from "../russian/realisticWords";
 import { epithets as fantasyEpithets, titles as fantasyTitles } from "../russian/fantasyBynames";
 import { genitive } from "../russian/compose";
-import { countriesByRegion } from "../datasets/countries";
-import { realisticBynames } from "../datasets/realisticBynames";
-import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
-import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
+import { realisticDataset } from "../datasets/realistic";
 import { realisticSurnamesByCulture } from "../datasets/realisticSurnames";
 import { realisticEpithets } from "../datasets/realisticTitlesAndEpithets";
-import { patronymicOf } from "../compose";
-import type { Gender, NameParts, NamePiece, RealisticPeriod } from "../types";
+import type { Gender } from "../types";
+import {
+  at,
+  badWords,
+  bynameWords,
+  cellsOf,
+  extra,
+  gaps,
+  GENDERS,
+  openCultures,
+  PERIODS,
+  RUSSIAN,
+  say,
+  secondsOf,
+  surnamesOf,
+  titlesOf,
+  type Cell,
+} from "./russianCells";
 
 /**
  * Английские и ирландские имена кириллицей, этап 2. Перебирается всё, что движок
  * может выдать этим культурам, а не выборка: редкое слово прогон пропустил бы.
  */
 const CULTURES = ["GB", "IE", "US", "canada_en", "england", "anglo_saxon", "gaelic", "british_america"];
-const GENDERS: Gender[] = ["male", "female", "neutral"];
-const PERIODS = Object.keys(realisticDataset) as RealisticPeriod[];
 
 beforeAll(() => Promise.all((["realistic", "english"] as const).map(loadDictionary)));
 
-interface Cell {
-  period: RealisticPeriod;
-  culture: string;
-  gender: Gender;
-  given: string[];
-}
-const cells: Cell[] = PERIODS.flatMap((period) =>
-  CULTURES.flatMap((culture) =>
-    GENDERS.map((gender) => ({
-      period,
-      culture,
-      gender,
-      given: realisticDataset[period][gender]
-        .filter((entry) => entry.culture === culture)
-        .map(({ name }) => name),
-    }))
-  )
-).filter(({ given }) => given.length > 0);
-
-const surnamesOf = ({ period, culture }: Pick<Cell, "period" | "culture">): string[] =>
-  (realisticPeriodSurnames[period] ??
-    realisticSurnamesByCulture[realisticPeriodMeta[period].region])[culture] ?? [];
-
-type Second = Pick<NameParts, "second" | "rule">;
-/** Все вторые элементы ячейки: по правилам, а без них — фамилии. */
-function secondsOf({ period, culture, gender }: Cell): Second[] {
-  const rules = realisticBynames[period]?.[culture];
-  if (!rules) return surnamesOf({ period, culture }).map((second) => ({ second }));
-  return rules.flatMap((rule): Second[] => {
-    if (rule.kind === "toponymic" || rule.kind === "descriptive") {
-      const words = rule.kind === "toponymic" ? rule.places : rule.epithets;
-      return words.map((word) => ({ rule: rule.kind, second: [rule.particle, word] }));
-    }
-    if (rule.kind !== "patronymic") throw new Error(`Unexpected rule ${rule.kind}`);
-    return realisticDataset[period].male
-      .filter((entry) => entry.culture === culture)
-      .map(({ name }) => ({
-        rule: rule.kind,
-        second: [name, patronymicOf(name, gender === "female" ? rule.female : rule.male)],
-      }));
-  });
-}
-
-const PARTICLES = "из|де|сын|дочь|мак|уа|инген";
-const WORD = "(?:О')?[А-ЯЁ][а-яё]*(?:-[А-ЯЁ][а-яё]*)*";
-const RUSSIAN = new RegExp(`^${WORD}(?: (?:(?:${PARTICLES}) )?${WORD})*$`);
-
-function say(
-  { period, culture, gender }: Pick<Cell, "period" | "culture" | "gender">,
-  parts: Partial<NameParts>
-) {
-  const known = realisticDataset[period].male.find((entry) => entry.culture === culture)!.name;
-  return russianName({
-    origin: { period, culture },
-    parts: {
-      gender,
-      given: known,
-      second: surnamesOf({ period, culture })[0] ?? "",
-      cell: { period, culture },
-      ...parts,
-    },
-  });
-}
-const at = (period: RealisticPeriod, culture: string, gender: Gender = "male") => ({
-  period,
-  culture,
-  gender,
-});
+const cells = cellsOf(CULTURES);
 
 describe("русские формы полны", () => {
   it.each(CULTURES)("%s", (culture) => {
-    const bad = new Set<string>();
-    const check = (what: NamePiece | undefined, name: string | undefined) => {
-      if (!name || !RUSSIAN.test(name)) bad.add(`${what} → ${name}`);
-    };
     const own = cells.filter((cell) => cell.culture === culture);
     expect(own.length).toBeGreaterThan(0);
-    for (const cell of own) {
-      const seconds = secondsOf(cell);
-      expect(seconds.length).toBeGreaterThan(0);
-      for (const given of cell.given) check(given, say(cell, { ...seconds[0], given }));
-      for (const second of seconds) check(second.second, say(cell, second));
-      for (const { text } of titlesFor(cell.period, cell.gender, culture)) {
-        check(text, say(cell, { ...seconds[0], title: text }));
-      }
-      for (const nickname of realisticEpithets) {
-        check(nickname, say(cell, { ...seconds[0], nickname }));
-      }
-    }
-    expect([...bad]).toEqual([]);
+    expect(gaps(own)).toEqual([]);
   });
 
   it.each([
@@ -146,16 +68,13 @@ describe("русские формы полны", () => {
       given: new Set(cells.flatMap(({ given }) => given)),
       surnames: new Set(cells.flatMap(surnamesOf)),
     };
-    const places = new Set<string>();
-    const descriptive = new Set(realisticEpithets.map((text) => text.replace("the ", "")));
-    for (const cell of cells) {
-      for (const { rule, second } of secondsOf(cell)) {
-        if (rule === "toponymic") places.add(second[1]);
-        if (rule === "descriptive") descriptive.add(second[1]);
-      }
-    }
-    const extra = (words: Map<string, string>, known: Set<string>) =>
-      [...words.keys()].filter((word) => !known.has(word));
+    const { places } = bynameWords(cells);
+    // Титулы и прозвища общие для всех языков, поэтому и ищутся у всех.
+    const open = cellsOf(openCultures);
+    const descriptive = new Set([
+      ...realisticEpithets.map((text) => text.replace("the ", "")),
+      ...bynameWords(open).descriptive,
+    ]);
     expect(extra(english.given, used.given)).toEqual([]);
     expect(extra(english.surnames, used.surnames)).toEqual([]);
     expect(extra(english.places, places)).toEqual([]);
@@ -166,9 +85,7 @@ describe("русские формы полны", () => {
       const same = [...own].filter(([word, russian]) => english.given.get(word) === russian);
       expect(same, culture).toEqual([]);
     }
-    const reachable = new Set(
-      cells.flatMap((c) => titlesFor(c.period, c.gender, c.culture).map(({ text }) => text))
-    );
+    const reachable = titlesOf(open);
     expect(extra(titles, reachable)).toEqual([]);
     expect(extra(medievalTitles, reachable)).toEqual([]);
     // Фамилия, которая пишется как такое же имя, второй раз не записана.
@@ -206,9 +123,9 @@ describe("два письма не смешиваются", () => {
 
   it("фамилия соседа без русской формы оставляет латинским всё имя", () => {
     expect(say(london, { given: "James", second: "Smith" })).toBe("Джеймс Смит");
-    const french = realisticSurnamesByCulture.western_europe.FR;
-    const english = new Set([...surnamesOf(london), ...surnamesOf({ ...london, culture: "IE" })]);
-    const foreign = french.filter((surname) => !english.has(surname));
+    const german = realisticSurnamesByCulture.western_europe.DE;
+    const known = new Set(openCultures.flatMap((culture) => surnamesOf({ ...london, culture })));
+    const foreign = german.filter((surname) => !known.has(surname));
     expect(foreign.length).toBeGreaterThan(0);
     for (const second of foreign) expect(say(london, { given: "James", second })).toBeUndefined();
   });
@@ -364,7 +281,9 @@ describe("загрузка", () => {
     const realistic = (culture: string) =>
       dictionariesFor({ origin: { period, culture }, parts: { ...parts, cell: { period, culture } } });
     expect(realistic("US")).toEqual(["realistic", "english"]);
-    expect(realistic("canada_fr")).toEqual([]);
+    // Франкоканадец с соседской фамилией: нужны оба словаря.
+    expect(realistic("canada_fr")).toEqual(["realistic", "french", "english"]);
+    expect(realistic("algonquian")).toEqual([]);
     expect(dictionariesFor({ origin: { race: "elvish" }, parts })).toEqual(["fantasy"]);
     expect(dictionariesFor({ origin: { race: "human_north" }, parts })).toEqual([]);
     expect(dictionariesFor({ origin: { race: "elvish" } })).toEqual([]);
@@ -375,30 +294,27 @@ describe("загрузка", () => {
     const english = ["realistic", "english"];
     expect(russianCoverage({ race: "any" })).toEqual({ names: "all", dictionaries: ["fantasy"] });
     expect(russianCoverage({ race: "human_south" })).toEqual({ names: "none", dictionaries: [] });
-    expect(russianCoverage({})).toEqual({ names: "some", dictionaries: english });
-    expect(russianCoverage({ region: "north_america" })).toEqual({ names: "some", dictionaries: english });
+    const all = russianCoverage({});
+    expect(all.names).toBe("some");
+    expect([...all.dictionaries].sort()).toEqual(dictionaries.filter((one) => one !== "fantasy").sort());
+    expect(russianCoverage({ region: "north_america" })).toEqual({
+      names: "some",
+      dictionaries: [...english, "french"],
+    });
     expect(russianCoverage({ region: "japan" })).toEqual({ names: "none", dictionaries: [] });
     const country = (id: string) => russianCoverage({ region: "western_europe", country: id }).names;
-    expect(["britain", "ireland", "france"].map(country)).toEqual(["all", "all", "none"]);
-  });
-
-  it("страны, где кириллица есть целиком", () => {
-    const full = Object.values(countriesByRegion)
-      .flat()
-      .filter(({ cultures }) => cultures.every(hasRussianSpelling))
-      .map(({ id }) => id);
-    expect(full).toEqual(["britain", "ireland", "united_states", "canada_english"]);
+    expect(["britain", "ireland", "germany"].map(country)).toEqual(["all", "all", "none"]);
   });
 });
 
 it("невозможных сочетаний и дурных слов в словаре нет", () => {
-  const impossible = /ъ|ь[ьаоуыиэ]|(.)\1\1|[жшчщгкх]ы|[а-яё][А-ЯЁ]|[A-Za-z]/;
-  const rude =
-    /ху[йеяию]|пизд|(?:^|[^рлсш])еб[аеиулн]|бля|муд[аеиоя]|манд[аеоу]|гонд|говн|жоп|сра[лкт]|^сса|сук[аи]|херн|дроч|^лох|чмо|дерьм|дилд|член|залуп|шлюх|педи|пидо|анус|фалл|сперм|какаш|трах|понос|бздю|^перд|могил|секс|^вас$|^мурен/i;
   // Созвучие внутри обычного имени: «Манус», «Ахерн», «Уэссекса».
   const allowed = /^(?:Аманда|Лохланн|Манус|Макманус|Хильдебурга|Бебинн|Ахерн|Вебер|Уэссекса)$/;
-  const all = [english.given, english.surnames, english.places, ...Object.values(english.givenByCulture)]
-    .flatMap((words) => [...words.values()])
-    .flatMap((word) => word.split("/"));
-  expect(all.filter((word) => (impossible.test(word) || rude.test(word)) && !allowed.test(word))).toEqual([]);
+  const words = badWords([
+    english.given,
+    english.surnames,
+    english.places,
+    ...Object.values(english.givenByCulture),
+  ]);
+  expect(words.filter((word) => !allowed.test(word))).toEqual([]);
 });

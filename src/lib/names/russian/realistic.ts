@@ -22,6 +22,11 @@ export interface RussianLanguage {
     culture: string,
     bearer: Bearer
   ): string | undefined;
+  /**
+   * Титул, который в этих странах значит не то же, что в остальных, или есть
+   * только здесь. Не ответил — титул ищется среди общих. `modern` — с 1800 года.
+   */
+  title?(latin: string, modern: boolean): string | undefined;
 }
 
 /** Личное имя и второй элемент приходят со своим языком: сосед бывает чужим. */
@@ -30,10 +35,18 @@ export interface Speller {
   culture: string;
 }
 
-function titleOf(latin: string, period: RealisticPeriod): string | undefined {
+function titleOf(
+  latin: string,
+  period: RealisticPeriod,
+  language: RussianLanguage
+): string | undefined {
   const { era } = realisticPeriodMeta[period];
   const medieval = era !== "modern" && era !== "early_modern";
-  return (medieval ? medievalTitles.get(latin) : undefined) ?? titles.get(latin);
+  return (
+    language.title?.(latin, era === "modern") ??
+    (medieval ? medievalTitles.get(latin) : undefined) ??
+    titles.get(latin)
+  );
 }
 
 function epithetOf(latin: string, bearer: Bearer): string | undefined {
@@ -55,7 +68,7 @@ export function russianRealisticName(
       ? other.language.surname(second, other.culture, bearer)
       : (other.language.byname(rule, second, other.culture, bearer) ??
         (rule === "descriptive" ? epithetOf(second[1], bearer) : undefined));
-  const titled = title && titleOf(title, period);
+  const titled = title && titleOf(title, period, own.language);
   const words = [
     ...(title ? [titled && agree(titled, bearer)] : []),
     own.language.given(given, own.culture, bearer),

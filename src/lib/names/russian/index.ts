@@ -20,6 +20,12 @@ const loaders = {
   /** Сборка и общие слова: титулы и прозвища. Нужен любому языку ниже. */
   realistic: () => import("./realistic").then((module) => module.russianRealisticName),
   english: () => import("./english").then((module) => module.english),
+  french: () => import("./french").then((module) => module.french),
+  spanish: () => import("./spanish").then((module) => module.spanish),
+  italian: () => import("./italian").then((module) => module.italian),
+  portuguese: () => import("./portuguese").then((module) => module.portuguese),
+  /** Арабы и евреи средневековых Испании и Португалии. */
+  andalusi: () => import("./andalusi").then((module) => module.andalusi),
 };
 export type Dictionary = keyof typeof loaders;
 /** Все готовые словари: экран догружает их в запас, чтобы имена работали без сети. */
@@ -37,6 +43,17 @@ const LANGUAGES = new Map<string, Language>(
         "english",
         ["GB", "IE", "US", "canada_en", "england", "anglo_saxon", "gaelic", "british_america"],
       ],
+      ["french", ["FR", "canada_fr", "france", "frankish", "new_france"]],
+      [
+        "spanish",
+        [
+          ...["ES", "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "MX", "PE", "PR", "PY"],
+          ...["UY", "VE", "iberia", "spanish_america", "aztec", "inca"],
+        ],
+      ],
+      ["italian", ["IT", "italy"]],
+      ["portuguese", ["PT", "BR", "brazil"]],
+      ["andalusi", ["andalusi", "andalusi_pt", "sephardi", "sephardi_pt"]],
     ] as const
   ).flatMap(([language, cultures]) => cultures.map((culture) => [culture, language] as const))
 );
@@ -66,9 +83,11 @@ function surnameCulture(surname: string, { period, culture }: NonNullable<NamePa
 
 /** Культуры личного имени и второго элемента, если русские формы есть у обеих. */
 function realisticCultures(parts: NameParts): [string, string] | undefined {
-  const { cell, second } = parts;
+  const { cell, second, rule } = parts;
   if (!cell?.culture || !hasRussianSpelling(cell.culture)) return undefined;
-  const other = typeof second === "string" ? surnameCulture(second, cell) : cell.culture;
+  // Второй элемент по правилу всегда свой. Готового отчества («Garcés») в пулах
+  // фамилий нет, искать его там нельзя.
+  const other = typeof second === "string" && !rule ? surnameCulture(second, cell) : cell.culture;
   return other !== undefined && hasRussianSpelling(other) ? [cell.culture, other] : undefined;
 }
 

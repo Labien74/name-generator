@@ -5,6 +5,8 @@ import { dictionary } from "./compose";
  *
  * Титул, понятный по-русски, переведён, местный передан по звучанию. **Прежде чем
  * дописать слово со следующим языком, поищи его здесь**: Bishop один на всех.
+ * Здесь лежат титулы, нужные двум языкам и больше; титул одного языка — в его
+ * словаре, и он там важнее общего.
  * Пара через косую черту — мужская и женская форма, как в `fantasyBynames`; те
  * же слова там переведены так же, и это держит тест.
  */
@@ -21,7 +23,7 @@ export const titles = dictionary(`
   Abbot=Аббат, Abbess=Аббатиса, Bishop=Епископ, Canon=Каноник, Prior=Приор
   Prioress=Приоресса, Priest=Священник, Friar=Монах, Sister=Сестра, Mother=Матушка
   Anchoress=Затворница, Deacon=Дьякон/Дьяконисса, Chaplain=Капеллан
-  Almoner=Податель Милостыни/Подательница Милостыни, Parson=Пастор, Vicar=Викарий
+  Almoner=Податель Милостыни/Подательница Милостыни, Parson=Пастор, Vicar=Викарий/Викарий
   Curate=Помощник Викария/Помощница Викария, Reverend=Преподобный
   Preacher=Проповедник/Проповедница, Pilgrim=Паломник/Паломница
 
@@ -61,6 +63,13 @@ export const titles = dictionary(`
   Director=Директор, Curator=Куратор, Foreman=Бригадир
   Bookkeeper=Бухгалтер, Conductor=Кондуктор, Journalist=Журналист/Журналистка
   Reporter=Репортёр, Photographer=Фотограф
+
+  Don=Дон, Doña=Донья, Padre=Падре, Cura=Священник, Maestro=Учитель/Учительница
+  Maestra=Учительница, Patrón=Хозяин, Patrona=Хозяйка, Viuda=Вдова, Partera=Повитуха
+  Curandera=Знахарка, General=Генерал, Coronel=Полковник, Comandante=Команданте
+  Teniente=Лейтенант, Sargento=Сержант, Alcalde=Алькальд, Juez=Судья, Ingeniero=Инженер
+  Escribano=Нотариус, Boticario=Аптекарь, Capataz=Надсмотрщик/Надсмотрщица
+  Arriero=Погонщик/Погонщица
 `);
 
 /** До 1550 года эти слова значили другое. */
@@ -76,4 +85,7 @@ export const epithets = dictionary(`
   Black=Чёрный, Red=Рыжий, Tall=Высокий, Strong=Сильный, Quiet=Тихий, Lame=Хромой
   Dark=Тёмный, Swift=Быстрый, Red-Handed=Краснорукий, One-Eyed=Одноглазый
   Pilgrim=Паломник/Паломница, Grey=Седой, Young=Молодой
+
+  Bald=Лысый, Pious=Благочестивый, Simple=Простодушный, Stammerer=Заика/Заика
+  Fat=Толстый, Quarrelsome=Сварливый, Hammer=Молот/Молот, Short=Низкорослый
 `);
