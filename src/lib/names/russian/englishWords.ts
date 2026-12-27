@@ -405,6 +405,15 @@ export const given = dictionary(`
   Lassar=Лассар, Muirenn=Муйренн, Ailbe=Айлбе, Cacht=Кахт, Findabair=Финдабайр
   Étaín=Этайн, Rónnat=Роннат, Bébinn=Бебинн, Liadain=Лиадайн, Damhnait=Давнат
   Samthann=Самтанн, Uallach=Уаллах, Derbforgaill=Дербфоргайл
+
+  Adoniram=Адонирам, Aeneas=Эней, Amariah=Амария, Asahel=Асахел, Asaph=Асаф, Azariah=Азария
+  Azubah=Азуба, Barnabas=Барнабас, Benoni=Бенони, Boston=Бостон, Diadama=Диадама
+  Eleazer=Элеазер, Eliakim=Элиаким, Elihu=Элайху, Elnathan=Элнатан, Enos=Инос
+  Experience=Экспириенс, Freelove=Фрилав, Gloriana=Глориана, Handley=Хэндли, Huldah=Хульда
+  Japhet=Джафет, Jehiel=Джехиел, Jethro=Джетро, Justus=Джастус, Laleah=Лалия, Lot=Лот
+  Magdalene=Магдалена, Malachi=Малакай, Mehitable=Мехитабель, Murdoch=Мёрдок, Salome=Саломея
+  Sampson=Сэмпсон, Shubael=Шубаэл, Tamar=Тамар, Thomasine=Томасина, Uriah=Юрайя
+  Zebulon=Завулон
 `);
 
 /** Имена, которые в этой культуре читаются не так, как записано выше. */
@@ -555,6 +564,40 @@ export const surnames = dictionary(`
   Hay=Хэй, Talbot=Толбот, Beaufort=Бофорт, Courtenay=Куртене, Hastings=Гастингс
   Ferrers=Феррерс, Willoughby=Уиллоуби, Hepburn=Хепбёрн, Audley=Одли, Berkeley=Беркли
   Cromwell=Кромвель, Carew=Кэрью, Paston=Пастон
+
+  Alline=Аллайн, Almon=Олмон, Balcom=Балком, Barnhart=Барнхарт, Barnum=Барнум, Beals=Билс
+  Beckwith=Беквит, Beebe=Биби, Belcher=Белчер, Bent=Бент, Berteaux=Берто, Blowers=Блоуэрс
+  Bowlby=Боулби, Brackenridge=Бракенридж, Bradshaw=Брэдшоу, Brenton=Брентон, Buell=Бьюэлл
+  Bulger=Балджер, Burbidge=Бёрбидж, Burch=Бёрч, Byles=Байлс, Cadman=Кэдман, Cain=Кейн
+  Calder=Колдер, Cartwright=Картрайт, Case=Кейс, Casselman=Кассельман, Charlton=Чарльтон
+  Chesley=Чесли, Chipman=Чипман, Christie=Кристи, Cocking=Кокинг, Cooley=Кули, Cottnam=Коттнем
+  Creelman=Крилман, Creighton=Крейтон, Croscup=Кроскап, Crowe=Кроу, Crumb=Крамб
+  Cryderman=Крайдерман, Dafoe=Дефо, Danforth=Данфорт, Daniels=Дэниелс
+  Denson=Денсон, Dibblee=Дибли, Dimock=Димок, Dugan=Дуган, Dunham=Данэм, Dunlap=Данлэп
+  Durland=Дерланд, Eddy=Эдди, Empey=Эмпи, Etter=Эттер, Fairfield=Фэрфилд, Farlinger=Фарлингер
+  Farnsworth=Фарнсуорт, Faulkner=Фолкнер, Fellows=Феллоуз, Ferris=Феррис, Fillis=Филлис
+  Finkle=Финкл, Forsyth=Форсайт, Fortune=Форчун, Gallinger=Галлингер, Garland=Гарленд
+  Gerrish=Герриш, Gesner=Геснер, Gibbons=Гиббонс, Gilchrist=Гилкрист, Gilliatt=Гиллиат
+  Glassford=Глассфорд, Goldsmith=Голдсмит, Goreham=Горэм, Goucher=Гаучер, Grass=Грасс
+  Haines=Хейнс, Hare=Хэйр, Hawkesworth=Хоксуорт, Hawley=Хоули, Hearne=Хирн, Heck=Хек
+  Herchmer=Херкмер, Hogle=Хогл, How=Хау, Hutchins=Хатчинс, Hyatt=Хайатт, Jarvis=Джарвис
+  Jessup=Джессап, Kemp=Кемп, Kielley=Кили, Kirby=Кирби, Lampman=Лэмпман, Lilly=Лилли
+  Longley=Лонгли, Losee=Лоси, Loucks=Лаукс, Lovett=Ловетт, Lymburner=Лимбёрнер, Lynds=Линдс
+  Macaulay=Маколей, Macdonell=Макдонелл, Margeson=Марджесон, Markland=Маркленд
+  Marston=Марстон, McGillivray=Макгилливрей, McNutt=Макнатт, Messenger=Мессенджер
+  Milbury=Милбери, Morden=Морден, Mosher=Мошер, Mott=Мотт, Murchison=Мёрчисон, Nesbitt=Несбитт
+  Odell=Оделл, Orser=Орсер, Pagan=Пейган, Parks=Паркс, Payzant=Пейзант, Peyton=Пейтон
+  Phinney=Финни, Pond=Понд, Prindle=Приндл, Pritchard=Притчард, Purdy=Парди
+  Ricketson=Рикетсон, Roach=Роуч, Robins=Робинс, Roblin=Роблин, Ruggles=Рагглс, Rumsey=Рамси
+  Rutherford=Резерфорд, Ruttan=Раттан, Ryckman=Рикман, Schurman=Шурман, Seccombe=Секом
+  Secord=Секорд, Servos=Сервос, Shaver=Шейвер, Sherwood=Шервуд, Simmons=Симмонс, Slade=Слейд
+  Slingerland=Слингерленд, Springer=Спрингер, Sproule=Спроул, Spurr=Спарр, Studholme=Стадхолм
+  Swayze=Суэйзи, Taverner=Тавернер, Thorne=Торн, Tidmarsh=Тидмарш, Tomison=Томисон, Tonge=Тонг
+  Tupper=Таппер, Turnor=Тёрнор, Tuttle=Таттл, Twining=Твайнинг, Uniacke=Юниак
+  Vanalstine=Ванолстин, Vanbuskirk=Ванбаскёрк, Vroom=Врум, Weekes=Уикс, Welton=Уэлтон
+  Wenman=Уэнман, Westbrook=Уэстбрук, Wheelock=Уилок, Whitman=Уитмен, Wilkins=Уилкинс
+  Willcocks=Уилкокс, Willett=Уиллетт, Winchester=Уинчестер, Winniett=Уинниет
+  Wintermute=Уинтермьют, Wiswall=Уизуолл, Woodbury=Вудбери, Woodcock=Вудкок, Yuill=Юилл
 `);
 
 /** Место в родительном падеже после «из», после `de` — как есть. */

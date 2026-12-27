@@ -143,7 +143,7 @@ export const surnames = dictionary(`
   Reindorf=Райндорф, Renner=Реннер, Ruhle=Руле, Sackey=Саки, Safo=Сафо, Sai=Сай
   Sarpong=Сарпонг, Sawyerr=Сойер, Schroder=Шрёдер, Sekyere=Секьере, Selormey=Селорми
   Sowah=Соуа, Suleman=Сулеман, Tagoe=Таго, Takyi=Такьи
-  Tweneboah=Твенебоа, Twum=Твум, Twumasi=Твумаси, Vroom=Врум, Wharton=Уортон
+  Tweneboah=Твенебоа, Twum=Твум, Twumasi=Твумаси, Wharton=Уортон
   Wiredu=Виреду, Yamoah=Ямоа, Yaro=Яро, Yawson=Явсон, Yidana=Йидана, de Leeuw=де Леу
   de Veer=де Вер, van Dijk=ван Дейк
 
@@ -157,13 +157,13 @@ export const surnames = dictionary(`
   Anosike=Аносике, Apata=Апата, Archibong=Арчибонг, Aremu=Арему
   Arinze=Аринзе, Ayeni=Айени, Babalola=Бабалола, Babangida=Бабангида, Badmus=Бадмус
   Bakare=Бакаре, Balogun=Балогун, Bowyer=Бойер, Braithwaite=Брейтуэйт, Buhari=Бухари
-  Chukwu=Чукву, Coker=Кокер, Crowther=Краутер, Dada=Дада, Daniels=Дэниелс
+  Chukwu=Чукву, Coker=Кокер, Crowther=Краутер, Dada=Дада
   Dantata=Дантата, Daramola=Дарамола, Dawam=Давам, Dede=Деде, Dike=Дике, Duru=Дуру
   Egharevba=Эгаревба, Ejiofor=Эджиофор, Eke=Эке, Ekezie=Экезие, Ekpo=Экпо
   Enenche=Эненче, Ezeh=Эзе, Fashola=Фашола, Gbadamosi=Гбадамоси
   Gollan=Голлан, Ibeh=Ибе, Ibekwe=Ибекве, Idahosa=Идахоса
   Igbokwe=Игбокве, Irabor=Ирабор, Iwuoha=Ивуоха, Kanu=Кану, Kosoko=Косоко, Kuti=Кути
-  Laima=Лаима, Liman=Лиман, MacGregor=Макгрегор, Macaulay=Маколей, Madu=Маду, Maduka=Мадука
+  Laima=Лаима, Liman=Лиман, MacGregor=Макгрегор, Madu=Маду, Maduka=Мадука
   Majekodunmi=Маджекодунми, Makanjuola=Маканджуола, Makinde=Макинде, Makinwa=Макинва
   Martins=Мартинс, McCallum=Маккаллум, Njoku=Нджоку, Nnaji=Ннаджи
   Nwachukwu=Нвачукву, Nwafor=Нвафор, Nwana=Нвана, Nwankwo=Нванкво, Nweke=Нвеке, Nwoko=Нвоко

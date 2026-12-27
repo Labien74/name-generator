@@ -110,7 +110,8 @@ describe("colonial North America, recounted with mul", () => {
     const titles = new Set(
       (realisticTitlesByPeriod.north_america_1550_1800 ?? []).map((t) => t.text)
     );
-    expect(titles.size).toBe(66);
+    // 66 до v1.0.2; Loyalist, Factor, Trapper и Fishing Admiral пришли с англоканадцами.
+    expect(titles.size).toBe(70);
     const added = [
       "Christian", "Abijah", "Julia", "Bathsheba", "Angelica",
       "Henderson", "Hunt", "Strong", "Bond",

@@ -20,7 +20,7 @@ import type { Gender, RealisticPeriod } from "../types";
  * element at all.
  */
 const CELL: RealisticPeriod = "north_america_1550_1800";
-const COLONIAL = ["british_america", "new_france"];
+const COLONIAL = ["british_america", "british_north_america", "new_france"];
 const INDIGENOUS = ["algonquian", "iroquoian"];
 
 const poolOf = (gender: Gender, culture: string) =>
@@ -39,7 +39,7 @@ describe("North America, 1550-1800", () => {
     }
   });
 
-  it("fills all four cultures, and the indigenous ones in both genders", () => {
+  it("fills all five cultures, and the indigenous ones in both genders", () => {
     for (const culture of [...COLONIAL, ...INDIGENOUS]) {
       expect(poolOf("male", culture).length, culture).toBeGreaterThanOrEqual(30);
     }

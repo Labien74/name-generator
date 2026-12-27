@@ -76,7 +76,7 @@ export const countriesByRegion: Record<RealisticRegion, Country[]> = {
   ],
   north_america: [
     country("united_states", "United States & colonies", "US", "british_america"),
-    country("canada_english", "Canada (English)", "canada_en"),
+    country("canada_english", "Canada (English)", "canada_en", "british_north_america"),
     country("canada_french", "Canada (French)", "canada_fr", "new_france"),
     country("algonquian", "Algonquian peoples", "algonquian"),
     country("iroquoian", "Iroquoian peoples", "iroquoian"),
@@ -101,11 +101,11 @@ export const countriesByRegion: Record<RealisticRegion, Country[]> = {
     country("venezuela", "Venezuela", "VE", "spanish_america"),
   ],
   // `central_asia` — оседлый Мавераннахр и Хорасан, `steppe` — казахи и
-  // киргизы. Советская полоса по республикам не размечена, у неё своя строка.
+  // киргизы. XX век разнесён по республикам в v1.0.2, поэтому строки «Soviet
+  // Central Asia» больше нет. Подпись `SU` осталась сохранённым именам.
   central_asia: [
     country("kazakhstan", "Kazakhstan", "KZ", "steppe"),
     country("kyrgyzstan", "Kyrgyzstan", "KG", "steppe"),
-    country("soviet_central_asia", "Soviet Central Asia", "SU"),
     country("tajikistan", "Tajikistan", "TJ", "central_asia"),
     country("turkmenistan", "Turkmenistan", "TM", "central_asia"),
     country("uzbekistan", "Uzbekistan", "UZ", "central_asia"),

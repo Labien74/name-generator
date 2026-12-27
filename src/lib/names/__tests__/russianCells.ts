@@ -1,11 +1,18 @@
 import { titlesFor } from "../generateNames";
 import { hasRussianSpelling, russianName } from "../russian";
 import { patronymicOf } from "../compose";
+import {
+  centralAsianFemale20thCentury,
+  centralAsianMale20thCentury,
+  centralAsianSurnames20thCentury,
+} from "../datasets/centralAsianHistoricalNames";
+import { cleaned } from "../datasets/cleanup";
 import { countriesByRegion } from "../datasets/countries";
 import { realisticBynames } from "../datasets/realisticBynames";
 import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
 import { realisticSurnamesByCulture } from "../datasets/realisticSurnames";
+import { feminineForms } from "../datasets/surnameGender";
 import { realisticEpithets } from "../datasets/realisticTitlesAndEpithets";
 import type { Gender, NameParts, NamePiece, RealisticPeriod } from "../types";
 
@@ -22,7 +29,32 @@ export interface Cell {
   gender: Gender;
   given: string[];
 }
-export const cellsOf = (cultures: readonly string[]): Cell[] =>
+
+/**
+ * Прежний общий список Советской Средней Азии. Движок с v1.0.2 его не выдаёт,
+ * но имена из него лежат у людей в сохранённых и должны писаться по-русски.
+ */
+const savedSoviet: Cell[] = (
+  [
+    ["male", centralAsianMale20thCentury],
+    ["female", centralAsianFemale20thCentury],
+  ] as const
+).map(([gender, names]) => ({
+  period: "central_asia_20th_century",
+  culture: "SU",
+  gender,
+  given: cleaned("SU", gender, names),
+}));
+const savedSovietSurnames = cleaned("SU", "surnames", centralAsianSurnames20thCentury).flatMap(
+  (surname) => [surname, ...feminineForms("SU", surname)]
+);
+
+export const cellsOf = (cultures: readonly string[]): Cell[] => [
+  ...generatedCellsOf(cultures),
+  ...savedSoviet.filter(({ culture }) => cultures.includes(culture)),
+];
+
+const generatedCellsOf = (cultures: readonly string[]): Cell[] =>
   PERIODS.flatMap((period) =>
     cultures.flatMap((culture) =>
       GENDERS.map((gender) => ({
@@ -47,7 +79,9 @@ export const openCultures = [
 ];
 
 export const surnamesOf = ({ period, culture }: Pick<Cell, "period" | "culture">): string[] =>
-  (realisticPeriodSurnames[period] ??
+  culture === "SU"
+    ? savedSovietSurnames
+    : (realisticPeriodSurnames[period] ??
     realisticSurnamesByCulture[realisticPeriodMeta[period].region])[culture] ?? [];
 
 type Second = Pick<NameParts, "second" | "rule">;
@@ -93,7 +127,10 @@ export function say(
   { period, culture, gender }: Pick<Cell, "period" | "culture" | "gender">,
   parts: Partial<NameParts>
 ) {
-  const known = realisticDataset[period].male.find((entry) => entry.culture === culture)!.name;
+  const known =
+    culture === "SU"
+      ? savedSoviet[0].given[0]
+      : realisticDataset[period].male.find((entry) => entry.culture === culture)!.name;
   return russianName({
     origin: { period, culture },
     parts: {

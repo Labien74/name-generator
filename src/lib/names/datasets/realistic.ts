@@ -41,6 +41,8 @@ import {
 import { balkanModernNames } from "./balkanNames";
 import { canadianNames } from "./canadianNames";
 import { unitedStatesNames } from "./unitedStatesNames";
+import { britishNorthAmericaNames } from "./britishNorthAmericaNames";
+import { centralAsian20thByCountry } from "./centralAsian20thCentury";
 import { northAmericanColonialNames } from "./northAmericanColonialNames";
 import {
   latinAmericanPreColumbianNames,
@@ -101,8 +103,6 @@ import {
   centralAsianFemaleTurcoMongol,
   centralAsianFemaleLate,
   centralAsianFemaleSteppe,
-  centralAsianMale20thCentury,
-  centralAsianFemale20thCentury,
   centralAsianNeutral20thCentury,
 } from "./centralAsianHistoricalNames";
 import { cleaned } from "./cleanup";
@@ -1385,12 +1385,12 @@ const assembled: RealisticDataset = {
     ],
     neutral: [],
   },
-  // Soviet Central Asia, people born 1900-1970. Tagged "SU" — the reserved
-  // ISO code of the Soviet Union — because that is the key the surname pool
-  // and its gender rule live under; see surnameGender.ts.
+  // Soviet Central Asia, people born 1900-1970: the five republics, each word
+  // under every country where it has a bearer (centralAsian20thCentury.ts).
+  // The undivided "SU" list the cell had before is gone with its row.
   central_asia_20th_century: {
-    male: tag("SU", centralAsianMale20thCentury),
-    female: tag("SU", centralAsianFemale20thCentury),
+    male: countryNames(centralAsian20thByCountry.male),
+    female: countryNames(centralAsian20thByCountry.female),
     neutral: untagged(centralAsianNeutral20thCentury),
   },
   // The Middle East and North Africa before the present day, counted off
@@ -1801,8 +1801,14 @@ const assembled: RealisticDataset = {
   // northAmericanColonialNames.ts for the count, the four cultures and why the
   // Spanish fund of Florida and New Mexico is not among them.
   north_america_1550_1800: {
-    male: countryNames(northAmericanColonialNames.male),
-    female: countryNames(northAmericanColonialNames.female),
+    male: [
+      ...countryNames(northAmericanColonialNames.male),
+      ...tag("british_north_america", britishNorthAmericaNames.male),
+    ],
+    female: [
+      ...countryNames(northAmericanColonialNames.female),
+      ...tag("british_north_america", britishNorthAmericaNames.female),
+    ],
     neutral: [],
   },
   north_america_1800_1900: {

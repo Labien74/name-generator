@@ -7,10 +7,10 @@ import { dictionary } from "./compose";
  * **Добавил имя этим странам — добавь русскую форму**, иначе упадёт тест.
  */
 export const given = dictionary(`
-  Abdul=Абдул, Aden=Аден, Barnabas=Барнабас, Benson=Бенсон, Boaz=Боаз, Boniface=Бонифас
+  Abdul=Абдул, Aden=Аден, Benson=Бенсон, Boaz=Боаз, Boniface=Бонифас
   Collins=Коллинз, Dickson=Диксон, Eliud=Элиуд, Erick=Эрик, Evans=Эванс
   Fredrick=Фредрик, Ismael=Исмаэль, Johnson=Джонсон
-  Justus=Джастус, Kipyegon=Кипьегон, Laban=Лабан
+  Kipyegon=Кипьегон, Laban=Лабан
   Marius=Мариус, Pascal=Паскаль, Phanuel=Фануэль, Raphael=Рафаэль, Rodgers=Роджерс
   Samson=Самсон, Samwel=Самвел, Titus=Титус, Willy=Вилли, Wycliffe=Уиклифф
 

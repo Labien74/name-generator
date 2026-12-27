@@ -93,7 +93,7 @@ const LANGUAGES = new Map<string, readonly Language[]>(
     [
       [
         ["english"],
-        ["GB", "IE", "US", "canada_en", "england", "anglo_saxon", "gaelic", "british_america"],
+        ["GB", "IE", "US", "canada_en", "england", "anglo_saxon", "gaelic", "british_america", "british_north_america"],
       ],
       [["french"], ["FR", "canada_fr", "france", "frankish", "new_france"]],
       [
@@ -186,7 +186,11 @@ function surnameCulture(surname: string, { period, culture }: NonNullable<NamePa
     realisticPeriodSurnames[period] ??
     realisticSurnamesByCulture[realisticPeriodMeta[period].region];
   const holders = Object.keys(pools).filter((one) => pools[one].includes(surname));
-  return holders.find((one) => one === culture) ?? holders[0];
+  // Списка `SU` нет с v1.0.2, а сохранённые имена его помнят: их фамилии пишет
+  // тот же среднеазиатский словарь, даже если республики фамилию не держат.
+  return (
+    holders.find((one) => one === culture) ?? holders[0] ?? (culture === "SU" ? culture : undefined)
+  );
 }
 
 /** Культуры личного имени и второго элемента, если русские формы есть у обеих. */
