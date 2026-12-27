@@ -43,22 +43,27 @@ export const given = dictionary(`
   Alma=Альма, Amaris=Амарис, Ambra=Амбра, Amelia=Амелия, Amelja=Амелия, Angela=Анджела
   Angjelina=Ангелина, Anila=Анила, Anisa=Аниса, Anita=Анита, Antoneta=Антонета
   Anxhela=Анджела, Arbana=Арбана, Aria=Ария, Arta=Арта, Aurora=Аурора, Besa=Беса
-  Brunilda=Брунильда, Dea=Деа, Despina=Деспина, Diana=Диана, Donika=Доника, Drande=Дранде
+  Brunilda=Брунильда, Dea=Деа, Despina=Деспина, Diana=Диана, Dila=Дила, Donika=Доника, Drande=Дранде
   Drita=Дрита, Edi=Эди, Edona=Эдона, Egla=Эгла, Eglantina=Эглантина, Elena=Елена
   Elisa=Элиза, Elsa=Эльза, Elvira=Эльвира, Emine=Эмине, Enkelejda=Энкелейда
-  Eudokia=Евдокия, Fitnete=Фитнете, Greta=Грета, Hatixhe=Хатидже, Hava=Хава, Iris=Ирис
-  Irma=Ирма, Izabel=Изабель, Jella=Елла, Jerina=Ерина, Joana=Йоана, Jolanda=Йоланда
-  Klea=Клеа, Komita=Комита, Kristina=Кристина, Laura=Лаура, Lea=Леа, Leandra=Леандра
+  Eudokia=Евдокия, Evdhoksi=Эвдокси, Faika=Фаика
+  Fitnete=Фитнете, Greta=Грета, Habibe=Хабибе, Hashibe=Хашибе
+  Hatixhe=Хатидже, Hava=Хава, Ikbal=Икбаль, Iris=Ирис
+  Irma=Ирма, Izabel=Изабель, Jella=Елла, Jerina=Ерина, Joana=Йоана, Jolanda=Йоланда, Katerina=Катерина
+  Klea=Клеа, Komita=Комита, Kristina=Кристина, Kushe=Куше, Laura=Лаура, Lea=Леа, Leandra=Леандра
   Liljana=Лильяна, Lindita=Линдита, Liri=Лири, Lisa=Лиза, Liza=Лиза, Lori=Лори
   Luljeta=Люльета, Majlinda=Майлинда, Mamica=Мамица, Mara=Мара, Margarita=Маргарита
-  Marie=Мари, Marigo=Мариго, Matilda=Матильда, Melisa=Мелиса, Merita=Мерита
-  Mimoza=Мимоза, Mira=Мира, Mirela=Мирела, Nafije=Нафие, Natalia=Наталия, Nora=Нора
-  Olta=Олта, Ornela=Орнела, Paola=Паола, Parashqevi=Парашкеви, Pavlina=Павлина
-  Reina=Рейна, Rovena=Ровена, Rudina=Рудина, Sara=Сара, Sevasti=Севасти, Shpresa=Шпреса
-  Sofia=София, Suela=Суэла, Suzana=Сузана, Tefta=Тефта, Tereze=Терезе, Teuta=Теута
+  Marie=Мари, Marigo=Мариго, Matilda=Матильда, Melek=Мелек, Melisa=Мелиса, Merita=Мерита
+  Mimoza=Мимоза, Mira=Мира, Mirela=Мирела, Nafije=Нафие
+  Natalia=Наталия, Naxhije=Наджие, Nora=Нора, Ollga=Ольга
+  Olta=Олта, Ornela=Орнела, Paola=Паола, Parashqevi=Парашкеви, Paulina=Паулина, Pavlina=Павлина
+  Reina=Рейна, Rovena=Ровена, Rudina=Рудина, Ruhije=Рухие, Sadije=Садие, Sara=Сара
+  Sevasti=Севасти, Shaqe=Шаке, Shote=Шоте, Shpresa=Шпреса
+  Sofia=София, Suela=Суэла, Suzana=Сузана, Tefta=Тефта
+  Tereze=Терезе, Teuta=Теута, Tina=Тина, Tringe=Тринге, Urani=Урани
   Valbona=Вальбона, Valentina=Валентина, Vangjelia=Вангелия, Venera=Венера, Vera=Вера
-  Viola=Виола, Violeta=Виолета, Vjollca=Вьолца, Vlajka=Влайка, Vojsava=Войсава
-  Zamira=Замира, Zanfina=Занфина
+  Viola=Виола, Violeta=Виолета, Vjollca=Вьолца, Vlajka=Влайка, Vojsava=Войсава, Xhemile=Джемиле
+  Zamira=Замира, Zanfina=Занфина, Zije=Зие, Zina=Зина
 `);
 
 export const surnames = dictionary(`

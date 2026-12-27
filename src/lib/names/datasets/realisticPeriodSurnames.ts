@@ -19,6 +19,7 @@ import {
   withCappedPeriodSurnames,
 } from "./communities";
 import { lastSixSurnames19th, withoutMisread } from "./lastSixLabelNames";
+import { withThinSurnames } from "./thinNineteenthCenturyNames";
 import { easternEuropeLateSurnames } from "./easternEuropeMedievalBynames";
 import { iberiaCommunities } from "./iberiaCommunities";
 import { menaLabelNames } from "./menaLabelNames";
@@ -605,7 +606,7 @@ export const realisticPeriodSurnames: Partial<
   // why the share alone was not the argument.
   latin_america_1550_1800: { ...latinAmericanColonialSurnames },
   latin_america_1800_1900: withCappedPeriodSurnames(
-    copy(c19.latin_america.surnames),
+    withThinSurnames("latin_america", c19.latin_america.surnames),
     lastSixSurnames19th("latin_america"),
     realisticSurnamesByCulture.latin_america
   ),

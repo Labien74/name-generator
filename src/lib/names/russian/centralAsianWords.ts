@@ -26,7 +26,7 @@ export const given = dictionary(`
   Akai=Акай, Akbar=Акбар, Akbayan=Акбаян, Akhmad=Ахмад, Akhmatbek=Ахматбек
   Akhmetzhan=Ахметжан, Akhtam=Ахтам, Akim=Аким, Akja=Акджа, Akjemal=Акджемал, Akmal=Акмал
   Akmyrat=Акмырат, Aknur=Акнур, Akpan=Акпан, Akram=Акрам, Akrom=Акром, Aksoltan=Аксолтан
-  Aktailak=Актайлак, Aktamberdi=Актамберди, Aktan=Актан, Ala=Ала, Alana=Алана, Albert=Альберт
+  Aktailak=Актайлак, Aktamberdi=Актамберди, Aktan=Актан, Alana=Алана, Albert=Альберт
   Aldiyar=Алдияр, Alexander=Александр, Alfina=Альфина, Alghu=Алгу, Ali=Али
   Alibek=Алибек, Alik=Алик, Alikhan=Алихан, Alim=Алим, Alimbek=Алимбек
   Alimchan=Алимхан, Alinur=Алинур, Alisher=Алишер, Alixon=Алихон, Aliya=Алия, Almas=Алмас
@@ -77,7 +77,7 @@ export const given = dictionary(`
   Dangatar=Дангатар, Daniar=Данияр, Daniel=Даниэль, Danil=Данил, Daniyal=Данияль, Daniyar=Данияр
   Danyal=Данияль, Dariga=Дарига, Dariia=Дария, Dastan=Дастан, Dat=Дат, Daulet=Даулет
   Dauren=Даурен, Davit=Давит, Davlat=Давлат, Davlatbek=Давлатбек, Davlatmand=Давлатманд
-  Davlyat=Давлят, Davron=Даврон, Dawid=Давид, Dawla=Даула, Dawlat=Давлат, Dayana=Даяна
+  Davlyat=Давлят, Davron=Даврон, Dawid=Давид, Dawlat=Давлат, Dayana=Даяна
   Dayanch=Даянч, Denis=Денис, Deniz=Дениз, Derbisali=Дербисали, Dias=Диас, Didar=Дидар
   Dilbar=Дильбар, Dildora=Дильдора, Dilnoza=Дильноза, Dilorom=Дилором, Dilrabo=Дильрабо
   Dilshod=Дильшод, Dilyara=Диляра, Din=Дин, Dina=Дина, Dinara=Динара, Dinmukhamed=Динмухамед
@@ -115,7 +115,7 @@ export const given = dictionary(`
   Hojamyrat=Ходжамырат, Hoji=Ходжи, Hurra=Хурра, Husan=Хусан, Husen=Хусен, Huseyin=Хусейн
   Hussein=Хусейн, Hydyr=Хыдыр, Ibrahim=Ибрахим, Ibrohim=Иброхим, Idris=Идрис, Ikramzhan=Икрамжан
   Ikrom=Икром, Il=Иль, Ilbars=Ильбарс, Ildar=Ильдар, Ilham=Ильхам, Ilhan=Ильхан, Ilia=Илья
-  Ilias=Ильяс, Ilkhan=Ильхан, Ilmi=Ильми, Ilyas=Ильяс, Ilyos=Ильёс, Imad=Имад, Iman=Иман
+  Ilias=Ильяс, Ilkhan=Ильхан, Ilmi=Ильми, Ilyas=Ильяс, Ilyos=Ильёс, Iman=Иман
   Inalchuq=Иналчук, Indira=Индира, Irina=Ирина, Isa=Иса, Isam=Исам, Isatay=Исатай
   Isfandiyar=Исфандияр, Iskandar=Искандар, Iskander=Искандер, Islam=Ислам, Ismail=Исмаил
   Ismatulloh=Исматулло, Ismet=Исмет, Ismoil=Исмоил, Iuri=Юрий, Izzat=Иззат, Jafar=Джафар
@@ -241,7 +241,7 @@ export const given = dictionary(`
   Yana=Яна, Yanyl=Яныл, Yar=Яр, Yasaur=Ясаур, Yasmina=Ясмина, Yazdanbakhsh=Язданбахш
   Yeldos=Ельдос, Yerbol=Ербол, Yerik=Ерик, Yerlan=Ерлан, Yerzhan=Ержан, Yesken=Ескен
   Yoldosh=Юлдош, Yryszhan=Ырысжан, Yukuk=Юкук, Yulduz=Юлдуз, Yunus=Юнус, Yusuf=Юсуф, Yusup=Юсуп
-  Zabira=Забира, Zad=Зад, Zafar=Зафар, Zahir=Захир, Zakir=Закир, Zaman=Заман, Zamanbek=Заманбек
+  Zabira=Забира, Zad=Заад, Zafar=Зафар, Zahir=Захир, Zakir=Закир, Zaman=Заман, Zamanbek=Заманбек
   Zamira=Замира, Zangiota=Зангиота, Zarema=Зарема, Zarina=Зарина, Zaurbek=Заурбек, Zaure=Зауре
   Zauresh=Зауреш, Zaynab=Зейнаб, Zeynulla=Зейнулла, Zhadik=Жадик, Zhaiyl=Жайыл, Zhanak=Жанак
   Zhanar=Жанар, Zhanat=Жанат, Zhanbyrshy=Жанбыршы, Zhangir=Жангир, Zhankisi=Жанкиси

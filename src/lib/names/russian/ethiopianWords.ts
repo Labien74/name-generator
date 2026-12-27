@@ -77,17 +77,20 @@ export const given = dictionary(`
   Yohannes=Йоханнес, Yomif=Йомиф, Yona=Йона, Yordanos=Йорданос, Zehaye=Зехайе
   Zeragaber=Зерагабер, Zeresenay=Зересенай, Zerihun=Зерихун, Zewde=Зевде, Mariam=Мариам
 
-  Ababel=Абабель, Abeba=Абеба, Abebech=Абебеч, Aberu=Аберу, Abrehet=Абрехет, Adanech=Аданеч
+  Ababel=Абабель, Abeba=Абеба, Abebech=Абебеч
+  Aberu=Аберу, Abetchew=Абечу, Abonash=Абонаш, Abrehet=Абрехет, Adanech=Аданеч
   Afwork=Афворк, Agitu=Агиту, Alemaddis=Алемаддис, Alemitu=Алемиту, Alemtsehay=Алемцехай
-  Aleshign=Алешинь, Almaz=Алмаз, Amane=Амане, Amsale=Амсале, Anchinalu=Анчиналу
+  Aleshign=Алешинь, Almaz=Алмаз, Altash=Алташ, Amete Selassie=Амете Селассие
+  Amane=Амане, Amsale=Амсале, Anchinalu=Анчиналу
   Asayech=Асайеч, Askale=Аскале, Asmirach=Асмирач, Asnakech=Аснакеч, Asnaketch=Аснакеч
   Aster=Астер, Atsede=Ацеде, Atsedeweine=Ацедевейне, Ayelech=Айелеч
-  Aynadis=Айнадис, Aynalem=Айналем, Azeb=Азеб, Azemra=Аземра, Banchayehu=Банчайеху
+  Aynadis=Айнадис, Aynalem=Айналем, Azeb=Азеб, Azemra=Аземра, Bafana=Бафана, Banchayehu=Банчайеху
   Belaynesh=Белайнеш, Bersissa=Берсисса, Bertukan=Бертукан, Betelhem=Бетельхем
-  Betlehem=Бетлехем, Betlheme=Бетлехем, Bezunesh=Безунеш, Billene=Биллене
+  Betlehem=Бетлехем, Betlheme=Бетлехем, Bezabish=Безабиш, Bezunesh=Безунеш, Billene=Биллене
   Birtukan=Биртукан, Birtusew=Биртусеу, Bizunesh=Бизунеш, Bizuwork=Бизуворк
-  Bogaletch=Богалеч, Buzunesh=Бузунеш, Dagmawit=Дагмавит, Debola=Дебола
-  Debrework=Дебреворк, Demitu=Демиту, Derebe=Деребе, Dihininet=Дихининет, Dire=Дире
+  Bogaletch=Богалеч, Buzunesh=Бузунеш, Dagmawit=Дагмавит, Debola=Дебола, Debretu=Дебрету
+  Debrework=Дебреворк, Demitu=Демиту, Derebe=Деребе
+  Dihininet=Дихининет, Dinqinesh=Динкинеш, Dire=Дире
   Diribe=Дирибе, Ejegayehu=Эджегайеху, Elfenesh=Эльфенеш, Ellene=Эллене, Elleni=Эллени
   Emebet=Эмебет, Erehima=Эрехима, Etenesh=Этенеш, Etiye=Этийе, Eyeru=Эйеру
   Eyerusalem=Эйерусалем, Fantaye=Фантайе, Fantu=Фанту, Fate=Фате, Fetlework=Фетлеворк
@@ -95,27 +98,31 @@ export const given = dictionary(`
   Frehiwot=Фрехивот, Freweini=Фревейни, Gadisi=Гадиси, Gelanesh=Геланеш, Gelila=Гелила
   Genet=Генет, Gete=Гете, Getenesh=Гетенеш, Goitetom=Гойтетом, Gotytom=Готитом
   Habben=Хаббен, Haftamnesh=Хафтамнеш, Hamelmal=Хамельмаль, Haven=Хавен, Hawi=Хави
-  Hiroute=Хируте, Hirut=Хирут, Hiwot=Хивот, Ileni=Илени, Jember=Джембер
+  Hiroute=Хируте, Hirut=Хирут, Hiwot=Хивот
+  Ijigayehu=Иджигаеху, Ileni=Илени, Jember=Джембер, Jeti=Джети
   Kalkidan=Калькидан, Kasanesh=Касанеш, Kebedech=Кебедеч, Khalisa=Халиса, Kidist=Кидист
   Konjit=Конджит, Korahubish=Корахубиш, Kore=Коре, Lemlem=Лемлем, Lidiya=Лидия
   Likina=Ликина, Liya=Лия, Loulou=Лулу, Lulit=Лулит, Machbuba=Махбуба, Mahisente=Махисенте
-  Mahlet=Махлет, Maigenet=Майгенет, Mamitu=Мамиту, Mare=Маре, Meaza=Меаза
+  Mahlet=Махлет, Maigenet=Майгенет, Mamitu=Мамиту, Mare=Маре, Maryam=Мариам, Meaza=Меаза
   Medferiashwork=Медфериашворк, Medina=Медина, Mehret=Мехрет, Mekdes=Мекдес
   Mekides=Мекидес, Melknat=Мелькнат, Menen=Менен, Merima=Мерима, Meron=Мерон
   Meseret=Месерет, Meskerem=Мескерем, Mestawot=Меставот, Mihiret=Михирет, Mihret=Михрет
   Mitike=Митике, Mizan=Мизан, Nardos=Нардос, Netsanet=Нецанет
   Rabel=Рабель, Rahel=Рахель, Reeyot=Рийот, Robe=Робе, Roman=Роман
-  Sahle-Work=Сахле-Ворк, Samrawit=Самравит, Seada=Сеада, Seble=Себле, Segenet=Сегенет
-  Selam=Селам, Sembo=Сембо, Senait=Сенаит, Senbere=Сенбере, Senedu=Сенеду
+  Sahle-Work=Сахле-Ворк, Samrawit=Самравит, Seada=Сеада, Seble=Себле, Segenet=Сегенет, Sehin=Сехин
+  Selam=Селам, Sembo=Сембо, Senait=Сенаит, Senbere=Сенбере, Sendek=Сендек, Senedu=Сенеду
   Senkenesh=Сенкенеш, Sentayehu=Сентайеху, Serkalem=Серкалем, Shamitu=Шамиту, Sheba=Шеба
-  Shewalul=Шевалуль, Shewarge=Шеварге, Shiru=Ширу, Shure=Шуре, Silenat=Силенат
-  Sinknesh=Синкнеш, Sossina=Соссина, Suhura=Сухура, Tadelech=Таделеч, Tadu=Таду, Taytu=Таиту
-  Tejinesh=Теджинеш, Telela=Телела, Tereza=Тереза, Tigist=Тигист, Tiki=Тики, Tizita=Тизита
+  Shewalul=Шевалуль, Shewaregga=Шеварегга, Shewarge=Шеварге, Shiru=Ширу, Shure=Шуре, Silenat=Силенат
+  Sinknesh=Синкнеш, Sossina=Соссина, Suhura=Сухура
+  Tadelech=Таделеч, Tadu=Таду, Taytu=Таиту, Tebaba Selassie=Тэбаба Селассие
+  Tejinesh=Теджинеш, Telela=Телела, Tenagnework=Тенагневорк, Tereza=Тереза
+  Tewabech=Тевабеч, Tigist=Тигист, Tiki=Тики, Tiruwork=Тируворк, Tisseme=Тиссеме, Tizita=Тизита
   Tsega=Цега, Tsehay=Цехай, Tsehaytu=Цехайту, Tsige=Циге, Wegahta=Вегахта
   Werknesh=Веркнеш, Wolete=Волете, Workenesh=Воркенеш, Workitu=Воркиту
-  Worknesh=Воркнеш, Wude=Вуде, Yalemtsehay=Ялемцехай, Yeabsera=Йеабсера, Yemodish=Йемодиш
-  Yenenesh=Йененеш, Yeshshiemebet=Йешиэмебет, Yetnayet=Йетнайет, Yodit=Йодит
-  Youdith=Юдит, Zebider=Зебидер, Zemi=Земи, Zemzem=Земзем, Zewditu=Заудиту
+  Worknesh=Воркнеш, Worqitu=Воркиту, Wude=Вуде
+  Yalemtsehay=Ялемцехай, Yeabsera=Йеабсера, Yemodish=Йемодиш
+  Yenenesh=Йененеш, Yeshimebet=Йешиэмебет, Yeshshiemebet=Йешиэмебет, Yetnayet=Йетнайет, Yodit=Йодит
+  Youdith=Юдит, Zebider=Зебидер, Zemi=Земи, Zemzem=Земзем, Zenebework=Зенабеворк, Zewditu=Заудиту
 `);
 
 /** Только то, чего нет среди личных имён или что фамилией пишется иначе. */
