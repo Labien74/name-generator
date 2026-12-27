@@ -51,6 +51,7 @@ import { africanLabelNames, withLabelNames } from "./africanLabelNames";
 import { menaLabelNames } from "./menaLabelNames";
 import { withArabiaNames } from "./arabiaNames";
 import { withLastSixNames, withoutMisread } from "./lastSixLabelNames";
+import { withThinNames } from "./thinNineteenthCenturyNames";
 import { centralAsianLabelNames, realCentralAsianNames } from "./centralAsianLabelNames";
 import { easternEuropePremodernNames } from "./easternEuropePremodernNames";
 import {
@@ -1770,7 +1771,7 @@ const assembled: RealisticDataset = {
   eastern_europe_1800_1900: {
     male: countryNames(cappedNames(c19.eastern_europe.male)),
     female: mergedCell(
-      countryNames(cappedNames(c19.eastern_europe.female)),
+      countryNames(cappedNames(withThinNames("eastern_europe", "female", c19.eastern_europe.female))),
       tag("CY", CYPRIOT_WOMEN_1800)
     ),
     neutral: [],
@@ -1833,14 +1834,26 @@ const assembled: RealisticDataset = {
   },
   latin_america_1800_1900: {
     male: countryNames(
-      cappedNames(withLastSixNames("latin_america", "19th_century", "male", c19.latin_america.male), {
-        nineteenth: true,
-      })
+      cappedNames(
+        withLastSixNames(
+          "latin_america",
+          "19th_century",
+          "male",
+          withThinNames("latin_america", "male", c19.latin_america.male)
+        ),
+        { nineteenth: true }
+      )
     ),
     female: countryNames(
-      cappedNames(withLastSixNames("latin_america", "19th_century", "female", c19.latin_america.female), {
-        nineteenth: true,
-      })
+      cappedNames(
+        withLastSixNames(
+          "latin_america",
+          "19th_century",
+          "female",
+          withThinNames("latin_america", "female", c19.latin_america.female)
+        ),
+        { nineteenth: true }
+      )
     ),
     neutral: [],
   },
@@ -1878,7 +1891,10 @@ const assembled: RealisticDataset = {
           withArabiaNames(
             "1800_1900",
             "female",
-            withLabelNames(c19.mena.female, menaLabelNames["19th_century"].female)
+            withLabelNames(
+              withThinNames("mena", "female", c19.mena.female),
+              menaLabelNames["19th_century"].female
+            )
           )
         )
       )
@@ -1898,7 +1914,10 @@ const assembled: RealisticDataset = {
     ),
     female: countryNames(
       cappedAfricanNames(
-        withLabelNames(africanNineteenthCentury.female, africanLabelNames["19th_century"].female),
+        withLabelNames(
+          withThinNames("subsaharan_africa", "female", africanNineteenthCentury.female),
+          africanLabelNames["19th_century"].female
+        ),
         { nineteenth: true }
       )
     ),

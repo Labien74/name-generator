@@ -15,7 +15,7 @@ export const given = dictionary(`
   Samson=Самсон, Samwel=Самвел, Titus=Титус, Willy=Вилли, Wycliffe=Уиклифф
 
   Achieng=Ачиенг, Auma=Аума, Celestine=Селестина, Damaris=Дамарис, Edinah=Эдина
-  Evelyne=Эвелин, Everlyn=Эверлин, Fidelis=Фиделис, Francisca=Франсиска
+  Everlyn=Эверлин, Fidelis=Фиделис, Francisca=Франсиска
   Gaudencia=Гауденсия, Hellen=Хелен, Jacinta=Джасинта, Janeth=Джанет, Jasmin=Жасмин
   Joannah=Джоанна, Justina=Джастина, Kellen=Келлен, Lenah=Лена
   Linet=Линет, Loice=Лойс, Mable=Мейбл, Magdalene=Магдалина, Makena=Макена, Milka=Милка

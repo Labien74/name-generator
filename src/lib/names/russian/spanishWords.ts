@@ -13,7 +13,7 @@ import { dictionary } from "./compose";
 export const given = dictionary(`
   Aarón=Аарон, Abdon=Абдон, Abel=Абель, Abigail=Абигейл, Abraham=Абраам, Achim=Ахим
   Ada=Ада, Adalberto=Адальберто, Adán=Адан, Adela=Адела, Adelaida=Аделайда
-  Adelaide=Аделаида, Adelia=Аделия, Adelina=Аделина, Adolfo=Адольфо, Adrià=Адриа
+  Adelaide=Аделаида, Adelia=Аделия, Adelina=Аделина, Adelivia=Аделивия, Adolfo=Адольфо, Adrià=Адриа
   Adrián=Адриан, Adriana=Адриана, Adriano=Адриано, Agapito=Агапито
   Agripina=Агриппина, Águeda=Агеда, Agustí=Агусти, Agustín=Агустин, Agustina=Агустина
   Aida=Айда, Aída=Аида, Aimar=Аймар, Aina=Айна, Ainara=Айнара, Ainhoa=Айноа, Airas=Айрас
@@ -29,7 +29,7 @@ export const given = dictionary(`
   Álvaro=Альваро, Amable=Амабле, Amadeo=Амадео, Amadeu=Амадеу, Amador=Амадор, Amaia=Амайя
   Amalia=Амалия, Amanda=Аманда, Amando=Амандо, Amarilis=Амарилис, Amaro=Амаро, Ámbar=Амбар
   Ambrosio=Амбросио, Amelia=Амелия, América=Америка, Américo=Америко, Amira=Амира
-  Amparo=Ампаро, Ana=Ана, Anabel=Анабель, Anacleta=Анаклета
+  Amparo=Ампаро, Ana=Ана, Anabel=Анабель, Anacaona=Анакаона, Anacleta=Анаклета
   Anacleto=Анаклето, Analía=Аналия, Anastasie=Анастаси, Anastasio=Анастасио, Ander=Андер
   Anderson=Андерсон, Andoni=Андони, André=Андре, Andrea=Андреа, Andreína=Андреина
   Andrés=Андрес, Andreu=Андреу, Andrey=Андрей, Andy=Энди, Ane=Ане
@@ -39,7 +39,7 @@ export const given = dictionary(`
   Antenor=Антенор, Anthony=Энтони, Antía=Антия, Antoinette=Антуанетта, Anton=Антон
   Antón=Антон, Antonella=Антонелла, Antoni=Антони, Antonia=Антония, Antònia=Антония
   Antonieta=Антоньета, Antonino=Антонино, Antonio=Антонио, Anxo=Аншо
-  Apolinar=Аполинар, Apolinario=Аполинарио, Araceli=Арасели, Aragonta=Арагонта
+  Apolinar=Аполинар, Apolinario=Аполинарио, Araceli=Арасели, Aracelis=Араселис, Aragonta=Арагонта
   Arantxa=Аранча, Arantza=Аранца, Arcadio=Аркадио, Ariadna=Ариадна, Ariana=Ариана
   Arianna=Арианна, Arias=Ариас, Ariel=Ариэль, Arístides=Аристидес, Aritz=Ариц
   Arkaitz=Аркайц, Armando=Армандо, Arminda=Арминда, Arnaldo=Арнальдо, Arnaleta=Арналета
@@ -50,7 +50,7 @@ export const given = dictionary(`
   Augustina=Аугустина, Augusto=Аугусто, Áurea=Ауреа, Aurelia=Аурелия, Aureliano=Аурелиано
   Aurelio=Аурелио, Aurembiaix=Аурембьяш, Auria=Аурия, Aurora=Аурора, Ava=Ава
   Avelina=Авелина, Avelino=Авелино, Aymée=Эме, Aznar=Аснар, Baldomero=Бальдомеро
-  Baltasar=Бальтасар, Balthazar=Бальтасар, Bárbara=Барбара, Bartola=Бартола
+  Baltasar=Бальтасар, Balthazar=Бальтасар, Bárbara=Барбара, Barbarita=Барбарита, Bartola=Бартола
   Bartolomé=Бартоломе, Bartomeu=Бартомеу, Basilio=Басилио, Basilisa=Басилиса
   Bautista=Баутиста, Beatriz=Беатрис, Begoña=Бегонья, Belén=Белен
   Belisario=Белисарио, Belkis=Белькис, Beñat=Беньят, Benedicta=Бенедикта
@@ -59,7 +59,7 @@ export const given = dictionary(`
   Berenguer=Беренгер, Berenguera=Беренгера, Berenice=Беренисе, Bermudo=Бермудо
   Bernabé=Бернабе, Bernal=Берналь, Bernarda=Бернарда, Bernardina=Бернардина
   Bernardino=Бернардино, Bernardo=Бернардо, Bernat=Бернат, Berta=Берта, Bertha=Берта
-  Bertilda=Бертильда, Betsabé=Бетсабе, Betty=Бетти, Beverly=Беверли, Bianca=Бьянка
+  Bertilda=Бертильда, Betsabé=Бетсабе, Betshabé=Бетсабе, Betty=Бетти, Beverly=Беверли, Bianca=Бьянка
   Biel=Биэль, Bienvenido=Бьенвенидо, Blanca=Бланка, Blas=Блас, Blasco=Бласко
   Bolívar=Боливар, Bonaventura=Бонавентура, Bonifacio=Бонифасио, Borja=Борха
   Borrell=Боррель, Brais=Брайс, Braulio=Браулио, Brayan=Брайан, Brenda=Бренда
@@ -93,19 +93,20 @@ export const given = dictionary(`
   Dulce=Дульсе, Durán=Дуран, Dylan=Дилан, Eddie=Эдди, Edgar=Эдгар, Édgar=Эдгар
   Edgardo=Эдгардо, Edison=Эдисон, Edith=Эдит, Edmundo=Эдмундо, Edna=Эдна, Edson=Эдсон
   Eduard=Эдуард, Eduardo=Эдуардо, Edurne=Эдурне, Eduviges=Эдувихес
-  Edward=Эдвард, Edwin=Эдвин, Efraín=Эфраин, Egilona=Эхилона, Egoitz=Эгойц, Eider=Эйдер
+  Edward=Эдвард, Edwin=Эдвин, Efraín=Эфраин, Egilona=Эхилона, Egoitz=Эгойц, Eider=Эйдер, Eladia=Эладия
   Eladio=Эладио, Elaine=Элейн, Elbio=Эльбио, Eldiarda=Эльдиарда, Elena=Элена
   Eleonora=Элеонора, Eliana=Элиана, Elías=Элиас, Eligio=Элихио, Elina=Элина
   Eliodoro=Элиодоро, Elionor=Элионор, Elisa=Элиса, Elisabet=Элизабет, Elisabeth=Элизабет
   Elisenda=Элисенда, Eliseo=Элисео, Eliza=Элиза, Elizabeth=Элизабет, Elizardo=Элисардо
   Elmira=Эльмира, Elodia=Элодия, Eloi=Элой, Eloísa=Элоиса, Eloy=Элой
-  Elsa=Эльза, Elvira=Эльвира, Emanuel=Эмануэль, Emelina=Эмелина, Emely=Эмели
+  Elsa=Эльза, Elupina=Элупина, Elvira=Эльвира, Emanuel=Эмануэль, Emelina=Эмелина, Emely=Эмели
   Emeterio=Эметерио, Emil=Эмиль, Emile=Эмиль, Émile=Эмиль, Emili=Эмили, Emilia=Эмилия
   Emília=Эмилия, Emiliana=Эмилиана, Emiliano=Эмилиано, Emilio=Эмилио, Emily=Эмили
   Emma=Эмма, Emmanuel=Эммануэль, Encarna=Энкарна, Encarnación=Энкарнасион, Eneko=Энеко
   Engracia=Энграсия, Enna=Энна, Enric=Энрик, Enrique=Энрике, Enriqueta=Энрикета, Enzo=Энцо
   Epifanio=Эпифанио, Ercilia=Эрсилия, Erenia=Эрения, Eric=Эрик, Erick=Эрик, Erik=Эрик
-  Erika=Эрика, Ermengol=Эрменгол, Ermesinda=Эрмесинда, Ernest=Эрнест, Ernestina=Эрнестина
+  Erika=Эрика, Ermelindo=Эрмелиндо, Ermengol=Эрменгол
+  Ermesinda=Эрмесинда, Ernest=Эрнест, Ernestina=Эрнестина
   Ernesto=Эрнесто, Erwin=Эрвин, Escipión=Эсипион, Escolástica=Эсколастика
   Esperanza=Эсперанса, Estanislao=Эстанислао, Esteban=Эстебан, Estefania=Эстефания
   Estefanía=Эстефания, Estela=Эстела, Ester=Эстер, Esteve=Эстеве, Esther=Эстер
@@ -120,19 +121,21 @@ export const given = dictionary(`
   Felicidad=Фелисидад, Felicitas=Фелиситас, Felícitas=Фелиситас, Felipe=Фелипе
   Felisa=Фелиса, Félix=Феликс, Fèlix=Феликс, Ferdinand=Фердинанд
   Fermín=Фермин, Fermina=Фермина, Fernán=Фернан, Fernanda=Фернанда, Fernando=Фернандо
-  Ferran=Ферран, Fidel=Фидель, Filareto=Филарето, Filomena=Филомена, Fiordaliza=Фиордалиса
-  Fiorella=Фьорелла, Flavio=Флавио, Flor=Флор, Flora=Флора, Florencia=Флоренсия
+  Ferran=Ферран, Fidel=Фидель, Fidela=Фидела
+  Filareto=Филарето, Filomena=Филомена, Fiordaliza=Фиордалиса
+  Fiorella=Фьорелла, Flavio=Флавио, Flérida=Флерида, Flor=Флор, Flora=Флора, Florencia=Флоренсия
   Florencio=Флоренсио, Florentina=Флорентина, Florentino=Флорентино, Fortún=Фортун
   Fortunato=Фортунато, Fran=Фран, Frances=Франсес, Francesc=Франсеск, Francesca=Франсеска
   Francesco=Франческо, Francisca=Франсиска, Francisco=Франсиско, Franco=Франко
   Frank=Франк, Franklin=Франклин, Franz=Франц, Fred=Фред, Freddy=Фредди, Frederic=Фредерик
-  Fresia=Фресия, Friedrich=Фридрих, Froilán=Фройлан, Fructuoso=Фруктуосо, Fruela=Фруэла
+  Fresia=Фресия, Friedrich=Фридрих, Froilán=Фройлан
+  Froilana=Фройлана, Fructuoso=Фруктуосо, Fruela=Фруэла
   Fulgencio=Фульхенсио, Fulgenzio=Фульхенсио, Gabino=Габино, Gabriel=Габриэль
   Gabriela=Габриэла, Gabriella=Габриэлла, Gabrielle=Габриэль, Gael=Гаэль, Gaizka=Гайска
   Galindo=Галиндо, Galo=Гало, Garazi=Гараси, García=Гарсия, Gaspar=Гаспар, Gastón=Гастон
-  Gaudiosa=Гаудиоса, Gema=Хема, Gemma=Хемма, Genaro=Хенаро, Génesis=Хенесис
+  Gaudiosa=Гаудиоса, Gema=Хема, Gemma=Хемма, Genara=Хенара, Genaro=Хенаро, Génesis=Хенесис
   Genoveva=Хеновева, George=Джордж, Georges=Жорж, Georgina=Хеорхина, Geraldine=Джеральдин
-  Gerard=Жерар, Gerardo=Херардо, Gerhard=Герхард, Germán=Херман, Gerónimo=Херонимо
+  Gerard=Жерар, Gerardo=Херардо, Gerhard=Герхард, Germán=Херман, Gerónima=Херонима, Gerónimo=Херонимо
   Gertrudis=Хертрудис, Gervasio=Хервасио, Gianna=Джанна, Gil=Хиль, Gilabert=Хилаберт
   Gilberto=Хильберто, Gilda=Хильда, Gina=Джина, Ginés=Хинес, Giovanna=Джованна
   Gisela=Хисела, Giselle=Жизель, Gladys=Гладис, Gloria=Глория, Glòria=Глория, Gómez=Гомес
@@ -142,8 +145,8 @@ export const given = dictionary(`
   Gueraula=Гераула, Guido=Гидо, Guillem=Гильем, Guillermo=Гильермо, Guiomar=Гиомар
   Gumersindo=Гумерсиндо, Gustav=Густав, Gustavo=Густаво, Guterre=Гутерре
   Gutierre=Гутьерре, Hans=Ханс, Hebe=Эбе, Héctor=Эктор, Heinrich=Генрих, Helen=Хелен
-  Helena=Элена, Heliodoro=Элиодоро, Henrietta=Генриетта, Henriette=Генриетта
-  Henrique=Энрике, Henry=Генри, Heriberto=Эриберто, Hermenegildo=Эрменехильдо
+  Helena=Элена, Heliodoro=Элиодоро, Hemeterio=Эметерио, Henrietta=Генриетта, Henriette=Генриетта
+  Henrique=Энрике, Henry=Генри, Hercilia=Эрсилия, Heriberto=Эриберто, Hermenegildo=Эрменехильдо
   Hermes=Эрмес, Herminia=Эрминия, Hernán=Эрнан, Hernando=Эрнандо, Hertha=Герта
   Higinio=Ихинио, Hilario=Иларио, Hilarion=Иларион, Hilda=Ильда, Hipolita=Иполита
   Hipólita=Иполита, Hipólito=Иполито, Hiram=Хирам, Honorato=Онорато, Honorina=Онорина
@@ -151,7 +154,8 @@ export const given = dictionary(`
   Ibai=Ибай, Ibon=Ибон, Idoia=Идойя, Ignacia=Игнасия, Ignacio=Игнасио, Ignasi=Игнаси
   Igor=Игорь, Iker=Икер, Ildefonso=Ильдефонсо, Ileana=Илеана, Imanol=Иманоль, Imma=Имма
   Iñaki=Иньяки, Indira=Индира, Inés=Инес, Ingilberga=Инхильберга, Ingrid=Ингрид
-  Iñigo=Иньиго, Íñigo=Иньиго, Inmaculada=Инмакулада, Ion=Ион, Irati=Ирати, Iratxe=Ираче
+  Iñigo=Иньиго, Íñigo=Иньиго, Inmaculada=Инмакулада
+  Inocencia=Иносенсия, Ion=Ион, Irati=Ирати, Iratxe=Ираче
   Irene=Ирене, Iria=Ирия, Irina=Ирина, Iris=Ирис, Irma=Ирма, Isaac=Исаак, Isabel=Исабель
   Isabella=Изабелла, Isabelle=Изабель, Isaura=Исаура, Isidora=Исидора, Isidoro=Исидоро
   Isidre=Исидре, Isidro=Исидро, Ismael=Исмаэль, Israel=Исраэль, Italia=Италия
@@ -180,9 +184,10 @@ export const given = dictionary(`
   Leona=Леона, Leonardo=Леонардо, Leonel=Леонель, Leonidas=Леонидас, Leónidas=Леонидас
   Leonor=Леонор, Leonora=Леонора, Leopoldo=Леопольдо, Leticia=Летисия
   Leyanis=Леянис, Leydi=Лейди, Leyre=Лейре, Lía=Лия, Liam=Лиам, Liana=Лиана
-  Liberato=Либерато, Liborio=Либорио, Lidia=Лидия, Lilia=Лилия, Lilian=Лилиан
+  Liberato=Либерато, Libertad=Либертад, Liborio=Либорио, Librado=Либрадо
+  Lidia=Лидия, Lidio=Лидио, Lilia=Лилия, Lilian=Лилиан
   Lilián=Лилиан, Liliana=Лилиана, Liliosa=Лилиоса, Lillian=Лиллиан, Lilly=Лилли, Lily=Лили
-  Lina=Лина, Lino=Лино, Lisandra=Лисандра, Lisbeth=Лисбет, Liset=Лисет, Livia=Ливия
+  Lina=Лина, Lindaura=Линдаура, Lino=Лино, Lisandra=Лисандра, Lisbeth=Лисбет, Liset=Лисет, Livia=Ливия
   Liz=Лис, Lizardo=Лисардо, Llorenç=Льоренс, Lluís=Льюис, Lluïsa=Льюиса, Loida=Лойда
   Lola=Лола, Lolita=Лолита, Lope=Лопе, Lorea=Лореа, Lorena=Лорена, Lorenza=Лоренса
   Lorenzo=Лоренсо, Loreta=Лорета, Loreto=Лорето, Louis=Луис, Lourdes=Лурдес, Luana=Луана
@@ -201,13 +206,13 @@ export const given = dictionary(`
   Marian=Мариан, Mariana=Мариана, Marianela=Марианела, Marianne=Марианна, Mariano=Мариано
   Maribel=Марибель, Marie=Мари, Mariela=Мариэла, Marieta=Марьета, Marina=Марина
   Marino=Марино, Mario=Марио, Mariona=Мариона, Mariquita=Марикита, Marisa=Мариса
-  Marisol=Марисоль, Maritza=Марица, Mark=Марк, Markel=Маркель, Marlene=Марлен
+  Marisol=Марисоль, Marita=Марита, Maritza=Марица, Mark=Марк, Markel=Маркель, Marlene=Марлен
   Marlon=Марлон, Marta=Марта, Martha=Марта, Martí=Марти
   Martín=Мартин, Martina=Мартина, Martiniano=Мартиниано, Maruja=Маруха, Marvin=Марвин
   Mary=Мэри, Matea=Матеа, Mateo=Матео, Mathías=Матиас, Matías=Матиас, Matilde=Матильде
   Matrull=Матруль, Maureen=Морин, Mauricio=Маурисио, Mauro=Мауро, Max=Макс
   Maximiliano=Максимилиано, Maximino=Максимино, Máximo=Максимо, Maylin=Майлин, Mayor=Маёр
-  Mayra=Майра, Medardo=Медардо, Melanie=Мелани, Melchor=Мельчор, Melchora=Мельчора
+  Mayra=Майра, Medarda=Медарда, Medardo=Медардо, Melanie=Мелани, Melchor=Мельчор, Melchora=Мельчора
   Melissa=Мелисса, Melitón=Мелитон, Mencía=Менсия, Menendo=Менендо, Mercadera=Меркадера
   Mercè=Мерсе, Mercedes=Мерседес, Meritxell=Меричель, Mey=Мей, Mia=Мия, Mía=Мия
   Micaela=Микаэла, Michael=Майкл, Michaela=Микаэла, Michel=Мишель, Michella=Мишель
@@ -215,7 +220,8 @@ export const given = dictionary(`
   Milagros=Милагрос, Milena=Милена, Milton=Мильтон, Minerva=Минерва, Miquel=Микел
   Mireia=Мирейя, Miren=Мирен, Miriam=Мириам, Miró=Миро, Mirta=Мирта, Mirtha=Мирта
   Modesta=Модеста, Modesto=Модесто, Mohamed=Мохамед, Moisés=Моисес, Mónica=Моника
-  Mònica=Моника, Monina=Монина, Montse=Монсе, Montserrat=Монсеррат, Moritz=Мориц
+  Mònica=Моника, Monina=Монина, Monserrate=Монсеррате
+  Montse=Монсе, Montserrat=Монсеррат, Moritz=Мориц
   Munia=Муния, Munio=Мунио, Muño=Муньо, Myriam=Мириам, Myrna=Мирна, Nacho=Начо
   Nadia=Надя, Nahia=Найя, Nahuel=Науэль, Naiara=Наяра, Nancy=Нэнси, Narcís=Нарсис
   Narcisa=Нарсиса, Narciso=Нарсисо, Natalia=Наталия, Natàlia=Наталия, Natalie=Натали
@@ -229,18 +235,19 @@ export const given = dictionary(`
   Norma=Норма, Numa=Нума, Nunila=Нунила, Nunilona=Нунилона, Nuño=Нуньо, Nuria=Нурия
   Núria=Нурия, Nylia=Нилия, Octavio=Октавио, Odalys=Одалис, Odilia=Одилия, Ofelia=Офелия
   Oier=Ойер, Oihan=Ойан, Oihana=Ойана, Olatz=Олац, Olegario=Олегарио, Olga=Ольга
-  Oliba=Олиба, Olimpia=Олимпия, Olinda=Олинда, Olive=Олив, Oliver=Оливер
+  Oliba=Олиба, Olimpia=Олимпия, Olimpio=Олимпио, Olinda=Олинда, Olive=Олив, Oliver=Оливер
   Oliverio=Оливерио, Olivia=Оливия, Omar=Омар, Ona=Она, Onneca=Оннека, Ordoño=Ордоньо
   Orestes=Орестес, Orfilia=Орфилия, Oriana=Ориана, Oriol=Ориоль, Orlando=Орландо
   Óscar=Оскар, Osmany=Османи, Osmar=Осмар, Osoiro=Осойро, Osorio=Осорио
   Osvaldo=Освальдо, Oswaldo=Освальдо, Otilia=Отилия, Otto=Отто, Oveco=Овеко, Ovidio=Овидио
-  Pablo=Пабло, Paco=Пако, Palmira=Пальмира, Paloma=Палома, Pamela=Памела
+  Pablo=Пабло, Pacífica=Пасифика, Paco=Пако
+  Palmira=Пальмира, Paloma=Палома, Pamela=Памела, Pancha=Панча
   Pantaleón=Панталеон, Paola=Паола, Paquita=Пакита, Pascual=Паскуаль
   Patricia=Патрисия, Patricio=Патрисио, Patxi=Пачи, Pau=Пау, Paul=Пауль, Paula=Паула
   Paulette=Полетт, Paulina=Паулина, Paulino=Паулино, Paz=Пас, Pedro=Педро, Pelayo=Пелайо
   Pep=Пеп, Pepa=Пепа, Pepe=Пепе, Pepita=Пепита, Pere=Пере, Perla=Перла, Petra=Петра
   Petrona=Петрона, Petronila=Петронила, Piedad=Пьедад, Piero=Пьеро, Pilar=Пилар, Pío=Пио
-  Plácido=Пласидо, Pol=Поль, Policarpo=Поликарпо, Ponce=Понсе, Porfirio=Порфирио
+  Plácido=Пласидо, Pol=Поль, Policarpo=Поликарпо, Polita=Полита, Ponce=Понсе, Porfirio=Порфирио
   Potenciana=Потенсиана, Priscilla=Присцилла, Próspero=Просперо, Prudencio=Пруденсио
   Pura=Пура, Purificación=Пурификасион, Quim=Ким, Quintín=Кинтин, Rachel=Рейчел
   Radegunda=Радегунда, Rafael=Рафаэль, Rafaela=Рафаэла, Raimundo=Раймундо, Ramiro=Рамиро
@@ -250,7 +257,7 @@ export const given = dictionary(`
   Reinaldo=Рейнальдо, Reinier=Рейнир, Remedios=Ремедиос, Remigio=Ремихио, Renata=Рената
   Renato=Ренато, René=Рене, Renée=Рене, Renzo=Ренцо, Reyes=Рейес, Ricard=Рикард
   Ricardo=Рикардо, Richard=Ричард, Rigoberto=Ригоберто, Rita=Рита, Robert=Роберт
-  Roberto=Роберто, Roc=Рок, Rocío=Росио, Rodolfo=Родольфо, Rodrigo=Родриго
+  Roberto=Роберто, Roc=Рок, Rocío=Росио, Rodolfo=Родольфо, Rodrigo=Родриго, Rodulfo=Родульфо
   Rogelio=Рохелио, Roger=Роджер, Róger=Рохер, Rogerio=Рохерио, Rolando=Роландо
   Román=Роман, Romina=Ромина, Rómulo=Ромуло, Ronald=Рональд, Roque=Роке, Rosa=Роса
   Rosalía=Росалия, Rosario=Росарио, Rose=Роза, Rosendo=Росендо
@@ -269,14 +276,17 @@ export const given = dictionary(`
   Silvina=Сильвина, Silvio=Сильвио, Simón=Симон, Simona=Симона, Simone=Симона
   Sinforiano=Синфориано, Sinforoso=Синфоросо, Sixta=Сикста, Sixto=Сиксто, Socorro=Сокорро
   Socrates=Сократес, Sofía=София, Sol=Соль, Solange=Соланж, Solano=Солано
-  Soledad=Соледад, Sonia=Соня, Sònia=Соня, Sophia=София, Stella=Стелла, Stephanie=Стефани
+  Soledad=Соледад, Sonia=Соня, Sònia=Соня
+  Sophia=София, Sotero=Сотеро, Stella=Стелла, Stephanie=Стефани
   Steven=Стивен, Suero=Суэро, Suniario=Суниарио, Sunifredo=Сунифредо, Susana=Сусана
-  Sylvia=Сильвия, Tadeo=Тадео, Tamara=Тамара, Tania=Таня, Tatiana=Татьяна, Tecla=Текла
+  Sylvia=Сильвия, Tadeo=Тадео, Tamara=Тамара
+  Tania=Таня, Társila=Тарсила, Tatiana=Татьяна, Tecla=Текла
   Tello=Тельо, Teodorico=Теодорико, Teodoro=Теодоро, Teodulfo=Теодульфо, Teófilo=Теофило
   Teresa=Тереса, Thalía=Талия, Théodore=Теодор, Thérèse=Тереза, Thiago=Тьяго
   Timbora=Тимбора, Timoteo=Тимотео, Tito=Тито, Tobías=Тобиас, Toda=Тода
   Tomás=Томас, Tomàs=Томас, Tomasa=Томаса, Toni=Тони, Tony=Тони, Toribio=Торибио
-  Tránsito=Трансито, Trinidad=Тринидад, Tulio=Тулио, Ubalda=Убальда, Ulises=Улисес
+  Tránsito=Трансито, Trina=Трина, Trinidad=Тринидад, Tulio=Тулио
+  Ubalda=Убальда, Ubaldino=Убальдино, Ulises=Улисес, Ulpiano=Ульпиано
   Unai=Унай, Urbana=Урбана, Urko=Урко, Urraca=Уррака, Úrsula=Урсула, Uxue=Ушуэ
   Valentín=Валентин, Valentina=Валентина, Valeria=Валерия, Valerie=Валери, Vanesa=Ванеса
   Vanessa=Ванесса, Vasco=Васко, Vela=Вела, Venancio=Венансио, Ventura=Вентура, Vera=Вера
@@ -291,7 +301,7 @@ export const given = dictionary(`
   Xavier=Хавьер, Xesús=Шесус, Ximena=Химена, Xiomara=Сьомара, Xoán=Шоан, Xosé=Шосе
   Xulio=Шулио, Yadira=Ядира, Yamilé=Ямиле, Yanet=Янет, Yanina=Янина, Yara=Яра
   Yarisley=Ярислей, Yeray=Йерай, Yessica=Йессика, Ygnacia=Игнасия, Yoan=Йоан, Yoel=Йоэль
-  Yohana=Йоана, Yolanda=Йоланда, Yordan=Йордан, Yuliet=Юлиет, Yvonne=Ивонна
+  Yohana=Йоана, Yolanda=Йоланда, Yordan=Йордан, Yuliet=Юлиет, Yvonne=Ивонна, Zelmira=Сельмира
   Zenaida=Сенайда, Zoe=Зоэ, Zoila=Сойла, Zoilo=Сойло, Zoraida=Сорайда
 `);
 
@@ -304,10 +314,10 @@ export const surnames = dictionary(`
   Agostini=Агостини, Agramonte=Аграмонте, Aguayo=Агуайо, Agüero=Агуэро, Aguerre=Агерре
   Aguiar=Агиар, Aguilar=Агилар, Aguilera=Агилера, Aguirre=Агирре, Ahlfeld=Альфельд
   Ahumada=Аумада, Álamo=Аламо, Alandia=Аландия, Alanoca=Аланока, Alarco=Аларко
-  Alarcón=Аларкон, Alayza=Алайса, Albertazzi=Альбертацци, Alborno=Альборно
+  Alarcón=Аларкон, Alayza=Алайса, Albertazzi=Альбертацци, Albizu=Альбису, Alborno=Альборно
   Albornoz=Альборнос, Alburquerque=Альбуркерке, Alcántara=Алькантара, Alcaraz=Алькарас
   Alcázar=Алькасар, Alcívar=Альсивар, Alcocer=Алькосер, Alcorta=Алькорта, Aldama=Альдама
-  Aldao=Альдао, Alderete=Альдерете, Aldunate=Альдунате, Alemany=Алемани
+  Aldao=Альдао, Alderete=Альдерете, Aldunate=Альдунате, Alegría=Алегрия, Alemany=Алемани
   Alessandri=Алессандри, Alfaro=Альфаро, Alfau=Альфау, Alfonseca=Альфонсека
   Alfónsez=Альфонсес, Alfonzo=Альфонсо, Aliaga=Алиага, Alicea=Алисеа, Allende=Альенде
   Alloza=Альоса, Almada=Альмада, Almeida=Альмейда, Almonte=Альмонте, Alomar=Аломар
@@ -327,15 +337,18 @@ export const surnames = dictionary(`
   Arizaga=Арисага, Arizpe=Ариспе, Ariztía=Аристия, Armand=Арман, Armas=Армас
   Armenteros=Арментерос, Arnao=Арнао, Arocena=Аросена, Arredondo=Арредондо
   Arriaga=Арриага, Arriagada=Арриагада, Arrieta=Арриета, Arroyo=Арройо, Arrúa=Арруа
-  Arruebarrena=Арруэбаррена, Artigas=Артигас, Artola=Артола, Arvelo=Арвело, Arzac=Арсак
-  Arze=Арсе, Ascázubi=Аскасуби, Aspiazu=Аспиасу, Astaburuaga=Астабуруага, Astete=Астете
+  Arruebarrena=Арруэбаррена, Arteaga=Артеага, Artigas=Артигас
+  Artola=Артола, Arvelo=Арвело, Arzac=Арсак
+  Arze=Арсе, Ascázubi=Аскасуби, Asenjo=Асенхо
+  Aspiazu=Аспиасу, Astaburuaga=Астабуруага, Astete=Астете, Astol=Астоль
   Aubriot=Обрио, Austria=Аустрия, Ávalos=Авалос, Aveiro=Авейро, Avellaneda=Авельянеда
   Avendaño=Авенданьо, Ávila=Авила, Avilés=Авилес, Avril=Авриль, Ayala=Аяла, Ayora=Айора
   Ayoví=Айови, Azcárate=Аскарате, Aznárez=Аснарес, Azúa=Асуа, Azuaje=Асуахе, Badia=Бадия
   Badilla=Бадилья, Báez=Баэс, Baeza=Баэса, Bahamonde=Баамонде, Balcarce=Балькарсе
-  Balcells=Бальселс, Baldivieso=Бальдивьесо, Baldó=Бальдо, Baldomir=Бальдомир
+  Balcells=Бальселс, Baldivieso=Бальдивьесо, Baldó=Бальдо, Baldomir=Бальдомир, Baldorioty=Бальдориоти
   Ballester=Бальестер, Ballesteros=Бальестерос, Ballivián=Бальивиан, Ballón=Бальон
-  Ballou=Баллу, Balmaceda=Бальмаседа, Bannen=Баннен, Baptista=Баптиста, Baquerizo=Бакерисо
+  Ballou=Баллу, Balmaceda=Бальмаседа, Balseiro=Бальсейро
+  Bannen=Баннен, Baptista=Баптиста, Baquerizo=Бакерисо
   Barahona=Бараона, Baralt=Баральт, Barbagelata=Барбаджелата, Barberena=Барберена
   Barbero=Барберо, Barbieri=Барбьери, Barbosa=Барбоса, Barbot=Барбот, Barboza=Барбоса
   Barca=Барка, Barceló=Барсело, Bárcena=Барсена, Bareiro=Барейро, Baroffio=Бароффио
@@ -358,7 +371,7 @@ export const surnames = dictionary(`
   Bonifaz=Бонифас, Bonilla=Бонилья, Bonnet=Боннет, Borbón=Бурбон, Borda=Борда
   Bordón=Бордон, Borges=Борхес, Borràs=Боррас, Borrero=Борреро, Bosch=Бош, Bosque=Боске
   Botero=Ботеро, Bottaro=Боттаро, Bouchard=Бушар, Boza=Боса, Bozzano=Боццано, Brache=Браче
-  Brandau=Брандау, Brandt=Брандт, Bravo=Браво, Bray=Брай, Brenes=Бренес, Briceño=Брисеньо
+  Brandau=Брандау, Brandt=Брандт, Brau=Брау, Bravo=Браво, Bray=Брай, Brenes=Бренес, Briceño=Брисеньо
   Brito=Брито, Britos=Бритос, Brizuela=Брисуэла, Brown=Браун, Bruel=Брюэль
   Bucaram=Букарам, Bueno=Буэно, Bunge=Бунге, Bunster=Банстер, Burgos=Бургос
   Buruaga=Буруага, Buscalioni=Бускалиони, Busquets=Бускетс, Bustamante=Бустаманте
@@ -368,7 +381,7 @@ export const surnames = dictionary(`
   Caicedo=Кайседо, Caimari=Каймари, Cajías=Кахиас, Calcaño=Кальканьо, Calderón=Кальдерон
   Calle=Калье, Calvo=Кальво, Camacho=Камачо, Camargo=Камарго, Camejo=Камехо
   Campbell=Кэмпбелл, Campero=Камперо, Campo=Кампо, Campodónico=Камподонико, Campos=Кампос
-  Camps=Кампс, Canale=Канале, Canals=Канальс, Canaveris=Канаверис, Canavery=Канавери
+  Camps=Кампс, Canale=Канале, Canales=Каналес, Canals=Канальс, Canaveris=Канаверис, Canavery=Канавери
   Cancel=Кансель, Cancela=Кансела, Canessa=Канесса, Cañete=Каньете, Canevaro=Каневаро
   Cano=Кано, Canseco=Кансеко, Cantero=Кантеро, Cantillano=Кантильяно, Cantilo=Кантило
   Capdevila=Капдевила, Capó=Капо, Capurro=Капурро, Caraballo=Карабальо, Carballo=Карбальо
@@ -384,38 +397,39 @@ export const surnames = dictionary(`
   Cervantes=Сервантес, Cervera=Сервера, Céspedes=Сеспедес, Cestero=Сестеро
   Cevallos=Севальос, Chacón=Чакон, Chala=Чала, Chalbaud=Чальбо, Chamorro=Чаморро
   Chaparro=Чапарро, Chatain=Шатен, Chavarría=Чаваррия
-  Chaverri=Чаверри, Chaves=Чавес, Chávez=Чавес, Checa=Чека, Chilavert=Чилаверт
+  Chaverri=Чаверри, Chaves=Чавес, Chávez=Чавес, Chavier=Чавьер, Checa=Чека, Chilavert=Чилаверт
   Chinchilla=Чинчилья, Chiriboga=Чирибога, Chirinos=Чиринос, Chirveches=Чирвечес
   Choque=Чоке, Cid=Сид, Cifuentes=Сифуэнтес, Cintrón=Синтрон, Cisneros=Сиснерос
   Cisternas=Систернас, Claure=Клауре, Clavell=Клавель, Clavijo=Клавихо, Codas=Кодас
   Codina=Кодина, Cohen=Коэн, Coimbra=Коймбра, Colberg=Кольберг, Colina=Колина, Coll=Коль
   Collazo=Кольясо, Colmán=Кольман, Colmenares=Кольменарес, Colombo=Коломбо
   Colomer=Коломер, Colón=Колон, Colque=Кольке, Comas=Комас, Conde=Конде, Condori=Кондори
-  Contreras=Контрерас, Cooper=Купер, Cordero=Кордеро, Córdoba=Кордоба
+  Contreras=Контрерас, Cooper=Купер, Corchado=Корчадо, Cordero=Кордеро, Córdoba=Кордоба
   Córdova=Кордова, Cornejo=Корнехо, Coronado=Коронадо, Coronel=Коронель, Corozo=Коросо
   Correa=Корреа, Cortés=Кортес, Cortez=Кортес, Corvalán=Корвалан, Costa=Коста
   Costales=Косталес, Coto=Кото, Cotto=Котто, Couto=Коуто, Cova=Кова
   Covarrubias=Коваррубиас, Cox=Кокс, Crespo=Креспо, Cristaldo=Кристальдо
-  Cristóval=Кристоваль, Crocco=Крокко, Cubas=Кубас, Cubero=Куберо, Cuéllar=Куэльяр
+  Cristóval=Кристоваль, Crocco=Крокко, Cubas=Кубас, Cubero=Куберо, Cuchí=Кучи, Cuéllar=Куэльяр
   Cuenca=Куэнка, Cuero=Куэро, Cuervo=Куэрво, Cuesta=Куэста, Cuevas=Куэвас, Cullen=Каллен
   Curbelo=Курбело, Cusicanqui=Кусиканки, Da Ponte=Да Понте, da Silva=да Силва, Daga=Дага
   Dagnino=Даньино, Daireaux=Деро, Dalmau=Дальмау, Dávalos=Давалос, Dávila=Давила
   Davis=Дэвис, Decamps=Декан, Decoud=Декуд, Delgado=Дельгадо, Demaría=Демария
   Denegri=Денегри, Denis=Денис, Dennett=Деннетт, Desangles=Дезангль, Despaigne=Деспень
   Desvernine=Девернин, Díaz=Диас, Dickson=Диксон, Dieppa=Дьеппа, Díez=Диес, Dihigo=Дииго
-  Dolz=Дольс, Domecq=Домек, Domènech=Доменек, Domínguez=Домингес
+  Dolz=Дольс, Domecq=Домек, Domènech=Доменек, Domenech=Доменеч, Domínguez=Домингес
   Dominici=Доминичи, Donoso=Доносо, Dorrego=Доррего, dos Santos=дос Сантос
   Drummond=Драммонд, Duaita=Дуайта, Duarte=Дуарте, Dupont=Дюпон, Dupuy=Дюпюи, Duque=Дуке
   Duran=Дуран, Eastman=Истман, Echagüe=Эчагуэ, Echandi=Эчанди, Echaurren=Эчауррен
   Echavarría=Эчаваррия, Echevarría=Эчеваррия, Echeverria=Эчеверрия, Echeverría=Эчеверрия
   Edwards=Эдвардс, Egaña=Эганья, Eguiguren=Эгигурен, Egusquiza=Эгускиса
   Elicegui=Элисеги, Elizondo=Элисондо, Ellauri=Эльяури, Elmore=Элмор, Elordi=Элорди
-  Elorduy=Элордуй, Enciso=Энсисо, Endara=Эндара, Enríquez=Энрикес, Ernst=Эрнст
+  Elorduy=Элордуй, Elzaburu=Эльсабуру, Enciso=Энсисо, Endara=Эндара, Enríquez=Энрикес, Ernst=Эрнст
   Errázuriz=Эррасурис, Escalada=Эскалада, Escalante=Эскаланте, Escalera=Эскалера
   Escardó=Эскардо, Escobar=Эскобар, Escobedo=Эскобедо, Escudero=Эскудеро, Escurra=Эскурра
   Escuti=Эскути, Escutia=Эскутия, Esguerra=Эсгерра, Espada=Эспада, Espinal=Эспиналь
   Espínola=Эспинола, Espinosa=Эспиноса, Espinoza=Эспиноса, Esquivel=Эскивель
-  Esquivias=Эскивиас, Estenssoro=Эстенссоро, Estigarribia=Эстигаррибия, Estrada=Эстрада
+  Esquivias=Эскивиас, Estenssoro=Эстенссоро
+  Esteves=Эстевес, Estigarribia=Эстигаррибия, Estrada=Эстрада
   Estupiñán=Эступиньян, Etcheverry=Этчеверри, Etxebarria=Эчебаррия, Etxeberria=Эчеберрия
   Ezcurra=Эскурра, Fabini=Фабини, Fabra=Фабра, Fabregat=Фабрегат, Facio=Фасио
   Faingezicht=Файнгезихт, Fajardo=Фахардо, Falcón=Фалькон, Farfán=Фарфан, Farías=Фариас
@@ -425,13 +439,13 @@ export const surnames = dictionary(`
   Figari=Фигари, Figueras=Фигерас, Figueredo=Фигередо, Figueroa=Фигероа, Firpo=Фирпо
   Fleitas=Флейтас, Florentín=Флорентин, Flores=Флорес, Flórez=Флорес
   Fonseca=Фонсека, Font=Фонт, Fontana=Фонтана, Fontecilla=Фонтесилья, Forero=Фореро
-  Fortuna=Фортуна, Fortúnez=Фортунес, Francia=Франсия, Freire=Фрейре, Freitas=Фрейтас
+  Fortuna=Фортуна, Fortúnez=Фортунес, Frade=Фраде, Francia=Франсия, Freire=Фрейре, Freitas=Фрейтас
   Frers=Фрерс, Frías=Фриас, Friedmann=Фридман, Froilaz=Фройлас, Frutos=Фрутос
   Fuenmayor=Фуэнмайор, Fuente=Фуэнте, Fuentes=Фуэнтес, Funes=Фунес, Gabaldón=Габальдон
   Gache=Гаш, Gadea=Гадеа, Gaggero=Гаджеро, Gagini=Гаджини, Gajardo=Гахардо, Galán=Галан
   Galarza=Галарса, Galeano=Галеано, Galecio=Галесио, Galíndez=Галиндес, Gallardo=Гальярдо
   Gallego=Гальего, Gallegos=Гальегос, Gallinal=Гальиналь, Gallo=Гальо, Galván=Гальван
-  Gálvez=Гальвес, Galvis=Гальвис, Gamarra=Гамарра, Gamboa=Гамбоа, Gaminara=Гаминара
+  Gálvez=Гальвес, Galvis=Гальвис, Gamarra=Гамарра, Gamboa=Гамбоа, Gaminara=Гаминара, Gandía=Гандия
   Gaona=Гаона, Garavito=Гаравито, Garay=Гарай, Garcés=Гарсес, Garcete=Гарсете
   Garicoits=Гарикойц, Garland=Гарланд, Garmendia=Гармендия, Garnier=Гарнье
   Garrido=Гарридо, Garriga=Гаррига, Garza=Гарса, Garzón=Гарсон, Gautier=Готье
@@ -460,7 +474,8 @@ export const surnames = dictionary(`
   Irrazábal=Иррасабаль, Isaza=Исаса, Iturbe=Итурбе, Iturbide=Итурбиде, Izquierdo=Искиердо
   Izquieta=Искиета, Jahn=Ян, Jaimes=Хаймес, Jara=Хара, Jaramillo=Харамильо
   Jimenes=Хименес, Jiménez=Хименес, Johnson=Джонсон, Jones=Джонс
-  Jordán=Хордан, Jovellanos=Ховельянос, Jover=Ховер, Juárez=Хуарес, Jude=Джуд, Jufré=Хуфре
+  Jordán=Хордан, Jovellanos=Ховельянос, Jover=Ховер
+  Juarbe=Хуарбе, Juárez=Хуарес, Jude=Джуд, Jufré=Хуфре
   Justiniano=Хустиниано, Klassen=Классен, Knoop=Кнооп, Krämer=Кремер, Kreutzer=Крейцер
   Kriege=Криге, Kundt=Кундт, Labarthe=Лабарт, Laborde=Лаборде
   Lafone=Лафоне, Lago=Лаго, Lagos=Лагос, Lamas=Ламас, Lambert=Ламберт, Lamberti=Ламберти
@@ -474,7 +489,8 @@ export const surnames = dictionary(`
   Lepanto=Лепанто, Lepiani=Лепиани, Lerena=Лерена, Lessmann=Лессман, Letelier=Летельер
   Lévano=Левано, Leyva=Лейва, Lezcano=Лескано, Lillo=Лильо, Lima=Лима, Linares=Линарес
   Lira=Лира, Lissón=Лиссон, Lizano=Лисано, Llano=Льяно, Lleras=Льерас, Llona=Льона
-  Llopis=Льопис, Llorens=Льоренс, Llosa=Льоса, Lloyd=Ллойд, Loayza=Лоайса, Lobatón=Лобатон
+  Llopis=Льопис, Llorens=Льоренс, Lloréns=Льоренс
+  Llosa=Льоса, Lloyd=Ллойд, Lluberas=Льюберас, Loayza=Лоайса, Lobatón=Лобатон
   Lobo=Лобо, Lobos=Лобос, Loizaga=Лойсага, Lomascaba=Ломаскаба, Lombardi=Ломбарди
   Lombardo=Ломбардо, Lomuto=Ломуто, Londoño=Лондоньо, Loor=Лоор, López=Лопес, Lora=Лора
   Losada=Лосада, Lossada=Лоссада, Loudet=Луде, Lowry=Лоури, Loynaz=Лойнас, Loza=Лоса
@@ -488,8 +504,9 @@ export const surnames = dictionary(`
   Manosalvas=Маносальвас, Manrique=Манрике, Mansilla=Мансилья, Manzano=Мансано
   Maradona=Марадона, Marcano=Маркано, Marí=Мари, Mariani=Мариани, Mariátegui=Мариатеги
   Marín=Марин, Márquez=Маркес, Marrero=Марреро, Marte=Марте
-  Martínez=Мартинес, Marzana=Марсана, Mas=Мас, Mata=Мата, Matamoros=Матаморос
-  Matarrita=Матаррита, Mateu=Матеу, Matheus=Матеус, Matos=Матос, Matte=Матте, Matto=Матто
+  Martínez=Мартинес, Marxuach=Маршуач, Marzana=Марсана, Mas=Мас, Mata=Мата, Matamoros=Матаморос
+  Matarrita=Матаррита, Mateu=Матеу, Matheus=Матеус
+  Matienzo=Матьенсо, Matos=Матос, Matte=Матте, Mattei=Маттеи, Matto=Матто
   Maturana=Матурана, Maura=Маура, Mauri=Маури, May=Мэй, Mayer=Майер, Mayo=Майо
   Maza=Маса, McDonald=Макдональд, Medina=Медина, Medrano=Медрано
   Mejía=Мехия, Mejías=Мехиас, Meléndez=Мелендес, Melero=Мелеро
@@ -520,17 +537,18 @@ export const surnames = dictionary(`
   Obes=Обес, Obligado=Облигадо, Oblitas=Облитас, Obregón=Обрегон, Oca=Ока, Ocampo=Окампо
   Ocampos=Окампос, Ocando=Окандо, Ocasio=Окасио, Ochoa=Очоа, Ogilvie=Огилви, Ojeda=Охеда
   Olaechea=Олаэчеа, Olalla=Олалья, Olano=Олано, Olazábal=Оласабаль, Oliva=Олива
-  Olivares=Оливарес, Olivera=Оливера, Olmedo=Ольмедо, Olvera=Ольвера, Ondarza=Ондарса
+  Olivares=Оливарес, Olivera=Оливера, Oller=Ольер, Olmedo=Ольмедо, Olvera=Ольвера, Ondarza=Ондарса
   Ordoñez=Ордоньес, Ordóñez=Ордоньес, Oreamuno=Ореамуно, Orellana=Орельяна, Oribe=Орибе
   Orihuela=Ориуэла, Ormazábal=Ормасабаль, Orozco=Ороско, Orrego=Оррего, Ortega=Ортега
   Ortiz=Ортис, Ortuño=Ортуньо, Osma=Осма, Ospina=Оспина, Osuna=Осуна, Otamendi=Отаменди
   Otero=Отеро, Ovalle=Овалье, Ovejero=Овехеро, Oviedo=Овьедо, Oxilia=Оксилия
   Oyarzún=Оярсун, Ozuna=Осуна, Pacheco=Пачеко, Padilla=Падилья, Padrón=Падрон, Páez=Паэс
   Pagador=Пагадор, Pagán=Паган, Paiva=Пайва, Palacio=Паласио, Palacios=Паласиос
-  Palau=Палау, Palenque=Паленке, Pallarés=Пальярес, Palma=Пальма, Palmieri=Пальмьери
-  Palomino=Паломино, Pando=Пандо, Paniagua=Паниагуа, Panizza=Паницца, Parada=Парада
+  Palau=Палау, Palenque=Паленке, Palés=Палес, Pallarés=Пальярес, Palma=Пальма, Palmieri=Пальмьери
+  Palomino=Паломино, Pando=Пандо, Paniagua=Паниагуа, Panizza=Паницца, Paoli=Паоли, Parada=Парада
   Pardi=Парди, Pardo=Пардо, Paredes=Паредес, París=Парис, Parodi=Пароди, Parra=Парра
-  Pastor=Пастор, Patiño=Патиньо, Pedemonte=Педемонте, Pedroso=Педросо, Pedroza=Педроса
+  Pastor=Пастор, Patiño=Патиньо, Pedemonte=Педемонте
+  Pedreira=Педрейра, Pedroso=Педросо, Pedroza=Педроса
   Peguero=Пегеро, Peláez=Пелаэс, Pellegrini=Пеллегрини, Pellín=Пельин, Peluffo=Пелуффо
   Peña=Пенья, Peñaherrera=Пеньяэррера, Peñaranda=Пеньяранда
   Peñarrieta=Пеньярриета, Penco=Пенко, Peoli=Пеоли, Peralta=Перальта, Perdomo=Пердомо
@@ -542,7 +560,8 @@ export const surnames = dictionary(`
   Pintos=Пинтос, Pinzón=Пинсон, Piquet=Пике, Píriz=Пирис, Pittaluga=Питталуга, Piza=Писа
   Pizarro=Писарро, Pla=Пла, Planas=Планас, Plaza=Пласа, Poblete=Поблете, Podestá=Подеста
   Poirier=Пуарье, Polanco=Поланко, Polar=Полар, Pólit=Полит, Polo=Поло, Pombo=Помбо
-  Pons=Понс, Porozo=Поросо, Porras=Поррас, Porta=Порта, Portales=Порталес, Portela=Портела
+  Pons=Понс, Porozo=Поросо, Porras=Поррас
+  Porrata=Поррата, Porta=Порта, Portales=Порталес, Portela=Портела
   Portillo=Портильо, Portuondo=Портуондо, Posada=Посада, Posadas=Посадас
   Posnansky=Познанский, Posse=Поссе, Postigo=Постиго, Pou=Поу, Pozo=Посо, Prada=Прада
   Prado=Прадо, Prats=Пратс, Preciado=Пресиадо, Prieto=Прието, Proaño=Проаньо
@@ -564,7 +583,8 @@ export const surnames = dictionary(`
   Rochet=Рочет, Rodas=Родас, Rodó=Родо, Rodríguez=Родригес, Roig=Роч
   Rojas=Рохас, Rojo=Рохо, Roldán=Рольдан, Rolón=Ролон, Romainville=Роменвиль
   Romano=Романо, Romero=Ромеро, Romo=Ромо, Roncal=Ронкаль, Rondón=Рондон, Ros=Рос
-  Rosado=Росадо, Rosales=Росалес, Rosas=Росас, Rosero=Росеро, Ross=Росс, Rosselló=Россельо
+  Rosado=Росадо, Rosales=Росалес, Rosaly=Росали
+  Rosas=Росас, Rosero=Росеро, Ross=Росс, Rosselló=Россельо
   Rossi=Росси, Rosso=Россо, Rovira=Ровира, Rubino=Рубино, Rubio=Рубио, Rueda=Руэда
   Ruffinelli=Руффинелли, Ruiz=Руис, Russo=Руссо, Saa=Саа, Saavedra=Сааведра, Sáenz=Саэнс
   Sáez=Саэс, Safadi=Сафади, Saguier=Сагьер, Sáinz=Сайнс, Sala=Сала, Salamanca=Саламанка
@@ -577,20 +597,22 @@ export const surnames = dictionary(`
   Santamarina=Сантамарина, Santana=Сантана, Santander=Сантандер, Santini=Сантини
   Santiváñez=Сантиваньес, Sanz=Санс, Saralegui=Саралеги, Sarasti=Сарасти, Saravia=Саравия
   Sarmiento=Сармьенто, Sastre=Састре, Scarone=Скароне, Schaerer=Шерер, Schmidt=Шмидт
-  Scott=Скотт, Segarra=Сегарра, Segovia=Сеговия, Segura=Сегура, Seminario=Семинарио
+  Scott=Скотт, Segarra=Сегарра, Segovia=Сеговия, Segura=Сегура, Semidei=Семидеи, Seminario=Семинарио
   Seoane=Сеоане, Sepúlveda=Сепульведа, Sequeira=Секейра, Serdán=Сердан, Serna=Серна
-  Serra=Серра, Serrano=Серрано, Severino=Северино, Sienra=Сьенра, Sierra=Сьерра
+  Serra=Серра, Serrallés=Серральес, Serrano=Серрано, Severino=Северино, Sienra=Сьенра, Sierra=Сьерра
   Siles=Силес, Silva=Сильва, Silveira=Сильвейра, Silvera=Сильвера, Silverio=Сильверио
   Smester=Сместер, Smith=Смит, Sojo=Сохо, Solà=Сола, Solar=Солар, Solari=Солари
   Soldán=Сольдан, Solé=Соле, Soler=Солер, Solís=Солис, Sologuren=Сологурен, Soria=Сория
   Soriano=Сориано, Sosa=Соса, Soto=Сото, Sotomayor=Сотомайор, Spindler=Шпиндлер
   Stagg=Стагг, Stefanich=Стефанич, Suárez=Суарес, Sucre=Сукре, Sylvain=Сильвен
-  Taboada=Табоада, Talavera=Талавера, Tamayo=Тамайо, Tapia=Тапия, Taveras=Таверас
+  Taboada=Табоада, Talavera=Талавера, Tamayo=Тамайо, Tapia=Тапия, Tavárez=Таварес, Taveras=Таверас
   Taylor=Тейлор, Techera=Течера, Tejada=Техада, Tejeda=Техеда, Tejera=Техера
   Téllez=Тельес, Tenorio=Тенорио, Terán=Теран, Terra=Терра, Terry=Терри
-  Thompson=Томпсон, Tobar=Тобар, Tola=Тола, Toledo=Толедо, Topete=Топете, Torales=Торалес
+  Thompson=Томпсон, Tizol=Тисоль, Tobar=Тобар
+  Tola=Тола, Toledo=Толедо, Topete=Топете, Torales=Торалес
   Torino=Торино, Toro=Торо, Torre=Торре, Torrealba=Торреальба, Torreblanca=Торребланка
-  Torres=Торрес, Torrez=Торрес, Torrico=Торрико, Torriente=Торриенте, Tovar=Товар
+  Torres=Торрес, Torrez=Торрес, Torrico=Торрико
+  Torriente=Торриенте, Toste=Тосте, Tous=Тоус, Tovar=Товар, Travieso=Травьесо
   Trejos=Трехос, Tristán=Тристан, Troya=Троя, Trujillo=Трухильо, Tudela=Тудела
   Ugalde=Угальде, Ugarte=Угарте, Ugón=Угон, Uhrbach=Урбах, Ulloa=Ульоа, Umaña=Уманья
   Umpiérrez=Умпиеррес, Uraga=Урага, Urbieta=Урбиета, Urdaneta=Урданета
@@ -604,14 +626,15 @@ export const surnames = dictionary(`
   Vegas=Вегас, Veiga=Вейга, Veintimilla=Вейнтимилья, Veizaga=Вейсага, Velarde=Веларде
   Velasco=Веласко, Velásquez=Веласкес, Velazco=Веласко, Velázquez=Веласкес, Vélez=Велес
   Venegas=Венегас, Vergara=Вергара, Vernaza=Вернаса, Vial=Виаль, Viana=Виана
-  Vicens=Висенс, Vicuña=Викунья, Vidales=Видалес, Viera=Вьера, Vigil=Вихиль, Vila=Вила
+  Vicens=Висенс, Vicuña=Викунья, Vidales=Видалес
+  Vidarte=Видарте, Viera=Вьера, Vigil=Вихиль, Vila=Вила
   Vílchez=Вильчес, Villa=Вилья, Villafañe=Вильяфанье, Villafuerte=Вильяфуэрте
   Villagarcía=Вильягарсия, Villagómez=Вильягомес, Villagra=Вильягра, Villalba=Вильяльба
   Villalobos=Вильялобос, Villamil=Вильямиль, Villamir=Вильямир, Villamizar=Вильямисар
   Villanueva=Вильянуэва, Villar=Вильяр, Villarán=Вильяран, Villarreal=Вильярреаль
   Villarroel=Вильярроэль, Villaseñor=Вильясеньор, Villazón=Вильясон, Villegas=Вильегас
   Vischer=Вишер, Viteri=Витери, Vivas=Вивас, Viveros=Виверос, Vives=Вивес
-  Vizcaíno=Вискаино, Vizcarra=Вискарра, Volio=Волио, Walker=Уокер
+  Vizcaíno=Вискаино, Vizcarra=Вискарра, Vizcarrondo=Вискаррондо, Volio=Волио, Walker=Уокер
   Warnes=Варнес, Weil=Вайль, Wernicke=Вернике, White=Уайт, Wilches=Вильчес
   Wilde=Уайльд, Williams=Уильямс, Winther=Винтер, Wong=Вонг, Wright=Райт, Yáñez=Яньес
   Yegros=Йегрос, Yépez=Йепес, Yerovi=Йерови, Ynoa=Иноа, Ypenza=Ипенса, Yraola=Ираола
@@ -619,7 +642,7 @@ export const surnames = dictionary(`
   Yujra=Юхра, Yztueta=Истуэта, Zabala=Сабала, Zaldívar=Сальдивар, Zaldumbide=Сальдумбиде
   Zambrana=Самбрана, Zambrano=Самбрано, Zamora=Самора, Zamudio=Самудио, Zapata=Сапата
   Zárate=Сарате, Zarza=Сарса, Zavala=Савала, Zayas=Саяс, Zeballos=Себальос
-  Zegarra=Сегарра, Zepeda=Сепеда, Zerda=Серда, Zertuche=Сертуче, Zevallos=Севальос
+  Zegarra=Сегарра, Zeno=Сено, Zepeda=Сепеда, Zerda=Серда, Zertuche=Сертуче, Zevallos=Севальос
   Zimmermann=Циммерман, Zorrilla=Соррилья, Zuazua=Суасуа, Zubeldia=Субельдия
   Zuluaga=Сулуага, Zúñiga=Суньига, Zuriarrain=Суриаррайн
 `);
