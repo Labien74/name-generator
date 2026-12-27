@@ -41,12 +41,12 @@ const GRID: Record<string, [number, number, number, number]> = {
   "eastern_europe_21st_century":       [955, 950, 989, 961],
   "north_america_21st_century":        [546, 548, 502, 490],
   "latin_america_21st_century":        [970, 940, 915, 912],
-  "central_asia_21st_century":         [663, 454, 476, 512],
+  "central_asia_21st_century":         [663, 454, 478, 514],
   "central_asia_600_1100":             [122, 44, 209, 209],
   "central_asia_1100_1300":            [73, 44, 129, 129],
   "central_asia_1300_1550":            [102, 69, 137, 137],
   "central_asia_1550_1800":            [188, 121, 211, 211],
-  "central_asia_20th_century":         [398, 104, 293, 293],
+  "central_asia_20th_century":         [1082, 563, 690, 690],
   "mena_600_1100":                     [1053, 567, 793, 788],
   "mena_1100_1300":                    [729, 479, 621, 621],
   "mena_1300_1550":                    [780, 713, 797, 797],
@@ -76,7 +76,7 @@ const GRID: Record<string, [number, number, number, number]> = {
   "western_europe_1800_1900":          [1437, 1104, 1598, 1557],
   "eastern_europe_1800_1900":          [1327, 973, 1623, 1575],
   "northern_europe_1800_1900":         [650, 483, 620, 616],
-  "north_america_1550_1800":           [275, 161, 292, 291],
+  "north_america_1550_1800":           [431, 271, 551, 550],
   "north_america_1800_1900":           [593, 568, 447, 443],
   "latin_america_1300_1550":           [95, 36, 55, 55],
   "latin_america_1550_1800":           [326, 100, 363, 362],
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(75838);
-    expect(names.size).toBe(22548);
-    expect(seconds.size).toBe(24999);
+    expect(entries).toBe(77247);
+    expect(names.size).toBe(23155);
+    expect(seconds.size).toBe(25922);
   });
 });

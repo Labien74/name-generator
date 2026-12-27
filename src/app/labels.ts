@@ -35,11 +35,14 @@ const CULTURE_LABELS = {
   // Америки
   US: "United States",
   british_america: "British colonies",
+  british_north_america: "British North America",
   new_france: "New France",
   spanish_america: "Spanish America",
   // Азия и Ближний Восток
   steppe: "Kazakh & Kyrgyz steppe",
   central_asia: "Central Asia",
+  // Сохранённые имена XX века помнят SU, поэтому подпись не зависит от строки.
+  SU: "Soviet Central Asia",
   mena: "Arab & Persian lands",
   TR: "Turkey",
   ottoman: "Ottoman Empire",

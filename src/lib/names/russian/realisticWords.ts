@@ -52,6 +52,7 @@ export const titles = dictionary(`
 
   Sheriff=Шериф, Deputy=Помощник Шерифа/Помощница Шерифа
   Scout=Разведчик/Разведчица, Trapper=Траппер, Homesteader=Поселенец/Поселенка
+  Loyalist=Лоялист/Лоялистка, Factor=Фактор, Fishing Admiral=Рыболовный Адмирал
   Prospector=Старатель/Старательница, Teamster=Погонщик/Погонщица
   Barkeep=Бармен/Барменша, Postmaster=Почтмейстер
   Stationmaster=Начальник Станции/Начальница Станции

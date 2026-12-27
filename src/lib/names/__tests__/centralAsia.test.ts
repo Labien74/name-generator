@@ -9,6 +9,7 @@ import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
 import { realisticBynames } from "../datasets/realisticBynames";
 import { realisticTitlesByEra } from "../datasets/realisticTitlesAndEpithets";
+import { centralAsian20thByCountry } from "../datasets/centralAsian20thCentury";
 import {
   centralAsianMaleByPeriod,
   centralAsianSteppeMale,
@@ -16,7 +17,6 @@ import {
   centralAsianFemaleTurcoMongol,
   centralAsianFemaleSteppe,
   centralAsianNisbasByPeriod,
-  centralAsianSurnames20thCentury,
 } from "../datasets/centralAsianHistoricalNames";
 import type { RealisticCentury, RealisticPeriod } from "../types";
 
@@ -173,15 +173,15 @@ describe("Central Asia across the whole timeline", () => {
     // The pool stores the masculine form only; the feminine one is derived,
     // the way the Russian pools do it. Without the rule a woman came out as
     // Gulnara Karimov and a man as Rustam Karimova.
-    expect(centralAsianSurnames20thCentury).toContain("Karimov");
-    expect(centralAsianSurnames20thCentury).not.toContain("Karimova");
-    const pool = realisticPeriodSurnames.central_asia_20th_century?.SU ?? [];
-    expect(pool).toContain("Karimova");
+    const pools = realisticPeriodSurnames.central_asia_20th_century ?? {};
+    expect(centralAsian20thByCountry.surnames.UZ).toContain("Karimov");
+    expect(centralAsian20thByCountry.surnames.UZ).not.toContain("Karimova");
+    expect(pools.UZ).toContain("Karimova");
 
     // Turkmen Latin writes the same ending with a w: Atayew and Atayewa,
     // Berdimuhamedow and Berdimuhamedowa.
-    expect(centralAsianSurnames20thCentury).toContain("Atayew");
-    expect(pool).toContain("Atayewa");
+    const turkmen = centralAsian20thByCountry.surnames.TM.find((surname) => surname.endsWith("ew"))!;
+    expect(pools.TM).toContain(`${turkmen}a`);
 
     const surnameOf = (name: string) => name.split(" ").at(-1)!;
     for (const name of generate("20th_century", "female", 60)) {

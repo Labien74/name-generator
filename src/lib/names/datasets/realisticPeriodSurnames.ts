@@ -30,12 +30,13 @@ import { inRegion, neighbourSeconds } from "./indiaNeighboursTaiwanNames";
 import { africanNineteenthCentury } from "./africanNames";
 import { canadianSurnames19thCentury } from "./canadianNames";
 import { withLateMedievalSurnames } from "./westernEuropePremodernNames";
+import { britishNorthAmericaSurnames } from "./britishNorthAmericaNames";
+import { centralAsian20thByCountry } from "./centralAsian20thCentury";
 import { northAmericanColonialSurnames } from "./northAmericanColonialNames";
 import { latinAmericanColonialSurnames } from "./latinAmericanPremodernNames";
 import { unitedStatesSurnames19thCentury } from "./unitedStatesNames";
 import {
   centralAsianNisbasByPeriod,
-  centralAsianSurnames20thCentury,
 } from "./centralAsianHistoricalNames";
 
 // Surnames tied to one specific period, overriding the region-wide pool in
@@ -550,7 +551,7 @@ export const realisticPeriodSurnames: Partial<
   // modern cell keeps a pool of its own: the region-wide one holds the
   // present day (and 3 countries of 5). The copy matters — the feminine forms
   // are pushed into it below, and the dataset module keeps the masculine list.
-  central_asia_20th_century: { SU: [...centralAsianSurnames20thCentury] },
+  central_asia_20th_century: copy(centralAsian20thByCountry.surnames),
 
   // The 19th century. Counted per country off the same records the given
   // names came from, so the pools are keyed by the same ISO codes and a
@@ -583,7 +584,10 @@ export const realisticPeriodSurnames: Partial<
   // Iroquoian cultures of the same cell are not here: their second element is
   // a byname, see realisticBynames. Mixed cell, exactly like
   // eastern_europe_1300_1550.
-  north_america_1550_1800: { ...northAmericanColonialSurnames },
+  north_america_1550_1800: {
+    ...northAmericanColonialSurnames,
+    british_north_america: britishNorthAmericaSurnames,
+  },
 
   // The United States out of the count, Canada out of its own count on the
   // same cohort: the import has no Canada, so c19 holds one country here.
@@ -680,7 +684,7 @@ const GENDERED_SLUGS: Record<string, string> = {
   andalusi: "arabic",
   andalusi_pt: "arabic",
   // The counted cells key their pools by country code rather than by slug —
-  // the 20th-century Central Asian one by "SU", the 19th-century ones by PL,
+  // the 20th-century Central Asian one by KZ, UZ, the 19th-century ones by PL,
   // CZ, RU, UA and the rest — so every code that has a gender rule maps to
   // itself. Without this a Russian woman born in 1850 drew from the handful
   // of feminine forms the records happened to hold, and a man could draw

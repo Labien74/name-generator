@@ -63,9 +63,10 @@ const OTTOMAN = "ottoman";
 // the Kazakh and Kyrgyz steppe.
 const CENTRAL_ASIA = "central_asia";
 const STEPPE = "steppe";
-// The four cultures of the North American 1550-1800 band: the two colonial
+// The five cultures of the North American 1550-1800 band: the three colonial
 // funds and the two indigenous language families.
 const BRITISH_AMERICA = "british_america";
+const BRITISH_NORTH_AMERICA = "british_north_america";
 const NEW_FRANCE = "new_france";
 const ALGONQUIAN = "algonquian";
 const IROQUOIAN = "iroquoian";
@@ -864,9 +865,13 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     any("Comrade"), any("Academician"), any("Professor"), any("Dr."),
     any("Director"), any("Engineer"), any("Agronomist"), any("Brigadier"),
     any("Secretary"), any("Minister"), any("Inspector"), any("Officer"),
-    any("Captain"), any("Akyn"),
+    any("Captain"),
     m("Aga"), m("Aksakal"), m("Chairman"),
     f("Apa"), f("Chairwoman"),
+    // Since v1.0.2 the cell knows its republics, so a word goes to the ones
+    // whose word it is, as in the 21st century.
+    only(any("Akyn"), "KZ", "KG"), only(any("Manaschy"), "KG"),
+    only(any("Bakhshi"), "TM", "UZ"), only(any("Ustoz"), "UZ", "TJ"),
   ],
 
   // Central Asia, 21st century. The cell took the generic modern list until
@@ -960,7 +965,7 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     only(any("Sexton"), "DK", "SE", "FI"),
   ],
   north_america_1550_1800: [
-    // Four funds in one cell, and every word here is bound to one of them —
+    // Five funds in one cell, and every word here is bound to one of them —
     // the only list in this file with no open title at all. That is not
     // tidiness: an open word would put "Goodwife Weetamoo" and "Marshal
     // Tecumseh" in the output, which is the same mistake as "Parson Diego".
@@ -970,20 +975,40 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     // gentry rank was called, and Goody is the contraction the Salem records
     // are full of; Mister and Mistress were still rank and not courtesy.
     only(m("Goodman"), BRITISH_AMERICA), only(f("Goodwife"), BRITISH_AMERICA),
-    only(f("Goody"), BRITISH_AMERICA), only(m("Mister"), BRITISH_AMERICA),
-    only(f("Mistress"), BRITISH_AMERICA), only(any("Reverend"), BRITISH_AMERICA),
-    only(any("Deacon"), BRITISH_AMERICA), only(any("Elder"), BRITISH_AMERICA),
-    only(m("Parson"), BRITISH_AMERICA), only(any("Selectman"), BRITISH_AMERICA),
-    only(any("Constable"), BRITISH_AMERICA), only(any("Sheriff"), BRITISH_AMERICA),
-    only(any("Magistrate"), BRITISH_AMERICA), only(any("Justice"), BRITISH_AMERICA),
-    only(any("Governor"), BRITISH_AMERICA), only(any("Captain"), BRITISH_AMERICA),
-    only(any("Colonel"), BRITISH_AMERICA), only(any("Major"), BRITISH_AMERICA),
-    only(any("Ensign"), BRITISH_AMERICA), only(any("Surveyor"), BRITISH_AMERICA),
-    only(any("Apothecary"), BRITISH_AMERICA), only(any("Blacksmith"), BRITISH_AMERICA),
-    only(any("Cooper"), BRITISH_AMERICA), only(any("Miller"), BRITISH_AMERICA),
-    only(any("Innkeeper"), BRITISH_AMERICA), only(any("Trader"), BRITISH_AMERICA),
-    only(m("Schoolmaster"), BRITISH_AMERICA), only(f("Schoolmistress"), BRITISH_AMERICA),
-    only(f("Widow"), BRITISH_AMERICA), only(f("Midwife"), BRITISH_AMERICA),
+    only(f("Goody"), BRITISH_AMERICA),
+    only(m("Mister"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(f("Mistress"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Reverend"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Deacon"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Elder"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(m("Parson"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Selectman"), BRITISH_AMERICA),
+    only(any("Constable"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Sheriff"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Magistrate"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Justice"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Governor"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Captain"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Colonel"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Major"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Ensign"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Surveyor"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Apothecary"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Blacksmith"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Cooper"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Miller"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Innkeeper"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(any("Trader"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(m("Schoolmaster"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(f("Schoolmistress"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(f("Widow"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    only(f("Midwife"), BRITISH_AMERICA, BRITISH_NORTH_AMERICA),
+    // British North America shares the offices of the colonies and drops the
+    // New England town (Goodman, Goody, Selectman). Its own are the loyalist,
+    // the factor of a Hudson's Bay post, the trapper and the fishing admiral:
+    // the first skipper into a Newfoundland harbour judged it all summer.
+    only(any("Loyalist"), BRITISH_NORTH_AMERICA), only(any("Factor"), BRITISH_NORTH_AMERICA),
+    only(any("Trapper"), BRITISH_NORTH_AMERICA), only(m("Fishing Admiral"), BRITISH_NORTH_AMERICA),
     // New France: the seigneury, the Church and the fur trade, in the words
     // the colony used. Sieur goes in front of a name, Seigneur names the
     // holder of the land; Habitant is the censitaire who farmed it, and the

@@ -249,6 +249,133 @@ export const given = dictionary(`
   Zhaugash=Жаугаш, Zhazira=Жазира, Zhibek=Жибек, Zhiembet=Жиембет, Zhoomart=Жоомарт, Zhukei=Жукей
   Zhumabek=Жумабек, Zhusip=Жусип, Zhylkyaman=Жылкыаман, Ziyouddin=Зиёуддин, Zohre=Зохре
   Zoir=Зоир, Zubayda=Зубейда, Zulayho=Зулайхо, Zulaykho=Зулайхо, Zulfiya=Зульфия
+
+  Abat=Абат, Abbas=Аббас, Abdesh=Абдеш, Abdirakhman=Абдирахман, Abdolla=Абдолла
+  Abdrasul=Абдрасул, Abduhamid=Абдухамид, Abdujalil=Абдуджалил, Abdumadzhid=Абдумаджид
+  Abduqodir=Абдукодир, Abdusattor=Абдусаттор, Abduvali=Абдували, Abduvohid=Абдувохид
+  Abdygul=Абдыгул, Abdylda=Абдылда, Aben=Абен, Adalat=Адалат, Adolat=Адолат, Adylbek=Адильбек
+  Agageldy=Агагельды, Agajan=Агаджан, Ahmadali=Ахмадали, Akan=Акан, Akhat=Ахат
+  Akkagaz=Аккагаз, Aklima=Аклима, Akmammet=Акмаммет, Akmurad=Акмурад, Aktoty=Актоты
+  Akushtap=Акуштап, Akylbek=Акылбек, Akynbek=Акынбек, Albek=Албек, Aliman=Алиман
+  Alimkul=Алимкул, Alimzhan=Алимжан, Allaberdi=Аллаберды, Alma=Алма, Almagul=Алмагуль
+  Almanbet=Алманбет, Aloviddin=Аловиддин, Altay=Алтай, Alty=Алты, Altynshash=Алтыншаш
+  Amantay=Амантай, Amanzhol=Аманжол, Anakyz=Анакыз, Anar=Анар, Annagurban=Аннагурбан
+  Annaklych=Аннаклыч, Annamukhamed=Аннамухаммед, Annamyrat=Аннамырат, Anuarbek=Ануарбек
+  Anvarbek=Анварбек, Anzurat=Анзурат, Asankhan=Асанхан, Asel=Асель, Ashir=Ашир
+  Ashirniyaz=Аширнияз, Ashur=Ашур, Ashura=Ашура, Asylgul=Асылгуль, Asymkul=Асымкуль
+  Atamurad=Атамурад, Aubakir=Аубакир, Aydogdy=Айдогды, Aydos=Айдос, Ayman=Айман, Aynash=Айнаш
+  Aynuru=Айнуру, Aysanem=Айсанем, Aysara=Айсара, Aytbay=Айтбай, Ayturgan=Айтурган, Ayym=Айым
+  Ayzhan=Айжан, Azizmo=Азизмо, Babamyrat=Бабамырат, Bakay=Бакай, Baken=Бакен, Bakir=Бакир
+  Bakiza=Бакиза, Balta=Балта, Baltabay=Балтабай, Balysh=Балыш, Balzhan=Балжан
+  Baqytzhamal=Бакытжамал, Baroat=Бароат, Batima=Батима, Batysh=Батыш, Baymurad=Баймурад
+  Bayramdurdy=Байрамдурды, Bayramgeldy=Байрамгельды, Bayrammurad=Байраммурад, Bayry=Байры
+  Begali=Бегали, Bekbolat=Бекболат, Bekmurad=Бекмурад, Berdymyrat=Бердымырат
+  Berdynazar=Бердыназар, Beybit=Бейбит, Beyshe=Бейше, Beyshen=Бейшен, Beyshenbek=Бейшенбек
+  Bibaysha=Бибайша, Bibi=Биби, Bibiniso=Бибинисо, Bibisara=Бибисара, Bibizhamal=Бибижамал
+  Bijamal=Бижамал, Biken=Бикен, Bisen=Бисен, Bizada=Бизада, Bobo=Бобо, Bobomurod=Бобомурод
+  Bolatbek=Болатбек, Botagoz=Ботагоз, Bozgul=Бозгуль, Bubiyna=Бюбийна, Bubusara=Бюбюсара
+  Burhon=Бурхон, Buriniso=Буринисо, Byashim=Бяшим, Byrganym=Бырганым, Charyar=Чарыяр
+  Cholponbai=Чолпонбай, Chorobek=Чоробек, Chynara=Чынара, Dameli=Дамели, Damira=Дамира
+  Darkhan=Дархан, Davlatali=Давлатали, Deryakuli=Дерякули, Dilbarniso=Дилбарнисо
+  Dilfuza=Дилфуза, Dilora=Дилора, Dono=Доно, Dooronbek=Дооронбек, Dovlet=Довлет
+  Dovletgeldy=Довлетгельды, Durdona=Дурдона, Durdygozel=Дурдыгозел, Duysen=Дуйсен
+  Dzhamilya=Джамиля, Dzhergal=Джергал, Dzhorakuli=Джоракули, Edige=Едыге, Elyor=Элёр
+  Enebay=Энебай, Enlik=Енлик, Eraly=Ералы, Ergali=Ергали, Erkingul=Эркингуль, Ernis=Эрнис
+  Erzhan=Ержан, Esengul=Эсенгул, Esenmyrat=Эсенмырат, Eshim=Эшим, Eskendir=Ескендир
+  Estebes=Эстебес, Farzana=Фарзана, Fathiddin=Фатхиддин, Fauziya=Фаузия, Fayzali=Файзали
+  Fayzullo=Файзулло, Feruza=Феруза, Firdavs=Фирдавс, Fotima=Фотима, Gabbas=Габбас
+  Galymzhan=Галымжан, Gapar=Гапар, Gayrat=Гайрат, Gaziz=Газиз, Geday=Гедай, Geldy=Гельды
+  Geldymurad=Гельдымурад, Gulbahar=Гульбахар, Gulbahor=Гульбахор, Gulbakhram=Гульбахрам
+  Gulbanu=Гульбану, Gulbara=Гульбара, Gulbubu=Гульбюбю, Guldana=Гульдана, Gulguncha=Гульгунча
+  Guljahon=Гулджахон, Guljon=Гулджон, Gulkan=Гулькан, Gulkhumor=Гульхумор, Gullu=Гюллю
+  Gulmirza=Гулмирза, Gulomjon=Гуломджон, Gulrukhsor=Гульрухсор, Gulsaule=Гульсауле
+  Gulshara=Гульшара, Gulsim=Гульсим, Gulsum=Гульсум, Gulvira=Гульвира, Gulzhamal=Гульжамал
+  Gulzhamilya=Гульжамиля, Gulzhanar=Гульжанар, Gulzhaukhar=Гульжаухар, Gulzhazira=Гульжазира
+  Gulzira=Гульзира, Gurbandurdy=Гурбандурды, Gurbanmammet=Гурбанмаммет
+  Gurbanmuhammet=Гурбанмухаммет, Gurbanmyrat=Гурбанмырат, Gurbansoltan=Гурбансолтан
+  Gylych=Гылыч, Gyzylgul=Гызылгуль, Hadisa=Хадиса, Hafiza=Хафиза, Halykberdy=Халыкберды
+  Hamdam=Хамдам, Hanifa=Ханифа, Haydar=Хайдар, Hilolbi=Хилолби, Hoshim=Хошим
+  Hudaynazar=Худайназар, Ibodat=Ибодат, Ibodullo=Ибодулло, Ibragim=Ибрагим, Ilhom=Илхом
+  Imomnazar=Имомназар, Inobat=Инобат, Inom=Ином, Iroda=Ирода, Isajon=Исаджон, Isak=Исак
+  Ishanguly=Ишангулы, Ishenkul=Ишенкуль, Iskender=Искендер, Izatullo=Изатулло
+  Jahongir=Джахонгир, Jeenbek=Жээнбек, Jonon=Джонон, Jumadurdy=Джумадурды
+  Jumageldi=Джумагельды, Jumakan=Джумакан, Jumakhon=Джумахон, Jumaniyoz=Джуманиёз
+  Kadyrkul=Кадыркул, Kalybek=Калыбек, Kalygul=Калыгул, Kamalbek=Камалбек, Kambaraly=Камбаралы
+  Kamchybek=Камчыбек, Kamka=Камка, Kamshat=Камшат, Kapar=Капар, Karlygash=Карлыгаш
+  Karomat=Каромат, Kasymbek=Касымбек, Kasymguly=Касымгулы, Kayyr=Кайыр, Kayyrgul=Кайыргуль
+  Keneshbek=Кенешбек, Kenzhebek=Кенжебек, Kerimbubu=Керимбюбю, Khadicha=Хадича
+  Khadisha=Хадиша, Khadzhi=Хаджи, Khairi=Хайри, Khalimakhon=Халимахон, Khalmamed=Халмамед
+  Khalnazar=Халназар, Khamit=Хамит, Khangeldy=Хангельды, Khayrullo=Хайрулло, Khekim=Хеким
+  Khikmat=Хикмат, Khodzhaberdy=Ходжаберды, Khodzhakuli=Ходжакули
+  Khodzhamukhammed=Ходжамухаммед, Khorlan=Хорлан, Khudoynazar=Худойназар, Khursand=Хурсанд
+  Khursheda=Хуршеда, Khushbakht=Хушбахт, Khydyr=Хыдыр, Kibriyo=Кибриё, Kifoyat=Кифоят
+  Klychniyaz=Клычнияз, Koysun=Койсун, Kubanych=Кубаныч, Kubat=Кубат, Kudaybergen=Кудайберген
+  Kudratullo=Кудратулло, Kulanda=Куланда, Kulbubu=Кульбюбю, Kulpash=Кульпаш, Kulsara=Кульсара
+  Kulyan=Кулян, Kulzhanat=Кульжанат, Kumisay=Кумисай, Kumush=Кумуш, Kumuszhan=Кумусжан
+  Kunduz=Кундуз, Kuralay=Куралай, Kurbandurdy=Курбандурды, Kurbanmurad=Курбанмурад
+  Kurmanbek=Курманбек, Kursan=Курсан, Kusein=Кусеин, Kymbat=Кымбат, Lira=Лира
+  Magauiya=Магауия, Magira=Магира, Mahfuza=Махфуза, Mahpaykar=Махпайкар
+  Makhtumkuli=Махтумкули, Makpal=Макпал, Mamasaly=Мамасали, Mameddurdy=Мамеддурды
+  Mamedniyaz=Мамеднияз, Mamet=Мамет, Manasbek=Манасбек, Manshuk=Маншук, Maqsuda=Максуда
+  Marhaba=Мархаба, Marjan=Марджан, Marzhan=Маржан, Mastibek=Мастибек, Mastura=Мастура
+  Maukhida=Маухида, Maygul=Майгуль, Mayramkan=Майрамкан, Maysara=Майсара, Mazhit=Мажит
+  Medeniyet=Медениет, Mederbek=Медербек, Medet=Медет, Medetbek=Медетбек, Mehrangiz=Мехрангиз
+  Mehri=Мехри, Mehriniso=Мехринисо, Mengli=Менгли, Mengliboy=Менглибой, Mered=Меред
+  Mereke=Мереке, Mohi=Мохи, Muazzama=Муаззама, Muborak=Муборак, Muboraksho=Муборакшо
+  Muhammet=Мухаммет, Muhammetguly=Мухамметгулы, Muhiba=Мухиба, Mukarram=Мукаррам
+  Mukarrama=Мукаррама, Mukash=Мукаш, Muken=Мукен, Mukharam=Мухарам, Mukhit=Мухит
+  Mukhtarbek=Мухтарбек, Munavvar=Мунаввар, Munojot=Муноджот, Munzifa=Мунзифа
+  Muqadamma=Мукадамма, Murod=Мурод, Musallama=Мусаллама, Musharrafa=Мушаррафа, Muslima=Муслима
+  Mustafo=Мустафо, Muyassar=Муяссар, Muzayana=Музаяна, Myratberdi=Мыратберди
+  Myrzabek=Мырзабек, Myskal=Мыскал, Nabat=Набат, Nabijon=Набиджон, Naima=Наима, Namoz=Намоз
+  Nazokat=Назокат, Nematullo=Нематулло, Niyazklych=Ниязклыч, Nizom=Низом, Noriniso=Норинисо
+  Numon=Нумон, Nurali=Нурали, Nurbibi=Нурбиби, Nurdzhamal=Нурджамал, Nurgali=Нургали
+  Nuriya=Нурия, Nurkamal=Нуркамал, Nurkhan=Нурхан, Nurmurad=Нурмурад, Nurmyrat=Нурмырат
+  Nurnazar=Нурназар, Nursulu=Нурсулу, Nurzada=Нурзада, Nurzhamal=Нуржамал, Nurzhan=Нуржан
+  Nusratullo=Нусратулло, Nygmet=Нигмет, Obidjon=Обиджон, Ogulkhan=Огулхан, Ogulsoray=Огулсорай
+  Oinikhol=Ойнихол, Omongul=Омонгуль, Omurkul=Омуркул, Orazberdy=Оразберды, Orazly=Оразлы
+  Orazmurad=Оразмурад, Orazmyrat=Оразмырат, Orif=Ориф, Orozbek=Орозбек, Orynbay=Орынбай
+  Ovez=Овез, Ovezgeldi=Овезгельды, Oybarchin=Ойбарчин, Oydin=Ойдин, Oydina=Ойдина
+  Oyimxon=Ойимхон, Poda=Пода, Pygam=Пыгам, Qahhor=Каххор, Qahramon=Кахрамон, Qalandar=Каландар
+  Qobul=Кобул, Qodir=Кодир, Qurbon=Курбон, Rafoat=Рафоат, Rahima=Рахима, Rahmon=Рахмон
+  Rajabgul=Раджабгуль, Rakhilyam=Рахилям, Rakhimzhan=Рахимжан, Rakiya=Ракия, Ramz=Рамз
+  Ranokhon=Ранохон, Rashida=Рашида, Raushan=Раушан, Raushangul=Раушангуль, Rauza=Рауза
+  Raygul=Райгуль, Raziya=Разия, Rixsi=Рихси, Rizvangul=Ризвангуль, Robaxon=Робахон
+  Robiya=Робия, Rohat=Рохат, Rozi=Рози, Roziya=Розия, Rozykuly=Розыкулы, Rozymyrat=Розымырат
+  Rustamjon=Рустамджон, Ruzi=Рузи, Rymbek=Рымбек, Rymkesh=Рымкеш, Sabila=Сабила
+  Sabokhat=Сабохат, Sabzagul=Сабзагуль, Sabzajon=Сабзаджон, Sadbarg=Садбарг, Sadullo=Садулло
+  Sadykbek=Садыкбек, Sagadat=Сагадат, Sagila=Сагила, Sagynbek=Сагынбек, Saidjafar=Сайджафар
+  Sajida=Саджида, Salamat=Саламат, Salizhan=Салижан, Samatbek=Саматбек, Saniya=Сания
+  Sapardurdy=Сапардурды, Sapargeldi=Сапаргельды, Sarbagysh=Сарбагыш, Sarsenbay=Сарсенбай
+  Sarsengali=Сарсенгали, Sartay=Сартай, Sarvar=Сарвар, Satina=Сатина, Satkyn=Саткын
+  Sattor=Саттор, Savriniso=Савринисо, Savsan=Савсан, Sayragul=Сайрагуль, Sayyora=Сайёра
+  Sergali=Сергали, Serikbay=Серикбай, Seyitmyrat=Сейитмырат, Seyitniyaz=Сейитнияз
+  Shabal=Шабал, Shahzoda=Шахзода, Shairbu=Шаирбу, Shakhnoza=Шахноза, Shamsha=Шамша
+  Shamshigul=Шамшигуль, Shamsi=Шамси, Shamsullo=Шамсулло, Shamurad=Шамурад, Sharban=Шарбан
+  Sharifa=Шарифа, Sharip=Шарип, Sharipa=Шарипа, Sharofat=Шарофат, Shiraly=Ширали
+  Shohida=Шохида, Shohira=Шохира, Shoista=Шоиста, Shynar=Шынар, Siporat=Сипорат, Smagul=Смагул
+  Sobira=Собира, Sodiqjon=Содикжон, Solijon=Солиджон, Sooronbay=Сооронбай, Stalbek=Сталбек
+  Subayilda=Субайылда, Subhon=Субхон, Sufro=Суфро, Suhan=Сухан, Suimenkul=Суйменкул
+  Sulgun=Сульгун, Sultanbek=Султанбек, Syndybala=Сындыбала, Syynat=Сыйнат, Taalaybek=Таалайбек
+  Tachmamed=Тачмамед, Tahira=Тахира, Talantbek=Талантбек, Talbak=Талбак, Tanzila=Танзила
+  Tashbay=Ташбай, Tashmambet=Ташмамбет, Tattybubu=Таттыбюбю, Tavakkal=Таваккал
+  Tazhikan=Тажикан, Telman=Тельман, Temirbek=Темирбек, Tilek=Тилек, Tleukhan=Тлеухан
+  Tohira=Тохира, Tojixon=Тоджихон, Toktayym=Токтайым, Toktogon=Токтогон, Toktonaly=Токтоналы
+  Toktosun=Токтосун, Tolekan=Толекан, Tolkun=Толкун, Tolkyn=Толкын, Tolobek=Толобек
+  Tologon=Тологон, Tolomush=Толомуш, Topchubek=Топчубек, Torgyn=Торгын, Toti=Тоти, Tuhfa=Тухфа
+  Turakhon=Турахон, Turar=Турар, Turatbek=Туратбек, Turdixon=Турдихон, Turdukan=Турдукан
+  Tursunboy=Турсунбой, Tursyn=Турсын, Tursynkhan=Турсынхан, Tuuganbay=Тууганбай
+  Tynyshkul=Тынышкуль, Ubaydulla=Убайдулла, Ubaydullo=Убайдулло, Ulbosyn=Улбосын
+  Ulfatmo=Улфатмо, Umutker=Умуткер, Uran=Уран, Urmat=Урмат, Usen=Усен, Usup=Усуп
+  Vasila=Васила, Veli=Вели, Viloyat=Вилоят, Xudoyberdi=Худойберди, Yagmur=Ягмур
+  Yagshigeldy=Ягшигельды, Yayra=Яйра, Yazbike=Язбике, Yazgeldy=Язгельды, Yazgul=Язгуль
+  Yodgor=Ёдгор, Yolly=Ёллы, Zagipa=Загипа, Zarif=Зариф, Zarrina=Заррина, Zebiniso=Зебинисо
+  Zebo=Зебо, Zebojon=Зебоджон, Zevar=Зевар, Zeynekul=Зейнекуль, Zeynep=Зейнеп
+  Zhaksylyk=Жаксылык, Zhamilya=Жамиля, Zhanylsynzat=Жанылсынзат, Zhanysh=Жаныш
+  Zharylkasyn=Жарылкасын, Zhenis=Женис, Zhenishgul=Женишгуль, Zholochu=Жолочу
+  Zhumagul=Жумагуль, Zhumash=Жумаш, Zhumatay=Жуматай, Zhupar=Жупар, Zhusupbek=Жусупбек
+  Zhypar=Жыпар, Ziba=Зиба, Zinatmo=Зинатмо, Ziroat=Зироат, Ziyo=Зиё, Zulikha=Зулиха
+  Zulkiya=Зулькия, Zuura=Зуура, Zuurakan=Зуракан
 `);
 
 /** Фамилии, которых нет среди имён или которые пишутся иначе. */
@@ -352,7 +479,7 @@ export const surnames = dictionary(`
   Matkarimov=Маткаримов, Maturidi=Матуриди, Maymandi=Майманди, Melikov=Меликов, Meredow=Мередов
   Merk=Мерк, Mikheyev=Михеев, Mingazov=Мингазов
   Miroshnychenko=Мирошниченко, Mirsaidov=Мирсаидов, Mirzaliev=Мирзалиев, Mirzayev=Мирзаев
-  Mirziyoyeva=Мирзиёева, Mirzoev=Мирзоев, Mirzoyev=Мирзоев, Mirzozoda=Мирзозода
+  Mirzoev=Мирзоев, Mirzoyev=Мирзоев, Mirzozoda=Мирзозода
   Modzmanashvili=Модзманашвили, Moldazhanov=Молдажанов, Mozgovoy=Мозговой, Muhadow=Мухадов
   Muhamedov=Мухамедов, Muhammadiyev=Мухаммадиев, Muhtarzoda=Мухтарзода, Mukhambetov=Мухамбетов
   Mukhamedyarov=Мухамедяров, Mukhamedzhanov=Мухамеджанов, Mukhanov=Муханов, Mukhitdinov=Мухитдинов
@@ -376,7 +503,7 @@ export const surnames = dictionary(`
   Qojahmetova=Кожахметова, Qojamqulov=Кожамкулов, Qosimov=Косимов, Qosimzoda=Косимзода
   Qoziyev=Козиев, Qubavi=Кубави, Qumri=Кумри, Qurbonov=Курбонов, Qushji=Кушчи, Rabghuzi=Рабгузи
   Rabi=Раби, Rabiev=Рабиев, Rafikov=Рафиков, Rafiyev=Рафиев, Rafizoda=Рафизода, Rahimov=Рахимов
-  Rahimzoda=Рахимзода, Rahmatov=Рахматов, Rahmon=Рахмон, Rahmonov=Рахмонов, Rahmonzoda=Рахмонзода
+  Rahimzoda=Рахимзода, Rahmatov=Рахматов, Rahmonov=Рахмонов, Rahmonzoda=Рахмонзода
   Rajabov=Раджабов, Rakhimov=Рахимов, Rakhmanov=Рахманов, Rakhmetov=Рахметов
   Rakhmetullaeva=Рахметуллаева, Rakhmonov=Рахмонов, Ramazanov=Рамазанов, Ramitani=Рамитани
   Raqymjanov=Ракымжанов, Rashidov=Рашидов, Rasulov=Расулов, Raximov=Рахимов, Rejepow=Реджепов
@@ -415,4 +542,103 @@ export const surnames = dictionary(`
   Zaranjari=Заранджари, Zaripov=Зарипов, Zawzani=Завзани, Zhalmukhanova=Жалмуханова
   Zhanpeyisov=Жанпеисов, Zharmukhamedov=Жармухамедов, Zhorobekov=Жоробеков
   Zhumanazarova=Жуманазарова, Zoirov=Зоиров, Zoteev=Зотеев
+
+  Abakirov=Абакиров, Abdiev=Абдиев, Abdildin=Абдильдин, Abdirakhmanov=Абдирахманов
+  Abdraev=Абдраев, Abdulazizov=Абдулазизов, Abdurasulov=Абдурасулов, Abduvaliev=Абдувалиев
+  Abdykalykov=Абдыкалыков, Abdykarimov=Абдыкаримов, Abdyldayev=Абдылдаев, Abenov=Абенов
+  Abilkasymov=Абылкасымов, Abishev=Абишев, Abjaliyev=Абджалиев, Abuseitov=Абусеитов
+  Abzhanov=Абжанов, Adambekov=Адамбеков, Adilbaev=Адильбаев, Adilbekov=Адильбеков
+  Adyshev=Адышев, Agakhanov=Агаханов, Agamuradov=Агамурадов, Ahrorov=Ахроров, Akaev=Акаев
+  Akishev=Акишев, Akmatbaev=Акматбаев, Akmuradov=Акмурадов, Aldabergenov=Алдабергенов
+  Aldashev=Алдашев, Alidodov=Алидодов, Alimbaev=Алимбаев, Alimzhanov=Алимжанов
+  Allaberdiyev=Аллабердыев, Allanazarov=Алланазаров, Allanurov=Аллануров, Altynbaev=Алтынбаев
+  Alyjanov=Алыджанов, Amanaliev=Аманалиев, Amanbaev=Аманбаев, Amanbayev=Аманбаев
+  Amangeldyev=Амангельдыев, Amanmyradow=Аманмырадов, Amanzholov=Аманжолов
+  Annageldyev=Аннагельдыев, Annalyev=Анналыев, Annamukhammedov=Аннамухаммедов
+  Annaorazov=Аннаоразов, Argynbaev=Аргынбаев, Artykbaev=Артыкбаев, Asadullayev=Асадуллаев
+  Asanbekov=Асанбеков, Asankulov=Асанкулов, Ashimbaev=Ашимбаев, Ashirmamedov=Аширмамедов
+  Ashirmukhammedov=Аширмухаммедов, Ashurmamadov=Ашурмамадов, Ashurov=Ашуров, Atabaev=Атабаев
+  Atabekov=Атабеков, Atajanov=Атаджанов, Atambaev=Атамбаев, Aydaraliev=Айдаралиев
+  Aynabekov=Айнабеков, Aytaliev=Айталиев, Aytbaev=Айтбаев, Azerbaev=Азербаев
+  Azhibekov=Ажибеков, Azizkhodzhayev=Азизходжаев, Babakhanov=Бабаханов, Babakuliev=Бабакулиев
+  Baizoyev=Байзоев, Bakirov=Бакиров, Bakiyev=Бакиев, Balakaev=Балакаев, Bandishoev=Бандишоев
+  Barlybaev=Барлыбаев, Batyrbekov=Батырбеков, Baykadamov=Байкадамов, Baymenov=Байменов
+  Bayramdurdyev=Байрамдурдыев, Bayshulakov=Байшулаков, Baytasov=Байтасов, Bayzhanov=Байжанов
+  Bazarbaev=Базарбаев, Begaliev=Бегалиев, Bekboev=Бекбоев, Bekbosynov=Бекбосынов
+  Bekenov=Бекенов, Bekkhozhin=Бекхожин, Bekturganov=Бектурганов, Bekturov=Бектуров
+  Belgibaev=Белгибаев, Beysembaev=Бейсембаев, Bobokhojaev=Бобоходжаев, Bobosodiqov=Бобосодиков
+  Boboxojayev=Бобоходжаев, Boranbaev=Боранбаев, Borubayev=Борубаев, Burkitbaev=Буркитбаев
+  Cholponbayev=Чолпонбаев, Chotbaev=Чотбаев, Dadabaev=Дадабаев, Daurenbekov=Дауренбеков
+  Davlatov=Давлатов, Davletov=Давлетов, Dikambayev=Дикамбаев, Dinarshoev=Динаршоев
+  Djangaliev=Джангалиев, Dovletdzhanov=Довлетджанов, Dovletov=Довлетов, Durdyev=Дурдыев
+  Durdymyradow=Дурдымырадов, Duysheev=Дуйшеев, Dzhakupov=Джакупов, Dzharkimbaev=Джаркимбаев
+  Dzholdoshev=Джолдошев, Dzhumabaev=Джумабаев, Dzhunushaliev=Джунушалиев, Dzhusupov=Джусупов
+  Egeubaev=Егеубаев, Ekibaev=Екибаев, Elamanov=Еламанов, Eleusizov=Елеусизов, Ermatov=Эрматов
+  Esemuratov=Есемуратов, Esenov=Есенов, Esenzhanov=Есенжанов, Fayzullayev=Файзуллаев
+  Fayzulloev=Файзуллоев, Gafforov=Гаффоров, Gulomov=Гуломов, Gulov=Гулов
+  Gulyamhaydarov=Гулямхайдаров, Gulyyew=Гулыев, Gumarov=Гумаров, Gurbannazarov=Гурбанназаров
+  Gurbannepesov=Гурбаннепесов, Gurbanov=Гурбанов, Halimov=Халимов, Hamroqulov=Хамрокулов
+  Hodzhibaev=Ходжибаев, Hojagurbanov=Ходжагурбанов, Hojamyradow=Ходжамырадов
+  Hojiboev=Ходжибоев, Hojiyev=Ходжиев, Holmirzaev=Холмирзаев, Huseynov=Хусейнов
+  Ibrahimov=Ибрахимов, Imanbaev=Иманбаев, Imanbayev=Иманбаев, Imangaziev=Имангазиев
+  Imashev=Имашев, Imatshoev=Иматшоев, Ishangulyev=Ишангулыев, Ishanov=Ишанов
+  Ishchanov=Ишчанов, Iskhokov=Исхоков, Islomov=Исломов, Ismagulov=Исмагулов, Isoev=Исоев
+  Jakipbayev=Джакипбаев, Jandosov=Жандосов, Jumagulyyew=Джумагулыев, Jumamuratov=Джумамуратов
+  Jumaniyozov=Джуманиёзов, Junisov=Жунисов, Kadyraliyev=Кадыралиев, Kadyrbaev=Кадырбаев
+  Kakabayev=Какабаев, Karabalin=Карабалин, Karadzhaev=Караджаев, Karakulov=Каракулов
+  Karashev=Карашев, Karazhanov=Каражанов, Karibaev=Карибаев, Kasymbekov=Касымбеков
+  Kasymzhanov=Касымжанов, Kenzhebaev=Кенжебаев, Kerimbaev=Керимбаев, Kerimkulov=Керимкулов
+  Khasenov=Хасенов, Khodzhamammedov=Ходжамаммедов, Kholiqnazarov=Холикназаров
+  Khudayberdiev=Худайбердиев, Khudayberganov=Худайберганов, Khudaynazarov=Худайназаров
+  Khusainov=Хусаинов, Khushnazarov=Хушназаров, Koishybaev=Койшыбаев, Kozhakhmetov=Кожахметов
+  Kozybaev=Козыбаев, Kuanyshev=Куанышев, Kudayberdiev=Кудайбердиев
+  Kudaybergenov=Кудайбергенов, Kurbanmuradov=Курбанмурадов, Kurmangaliev=Курмангалиев
+  Kurmanov=Курманов, Kutmanaliev=Кутманалиев, Kuttubaev=Куттубаев, Maldybaev=Малдыбаев
+  Mashurov=Машуров, Matyaqubov=Матякубов, Medetbekov=Медетбеков, Mirziyoyev=Мирзиёев, Sharifzoda=Шарифзода, Sharipzoda=Шарипзода
+  Abduvalizoda=Абдувализода
+  Moldabekov=Молдабеков, Moldagaliev=Молдагалиев, Mollaniyazow=Молланиязов, Momunov=Момунов
+  Muhammadov=Мухаммадов, Muhiddinov=Мухиддинов, Mukashev=Мукашев
+  Mukhammedkuliev=Мухаммедкулиев, Mukhtorov=Мухторов, Mullajonov=Мулладжонов
+  Murataliev=Мураталиев, Murodov=Муродов, Mustafoyev=Мустафоев, Mutalov=Муталов
+  Muxtorov=Мухторов, Myrzabekov=Мырзабеков, Myrzagaliev=Мырзагалиев, Namazbaev=Намазбаев
+  Narziqulov=Нарзикулов, Narzullayev=Нарзуллаев, Nasyrov=Насыров, Nazaraliev=Назаралиев
+  Nazriev=Назриев, Nigmatulin=Нигматуллин, Nishanov=Нишанов, Niyazaliev=Ниязалиев
+  Niyazliev=Ниязлиев, Niyazmamedov=Ниязмамедов, Nogaybaev=Ногайбаев, Nugmanov=Нугманов
+  Numonov=Нумонов, Nuraliyev=Нуралиев, Nuralyyew=Нуралыев, Nurbaev=Нурбаев
+  Nurberdiyew=Нурбердыев, Nuriddinov=Нуриддинов, Nurklychev=Нурклычев
+  Nurmagambetov=Нурмагамбетов, Nurmamedov=Нурмамедов, Nurmonov=Нурмонов
+  Nurmuhamedov=Нурмухамедов, Nurmukhamedov=Нурмухамедов, Nurmukhammedov=Нурмухамедов
+  Nurmuradov=Нурмурадов, Nurpeisov=Нурпеисов, Nurzhanov=Нуржанов, Nysanbaev=Нысанбаев
+  Omarbekov=Омарбеков, Omirbekov=Омирбеков, Omurkulov=Омуркулов, Onggharbaev=Онгарбаев
+  Orazaev=Оразаев, Orazdurdiev=Ораздурдыев, Orazgeldyev=Оразгельдыев, Orazgulyyew=Оразгулыев
+  Oraznepesov=Оразнепесов, Orazov=Оразов, Ordabaev=Ордабаев, Osmonkulov=Осмонкулов
+  Osmonov=Осмонов, Otajonov=Отаджонов, Otorbaev=Оторбаев, Ovezgeldiev=Овезгельдыев
+  Ovlyakuliev=Овлякулиев, Pulatov=Пулатов, Qahhorov=Каххоров, Qochqorov=Кочкоров
+  Radzhapov=Раджапов, Rahmatullayev=Рахматуллаев, Rakhmatullaev=Рахматуллаев, Rakyshev=Ракышев
+  Ruziyev=Рузиев, Sabzaliev=Сабзалиев, Sadiyev=Садиев, Saduakasov=Садуакасов
+  Sadulloev=Садуллоев, Sadybakasov=Садыбакасов, Sadybekov=Садыбеков, Sadyrbayev=Садырбаев
+  Safiev=Сафиев, Saginbaev=Сагинбаев, Saidazimov=Сайдазимов, Salibaev=Салибаев, Saliev=Салиев
+  Salykov=Салыков, Sanakulov=Санакулов, Saparaliev=Сапаралиев, Sapargaliev=Сапаргалиев
+  Saparlyyew=Сапарлыев, Sarbaev=Сарбаев, Sarbagyshev=Сарбагышев, Sarsenbaev=Сарсенбаев
+  Sartbaev=Сартбаев, Sarykhanov=Сарыханов, Sasykbaev=Сасыкбаев, Sattorov=Сатторов
+  Sauranbaev=Сауранбаев, Segizbaev=Сегизбаев, Serikbaev=Серикбаев, Serkebaev=Серкебаев
+  Seydow=Сеидов, Seytaliev=Сейталиев, Seytnazarov=Сейтназаров, Shabdolov=Шабдолов
+  Shagulyyew=Шагулыев, Shahberdiyev=Шахбердыев, Shakhmedov=Шахмедов, Shamolov=Шамолов
+  Shaymerdenov=Шаймерденов, Shayslamov=Шайсламов, Shayxov=Шайхов, Sheraliev=Шералиев
+  Shodmonov=Шодмонов, Shopokov=Шопоков, Shulenbaev=Шуленбаев, Sirojiddinov=Сироджиддинов
+  Sulaymonov=Сулаймонов, Suleev=Сулеев, Suleymenov=Сулейменов, Sultonov=Султонов
+  Tachmuradov=Тачмурадов, Taganov=Таганов, Tagyyew=Тагыев, Tajibaev=Таджибаев
+  Tashenov=Ташенов, Tashliev=Ташлиев, Tashmukhamedov=Ташмухамедов, Tazhibaev=Тажибаев
+  Temirgaliev=Темиргалиев, Teshebaev=Тешебаев, Tokombaev=Токомбаев, Toktosunov=Токтосунов
+  Toshev=Тошев, Toshmatov=Тошматов, Toxtayev=Тохтаев, Tuleberdiev=Тулебердиев, Turaev=Тураев
+  Turdaliev=Турдалиев, Turdiyev=Турдыев, Turdyev=Турдыев, Turgunov=Тургунов
+  Turlykhanov=Турлыханов, Tursunbaev=Турсунбаев, Ubaydullaev=Убайдуллаев, Umirov=Умиров
+  Urazbaev=Уразбаев, Urazsakhatov=Уразсахатов, Useinov=Усеинов, Usenov=Усенов
+  Uzakov=Узаков, Xalmuratov=Халмуратов, Xoldorov=Холдоров, Xudoyberganov=Худойберганов
+  Xusanov=Хусанов, Yarashev=Ярашев, Yazberdyev=Язбердыев, Yoqubov=Ёкубов, Yusufbekov=Юсуфбеков
+  Yusufov=Юсуфов, Zarifov=Зарифов, Zavkibekov=Завкибеков, Zhakypov=Жакыпов
+  Zhamankulov=Жаманкулов, Zhanaev=Жанаев, Zhantasov=Жантасов, Zhanuzakov=Жанузаков
+  Zhubanov=Жубанов, Zhumabaev=Жумабаев, Zhumabekov=Жумабеков, Zhumadilov=Жумадилов
+  Zhumagaliev=Жумагалиев, Zhumatov=Жуматов, Zhunusov=Жунусов, Zhusupov=Жусупов
+  Zhylkyshiev=Жылкышиев, Zokirov=Зокиров, Zulfiqorov=Зульфикоров
 `);

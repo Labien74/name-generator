@@ -31,7 +31,7 @@ import {
  * Английские и ирландские имена кириллицей, этап 2. Перебирается всё, что движок
  * может выдать этим культурам, а не выборка: редкое слово прогон пропустил бы.
  */
-const CULTURES = ["GB", "IE", "US", "canada_en", "england", "anglo_saxon", "gaelic", "british_america"];
+const CULTURES = ["GB", "IE", "US", "canada_en", "england", "anglo_saxon", "gaelic", "british_america", "british_north_america"];
 
 beforeAll(() => Promise.all((["realistic", "english"] as const).map(loadDictionary)));
 

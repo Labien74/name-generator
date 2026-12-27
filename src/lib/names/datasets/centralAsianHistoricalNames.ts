@@ -105,6 +105,11 @@ export const centralAsianFemaleLate = data.female.late;
  */
 export const centralAsianFemaleSteppe = data.female.steppe;
 
+/**
+ * The undivided Soviet list, kept under "SU" until v1.0.2. The generator draws
+ * from centralAsian20thCentury.ts now; these stay for the names people saved
+ * while the row was there: the tests check that each still has a Russian form.
+ */
 export const centralAsianMale20thCentury = data.male["20th_century"];
 export const centralAsianFemale20thCentury = data.female["20th_century"];
 
