@@ -7,7 +7,7 @@ import { epithets as fantasyEpithets, titles as fantasyTitles } from "../russian
 import { genitive } from "../russian/compose";
 import { realisticDataset } from "../datasets/realistic";
 import { realisticSurnamesByCulture } from "../datasets/realisticSurnames";
-import { realisticEpithets } from "../datasets/realisticTitlesAndEpithets";
+import { realisticNicknames } from "../datasets/realisticNicknames";
 import type { Gender } from "../types";
 import {
   at,
@@ -72,7 +72,9 @@ describe("русские формы полны", () => {
     // Титулы и прозвища общие для всех языков, поэтому и ищутся у всех.
     const open = cellsOf(openCultures);
     const descriptive = new Set([
-      ...realisticEpithets.map((text) => text.replace("the ", "")),
+      ...Object.values(realisticNicknames)
+        .flat()
+        .map(({ text }) => text.replace("the ", "")),
       ...bynameWords(open).descriptive,
     ]);
     expect(extra(english.given, used.given)).toEqual([]);

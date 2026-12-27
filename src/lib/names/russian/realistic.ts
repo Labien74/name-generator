@@ -1,7 +1,7 @@
 import { realisticPeriodMeta } from "../datasets/realistic";
 import type { NameParts, RealisticPeriod } from "../types";
 import { agree, type Form } from "./compose";
-import { compoundBynames, epithets, medievalTitles, titles } from "./realisticWords";
+import { compoundBynames, epithets, medievalTitles, streetNames, titles } from "./realisticWords";
 
 type Bearer = Extract<Form, "m" | "f">;
 
@@ -82,6 +82,14 @@ function epithetOf(latin: string, bearer: Bearer): string | undefined {
   return word && agree(word, bearer);
 }
 
+/** `"Lefty"` — «Левша»: кавычки у каждого письма свои. */
+function nicknameOf(latin: string, bearer: Bearer): string | undefined {
+  const [, quoted] = /^"(.+)"$/.exec(latin) ?? [];
+  if (!quoted) return epithetOf(latin, bearer);
+  const word = streetNames.get(quoted);
+  return word && `«${agree(word, bearer)}»`;
+}
+
 /** `Bluetooth` — «Синезубый», `Bloodaxe` — «Кровавая Секира». */
 function compoundOf([stem, head]: readonly [string, string], bearer: Bearer): string | undefined {
   const whole = compoundBynames.whole.get(`${stem} ${head}`);
@@ -114,7 +122,7 @@ export function russianRealisticName(
   const words = [
     ...(title ? [titled && agree(titled, bearer)] : []),
     ...(own.language.familyFirst ? name.reverse() : name),
-    ...(nickname ? [epithetOf(nickname as string, bearer)] : []),
+    ...(nickname ? [nicknameOf(nickname as string, bearer)] : []),
   ];
   // Одно неизвестное слово — и всё имя остаётся латинским.
   return words.every(Boolean) ? words.join(" ") : undefined;

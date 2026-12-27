@@ -38,8 +38,8 @@ import {
   realisticTitlesByPeriodCulture,
   realisticTitlesByEra,
   realisticTitlesByPeriod,
-  realisticEpithets,
 } from "./datasets/realisticTitlesAndEpithets";
+import { nicknamesFor } from "./datasets/realisticNicknames";
 import {
   fantasyHumanRegisters,
   isFantasyHumanCulture,
@@ -493,6 +493,22 @@ function pickTitle(
   return pickRandom(fitting.length > 0 ? fitting : titleListFor(period)).text;
 }
 
+/**
+ * Прозвище своей эпохи и своего пола. Слово, которое в имени уже стоит, второй
+ * раз не берётся: «John Fox "Fox"» — это не прозвище.
+ */
+function pickNickname(
+  period: RealisticPeriod,
+  gender: Gender,
+  taken: (string | undefined)[]
+): string {
+  const words = new Set(taken.map((word) => word?.toLowerCase()));
+  const free = nicknamesFor(period, gender).filter(
+    ({ text }) => !words.has(text.replace(/^the |"/g, "").toLowerCase())
+  );
+  return pickRandom(free).text;
+}
+
 function buildRealisticName(
   gender: Gender,
   filter: RealisticFilter,
@@ -567,7 +583,9 @@ function composeRealisticName(
     ? pickTitle(period, gender, firstName.culture, secondElement)
     : undefined;
   const nickname =
-    includeNickname && !isDescriptive ? pickRandom(realisticEpithets) : undefined;
+    includeNickname && !isDescriptive
+      ? pickNickname(period, gender, [title, firstName.name, secondElement])
+      : undefined;
 
   return {
     name: withTitleAndNickname(baseName, title, nickname),

@@ -106,6 +106,65 @@ export const epithets = dictionary(`
   Ferryman=Паромщик/Паромщица, Singer=Певец/Певица, Hunter=Охотник/Охотница
 
   Blessed=Благословенный, Proud=Гордый, Fearsome=Страшный, Stern=Суровый
+
+  Landless=Безземельный, Pale=Бледный, Hairy=Косматый, Curly=Кудрявый, Handsome=Красивый
+  Bearded=Бородатый, Broad-Shouldered=Широкоплечий, Barefoot=Босой, Cruel=Жестокий
+  Noble=Благородный, Magnanimous=Великодушный, Magnificent=Великолепный, Generous=Щедрый
+  Fearless=Бесстрашный, Peaceful=Миролюбивый, Learned=Учёный, Courteous=Учтивый, Merry=Весёлый
+  Prudent=Благоразумный, Valiant=Доблестный, Virtuous=Добродетельный, Warlike=Воинственный
+  Mighty=Могучий, Grim=Мрачный, Mild=Кроткий, Merciful=Милосердный, Sorrowful=Печальный
+  Eloquent=Красноречивый, Invincible=Непобедимый, Determined=Решительный, Strict=Строгий
+  Beloved=Любимый, Rash=Опрометчивый, Kind-Hearted=Добросердечный, Affable=Приветливый
+  Illustrious=Прославленный, Constant=Верный, Fortunate=Счастливый, Unfortunate=Несчастливый
+  Lion=Лев/Львица, Navigator=Мореплаватель/Мореплавательница, Builder=Строитель/Строительница
+  Lawgiver=Законодатель/Законодательница, Exile=Изгнанник/Изгнанница, Fowler=Птицелов/Птицелов
+  Hermit=Отшельник/Отшельница, Warrior=Воин/Воительница, Avenger=Мститель/Мстительница
+  Peacemaker=Миротворец/Миротворица, Liberator=Освободитель/Освободительница
+
+  Scarred=Меченый, Left-Handed=Леворукий, Long-Legged=Длинноногий, Lean=Поджарый
+  Grey-Haired=Седой, Moustached=Усатый, Unlucky=Невезучий, Honest=Честный, Cautious=Осторожный
+  Reckless=Бесшабашный, Daring=Дерзкий, Crafty=Хитрый, Clever=Умный, Stubborn=Упрямый
+  Talkative=Болтливый, Loud=Громкий, Cheerful=Весёлый, Hot-Headed=Вспыльчивый
+  Cold-Blooded=Хладнокровный, Iron-Willed=Непреклонный, Tireless=Неутомимый
+  Restless=Неугомонный, Sleepless=Бессонный, Sleepy=Сонный, Stingy=Скупой, Penniless=Безденежный
+  Rich=Богатый, Merciless=Безжалостный, Gentle=Нежный, Patient=Терпеливый
+  Silver-Tongued=Сладкоречивый, Sharp-Eyed=Зоркий, Well-Read=Начитанный, Secretive=Скрытный
+  Jealous=Ревнивый, Gambler=Картёжник/Картёжница, Vagabond=Бродяга/Бродяга
+  Runaway=Беглец/Беглянка, Ragamuffin=Оборванец/Оборванка, Orphan=Сирота/Сирота
+  Foundling=Подкидыш/Подкидыш, Stranger=Чужак/Чужачка, Widow=Вдова/Вдова, Widower=Вдовец/Вдовец
+  Survivor=Уцелевший, Duellist=Дуэлянт/Дуэлянтка, Storyteller=Рассказчик/Рассказчица
+  Dreamer=Мечтатель/Мечтательница, Trickster=Плут/Плутовка, Charmer=Сердцеед/Сердцеедка
+  Troublemaker=Смутьян/Смутьянка, Sharpshooter=Стрелок/Стрелок
+  Smuggler=Контрабандист/Контрабандистка, Thief=Вор/Воровка, Spendthrift=Транжира/Транжира
+  Miser=Скряга/Скряга, Rebel=Бунтарь/Бунтарка, Night Owl=Полуночник/Полуночница
+  Dancer=Плясун/Плясунья
+`);
+
+/**
+ * Клички XX–XXI веков. Отдельно от прозвищ с «the»: `Lucky` там «Удачливый», а
+ * здесь «Счастливчик». Одно слово без пары — форма общая для обоих полов.
+ */
+export const streetNames = dictionary(`
+  Lefty=Левша, Ace=Ас, Doc=Док, Professor=Профессор, Boss=Босс, Slim=Тощий, Tiny=Малыш/Малышка
+  Shorty=Коротышка, Stretch=Каланча, Curly=Кудряш/Кудряшка, Scar=Шрам, Smiley=Улыбка
+  Grumpy=Ворчун/Ворчунья, Sleepy=Соня, Lucky=Счастливчик/Счастливица, Rookie=Новичок
+  Fixer=Решала, Motormouth=Трещотка, Night Owl=Полуночник/Полуночница, Sarge=Сержант
+  Gramps=Дед, Granny=Бабуля, King=Король, Queenie=Королева, Duke=Герцог, Duchess=Герцогиня
+  Baron=Барон, Baroness=Баронесса
+
+  Fox=Лис/Лиса, Wolf=Волк/Волчица, Bear=Медведь/Медведица, Tiger=Тигр/Тигрица, Panther=Пантера
+  Cat=Кот/Кошка, Mouse=Мышь, Bull=Бык, Hawk=Ястреб, Falcon=Сокол, Raven=Ворон, Owl=Сова
+  Sparrow=Воробей, Magpie=Сорока, Moth=Мотылёк, Spider=Паук/Паучиха, Cobra=Кобра, Shark=Акула
+
+  Hammer=Молот, Razor=Бритва, Needle=Игла, Nails=Гвоздь, Blade=Клинок, Bullet=Пуля
+  Trigger=Курок, Fuse=Фитиль, Knuckles=Кулак, Brick=Кирпич, Steel=Сталь, Stone=Камень
+  Button=Кнопка, Compass=Компас, Anchor=Якорь, Boots=Сапог, Pepper=Перчик
+
+  Spark=Искра, Smoke=Дым, Ash=Пепел, Storm=Шторм, Thunder=Гром, Frost=Мороз, Ice=Лёд
+  Ghost=Призрак, Shadow=Тень, Whisper=Шёпот, Echo=Эхо
+
+  Joker=Джокер, Dice=Кости, Domino=Домино, Jackpot=Джекпот, Zero=Ноль, Riddle=Загадка
+  Cipher=Шифр, Radio=Радио, Turbo=Турбо, Rocket=Ракета
 `);
 
 /**
