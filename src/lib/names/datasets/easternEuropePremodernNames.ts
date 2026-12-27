@@ -17,3 +17,50 @@
 import data from "../data-import/eastern-europe-premodern-names.json";
 
 export const easternEuropePremodernNames = data["1550_1800"];
+
+const words = (text: string) => text.trim().split(/\s+/);
+
+/**
+ * Сербия и Албания под османами. Первая строка каждого списка — прежний фонд,
+ * написанный руками: патриархи Печа и гайдуки песен у сербов; мусульмане,
+ * католики севера и православные юга у албанцев. Женщин этих веков почти не
+ * записывали, поэтому своих у них 10 и 8.
+ *
+ * Остальное добрано в v1.0.3 из соседних веков той же страны, это добор, а не
+ * подсчёт. Мужчины взяты из XIX века, женщины из XIX и из 1300–1550. Не взяты
+ * иностранцы (`Carl`, `Friedrich`), греческие написания (`Ioannis`) и явно
+ * поздние имена (`Velibor`, `Desanka`, `Albina`).
+ */
+export const ottomanBalkanNames = {
+  male: {
+    RS: words(`
+      Arsenije Maksim Jovan Pavle Petar Vuk Stanoje Stojan Novak Grujica Radivoje Mihailo Đorđe
+      Nikola Vasilije Gavrilo Sava Lazar Milutin Dositej
+      Milan Dušan Stevan Vladimir Dimitrije Miloš Ilija Dragutin Aleksandar Kosta Ivan Svetozar
+      Stefan Marko Vojislav Branko Teodor Živko Božidar Filip Bogdan Konstantin Dragiša Mladen
+      Danilo Stanislav Sreten Aleksa Radomir Sima Josif Miroslav Vojin Veljko Radovan Jevrem
+      Milenko Grigorije Ignjat Isidor
+    `),
+    AL: words(`
+      Ali Mehmet Mahmud Mustafa Kurt Sulejman Ibrahim Hasan Pjetër Gjon Frang Nikollë Dhimitër
+      Kostandin Jani Spiro Ahmet Omer Veli Teodor
+      Xhemal Sotir Ndoc Xhelal Qazim Rexhep Andrea Kolë Riza Mihal Pandeli Kristo Shefqet Qemal
+      Salih Anton Koço Haxhi Filip Ymer Ismail Luigj Musa Xhemil Abedin Stavro Muharrem Thoma
+      Milto Aziz Sami Abdyl Kadri Hajredin Dervish Anastas Petro Atanas Aqif Malik
+    `),
+  },
+  female: {
+    RS: words(`
+      Jelena Jovana Milica Stana Smiljana Anđelija Jela Ruža Mileva Stanija
+      Katarina Ljubica Mara Draga Milena Anka Danica Jelisaveta Sofija Milka Ksenija Marija Jelka
+      Isidora Teodora Mila Lenka Kosara Poleksija Bosiljka Vukosava Stojana
+      Ana Angelina Neda Jevdokija Despina Jerina
+    `),
+    AL: words(`
+      Hatixhe Emine Ajshe Marie Drande Tereze Sofia Vangjelia
+      Parashqevi Sevasti Hava Marigo Nafije Adile Shaqe Zije Shote Sadije Tringe Urani Kushe Dila
+      Katerina Melek Ruhije Faika Evdhoksi Habibe Hashibe Naxhije Xhemile
+      Mara Donika Angjelina Elena Despina
+    `),
+  },
+};

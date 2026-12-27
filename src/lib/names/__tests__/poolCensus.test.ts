@@ -30,7 +30,7 @@ const GRID: Record<string, [number, number, number, number]> = {
   "western_europe_1300_1550":          [575, 458, 563, 557],
   "eastern_europe_1300_1550":          [661, 385, 475, 480],
   "western_europe_1550_1800":          [744, 672, 2712, 2679],
-  "eastern_europe_1550_1800":          [769, 582, 989, 961],
+  "eastern_europe_1550_1800":          [849, 638, 989, 961],
   "western_europe_20th_century":       [3001, 2337, 2712, 2679],
   "northern_europe_20th_century":      [300, 300, 601, 598],
   "eastern_europe_20th_century":       [873, 832, 989, 961],
@@ -154,8 +154,8 @@ describe("перепись пулов — одна конвенция на вс�
         }
       }
     }
-    expect(entries).toBe(77247);
-    expect(names.size).toBe(23155);
+    expect(entries).toBe(77383);
+    expect(names.size).toBe(23151);
     expect(seconds.size).toBe(25922);
   });
 });
