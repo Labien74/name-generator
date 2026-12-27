@@ -169,7 +169,7 @@ describe("реализм", () => {
     expect(scripts()).not.toHaveAccessibleDescription();
     for (const button of buttons()) {
       expect(button.querySelector("span")).toHaveAttribute("lang", "ru");
-      expect(button.querySelector("span")!.textContent).toMatch(/^[А-ЯЁа-яё' -]+$/);
+      expect(button.querySelector("span")!.textContent).toMatch(/^[А-ЯЁа-яё' «»-]+$/);
       expect(latin(button)).not.toMatch(/[А-яЁё]/);
     }
   });
@@ -182,7 +182,7 @@ describe("реализм", () => {
       expect(scripts()).not.toHaveAccessibleDescription();
       for (const span of spans()) {
         expect(span).toHaveAttribute("lang", "ru");
-        expect(span.textContent).toMatch(/^[А-ЯЁа-яё' -]+$/);
+        expect(span.textContent).toMatch(/^[А-ЯЁа-яё' «»-]+$/);
       }
       fireEvent.click(screen.getAllByRole("button", { name: "Новые имена" })[0]);
     }
@@ -235,6 +235,27 @@ describe("копирование и избранное", () => {
     );
     press("Вернуть");
     expect(stored()).toMatchObject([{ name: original, cyrillic: name }]);
+  });
+
+  it("кличка в кавычках: показ, копирование, избранное на обоих языках", async () => {
+    const period = "western_europe_20th_century";
+    const cell = { period, culture: "GB" };
+    const parts = { gender: "male", given: "John", second: "Baker", nickname: '"Lefty"', cell };
+    const [name, original] = ["Джон Бейкер «Левша»", 'John Baker "Lefty"'];
+    localStorage.setItem(
+      SAVED_NAMES_KEY,
+      JSON.stringify([{ name: original, note: "", origin: cell, parts }])
+    );
+    await open();
+    await act(async () => void fireEvent.click(saved().getByRole("button", { name: `Скопировать ${name}` })));
+    expect(writeText).toHaveBeenLastCalledWith(name);
+    expect(stored()).toMatchObject([{ name: original, cyrillic: name }]);
+    press("Латиница");
+    await act(
+      async () => void fireEvent.click(saved().getByRole("button", { name: `Скопировать ${original}` }))
+    );
+    expect(writeText).toHaveBeenLastCalledWith(original);
+    press("Кириллица");
   });
 
   it("сохранённое на английском экране получает кириллицу на русском", async () => {

@@ -13,7 +13,7 @@ import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticPeriodSurnames } from "../datasets/realisticPeriodSurnames";
 import { realisticSurnamesByCulture } from "../datasets/realisticSurnames";
 import { feminineForms } from "../datasets/surnameGender";
-import { realisticEpithets } from "../datasets/realisticTitlesAndEpithets";
+import { nicknamesFor } from "../datasets/realisticNicknames";
 import type { Gender, NameParts, NamePiece, RealisticPeriod } from "../types";
 
 /**
@@ -121,7 +121,11 @@ export function secondsOf({ period, culture, gender }: Cell): Second[] {
 const PARTICLES =
   "из|сын|дочь|мак|уа|инген|де|дю|дель|ла|ле|лас|лос|ди|да|делла|ду|дос|душ|дас|даш|э|и|фон|дер|цу|ван|ден|тен|тер|аф|ибн|бинт|бин|бен|бат";
 const WORD = "(?:[ОДЛдл]'|а[а-я]{1,2}-)?[А-ЯЁ][а-яё]*(?:-(?:[ио]-)?[А-ЯЁ][а-яё]*)*";
-export const RUSSIAN = new RegExp(`^${WORD}(?: (?:(?:${PARTICLES}) )*${WORD})*$`);
+/** Кличка XX–XXI веков закрывает имя: `Джон Бейкер «Левша»`. */
+const STREET_NAME = `(?: «${WORD}(?: ${WORD})*»)?`;
+export const RUSSIAN = new RegExp(
+  `^${WORD}(?: (?:(?:${PARTICLES}) )*${WORD})*${STREET_NAME}$`
+);
 
 export function say(
   { period, culture, gender }: Pick<Cell, "period" | "culture" | "gender">,
@@ -164,7 +168,7 @@ export function gaps(cells: Cell[]): string[] {
     for (const { text } of titlesFor(cell.period, cell.gender, cell.culture)) {
       check(text, say(cell, { ...seconds[0], title: text }));
     }
-    for (const nickname of realisticEpithets) {
+    for (const { text: nickname } of nicknamesFor(cell.period, cell.gender)) {
       check(nickname, say(cell, { ...seconds[0], nickname }));
     }
   }

@@ -21,8 +21,8 @@ import {
   realisticTitlesByEra,
   realisticTitlesByPeriod,
   realisticTitlesByPeriodCulture,
-  realisticEpithets,
 } from "../datasets/realisticTitlesAndEpithets";
+import { realisticNicknames } from "../datasets/realisticNicknames";
 
 // Era lists plus the per-period overrides: a title that exists anywhere in
 // the realistic settings belongs in here, or the "no title by default" check
@@ -442,9 +442,10 @@ describe("generateNames (realistic)", () => {
       century: "21st_century",
     });
 
+    const nicknames = Object.values(realisticNicknames).flat();
     for (const name of names) {
       expect(startsWithAddedTitle(name), name).toBe(false);
-      expect(realisticEpithets.some((epithet) => name.endsWith(` ${epithet}`))).toBe(false);
+      expect(nicknames.some(({ text }) => name.endsWith(` ${text}`)), name).toBe(false);
     }
   });
 
@@ -461,9 +462,9 @@ describe("generateNames (realistic)", () => {
     }
   });
 
-  it("appends an epithet when includeNickname is true", () => {
+  it("appends a nickname of its era when includeNickname is true", () => {
     // Pinned to a surname-era period: in the pre-surname periods a
-    // descriptive byname already is an epithet, and the engine deliberately
+    // descriptive byname already is a nickname, and the engine deliberately
     // does not stack a second one on top (see the 600-1100 suite).
     const names = generateNames({
       setting: "realistic",
@@ -474,7 +475,10 @@ describe("generateNames (realistic)", () => {
     });
 
     for (const name of names) {
-      expect(realisticEpithets.some((epithet) => name.endsWith(` ${epithet}`))).toBe(true);
+      expect(
+        realisticNicknames.contemporary.some(({ text }) => name.endsWith(` ${text}`)),
+        name
+      ).toBe(true);
     }
   });
 

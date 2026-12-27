@@ -3,9 +3,8 @@ import { indiaNeighbourTitles } from "./indiaNeighboursTitles";
 import { arabiaTitles } from "./arabiaTitles";
 import { frenchCanadianTitles19th, nordicTitles } from "./nordicTitles";
 
-// Hand-picked, not from an external dataset — real-world titles of each era
-// and the historical "byname" convention (Peter the Great, Richard the
-// Lionheart, Ivan the Terrible) rather than fantasy-style epithets.
+// Hand-picked, not from an external dataset — real-world titles of each era.
+// The optional nicknames live next door, in realisticNicknames.ts.
 //
 // Split by era because one flat list produced anachronisms: the generator was
 // handing out "Detective" and "Professor" to people born in 1400.
@@ -1349,18 +1348,3 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     only(m("Mzee"), "KE"), only(any("Mwalimu"), "KE"),
   ],
 };
-
-export const realisticEpithets: string[] = [
-  "the Great",
-  "the Bold",
-  "the Wise",
-  "the Fair",
-  "the Lionheart",
-  "the Terrible",
-  "the Younger",
-  "the Elder",
-  "the Conqueror",
-  "the Good",
-  "the Just",
-  "the Unready",
-];
