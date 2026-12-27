@@ -17,7 +17,8 @@ describe("части имени", () => {
       for (const { name, parts } of generateNamesWithOrigin({
         setting: "fantasy",
         culture,
-        gender: "any",
+        // Общий фонд достаётся только третьему набору, см. `resolveRace`.
+        gender: culture === "any" ? "neutral" : "any",
         count: 400,
         includeTitle: true,
         includeNickname: true,

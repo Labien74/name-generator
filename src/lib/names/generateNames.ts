@@ -80,9 +80,8 @@ export interface GenerateNamesOptions {
   /** Строка из `countriesByRegion[region]`; без региона не значит ничего. */
   country?: string;
   /**
-   * Фонетический регистр фэнтезийного имени. Не указан или `"any"` — фильтр
-   * снят, и достаётся весь фонд ровно как до фазы 2, импортированные слова
-   * без регистра включая. На реалистичной стороне не значит ничего.
+   * Раса фэнтезийного имени. Не указана или `"any"` — каждое имя получает
+   * свою, см. `resolveRace`. На реалистичной стороне не значит ничего.
    */
   culture?: FantasyCultureRequest;
   includeTitle?: boolean;
@@ -878,14 +877,35 @@ function resolveGender(
   return pickRandom(served.length > 0 ? served : FANTASY_ANY);
 }
 
+/**
+ * «Любая раса» решается один раз на имя, как и «любой пол»: имя собирается
+ * целиком по правилам одной расы, и подпись под ним её называет. Общий фонд
+ * расы не помнит, и подписать взятое из него было бы нечем.
+ *
+ * Общий фонд остался третьему набору, `neutral`: у рас его нет, а с экрана он
+ * не запрашивается.
+ */
+function resolveRace(
+  culture: FantasyCultureRequest,
+  gender: GenderRequest
+): FantasyCultureRequest {
+  if (culture !== "any") return culture;
+  const served = offeredFantasyCultures.filter((race) => {
+    const genders = isFantasyHumanCulture(race) ? REALISTIC_ANY : fantasyCultureGenders(race);
+    return gender === "any" ? genders.length > 0 : genders.includes(gender);
+  });
+  return served.length > 0 ? pickRandom(served) : "any";
+}
+
 function buildName(
   setting: Setting,
   requested: GenderRequest,
   filter: RealisticFilter,
-  culture: FantasyCultureRequest,
+  requestedRace: FantasyCultureRequest,
   includeTitle: boolean,
   includeNickname: boolean
 ): GeneratedName {
+  const culture = setting === "fantasy" ? resolveRace(requestedRace, requested) : requestedRace;
   const gender = resolveGender(setting, requested, filter, culture);
   if (setting === "realistic") {
     return buildRealisticName(gender, filter, includeTitle, includeNickname);

@@ -96,7 +96,8 @@ describe.each(RACES)("русские формы полны: %s", (race) => {
     for (const made of generateNamesWithOrigin({
       setting: "fantasy",
       culture: race,
-      gender: "any",
+      // Общий фонд достаётся только третьему набору, см. `resolveRace`.
+      gender: race === "any" ? "neutral" : "any",
       count: 300,
       includeTitle: true,
       includeNickname: true,

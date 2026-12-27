@@ -43,15 +43,14 @@ describe("разметка фамилий по регистрам", () => {
 
   it("оставляет импортированные 32 фамилии без регистра", () => {
     // Решено в v0.27.1 и заново не открывается: импортированный блок
-    // достаётся только запросу «любой».
+    // достаётся только общему фонду.
     const tagged = new Set(TAGGED.flatMap((c) => fantasySurnamesByCulture[c]));
     const untagged = fantasySurnames.filter((surname) => !tagged.has(surname));
     expect(untagged).toHaveLength(32);
   });
 
   it("в сумме с импортированными даёт тот же плоский пул из 212", () => {
-    // Запрос «любой» обязан выдавать ровно то же, что и до фазы 2, поэтому
-    // плоский массив — по-прежнему весь фонд, а не склейка размеченного.
+    // Плоский массив — весь общий фонд, а не склейка размеченного.
     const tagged = TAGGED.flatMap((culture) => fantasySurnamesByCulture[culture]);
     expect(fantasySurnames).toHaveLength(212);
     for (const surname of tagged) {
@@ -234,21 +233,19 @@ describe("порог, по которому регистр попадает в �
   });
 });
 
-describe("запрос «любой регистр» выдаёт ровно то же, что и до фазы 2", () => {
+describe("общий фонд достаётся третьему набору", () => {
+  // Мужчина и женщина с v1.0.1 сперва получают расу, см. `resolveRace`.
   const anySurnames = new Set(fantasySurnames);
+  const { prefixes, suffixes } = fantasyDataset.neutral;
   const anyFirstNames = new Set([
-    ...GENDERS.flatMap((gender) => fantasyRealNames[gender]),
-    ...GENDERS.flatMap((gender) =>
-      fantasyDataset[gender].prefixes.flatMap((prefix) =>
-        fantasyDataset[gender].suffixes.map((suffix) => `${prefix}${suffix}`)
-      )
-    ),
+    ...fantasyRealNames.neutral,
+    ...prefixes.flatMap((prefix) => suffixes.map((suffix) => `${prefix}${suffix}`)),
   ]);
 
   it("без указания регистра берёт весь фонд, импортированные фамилии включая", () => {
     const seen = new Set<string>();
     for (let round = 0; round < 400; round++) {
-      for (const name of generateNames({ setting: "fantasy", gender: "any", count: 10 })) {
+      for (const name of generateNames({ setting: "fantasy", gender: "neutral", count: 10 })) {
         // Фамилия — всё после первого пробела: одна импортированная записана
         // в два слова (`Van Tahl`), и split(" ")[1] на ней врёт.
         const space = name.indexOf(" ");
@@ -264,7 +261,7 @@ describe("запрос «любой регистр» выдаёт ровно т�
   it('"any" значит то же самое, что и отсутствие параметра', () => {
     const names = generateNames({
       setting: "fantasy",
-      gender: "male",
+      gender: "neutral",
       count: 10,
       culture: "any",
     });

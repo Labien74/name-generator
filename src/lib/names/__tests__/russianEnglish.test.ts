@@ -292,7 +292,17 @@ describe("загрузка", () => {
   });
 
   it("настройкам экрана — тоже только свои", () => {
-    expect(dictionariesForRequest({ race: "any" })).toEqual(["fantasy"]);
+    expect(dictionariesForRequest({ race: "elvish" })).toEqual(["fantasy"]);
+    // «Любая» выдаёт и людей, а их пишут словари реализма.
+    expect([...dictionariesForRequest({ race: "any" })].sort()).toEqual(
+      [
+        ...new Set(
+          (["elvish", "human_north", "human_south"] as const).flatMap((race) =>
+            dictionariesForRequest({ race })
+          )
+        ),
+      ].sort()
+    );
     // Юг фэнтези — Италия, Испания, Португалия и Византия, и больше ничьи словари.
     const south = dictionariesForRequest({ race: "human_south" });
     expect([...south].sort()).toEqual(["greek", "italian", "portuguese", "realistic", "spanish"]);

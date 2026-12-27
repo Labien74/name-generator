@@ -4,6 +4,7 @@ import Home from "../page";
 import { LANGUAGE_KEY } from "@/lib/language";
 import { NAME_SCRIPT_KEY } from "@/lib/useNameScript";
 import { SAVED_NAMES_KEY } from "@/lib/savedNames";
+import { messages } from "../messages";
 import { dictionaries, loadDictionary } from "@/lib/names/russian";
 
 /** Имена кириллицей на русском экране. */
@@ -48,6 +49,21 @@ async function elves() {
 }
 
 describe("показ", () => {
+  it("при любой расе подпись называет расу каждого имени, а не «Фэнтези»", async () => {
+    await open();
+    choose("Сеттинг", "fantasy");
+    choose("Количество", "10");
+    press("Сгенерировать");
+    const races = Object.values(messages.ru.races);
+    expect(buttons()).toHaveLength(10);
+    for (const button of buttons()) {
+      expect(button.querySelector("span")!.textContent).toMatch(/^[А-ЯЁа-яё' -]+$/);
+      const caption = button.querySelector("[id] > span:last-child")!.textContent;
+      expect(races).toContain(caption);
+      expect(button).toHaveAccessibleDescription(`${latin(button)} · ${caption}`);
+    }
+  });
+
   it("кириллица крупно, латиница и раса в подписи", async () => {
     await elves();
     for (const button of buttons()) {

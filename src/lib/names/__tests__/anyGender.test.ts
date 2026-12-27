@@ -1,10 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { generateNames, hasRealisticPeriod } from "../generateNames";
+import { generateNames, generateNamesWithOrigin, hasRealisticPeriod } from "../generateNames";
 import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 import { realisticSurnamesByCulture } from "../datasets/realisticSurnames";
 import { periodSurnamesByGenderCulture } from "../datasets/realisticPeriodSurnames";
 import { buildSurnameGenderIndex } from "../datasets/surnameGender";
-import { fantasyDataset } from "../datasets/fantasy";
 import type { RealisticCentury, RealisticPeriod, RealisticRegion } from "../types";
 
 // Surnames can contain spaces ("De Los Santos"), so the first name is
@@ -188,34 +187,19 @@ describe("the Any gender", () => {
     expect(hasRealisticPeriod("subsaharan_africa", "600_1100", "any")).toBe(false);
   });
 
-  it("draws fantasy names from all three syllable sets", () => {
-    // Fantasy's third set is a third sound palette rather than a count or a
-    // duplicate of the other two, so "any" takes all three of them. Matched
-    // on the longest prefix, because "Fenn" (third set) starts with "Fen"
-    // (male).
-    const prefixOwner = new Map<string, string>();
-    for (const [gender, pool] of Object.entries(fantasyDataset)) {
-      for (const prefix of pool.prefixes) {
-        prefixOwner.set(prefix, gender);
-      }
-    }
-    const prefixes = [...prefixOwner.keys()].sort((a, b) => b.length - a.length);
-
+  it("gives any fantasy race men and women, and never the third set", () => {
+    // The third set belongs to no race, so a name drawn from it could not say
+    // whose it is (see resolveRace).
     const seen = new Set<string>();
     for (let batch = 0; batch < 100; batch++) {
-      for (const name of generateNames({
+      for (const { parts } of generateNamesWithOrigin({
         setting: "fantasy",
         gender: "any",
         count: 5,
       })) {
-        const firstName = firstNameOf(name);
-        const prefix = prefixes.find((candidate) => firstName.startsWith(candidate));
-        if (prefix) {
-          seen.add(prefixOwner.get(prefix)!);
-        }
+        seen.add(parts.gender);
       }
     }
-
-    expect([...seen].sort()).toEqual(["female", "male", "neutral"]);
+    expect([...seen].sort()).toEqual(["female", "male"]);
   });
 });
