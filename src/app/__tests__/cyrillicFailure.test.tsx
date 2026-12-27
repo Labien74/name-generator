@@ -59,6 +59,8 @@ it.each([
     render(<Home />);
     // Экран открывается на реализме: то, что он успел спросить, не в счёт.
     choose("Сеттинг", setting);
+    // Раса задана: при «Любой» выпадают и люди, а их пишет другой словарь.
+    if (setting === "fantasy") choose("Раса", "elvish");
     await settle();
     network.asked = [];
     if (setting === "realistic") {

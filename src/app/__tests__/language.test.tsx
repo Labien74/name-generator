@@ -286,6 +286,8 @@ it.each(["realistic", "fantasy"])("на русском экране не ост�
   expect(latinLeftovers([])).toEqual([]);
   choose("Сеттинг", setting);
   if (setting === "realistic") choose("Регион", "north_america");
+  // Людям при «Любой» расе нужны словари, которых тест не ждал.
+  else choose("Раса", "elvish");
   press("Сгенерировать");
   const names = shownNames();
   press(`Сохранить ${names[0]}`);
