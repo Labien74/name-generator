@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generateNames, generateNamesWithOrigin } from "../generateNames";
+import { generateNames, generateNamesWithOrigin, offeredFantasyCultures } from "../generateNames";
 import { realisticDataset, realisticPeriodMeta } from "../datasets/realistic";
 
 describe("происхождение имени", () => {
@@ -29,7 +29,7 @@ describe("происхождение имени", () => {
   });
 
   it("у фэнтези несёт расу, и человеческую тоже", () => {
-    for (const culture of ["any", "dwarvish", "human_north"] as const) {
+    for (const culture of ["dwarvish", "human_north"] as const) {
       for (const { origin } of generateNamesWithOrigin({
         setting: "fantasy", gender: "any", count: 5, culture,
       })) {
@@ -37,6 +37,22 @@ describe("происхождение имени", () => {
       }
     }
   });
+
+  it.each(["male", "female", "any"] as const)(
+    "при любой расе каждое имя называет свою, и выпадают все восемь: %s",
+    (gender) => {
+      const seen = new Set<string>();
+      for (let round = 0; round < 40; round++) {
+        for (const { name, origin } of generateNamesWithOrigin({
+          setting: "fantasy", gender, count: 10, culture: "any",
+        })) {
+          if (!("race" in origin)) throw new Error(`${name}: нет расы`);
+          seen.add(origin.race);
+        }
+      }
+      expect([...seen].sort()).toEqual([...offeredFantasyCultures].sort());
+    }
+  );
 
   it("generateNames по-прежнему отдаёт строки", () => {
     expect(generateNames({ setting: "realistic", gender: "male", count: 3 })

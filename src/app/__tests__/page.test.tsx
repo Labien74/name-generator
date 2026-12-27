@@ -6,10 +6,7 @@ import { realisticDataset } from "@/lib/names/datasets/realistic";
 import { fantasyDataset } from "@/lib/names/datasets/fantasy";
 import { fantasyRealNames } from "@/lib/names/datasets/fantasyRealNames";
 import { offeredFantasyCultures } from "@/lib/names/generateNames";
-import {
-  fantasyCompoundStems,
-  fantasyCompoundHeads,
-} from "@/lib/names/datasets/fantasyCompoundBynames";
+import { fantasyRegisterBynames } from "@/lib/names/datasets/fantasyRegisterBynames";
 
 describe("Home (name generator screen)", () => {
   it("renders all controls with no results yet", () => {
@@ -120,6 +117,8 @@ describe("Home (name generator screen)", () => {
     render(<Home />);
 
     fireEvent.change(screen.getByLabelText("Setting"), { target: { value: "fantasy" } });
+    // One race, so that the pools to check against are known.
+    fireEvent.change(screen.getByLabelText("Race"), { target: { value: "elvish" } });
     fireEvent.change(screen.getByLabelText("Gender"), { target: { value: "female" } });
     fireEvent.click(screen.getByRole("button", { name: "Generate" }));
 
@@ -211,6 +210,9 @@ describe("Home (name generator screen)", () => {
     fireEvent.change(screen.getByLabelText("Setting"), {
       target: { value: "fantasy" },
     });
+    // One race as well: each has compounds of its own, and the human ones
+    // follow the realistic rules above.
+    fireEvent.change(screen.getByLabelText("Race"), { target: { value: "elvish" } });
     fireEvent.click(screen.getByLabelText("Include title"));
     fireEvent.click(screen.getByLabelText("Include nickname"));
     fireEvent.click(screen.getByRole("button", { name: "Generate" }));
@@ -218,16 +220,18 @@ describe("Home (name generator screen)", () => {
     const names = within(screen.getByRole("list"))
       .getAllByRole("listitem")
       .map(nameIn);
+    const { stems, heads, joiner } = fantasyRegisterBynames.elvish.compound;
 
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) {
       // Title is the first word. The nickname is one of two shapes: the
       // epithet "the X", or a compound like "Storm-Helm" — the two split the
       // draw evenly, so the check has to accept either.
-      const [stem, head] = (name.split(" ").at(-1) ?? "").split("-");
       const hasEpithet = name.includes(" the ");
-      const hasCompound =
-        fantasyCompoundStems.includes(stem) && fantasyCompoundHeads.includes(head);
+      const last = name.split(" ").at(-1);
+      const hasCompound = stems.some((stem) =>
+        heads.some((head) => last === `${stem}${joiner}${head}`)
+      );
       expect(hasEpithet || hasCompound, name).toBe(true);
     }
   });

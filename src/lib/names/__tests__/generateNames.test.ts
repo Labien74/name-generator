@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
-import { fantasyTitlesFor, generateNames } from "../generateNames";
+import { fantasyTitlesFor, generateNames, generateNamesWithOrigin } from "../generateNames";
 import { fantasyDataset } from "../datasets/fantasy";
 import { fantasyRealNames } from "../datasets/fantasyRealNames";
 import { fantasySurnames } from "../datasets/fantasySurnames";
-import { fantasyTitles, fantasyEpithets } from "../datasets/fantasyTitlesAndEpithets";
+import { fantasyEpithets } from "../datasets/fantasyTitlesAndEpithets";
 import {
   fantasyCompoundStems,
   fantasyCompoundHeads,
@@ -51,8 +51,10 @@ describe("generateNames (fantasy)", () => {
     expect(first).not.toEqual(second);
   });
 
+  // The next tests read the shared pools, and only the third set still draws
+  // from them: a man or a woman gets a race first and that race's own words.
   it("only returns first names built from the syllable pool or the curated real-name pool", () => {
-    const gender = "female";
+    const gender = "neutral";
     const { prefixes, suffixes } = fantasyDataset[gender];
     const validCombos = new Set([
       ...prefixes.flatMap((prefix) => suffixes.map((suffix) => `${prefix}${suffix}`)),
@@ -67,7 +69,7 @@ describe("generateNames (fantasy)", () => {
   });
 
   it("blends in curated real names alongside syllable-generated ones", () => {
-    const gender = "male";
+    const gender = "neutral";
     const realNames = new Set(fantasyRealNames[gender]);
 
     const names = generateNames({ setting: "fantasy", gender, count: 20 });
@@ -79,7 +81,7 @@ describe("generateNames (fantasy)", () => {
   it("always includes a surname from the fantasy surname pool", () => {
     const validSurnames = new Set(fantasySurnames);
 
-    const names = generateNames({ setting: "fantasy", gender: "male", count: 10 });
+    const names = generateNames({ setting: "fantasy", gender: "neutral", count: 10 });
 
     for (const name of names) {
       expect(name.includes(" ")).toBe(true);
@@ -106,21 +108,18 @@ describe("generateNames (fantasy)", () => {
   });
 
   it("omits title and nickname by default", () => {
-    // Surnames can themselves be multi-word (e.g. "Van Tahl"), so this
-    // can't just check the token count — it checks for the specific
-    // title/epithet markers instead.
-    const allTitles = fantasyTitles.map((title) => title.text);
-    const names = generateNames({ setting: "fantasy", gender: "male", count: 10 });
-
-    for (const name of names) {
-      expect(allTitles.some((title) => name.startsWith(`${title} `))).toBe(false);
-      expect(fantasyEpithets.some((epithet) => name.endsWith(` ${epithet}`))).toBe(false);
-      expect(isCompoundNickname(name), name).toBe(false);
+    // Read off the parts, not off the string: a given name can be spelled
+    // exactly like a title (the third set has both kinds of Sage).
+    for (const gender of ["male", "female", "neutral"] as const) {
+      for (const { name, parts } of generateNamesWithOrigin({ setting: "fantasy", gender, count: 20 })) {
+        expect(parts.title, name).toBeUndefined();
+        expect(parts.nickname, name).toBeUndefined();
+      }
     }
   });
 
   it("prepends a gender-matched title when includeTitle is true", () => {
-    const gender = "female";
+    const gender = "neutral";
     const validTitles = fantasyTitlesFor(gender, "any").map((title) => title.text);
 
     const names = generateNames({
@@ -138,7 +137,7 @@ describe("generateNames (fantasy)", () => {
   it("appends an epithet when includeNickname is true", () => {
     const names = generateNames({
       setting: "fantasy",
-      gender: "male",
+      gender: "neutral",
       count: 10,
       includeNickname: true,
     });
@@ -157,7 +156,7 @@ describe("generateNames (fantasy)", () => {
   });
 
   it("combines title and nickname together", () => {
-    const gender = "male";
+    const gender = "neutral";
     const validTitles = fantasyTitlesFor(gender, "any").map((title) => title.text);
 
     const names = generateNames({

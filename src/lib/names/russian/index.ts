@@ -233,9 +233,13 @@ export type RussianRequest =
 /** Какие словари нужны именам с такими настройками: экран грузит их заранее. */
 export function dictionariesForRequest(request: RussianRequest): Dictionary[] {
   if ("race" in request) {
-    return isFantasyHumanCulture(request.race)
-      ? dictionariesOf(humanCultures(request.race))
-      : ["fantasy"];
+    const { race } = request;
+    if (race === "any") {
+      // «Любая» выдаёт и людей, а их пишут словари реализма.
+      const humans = Object.keys(fantasyHumanRegisters) as FantasyHumanCulture[];
+      return ["fantasy", ...dictionariesOf(humans.flatMap(humanCultures))];
+    }
+    return isFantasyHumanCulture(race) ? dictionariesOf(humanCultures(race)) : ["fantasy"];
   }
   const { region, country } = request;
   const countries = region ? countriesByRegion[region] : Object.values(countriesByRegion).flat();

@@ -70,7 +70,7 @@ describe("прозвище-словосложение", () => {
   it("в фэнтези прозвище бывает и составным, и прежним «the X»", () => {
     const names = generateNames({
       setting: "fantasy",
-      gender: "male",
+      gender: "neutral",
       count: 400,
       includeNickname: true,
     });
