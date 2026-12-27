@@ -17,7 +17,7 @@ export const given = dictionary(`
   Branimir=Бранимир, Branislav=Бранислав, Branko=Бранко, Brne=Брне, Budislav=Будислав
   Časlav=Часлав, Ciril=Кирилл, Dalibor=Далибор, Damir=Дамир, Damjan=Дамьян
   Danijel=Даниэль, Danilo=Данило, Darko=Дарко, David=Давид, Davor=Давор, Davorin=Даворин
-  Dejan=Деян, Desa=Деса, Dimitrije=Димитрий, Dinko=Динко, Djordje=Джордже, Dmitar=Дмитар
+  Dejan=Деян, Desa=Деса, Dimitrije=Димитрий, Dinko=Динко, Dmitar=Дмитар
   Dobrić=Добрич, Domagoj=Домагой, Domen=Домен, Domentijan=Доментиан, Donat=Донат
   Đorđe=Джордже, Dositej=Досифей, Dragan=Драган, Dragimir=Драгимир, Dragiša=Драгиша
   Drago=Драго, Dragoljub=Драголюб, Dragomir=Драгомир, Dragoslav=Драгослав
@@ -81,7 +81,7 @@ export const given = dictionary(`
 
   Ajda=Айда, Albina=Альбина, Aleksandra=Александра, Alenka=Аленка, Alexandra=Александра
   Alja=Аля, Amália=Амалия, Amalija=Амалия, Ana=Ана, Anamaria=Анамария
-  Anasztázia=Анастасия, Anđela=Анджела, Anđelija=Анджелия, Andjelija=Анджелия
+  Anasztázia=Анастасия, Anđela=Анджела, Anđelija=Анджелия
   Andrea=Андреа, Andreja=Андрея, Angelina=Ангелина, Anica=Аница, Anja=Аня, Anka=Анка
   Antónia=Антония, Antonija=Антония, Beatrica=Беатрица, Beloslava=Белослава
   Biljana=Биляна, Biserka=Бисерка, Bojana=Бояна, Bosiljka=Босилька, Božena=Божена
@@ -115,7 +115,7 @@ export const given = dictionary(`
   Paola=Паола, Pavla=Павла, Pavlína=Павлина, Philomena=Филомена, Pia=Пия, Pierina=Пьерина
   Poleksija=Полексия, Polona=Полона, Radmila=Радмила, Radoslava=Радослава
   Renata=Рената, Resa=Реса, Roza=Роза, Rozalija=Розалия
-  Ruđina=Руджина, Ruza=Ружа, Sanda=Санда, Sandra=Сандра, Sanja=Саня, Sara=Сара
+  Ruđina=Руджина, Ruža=Ружа, Sanda=Санда, Sandra=Сандра, Sanja=Саня, Sara=Сара
   Sidonija=Сидония, Silva=Сильва, Silvija=Сильвия, Simona=Симона, Slavica=Славица
   Slavka=Славка, Smiljana=Смиляна, Snežana=Снежана, Sofia=София, Sofija=София, Sonja=Соня
   Špela=Шпела, Stana=Стана, Stanija=Стания, Stanka=Станка, Štefka=Штефка, Stojana=Стояна

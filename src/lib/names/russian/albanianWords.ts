@@ -11,7 +11,7 @@ export const given = dictionary(`
   Atanas=Атанас, Avni=Авни, Azem=Азем, Aziz=Азиз, Bajram=Байрам, Ballaban=Балабан
   Balsha=Балша, Bashkim=Башким, Bekim=Беким, Bernardin=Бернардин, Besmir=Бесмир
   Besnik=Бесник, Branai=Бранай, Bruno=Бруно, Bujar=Буяр, Daniel=Даниэль, Dashnor=Дашнор
-  Denis=Денис, Depe=Депе, Dervish=Дервиш, Dhimiter=Димитер, Dhimitër=Димитер, Dion=Дион
+  Denis=Денис, Depe=Депе, Dervish=Дервиш, Dhimitër=Димитер, Dion=Дион
   Donald=Дональд, Dorian=Дориан, Drilon=Дрилон, Edmond=Эдмонд, Ekrem=Экрем, Elis=Элис
   Elton=Элтон, Elvis=Элвис, Emiljano=Эмильяно, Endri=Эндри, Enea=Энеа, Enver=Энвер
   Erald=Эральд, Ergys=Эргюс, Erion=Эрион, Erjon=Эрьон, Ermal=Эрмаль, Ermir=Эрмир
@@ -27,9 +27,9 @@ export const given = dictionary(`
   Luigj=Луидж, Luis=Луис, Luka=Лука, Mahmud=Махмуд, Malik=Малик, Marin=Марин, Mario=Марио
   Mark=Марк, Marsel=Марсель, Mateo=Матео, Mehmet=Мехмет, Mërgim=Мергим, Mihal=Михаль
   Milto=Мильто, Moisi=Моиси, Muhamet=Мухамет, Muharrem=Мухаррем, Muriq=Мурик, Musa=Муса
-  Mustafa=Мустафа, Naim=Наим, Ndoc=Ндоц, Nexhat=Неджат, Niketa=Никета, Nikolle=Николе
+  Mustafa=Мустафа, Naim=Наим, Ndoc=Ндоц, Nexhat=Неджат, Niketa=Никета
   Nikollë=Николе, Noel=Ноэль, Omer=Омер, Pal=Паль, Pandeli=Пандели, Petrit=Петрит
-  Petro=Петро, Pirro=Пирро, Pjeter=Пьетер, Pjetër=Пьетер, Qazim=Кязим, Qemal=Кемаль
+  Petro=Петро, Pirro=Пирро, Pjetër=Пьетер, Qazim=Кязим, Qemal=Кемаль
   Ramiz=Рамиз, Redi=Реди, Renato=Ренато, Rexhep=Реджеп, Rigels=Ригельс, Riza=Риза
   Roan=Роан, Robert=Роберт, Roel=Роэль, Saimir=Саймир, Salih=Салих, Sami=Сами
   Samir=Самир, Shefqet=Шефкет, Shpëtim=Шпетим, Shyqyri=Шюкюри, Simon=Симон

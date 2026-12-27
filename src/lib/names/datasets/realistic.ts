@@ -55,7 +55,7 @@ import { withArabiaNames } from "./arabiaNames";
 import { withLastSixNames, withoutMisread } from "./lastSixLabelNames";
 import { withThinNames } from "./thinNineteenthCenturyNames";
 import { centralAsianLabelNames, realCentralAsianNames } from "./centralAsianLabelNames";
-import { easternEuropePremodernNames } from "./easternEuropePremodernNames";
+import { easternEuropePremodernNames, ottomanBalkanNames } from "./easternEuropePremodernNames";
 import {
   westernEuropeEarlyModern,
   westernEuropeLateMedieval,
@@ -1096,40 +1096,11 @@ const assembled: RealisticDataset = {
   eastern_europe_1550_1800: {
     male: [
       ...countryNames(cappedNames(easternEuropePremodernNames.male)),
-      // Ottoman Serbia: the patriarchs of Pec, the hajduks of the songs and
-      // the generation of the Great Migration of 1690. Arsenije is the
-      // patriarch who led it; Novak and Grujica are the outlaws of the epic.
-      ...tag("RS", [
-        "Arsenije", "Maksim", "Jovan", "Pavle", "Petar", "Vuk", "Stanoje",
-        "Stojan", "Novak", "Grujica", "Radivoje", "Mihailo", "Djordje",
-        "Nikola", "Vasilije", "Gavrilo", "Sava", "Lazar", "Milutin",
-        "Dositej",
-      ]),
-      // Ottoman Albania, and all three of its funds at once, because all
-      // three were there: the Muslim majority and the pashas of Scutari and
-      // Yanina, the Catholic north of the first Albanian writers — Buzuku,
-      // Budi, Bardhi, Bogdani — and the Orthodox south.
-      ...tag("AL", [
-        "Ali", "Mehmet", "Mahmud", "Mustafa", "Kurt", "Sulejman", "Ibrahim",
-        "Hasan", "Pjeter", "Gjon", "Frang", "Nikolle", "Dhimiter",
-        "Kostandin", "Jani", "Spiro", "Ahmet", "Omer", "Veli", "Teodor",
-      ]),
+      ...countryNames(ottomanBalkanNames.male),
     ],
     female: [
       ...countryNames(cappedNames(easternEuropePremodernNames.female)),
-      // The women of this band are recorded worse than the men everywhere in
-      // the project, and worst under Ottoman rule. The Serbian list is the
-      // traditional fund the folk songs carry; the Albanian one is eight
-      // names across three religious communities, and it is thin because the
-      // record is.
-      ...tag("RS", [
-        "Jelena", "Jovana", "Milica", "Stana", "Smiljana", "Andjelija",
-        "Jela", "Ruza", "Mileva", "Stanija",
-      ]),
-      ...tag("AL", [
-        "Hatixhe", "Emine", "Ajshe", "Marie", "Drande", "Tereze", "Sofia",
-        "Vangjelia",
-      ]),
+      ...countryNames(ottomanBalkanNames.female),
     ],
     neutral: [],
   },
