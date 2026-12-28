@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Генератор имён
 
-## Getting Started
+Имена для персонажей настольных ролевых игр: по стране и веку или по расе фэнтези.
 
-First, run the development server:
+**Открыть: https://labien74.github.io/name-generator**
+
+*A name generator for tabletop RPG characters: real names by country and period, or
+fantasy names by race. English and Russian interface. Free, no account, no tracking.*
+
+## Что умеет
+
+- **Реализм.** 11 регионов, около 100 стран и народов, семь периодов с 600 года до
+  наших дней. Имена взяты из записей о настоящих людях, а не придуманы.
+- **Фэнтези.** Эльфы, дварфы, орки, полурослики, драконы, инфернальные, люди севера и
+  юга. У каждой расы своё звучание, титулы и прозвища.
+- **Русский и английский экран.** По-русски имена пишутся кириллицей, латинское
+  написание стоит в подписи.
+- **Для игры за столом.** Касание копирует имя, звёздочка сохраняет, к сохранённому можно
+  дописать, кто это. Приложение можно поставить на главный экран телефона.
+
+Регистрации и рекламы нет, данные о пользователях не собираются. Избранное хранится
+только в браузере.
+
+## Документы
+
+| Документ | О чём |
+|---|---|
+| [Спецификация](docs/PRD-name-generator.md) | как приложение работает и чего в нём нет |
+| [Дорожная карта](docs/ROADMAP.md) | что сделано, что дальше и почему так решено |
+| [Источники имён](src/lib/names/data-import/README.md) | откуда взят каждый список и его лицензия |
+| [Полнота данных](docs/DATA-AUDIT.md) | где имён хватает, а где мало |
+| [Фэнтезийные имена](docs/FANTASY-NAMING.md) | по каким правилам они созданы |
+| [Порядок разработки](docs/LOOP-GUARDRAILS.md) | ветки, проверки, версии |
+| [Чужие материалы](THIRD-PARTY-NOTICES.md) | лицензии наборов имён, которые мы используем |
+
+## Запуск у себя
+
+Нужен Node.js 24.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Приложение откроется на http://localhost:3000. Проверки перед коммитом: `npm run lint`,
+`npm run typecheck`, `npm test`.
