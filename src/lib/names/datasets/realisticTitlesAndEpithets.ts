@@ -116,6 +116,9 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     only(f("Goodwife"), "england"), f("Lady"), f("Widow"),
     any("Steward"), any("Clerk"), any("Apothecary"), any("Chronicler"),
     any("Merchant"), any("Mason"), any("Vintner"),
+    // The szlachta, the gentry of Poland and Lithuania. From the Union on it
+    // is the gentry of the Ukrainian lands too, so the later lists add UA.
+    only(m("Szlachcic"), "poland", "LT"), only(f("Szlachcianka"), "poland", "LT"),
   ],
   early_modern: [
     // Mister spreads through exactly this period, from a contraction of
@@ -157,6 +160,8 @@ export const realisticTitlesByEra: Record<NameEra, Title[]> = {
     any("Reverend"), any("Doctor"), any("Captain"), any("Tutor"),
     any("Printer"), any("Notary"), any("Surveyor"), any("Merchant"),
     any("Apothecary"),
+    only(m("Szlachcic"), "PL", "LT", "UA"),
+    only(f("Szlachcianka"), "PL", "LT", "UA"),
   ],
   // The modern list needs almost no gendering: these are professional titles
   // that have applied to anybody for a century.
@@ -944,6 +949,8 @@ export const realisticTitlesByPeriod: Partial<Record<RealisticPeriod, Title[]>> 
     only(m("Barin"), "RU"), only(f("Barynya"), "RU"),
     only(any("Ispravnik"), "RU"), only(m("Batyushka"), "RU", "UA", "BG"),
     only(m("Pan"), "PL"), only(f("Pani"), "PL"),
+    only(m("Szlachcic"), "PL", "LT", "UA"),
+    only(f("Szlachcianka"), "PL", "LT", "UA"),
     only(any("Starosta"), "PL", "CZ", "SK", "UA", "SI", "HR"),
     only(m("Ataman"), "UA", "RU"), only(any("Hussar"), "HU"),
     only(m("Boyar"), "RO"), only(any("Voivode"), "RO"),

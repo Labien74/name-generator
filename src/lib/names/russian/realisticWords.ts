@@ -79,6 +79,7 @@ export const titles = dictionary(`
   Crofter=Арендатор/Арендаторша
 
   Agronomist=Агроном, Ataman=Атаман, Batyushka=Батюшка, Starosta=Староста, Vojvoda=Воевода
+  Szlachcic=Шляхтич, Szlachcianka=Шляхтянка
 `);
 
 /** До 1550 года эти слова значили другое. */

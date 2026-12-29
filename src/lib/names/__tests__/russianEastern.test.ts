@@ -343,6 +343,9 @@ it("титулы: понятным словом и по роду", () => {
   expect(titled(at(VICTORIAN, "RU"), "Barin")).toBe("Барин");
   expect(titled(at(VICTORIAN, "RO"), "Boyar")).toBe("Боярин");
   expect(titled(at(VICTORIAN, "PL", "female"), "Pani")).toBe("Пани");
+  expect(titled(at(LATE, "poland"), "Szlachcic")).toBe("Шляхтич");
+  expect(titled(at(VICTORIAN, "UA"), "Szlachcic")).toBe("Шляхтич");
+  expect(titled(at(VICTORIAN, "LT", "female"), "Szlachcianka")).toBe("Шляхтянка");
   // Один и тот же аббат у католиков и у православных.
   expect(titled(at(HIGH, "poland"), "Abbot")).toBe("Аббат");
   expect(titled(at(HIGH, "rus"), "Abbot")).toBe("Игумен");
