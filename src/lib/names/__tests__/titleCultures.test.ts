@@ -46,6 +46,28 @@ describe("titles bound to a culture", () => {
     expect(texts(EARLY_MODERN_WEST, "female", "FR")).not.toContain("Goody");
   });
 
+  it("offers Szlachcic only in the lands of the Polish-Lithuanian gentry", () => {
+    const cells: [RealisticPeriod, string[]][] = [
+      ["eastern_europe_1300_1550", ["poland", "LT"]],
+      ["eastern_europe_1550_1800", ["PL", "LT", "UA"]],
+      ["eastern_europe_1800_1900", ["PL", "LT", "UA"]],
+    ];
+    for (const [period, home] of cells) {
+      for (const culture of culturesOf(period)) {
+        const where = `${period}/${culture}`;
+        const own = culture !== undefined && home.includes(culture);
+        const men = texts(period, "male", culture);
+        const women = texts(period, "female", culture);
+        expect(men.includes("Szlachcic"), where).toBe(own);
+        expect(women.includes("Szlachcianka"), where).toBe(own);
+        expect(men, where).not.toContain("Szlachcianka");
+        expect(women, where).not.toContain("Szlachcic");
+      }
+      for (const culture of home) expect(culturesOf(period)).toContain(culture);
+    }
+    expect(texts("eastern_europe_1100_1300", "male", "poland")).not.toContain("Szlachcic");
+  });
+
   it("gives a name with no culture only the open titles", () => {
     const bound = titleListFor(EARLY_WEST)
       .filter((title) => title.cultures)
