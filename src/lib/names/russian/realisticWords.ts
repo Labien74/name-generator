@@ -153,6 +153,16 @@ export const epithets = dictionary(`
   Toothless=Беззубый, Pockmarked=Рябой, Big-Nosed=Носатый, Lop-Eared=Лопоухий, Spiteful=Злобный
   Greedy=Жадный, Cowardly=Трусливый, Foolish=Глупый, Grubby=Чумазый, Glutton=Обжора/Обжора
   Liar=Лжец/Лгунья, Gossip=Сплетник/Сплетница, Cuckold=Рогоносец/Рогоносец
+
+  Scoundrel=Негодяй/Негодяйка, Coward=Трус/Трусиха, Dog=Пёс/Псина
+  Oaf=Увалень/Увалень, Wretch=Ничтожество/Ничтожество, Fratricide=Братоубийца/Братоубийца
+  Rogue=Мерзавец/Мерзавка, Rascal=Прохвост/Прохвостка, Swindler=Мошенник/Мошенница
+  Scum=Отребье/Отребье, Vermin=Гнида/Гнида, Carrion=Падаль/Падаль, Pest=Зараза/Зараза
+  Cutthroat=Душегуб/Душегуб, Corpse=Покойник/Покойница, Swine=Свинья/Свинья, Rat=Крыса/Крыса
+  Toad=Жаба/Жаба, Louse=Вошь/Вошь, Viper=Гадюка/Гадюка, Old Goat=Старый Козёл/Старый Козёл
+  Hag=Карга/Карга, Witch=Ведьма/Ведьма, Blockhead=Болван/Болван, Dimwit=Тупица/Тупица
+  Windbag=Пустозвон/Пустомеля, Lickspittle=Подхалим/Подхалимка, Freeloader=Дармоед/Дармоедка
+  Good-For-Nothing=Бездельник/Бездельница, Slob=Неряха/Неряха
 `);
 
 /**
@@ -190,6 +200,11 @@ export const streetNames = dictionary(`
 
   Rat=Крыса, Weasel=Хорёк, Snake=Змея, Toad=Жаба, Pig=Свинья, Leech=Пиявка, Jackal=Шакал
   Cockroach=Таракан, Vulture=Стервятник
+
+  Bastard=Сволочь, Scumbag=Подонок, Scum=Мразь, Dirtbag=Гнида, Trash=Отброс, Creep=Урод/Уродина
+  Jerk=Козёл/Коза, Idiot=Идиот/Идиотка, Moron=Кретин/Кретинка, Airhead=Бестолочь
+  Jackass=Осёл/Ослица, Mutt=Шавка, Skunk=Скунс, Maggot=Опарыш, Louse=Вошь, Viper=Гадюка
+  Punk=Шпана, Big Mouth=Балабол/Балаболка, Old Fart=Старый Хрыч/Старая Карга, Bitch=Стерва
 `);
 
 /**
