@@ -139,6 +139,30 @@ export const epithets = dictionary(`
   Smuggler=Контрабандист/Контрабандистка, Thief=Вор/Воровка, Spendthrift=Транжира/Транжира
   Miser=Скряга/Скряга, Rebel=Бунтарь/Бунтарка, Night Owl=Полуночник/Полуночница
   Dancer=Плясун/Плясунья
+
+  Cross-Eyed=Косой, Blind=Слепой, Hunchbacked=Горбатый, Clubfooted=Косолапый, Boneless=Бескостный
+  Wry-Mouthed=Криворотый, Flat-Nosed=Плосконосый, Slit-Nosed=Безносый, Big-Bellied=Пузатый
+  Beardless=Безбородый, Sickly=Хворый, Half-Dead=Полумёртвый, Weak=Слабый, Trembling=Трясущийся/Трясущаяся
+  Mad=Безумный, Bad=Злой, Accursed=Окаянный, Bloody=Кровавый, Drunkard=Пьяница/Пьяница
+  Lazy=Ленивый, Clumsy=Неуклюжий, Noisy=Шумный, Vain=Тщеславный, Treacherous=Вероломный
+  Vengeful=Мстительный, Inconstant=Непостоянный, Ill-Tempered=Вздорный, Bastard=Бастард/Бастард
+  Usurper=Узурпатор/Узурпаторша, Tyrant=Тиран/Тиранка, Executioner=Палач/Палач
+  Devil=Дьявол/Дьяволица
+
+  Deaf=Глухой, Mute=Немой, Bow-Legged=Кривоногий, One-Armed=Однорукий, Three-Fingered=Трёхпалый
+  Toothless=Беззубый, Pockmarked=Рябой, Big-Nosed=Носатый, Lop-Eared=Лопоухий, Spiteful=Злобный
+  Greedy=Жадный, Cowardly=Трусливый, Foolish=Глупый, Grubby=Чумазый, Glutton=Обжора/Обжора
+  Liar=Лжец/Лгунья, Gossip=Сплетник/Сплетница, Cuckold=Рогоносец/Рогоносец
+
+  Scoundrel=Негодяй/Негодяйка, Coward=Трус/Трусиха, Dog=Пёс/Псина
+  Oaf=Увалень/Увалень, Wretch=Ничтожество/Ничтожество, Fratricide=Братоубийца/Братоубийца
+  Rogue=Мерзавец/Мерзавка, Rascal=Прохвост/Прохвостка, Swindler=Мошенник/Мошенница
+  Scum=Отребье/Отребье, Vermin=Гнида/Гнида, Carrion=Падаль/Падаль, Pest=Зараза/Зараза
+  Cutthroat=Душегуб/Душегуб, Corpse=Покойник/Покойница, Swine=Свинья/Свинья, Rat=Крыса/Крыса
+  Toad=Жаба/Жаба, Louse=Вошь/Вошь, Viper=Гадюка/Гадюка, Old Goat=Старый Козёл/Старый Козёл
+  Hag=Карга/Карга, Witch=Ведьма/Ведьма, Blockhead=Болван/Болван, Dimwit=Тупица/Тупица
+  Windbag=Пустозвон/Пустомеля, Lickspittle=Подхалим/Подхалимка, Freeloader=Дармоед/Дармоедка
+  Good-For-Nothing=Бездельник/Бездельница, Slob=Неряха/Неряха
 `);
 
 /**
@@ -166,6 +190,21 @@ export const streetNames = dictionary(`
 
   Joker=Джокер, Dice=Кости, Domino=Домино, Jackpot=Джекпот, Zero=Ноль, Riddle=Загадка
   Cipher=Шифр, Radio=Радио, Turbo=Турбо, Rocket=Ракета
+
+  Limpy=Хромой, Squint=Косой, One Eye=Одноглазый, Four Eyes=Очкарик, Hunchback=Горбун/Горбунья
+  Toothless=Беззубый, Stumpy=Культя, Pockface=Рябой, Stutters=Заика, Baldy=Лысый
+  Fatso=Толстяк/Толстуха, Beanpole=Жердь, Big Ears=Лопоухий, Beaky=Носатый, Stinky=Вонючка
+  Psycho=Псих, Boozer=Пьянчуга, Slacker=Лодырь, Loser=Неудачник/Неудачница
+  Liar=Врун/Врунья, Cheapskate=Жмот, Snitch=Стукач/Стукачка, Crybaby=Плакса, Blockhead=Дубина
+  Chicken=Трус/Трусиха, Butcher=Мясник
+
+  Rat=Крыса, Weasel=Хорёк, Snake=Змея, Toad=Жаба, Pig=Свинья, Leech=Пиявка, Jackal=Шакал
+  Cockroach=Таракан, Vulture=Стервятник
+
+  Bastard=Сволочь, Scumbag=Подонок, Scum=Мразь, Dirtbag=Гнида, Trash=Отброс, Creep=Урод/Уродина
+  Jerk=Козёл/Коза, Idiot=Идиот/Идиотка, Moron=Кретин/Кретинка, Airhead=Бестолочь
+  Jackass=Осёл/Ослица, Mutt=Шавка, Skunk=Скунс, Maggot=Опарыш, Louse=Вошь, Viper=Гадюка
+  Punk=Шпана, Big Mouth=Балабол/Балаболка, Old Fart=Старый Хрыч/Старая Карга, Bitch=Стерва
 `);
 
 /**
