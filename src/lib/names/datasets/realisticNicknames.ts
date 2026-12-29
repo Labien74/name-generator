@@ -10,8 +10,11 @@ import { realisticPeriodMeta } from "./realistic";
  *
  * Слова общие для всех стран, поэтому местного в них нет: ни вер, ни народов, ни
  * чинов. `Black` и `White` засвидетельствованы, но не взяты: рядом с именем из
- * Африки или Азии они читаются как цвет кожи. Болезни (`the Mad`, `the Leper`,
- * `the Stammerer`) тоже не взяты.
+ * Африки или Азии они читаются как цвет кожи.
+ *
+ * Обидные прозвища и увечья в каждой эпохе есть нарочно (v1.0.6, просьба
+ * Лабиэна): Иван Косой за столом запоминается лучше Ивана Доброго. Проказы,
+ * непристойностей и бранных слов про народы и веру нет.
  *
  * Пол стоит только там, где он в самом слове. Женщина может быть и «the
  * Conqueror», и «the Lionheart»: редкость в истории — не причина запрещать.
@@ -38,6 +41,36 @@ const list = (text: string, write: (word: string) => string): Nickname[] =>
 const the = (word: string) => `the ${word}`;
 const quoted = (word: string) => `"${word}"`;
 
+/**
+ * Настоящие обидные прозвища разных народов, в общем переводе (29.12.2026):
+ * Русь — Василий Косой, Горбатый-Шуйский, Святополк Окаянный; арабы — al-A'raj
+ * (Lame), al-Ahdab (Hunchbacked), al-Darir (Blind), al-Marid (Sickly), al-Abjar
+ * (Big-Bellied); османы — Topal (Lame), Deli (Mad), Sarhoş (Drunkard), Köse
+ * (Beardless), Şeytan (Devil), Mezzomorto (Half-Dead); викинги — flatnefr
+ * (Flat-Nosed), klaufi (Clumsy), Ивар Бескостный; Византия — Юстиниан Безносый
+ * (Slit-Nosed); остальные — правители Европы: Карл Злой (Bad), Вацлав Ленивый.
+ */
+const HARSH_MEDIEVAL = `
+    Cross-Eyed, One-Eyed, Blind, Hunchbacked, Clubfooted, Boneless, Wry-Mouthed, Flat-Nosed
+    Slit-Nosed, Big-Bellied, Beardless:m, Stammerer, Sickly, Half-Dead, Weak, Trembling
+    Mad, Bad, Accursed, Bloody, Drunkard, Lazy, Clumsy, Noisy, Vain, Treacherous, Vengeful
+    Inconstant, Ill-Tempered, Bastard, Usurper, Tyrant, Executioner, Devil
+`;
+/** Часть общая со средневековьем, остальное подобрано руками. */
+const HARSH_EARLY_MODERN = `
+    Lame, Cross-Eyed, Blind, Deaf, Mute, Hunchbacked, Bow-Legged, One-Armed, Three-Fingered
+    Toothless, Pockmarked, Big-Nosed, Lop-Eared, Big-Bellied, Fat, Hairy, Stammerer, Sickly, Mad
+    Cruel, Spiteful, Treacherous, Vengeful, Greedy, Lazy, Cowardly, Foolish, Vain, Clumsy
+    Quarrelsome, Grubby, Drunkard, Glutton, Liar, Gossip, Bastard, Cuckold:m, Executioner, Devil
+`;
+/** Клички написаны руками, как и весь список XX–XXI веков. */
+const HARSH_CONTEMPORARY = `
+    Limpy, Squint, One Eye, Four Eyes, Hunchback, Toothless, Stumpy, Pockface, Stutters, Baldy
+    Fatso, Beanpole, Big Ears, Beaky, Stinky, Psycho, Boozer, Slacker, Loser, Liar, Cheapskate
+    Snitch, Crybaby, Blockhead, Chicken, Butcher
+    Rat, Weasel, Snake, Toad, Pig, Leech, Jackal, Cockroach, Vulture
+`;
+
 export const realisticNicknames: Record<NicknameEra, Nickname[]> = {
   /**
    * 600–1550. Описательные, как у настоящих людей: почти все сверены со списком
@@ -58,6 +91,7 @@ export const realisticNicknames: Record<NicknameEra, Nickname[]> = {
     Fortunate, Unfortunate, Far-Travelled
     Bear, Lion, Hammer, Navigator, Builder, Lawgiver, Exile, Fowler, Hermit, Warrior
     Avenger, Peacemaker, Liberator
+    ${HARSH_MEDIEVAL}
     `,
     the
   ),
@@ -76,6 +110,7 @@ export const realisticNicknames: Record<NicknameEra, Nickname[]> = {
     Gambler, Vagabond, Runaway, Ragamuffin, Orphan, Foundling, Stranger, Widow:f, Widower:m
     Survivor, Duellist, Storyteller, Dreamer, Trickster, Charmer, Troublemaker, Sharpshooter
     Smuggler, Thief, Spendthrift, Miser, Rebel, Night Owl, Dancer, Fox, Wolf
+    ${HARSH_EARLY_MODERN}
     `,
     the
   ),
@@ -95,6 +130,7 @@ export const realisticNicknames: Record<NicknameEra, Nickname[]> = {
     Button, Compass, Anchor, Boots, Pepper
     Spark, Smoke, Ash, Storm, Thunder, Frost, Ice, Ghost, Shadow, Whisper, Echo
     Joker, Dice, Domino, Jackpot, Zero, Riddle, Cipher, Radio, Turbo, Rocket
+    ${HARSH_CONTEMPORARY}
     `,
     quoted
   ),

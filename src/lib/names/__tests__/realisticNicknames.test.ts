@@ -159,6 +159,25 @@ describe("по-русски", () => {
     expect(russianOf("contemporary", "female", "the Conqueror")).toBe("Завоевательница");
   });
 
+  it("обидные прозвища есть в каждой эпохе, по-русски — в обоих родах", () => {
+    const harsh = {
+      medieval: { "the Lame": "Хромой Хромая", "the Cross-Eyed": "Косой Косая", "the Hunchbacked": "Горбатый Горбатая",
+        "the Accursed": "Окаянный Окаянная", "the Drunkard": "Пьяница Пьяница", "the Bad": "Злой Злая" },
+      earlyModern: { "the Lame": "Хромой Хромая", "the Cross-Eyed": "Косой Косая", "the Toothless": "Беззубый Беззубая",
+        "the Pockmarked": "Рябой Рябая", "the Liar": "Лжец Лгунья", "the Cowardly": "Трусливый Трусливая" },
+      contemporary: { '"Limpy"': "«Хромой» «Хромая»", '"Squint"': "«Косой» «Косая»", '"Rat"': "«Крыса» «Крыса»",
+        '"Snitch"': "«Стукач» «Стукачка»", '"Loser"': "«Неудачник» «Неудачница»" },
+    };
+    for (const era of ERAS) {
+      for (const [text, russian] of Object.entries(harsh[era])) {
+        expect(texts(era), era).toContain(text);
+        expect(BEARERS.map((gender) => russianOf(era, gender, text)).join(" ")).toBe(russian);
+      }
+    }
+    expect(nicknamesFor(SAMPLE.medieval, "female").map(({ text }) => text)).not.toContain("the Beardless");
+    expect(nicknamesFor(SAMPLE.earlyModern, "female").map(({ text }) => text)).not.toContain("the Cuckold");
+  });
+
   it("незнакомая кличка оставляет имя латинским", () => {
     expect(russianOf("contemporary", "male", '"Xyzzy"')).toBeUndefined();
     expect(russianOf("contemporary", "male", '"Landless"')).toBeUndefined();
